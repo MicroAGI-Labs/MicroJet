@@ -13,6 +13,7 @@ stop() { echo "MicroJet: $1" >&2; exit 1; }
 [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 15 ] || stop "this game needs macOS 15 or newer."
 mkdir -p "$DIR/.download"; cd "$DIR"; curl -fsSL "$BASE/parts.txt" -o .download/parts.txt || stop "the list of files could not be loaded. Is there an internet connection?"
 want() { awk -v w="$WORLD" -v o="$ONLY" '$1 ~ "^core-" || $1 ~ "^" w "-" || ($1 ~ "^app" && o == "") {print}' .download/parts.txt; }
+[ -s data/world/index.bin ] || grep -q "^$WORLD-" .download/parts.txt || stop "this scenery cannot be downloaded yet. Run the command without --alps for Zurich and Geneva."
 touch .download/done; todo=$(want | while read -r n s h; do grep -qxF "$n $h" .download/done || echo "$n $s $h"; done)
 [ -n "$todo" ] || { echo "MicroJet is complete and up to date in $DIR"; [ -n "$ONLY" ] || open MicroJet.app; exit 0; }
 sum=$(echo "$todo" | awk '{s+=$2} END{printf "%.1f", s/1e9}'); free=$(df -k . | awk 'NR==2{printf "%d", $4/1e6}'); need=$(echo "$todo" | awk '{s+=$2; if($1~/xz$/)s+=$2*3} END{printf "%d", s/1e9+3}')
