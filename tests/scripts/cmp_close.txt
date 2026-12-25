@@ -1,0 +1,12 @@
+size 2904 1652
+scale 1
+start air 46.35 6.75 13000 90 290
+utc 10
+wx Fair
+1 look 0 -52 24
+3 shot shots/cmp/VER_c1.png
+3.1 look 0 58 40
+5 shot shots/cmp/VER_c2.png
+5.1 look -14 -20 26
+7 shot shots/cmp/VER_c3.png
+7.1 end

@@ -1,0 +1,8 @@
+size 1600 1000
+fps 30
+start final LSGG 22 2
+utc 15
+wx Fair
+1 set ap/cmd/ap1 1
+2 cam tower
+6 shot shots/f4.png

@@ -1,0 +1,17 @@
+size 1600 1000
+fps 20
+start runway LSGG 22
+utc 10
+wx Fair
+2 view 14
+4 shot shots/v1.png
+4.1 view 15
+6 shot shots/v2.png
+6.1 view 16
+8 shot shots/v3.png
+8.1 view 17
+10 shot shots/v4.png
+10.1 view 9
+12 shot shots/v5.png
+12.1 view 10
+14 shot shots/v6.png

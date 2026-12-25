@@ -1,0 +1,12 @@
+norender
+start runway LSZH 28
+wx Fair
+1 flight LSZH final 14 6 v
+1 flight LSGG final 22 6 v
+1 flight LSGG final 04 6 v
+1 flight LSZH final 16 6
+1 flight LSZH final 28 6
+1 flight LSZH final 34 6
+1 flight LIMC final 35L 6 v
+1 flight LFSB final 15 6 v
+1 flight LIMF final 36 6 v

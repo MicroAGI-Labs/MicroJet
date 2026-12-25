@@ -1,0 +1,10 @@
+# short finals flown by the co-pilot must end on the runway, not in a go-around (once did at 3 miles)
+norender
+fps 30
+start final LSZH 14 3
+utc 10
+0.1 copilot 1
+200 expect gear/left/wow 1 1
+200 expect sim/crash 0 0
+200 expect sim/touchdown-fpm -400 -30
+201 end

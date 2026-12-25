@@ -1,0 +1,4 @@
+#include "../../src/render/Common.h"
+int main(int c,char**v){@autoreleasepool{Ctx x;x.dev=MTLCreateSystemDefaultDevice();x.q=[x.dev newCommandQueue];x.root=v[1];int bad=0;for(int i=2;i<c;i++){pid_t p=0;(void)p;id<MTLLibrary> l=x.lib(v[i]);printf("%s: ",v[i]);for(NSString*n in l.functionNames)printf("%s ",n.UTF8String);printf("\n");
+ for(NSString*n in l.functionNames){id<MTLFunction> f=[l newFunctionWithName:n];if(f.functionType==MTLFunctionTypeKernel){NSError*e=nil;id p=[x.dev newComputePipelineStateWithFunction:f error:&e];if(!p){printf("  PIPE FAIL %s %s\n",n.UTF8String,e.localizedDescription.UTF8String);bad++;}}}}
+ printf("bad %d apple9=%d meta4=%d maxbuf=%zu rec=%llu\n",bad,[x.dev supportsFamily:MTLGPUFamilyApple9],[x.dev supportsFamily:(MTLGPUFamily)5002],(size_t)x.dev.maxBufferLength,x.dev.recommendedMaxWorkingSetSize);}}

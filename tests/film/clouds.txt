@@ -1,0 +1,15 @@
+size 2560 1440
+scale 1
+fps 60
+detail 3
+start air 46.55 7.35 15500 70 280
+utc 18.6
+wx Overcast
+fuel 40000
+payload 30000
+0.5 set ap/cmd/ap1 1
+2 orbit 118 4 84 42
+3 rec shots/film/clouds.mov 1920
+3 glide 12 58 7 80 44
+15 rec off
+15 end

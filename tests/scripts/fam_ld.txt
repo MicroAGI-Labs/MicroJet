@@ -1,0 +1,28 @@
+# any type: ILS approach and automatic landing from 10 nm; the levers go to idle just above the runway, the autobrake stops
+norender
+start final LSGG 22 10
+utc 8.5
+wx Fair
+2 set ap/cmd/ap1 1
+2 set controls/tla-1 0.7
+2 set controls/tla-2 0.7
+2 set controls/tla-3 0.7
+2 set controls/tla-4 0.7
+3 set ap/cmd/appr 1
+4 set ap/cmd/ap2 1
+60 set controls/gear 1
+60 set controls/flaps 3
+75 set controls/flaps 4
+80 log pos/ra-ft vel/ias-kt spd/vapp mass/gross-kg nav/ils/loc-dev nav/ils/gs-dev ap/fma/vert ap/fma/lat ap/fma/thrust surf/conf
+200 log pos/ra-ft vel/ias-kt nav/ils/gs-dev ap/fma/vert ap/fma/lat ap/fma/land vel/vs-fpm att/pitch-deg
+247 low 20 controls/tla-1 0
+247 low 20 controls/tla-2 0
+247 low 20 controls/tla-3 0
+247 low 20 controls/tla-4 0
+300 log pos/ra-ft vel/gs-kt surf/spoiler-l3 gear/brake-temp-1 acc/nx
+345 log pos/ra-ft vel/gs-kt sim/touchdown-fpm sim/touchdown-nz surf/spoiler-l3 nav/ils/loc-dev sim/crash
+345.1 expect sim/crash 0 0.1
+345.2 expect dmg/any 0 0.1
+345.3 expect sim/touchdown-fpm -330 -20
+345.4 expect vel/gs-kt -1 5
+346 end

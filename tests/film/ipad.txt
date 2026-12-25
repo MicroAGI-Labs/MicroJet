@@ -1,0 +1,22 @@
+0.2 air 46.06 7.70 13800 188 270
+9 fps
+9.5 rec shots/film/ipad.mov 1376
+10.0 finger down 1 1228 838
+10.15 finger move 1 1244 842
+10.3 finger move 1 1268 846
+10.45 finger move 1 1292 850
+10.6 finger move 1 1308 852
+13.0 finger move 1 1290 860
+13.2 finger move 1 1250 866
+13.4 finger move 1 1200 864
+13.6 finger move 1 1160 856
+13.8 finger move 1 1146 852
+17.0 finger move 1 1160 852
+17.2 finger move 1 1196 846
+17.4 finger move 1 1232 846
+17.6 finger move 1 1262 850
+19.4 finger move 1 1240 844
+19.6 finger up 1 1240 844
+21.0 rec off
+21.2 fps
+22 quit

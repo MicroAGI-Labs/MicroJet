@@ -1,0 +1,17 @@
+size 1920 1200
+fps 30
+utc 14
+wx Fair
+calm
+start ground 47.4582 8.5555 1416 275 0
+1 view 6
+2 press Pb_Taxi_l
+2 press Pb_Sd_VIDEO
+12 shot shots/cmp/tc1.png
+12.2 disp EFIS_L shots/cmp/tc2.png
+12.4 disp ECAM shots/tc3.png
+13 bench
+14 utc 20.5
+24 shot shots/cmp/tc4.png
+24.2 disp EFIS_L shots/tc5.png
+25 end

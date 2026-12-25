@@ -1,0 +1,8 @@
+3 click 175 307
+4 shot shots/u1.png
+4.5 click 777 129
+9 shot shots/u2.png
+9.5 click 1059 691
+14 tap 18
+18 shot shots/u3.png
+19 quit

@@ -1,0 +1,11 @@
+size 1600 1000
+fps 20
+start runway LSGG 22
+utc 10
+wx Fair
+2 target 27 -11 0
+2 orbit 330 2 14
+5 shot shots/s1.png
+5.1 orbit 35 6 72
+5.1 target 33 0 0
+8 shot shots/s2.png

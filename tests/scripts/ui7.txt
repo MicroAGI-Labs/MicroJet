@@ -1,0 +1,15 @@
+2 click 175 307
+3 click 1059 452
+9 shot shots/u1.png
+10 click 1059 691
+22 tap 48
+23 fps
+28 fps
+28.5 shot shots/u2.png
+29 log env/runway-wet air/wind-kt air/qnh-hpa
+30 tap 14 e
+31 fps
+36 fps
+36.5 tap 53
+37 wait
+38 quit

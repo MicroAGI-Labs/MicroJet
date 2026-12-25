@@ -1,0 +1,13 @@
+# the light scenery of the tablet: the runway from far and near, a town and open country (MICROJET_TABLET=1 SKY_WORLD=/data/world_ipad)
+size 1600 1200
+fps 30
+utc 10
+wx Clear
+start final LSZH 14 8
+3 look 0 -4 32
+6 shot shots/pl1.png
+60 shot shots/pl2.png
+100 shot shots/pl3.png
+101 orbit 200 14 160 45
+104 shot shots/pl4.png
+105 end

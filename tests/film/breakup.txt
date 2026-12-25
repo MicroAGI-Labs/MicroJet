@@ -1,0 +1,18 @@
+size 2560 1440
+scale 1
+fps 60
+detail 3
+start air 46.70 7.75 11000 215 465
+utc 16.2
+wx Fair
+fuel 60000
+payload 30000
+0.1 set fail/prims 1
+0.1 set controls/tla-1 1
+0.1 set controls/tla-2 1
+0.2 orbit 205 10 92 46
+0.8 rec shots/film/breakup.mov 1920
+2 set controls/pitch 1
+2.2 glide 5 238 16 115 50
+9 rec off
+9 end

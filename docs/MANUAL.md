@@ -1,0 +1,61 @@
+# MicroJet: the manual
+
+A flight simulator for Apple-silicon Macs with the Airbus A350-900 and -1000, A330-200/-300/-800/-900, A340-200/-300/-500/-600 and A380-800, set in Switzerland and the neighbouring Alps. Its renderer, flight-control laws, autopilot, cockpit displays and sound are written for this project; the equations of motion come from JSBSim.
+
+## Start
+Double-click `MicroJet.app`. It reads `data/`, `aircraft/` and `src/render/shaders/` from the folder it sits in, so keep them together. The first start takes a little longer while the shaders are compiled.
+
+* **Fly now** is the quickest way to fly: you stand on the runway with everything set, and use the keyboard only. See the next section.
+* **Quick flights** on the first page start at once. **Plan a flight** lets you choose aircraft, airport, runway, time, month, weather (or the live report), fuel and payload. The month changes the sun, the snow line, the temperature and the colours of the forests.
+* With all keys: *Plan a flight → Start flight*, then **P** (parking brake off), **T** (take-off thrust), pull **↓** gently at "Rotate", **G** (gear up).
+* A flight plan to the chosen destination (Geneva, Zurich, Basel, Sion, Milan or Turin) is loaded for you: once airborne, **Z** (autopilot) follows it.
+* **Enter** hands the whole flight to the co-pilot, from wherever you are: take-off, climb, cruise, approach, landing and braking. Enter again, a firm pull on the stick, a hand on the thrust levers (**W**, **S**) or the autopilot button (**Z**) gives it back; a message says whether the autopilot is still on. *Plan a flight* has a "Co-pilot flies" switch too.
+* **From stand to stand:** at Geneva, Zurich, Basel, Milan and Turin a flight can begin parked at a stand with cold engines (*Plan a flight → Parked at a stand*). **\\** starts and stops the pushback, **Shift \\** starts the engines, and green lights and the map on the left tablet show the way to the runway. After landing they lead to a free stand. The co-pilot can do all of it. Some of the other stands are taken by parked aircraft. Stands at a terminal have a boarding bridge that docks at the door and pulls back before pushback. Loaders, catering, fuel and baggage trains serve your aircraft; they clear the stand first when you ask for pushback (about 45 seconds) and come back after you park.
+* **Autopilot for the mouse:** **0** opens a panel with speed, heading, altitude and climb rate. Change a number and it is flown; the thrust levers go where the autothrust needs them. **O**, **U** and **I** do the same with the keys.
+* **Change where you are going:** the same panel has *Change destination*; one click plans the new route from where you are. Or do it as the crew does: **-** brings the flight-plan screen closer (MFD on the A350 and A380, MCDU on the A330 and A340), **=** the tablet, whose *FLT OPS* page has a map and a search. Click any screen to come closer, click its buttons, type into its fields; **Esc** or a right click goes back.
+* **Too slow?** With autothrust available the aircraft gives full thrust by itself, whatever the levers say, as the real one does (A.FLOOR, then TOGA LK). Levers to idle (**S**) or autothrust off (**N**) end it, and the thrust follows the levers again.
+* **.** and **,** run time up to 8 times faster and slower again; it returns to normal by itself for the landing.
+* **Cold and dark:** at a stand, *Cold and dark* leaves the aircraft without power. Start batteries, APU, fuel pumps and engines from the overhead panel (key **4**), or let **Shift \\** do it.
+* **Take-off data:** flaps, thrust (FLEX or TOGA) and speeds fit the runway, weight, wind and temperature. The T.O page of the centre display shows the length needed and the heaviest weight allowed, and the game says so when the runway is too short.
+* Hands-off landing: quick flight on final → **J** (approach mode), **Z** (autopilot). At "Retard" bring the levers back with **S**.
+* The airports are alive: other aircraft stand where the aerial photo shows them, with boarding bridges, baggage trains, service vehicles and ground crew, and about 95,000 cars and lorries stand where they were photographed. Those parked vehicles do not move.
+* The roads are in use (on the Mac; the iPad saves this for the aircraft): cars and lorries drive on about 40,000 mapped routes on the correct side, more at rush hour and few at night, with headlights and tail lights in the dark. About 28,000 road and railway bridges and 8,000 tunnel and underpass entrances stand in 3D. The traffic does not stop at junctions, and there are no trains.
+* **It breaks where the load is too high.** Every part has the strength its certification asks for. Pull too hard, fly too fast, land too hard or drag a wing tip and the part that is overloaded bends or comes off, and the aircraft flies on (or not) without it. A report tells what broke, when and under which load.
+* **Failures** (pause → *Failures*): engines, systems, flight controls, gear, structure and weather, one by one or at random. The cockpit reacts with the warnings and checklists of the real type.
+* **Weather bites:** ice on wings and engines, a volcanic ash cloud (*Failures*) that chokes the engines until they have cooled outside it, thunderstorm cells with hail, lightning and downbursts, and the wakes of other aircraft. Weather radar, windshear and terrain warnings work. The co-pilot flies around storms, waits, or goes to another airport.
+* Other airliners cross the sky with lights and contrails. They show on the map display (TCAS) and keep their distance; *Settings* can switch them off.
+* Every switch in the cockpit can be clicked or turned with the mouse wheel, and does what it does on the real aircraft as far as public descriptions tell: radios with real frequencies and spoken replies, datalink clearances, electronic checklists, 36 computer reset buttons, oxygen, fire handles, taxi cameras and the rest. **H** shows all keys. **Esc** pauses.
+* Joysticks and game controllers are picked up automatically.
+
+The game needs about 14 GB on disk with the starter scenery (Zurich and Geneva) and about 35 GB with the whole one. What was tested used up to 15 GB of memory on a Mac with plenty of it.
+
+If the frame rate is too low: *Settings → Render resolution → Fast*, and lower *Terrain and scenery detail* to 2. On a MacBook Pro with M5 Max (2904 x 1658, no limit from the screen) *High* gave between about 50 and 200 pictures a second: lowest in the cockpit on a runway, highest outside in flight. The same scene varied by a factor of two between runs, so close other heavy programs. At its best *Fast* gave about 150 to 230 and *Native* 65 to 135 (`tools/maxfps.sh`).
+
+![Evening approach to Zurich](pictures/cockpit.jpg)
+
+## Fly now: runway, keyboard, nothing else to do
+Press **Fly now**. The two rows below it change the airport and the weather (wind and gusts are shown). The runway is the longest one into the wind.
+
+| Key | |
+|---|---|
+| **↑ ↓ ← →** | stick (**↓** = nose up; *Settings* can turn it round) |
+| **W / S** | thrust up / down |
+| **F / V** | flaps out / in |
+| **G** | landing gear |
+| **A / D** | rudder, steering on the ground |
+| **Space**, **R** | wheel brakes, reverse thrust after landing |
+| **C**, **1–9**, mouse | views |
+
+* A line at the top tells the next step and its key: hold **W**, lift the nose at the right speed, gear up, flaps up, and later slow down, flaps, gear, flare. The strip below shows thrust, flaps, gear and the nearest runway.
+* You start by hand. When you want help, **Z** switches the autopilot on, **N** the autothrust, and **0** opens a panel for both. The first officer looks after lights, altimeter, anti-ice, spoilers and autobrake.
+* **Stalling it:** like the real A350 it does not stall while its flight computers work: with the stick held back it stops at the highest safe angle and lowers the nose by itself. To stall it, choose **Esc → Failures and damage → Control computers (direct law)**, close the throttle at 15,000 ft or higher and hold **↓**. To recover, press **↑** first, then add thrust.
+* Nothing is simplified in the air. Wind, gusts, turbulence, engine, stall, flutter and damage are the same as in every other flight. The keys only move the stick more gently (hold **Shift** for full travel).
+* *Settings → Keyboard-only flying* makes this the way of flying for every flight. *Plan a flight* has the same switch.
+
+## Change it
+* New aircraft or variants: [docs/ADD_AIRCRAFT.md](ADD_AIRCRAFT.md)
+* How it is built: [docs/ARCHITECTURE.md](ARCHITECTURE.md)
+* Data sources and licences: [docs/LICENCES.md](LICENCES.md)
+* After code changes run `tools/make_app.sh`. Shader and aircraft-file changes only need a restart.
+
+* How close the flight model is to published A350-900 figures: [docs/PHYSICS.md](PHYSICS.md), written by `tools/physics_report.py`

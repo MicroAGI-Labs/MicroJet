@@ -1,0 +1,10 @@
+size 1600 1000
+fps 30
+start final LSZH 14 3
+utc 13
+wx Fair
+4 view 0
+6 shot shots/w3.png
+6.1 orbit 220 25 160
+8 shot shots/w4.png
+8.1 end

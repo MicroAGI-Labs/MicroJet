@@ -1,0 +1,29 @@
+// Tries every control of the cockpit with fingers, as on the iPad ("fingertest" in a script of src/pad/main.mm): looks at it from the pilots' places, taps it, holds and slides (turn), taps with two
+// fingers (pull, second function), and compares with what the mouse does on the Mac. The aircraft stands still meanwhile, so that every change comes from the finger.
+#pragma once
+static struct{bool on=false,ready=false;struct At{int view=-1;double yaw=0,pitch=0;double3 p;};std::vector<At> at;size_t i=0;int ph=0,wait=0;double c0=0,v0=0,x=0,y=0,t=0;bool up=false;int tested=0,tap=0,turn=0,turnN=0,two=0,twoN=0,held=0,heldN=0;std::vector<std::string> bad;}FT;
+static std::string ftName(int i){json&c=*ctl(i);return c["node"].get<std::string>()+" ("+c["prop"].get<std::string>()+")";}
+/* where to look from, and at which point, so that the mouse would hit this control */
+static void ftPlan(){Sim&S=*A.sim;auto&M=*S.ac;const size_t n=S.cfg["controls"].size();FT.at.assign(n,{});std::vector<std::vector<int>> N(n);for(auto&q:A.n2c)if(!M.nodes[q.first].prims.empty()&&M.nodes[q.first].visible)N[q.second].push_back(q.first);auto&V=S.cfg["views"];
+  for(size_t i=0;i<n;i++)for(size_t v=0;v<V.size()&&FT.at[i].view<0;v++){if(V[v].value("type","")!="cockpit")continue;auto&e=V[v]["eye"];const double3 o=d3(e[0],e[1],e[2]);
+    for(int nd:N[i]){for(auto&p:M.nodes[nd].prims)for(int k=0;k<27&&FT.at[i].view<0;k++){static const double g[3]={.5,.2,.8};const float3 l=simd_make_float3(p.lo.x+(p.hi.x-p.lo.x)*g[k%3],p.lo.y+(p.hi.y-p.lo.y)*g[k/3%3],p.lo.z+(p.hi.z-p.lo.z)*g[k/9]);const float4 w=simd_mul(M.nodes[nd].world,simd_make_float4(l,1));const double3 q=d3(w.x,w.y,w.z),d=simd_normalize(q-o);float t=6;AircraftModel::Hit h;const int got=M.pick(o,d,t,true,&h);auto it=A.n2c.find(got);if(it!=A.n2c.end()&&it->second==(int)i)FT.at[i]={(int)v,atan2(d.y,-d.x)*180/M_PI,asin(d.z)*180/M_PI,q};}if(FT.at[i].view>=0)break;}}}
+/* the nearest point at which the mouse hits this control: the head is never quite still, and a lever moves when it is switched */
+static int ftAim(int i){const double x=FT.x,y=FT.y;int m=-1;for(double r:{0.,4.,9.,16.,26.,40.})for(int q=0;q<(r>0?12:1);q++){A.lastP=CGPointMake(x+r*cos(q*M_PI/6),y+r*sin(q*M_PI/6));m=pickCtl();if(m==i){FT.x=A.lastP.x;FT.y=A.lastP.y;return m;}}return m;}
+static bool fingerTestTick(double now){if(!FT.on)return false;Sim&S=*A.sim;if(A.loading)return true;if(!FT.ready){S.paused=true;ftPlan();FT.ready=true;return true;}if(FT.wait>0){FT.wait--;return true;}auto&b=S.bus;const size_t n=S.cfg["controls"].size();
+  if(FT.i>=n){int un=0;std::string u;for(size_t i=0;i<n;i++)if(FT.at[i].view<0){un++;u+=" "+(*ctl((int)i))["node"].get<std::string>();}printf("fingers: %zu controls, %d tried, tap right %d, held buttons seen by the systems %d of %d, turned %d of %d, two fingers %d of %d, not to be seen from any seat %d:%s\n",n,FT.tested,FT.tap,FT.held,FT.heldN,FT.turn,FT.turnN,FT.two,FT.twoN,un,u.c_str());for(auto&s:FT.bad)printf("FINGER %s\n",s.c_str());printf("fingertest done, %zu wrong\n",FT.bad.size());fflush(stdout);FT.on=false;S.paused=false;return false;}
+  const int i=(int)FT.i;json&c=*ctl(i);const std::string p=c["prop"],a=c.value("action","toggle");auto&at=FT.at[i];if(at.view<0){FT.i++;return true;}auto next=[&]{FT.ph=0;FT.i++;};
+  const bool turns=(a=="drag"||a=="set")&&(c.contains("range")||(c.contains("values")&&c["values"].size()>1)),alt=(c.contains("alt")&&c["alt"].is_string())||c.contains("pull")||(a=="momentary"&&c.contains("values")&&c["values"].size()==2);
+  switch(FT.ph){
+    case 0:{fingersOff();S.setView(at.view);S.yaw=at.yaw;S.pitch=at.pitch;S.fov=30;FT.ph=1;FT.wait=1;break;}
+    case 1:{const Camera k=S.camera();const double3 w=S.acPos()+simd_mul(S.acRot(),at.p)-k.pos;const double z=simd_dot(w,k.f),h=z*tan(k.fovY/2);FT.x=(simd_dot(w,k.r)/h*A.vh/A.vw+1)*A.vw/2;FT.y=(simd_dot(w,k.u)/h+1)*A.vh/2;A.lastP=CGPointMake(FT.x,FT.y);const int m=ftAim(i);if(m!=i){FT.bad.push_back(ftName(i)+": the mouse does not hit it either");next();break;}FT.tested++;FT.c0=b.get("count/"+p);fingerDown(1,FT.x,FT.y);FT.ph=2;FT.wait=1;break;}
+    case 2:fingerUp(1,FT.x,FT.y);if(b.get("count/"+p)==FT.c0+1)FT.tap++;else FT.bad.push_back(ftName(i)+": a tap does nothing");FT.ph=3;break;
+    case 3:if(a=="momentary"){FT.heldN++;if(b.get(p)!=0)FT.held++;else FT.bad.push_back(ftName(i)+": let go before the aircraft could see it");}FT.ph=4;FT.wait=6;break;
+    case 4:if(a=="momentary"&&b.get(p)!=0)FT.bad.push_back(ftName(i)+": stays pressed");if(!turns){FT.ph=8;break;}FT.turnN++;FT.up=false;FT.t=now;ftAim(i);fingerDown(1,FT.x,FT.y);FT.ph=5;break;
+    case 5:if(now-FT.t<.35)break;FT.v0=b.get(p);FT.ph=6;fingerMove(1,FT.x,FT.y+(FT.up?-60:60));break;
+    case 6:if(b.get(p)!=FT.v0||(c.contains("alt")&&c["alt"].is_object()&&b.get(c["alt"]["prop"].get<std::string>())!=FT.v0)){FT.turn++;FT.ph=7;}else if(!FT.up){FT.up=true;fingerMove(1,FT.x,FT.y-60);}else{char q[90];snprintf(q,90,": hold and slide does not turn it (%.3g, before %.3g, held %d)",b.get(p),FT.v0,A.press==i);FT.bad.push_back(ftName(i)+q);FT.ph=7;}break;
+    case 7:fingerUp(1,FT.x,FT.y);FT.ph=8;FT.wait=6;break;
+    case 8:if(!alt){next();break;}FT.twoN++;FT.v0=b.get(c.contains("pull")?c["pull"].get<std::string>():c.contains("alt")&&c["alt"].is_string()?c["alt"].get<std::string>():p);FT.c0=b.get("count/"+p);ftAim(i);fingerDown(1,FT.x,FT.y);fingerDown(2,FT.x+70,FT.y);FT.ph=9;FT.wait=1;break;
+    case 9:fingerUp(2,FT.x+70,FT.y);fingerUp(1,FT.x,FT.y);FT.ph=10;break;
+    case 10:{const std::string q=c.contains("pull")?c["pull"].get<std::string>():c.contains("alt")&&c["alt"].is_string()?c["alt"].get<std::string>():p;if(b.get("count/"+p)==FT.c0+1&&(a!="momentary"||b.get(q)!=0))FT.two++;else FT.bad.push_back(ftName(i)+(b.get("count/"+p)==FT.c0?": two fingers do nothing":": two fingers: let go before the aircraft could see it"));FT.ph=11;FT.wait=6;break;}
+    default:next();}
+  return true;}

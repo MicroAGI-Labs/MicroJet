@@ -1,0 +1,21 @@
+norender
+start air 46.75 7.1 14000 60 280
+wx Fair
+utc 11
+1 press Pb_AP1
+2 log ap/ap1 ap/fma/lat nav/route/count
+2.2 tap MCDU_1 mkey 1 L6
+3.4 disp MCDU_1 shots/tb/u0.png
+3.5 touch mkey 1 L
+3.7 touch mkey 1 F
+3.9 touch mkey 1 S
+4.1 touch mkey 1 B
+4.4 tap MCDU_1 mkey 1 R4
+6 disp MCDU_1 shots/tb/u1.png
+6.2 tap MCDU_1 mkey 1 R6
+8 disp MCDU_1 shots/tb/u2.png
+8.1 is fms/dest LFSB
+12 touch pick LSZH
+12.1 touch send
+14 is fms/dest LSZH
+40 log ap/fma/lat att/hdg-true-deg nav/route/active

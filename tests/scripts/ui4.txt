@@ -1,0 +1,25 @@
+1 click 1022 221
+13 shot shots/u1.png
+14 tap 48
+15 log pos/ra-ft vel/ias-kt nav/ils/dist-nm ap/ap1 ap/athr ap/fma/lat
+16 tap 6 z
+17 log ap/ap1
+17.5 tap 38 j
+18 log ap/appr-armed ap/loc-armed
+20 move 640 390
+21 shot shots/u2.png
+22 tap 5 g
+23 log controls/gear
+24 fps
+30 tap 14 e
+31 shot shots/u3.png
+33 tap 46 m
+35 shot shots/u4.png
+36 tap 8 c
+37 set controls/pitch -1
+38 down 126
+60 up 126
+60 log sim/crash pos/ra-ft
+62 shot shots/u5.png
+63 log sim/crash
+64 quit

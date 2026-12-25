@@ -1,0 +1,21 @@
+# keyboard-only landing seen from outside, autopilot on and off with Z on the way: every warning sound and callout must be heard (run with SKY_SOUNDLOG=1 tools/norun.sh)
+norender
+fps 30
+utc 11
+wx Fair
+calm
+simple
+start final LSZH 14 10
+0.5 cam external
+5 key 6 tap
+9 expect ap/ap1 1 1
+25 key 6 tap
+26 expect ap/ap1 0 0
+26.1 expect warn/master-warn 1 1
+26.2 expect warn/crc 0 0
+36 expect warn/master-warn 0 0
+36.5 keybot fly
+290 log vel/gs-kt sim/touchdown-fpm gear/left/wow callout/last
+290.2 expect sim/crash 0 0.1
+290.3 expect sim/accident 0 0.1
+291 end

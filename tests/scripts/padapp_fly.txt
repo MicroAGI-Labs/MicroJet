@@ -1,0 +1,38 @@
+3 finger down 1 179 177
+3.1 finger up 1 179 177
+14 shot logs/padapp_a.png
+14.2 log sim/time-s controls/tla-1 controls/parking-brake
+14.5 finger down 2 59 940
+14.7 finger move 2 59 860
+14.9 finger move 2 59 760
+15.1 finger move 2 59 660
+15.5 finger up 2 59 660
+16 log controls/tla-1 eng/1/n1
+40 log controls/tla-1 eng/1/n1 vel/ias-kt spd/vr
+44 finger down 3 1228 838
+44.2 finger move 3 1228 905
+47 log controls/pitch vel/ias-kt att/pitch-deg gear/left/wow
+47.2 shot logs/padapp_b.png
+50 log controls/pitch vel/ias-kt att/pitch-deg gear/left/wow pos/ra-ft
+50.2 finger down 4 150 745
+50.3 finger up 4 150 745
+51.5 finger up 3 1228 905
+52 finger down 5 700 400
+52.1 finger move 5 660 400
+52.2 finger move 5 560 420
+52.4 finger up 5 560 420
+53 finger down 6 600 400
+53.02 finger down 7 700 400
+53.1 finger move 7 800 400
+53.2 finger up 7 800 400
+53.3 finger up 6 600 400
+54 log controls/gear pos/ra-ft vel/ias-kt
+54 shot logs/padapp_c.png
+54.2 finger down 8 1249 40
+54.3 finger up 8 1249 40
+56 shot logs/padapp_d.png
+56.5 finger down 9 1323 40
+56.6 finger up 9 1323 40
+57 log sim/paused
+57.2 shot logs/padapp_e.png
+58 quit

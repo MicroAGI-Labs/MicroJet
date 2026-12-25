@@ -1,0 +1,107 @@
+#include "common.h"
+struct GB{float4 a[[color(0)]];float4 n[[color(1)]];float2 mv[[color(2)]];float4 e[[color(3)]];};
+inline float2 motion(float4 c,float4 p){float2 a=c.xy/c.w,b=p.xy/p.w;return (b-a)*float2(.5,-.5);}
+/*things that stand still: their movement in the picture follows from the place alone; what a corner does not carry, the graphics chip need not keep*/
+inline float2 motionS(constant Frame&f,float3 P){return motion(f.viewProj*float4(P,1),f.prevViewProj*float4(P+f.camDelta.xyz,1));}
+// ------------------------------------------------ GPU tree scattering: one L3 tile -> TreeInst list
+struct ScP{float2 org;float size;float base;float scale;uint geoS;float2 pad;float4 geoUV;float4 imgUV;uint imgS;uint cap;uint seed;uint n;};
+kernel void cs_scatter(uint2 id[[thread_position_in_grid]],constant ScP&p[[buffer(0)]],device TreeInst*o[[buffer(1)]],device atomic_uint*cnt[[buffer(2)]],texture2d_array<float> H[[texture(0)]],texture2d_array<float> A[[texture(1)]],texture2d_array<float> I[[texture(2)]],constant float4*SP[[buffer(3)]]){
+  /*in mixed order: the first part of the list is then an even selection of the whole tile (p.n is a power of two)*/{uint k=((id.x+id.y*p.n)*9973u+77u)&(p.n*p.n-1);id=uint2(k%p.n,k/p.n);}
+  uint h=pcg(id.x+id.y*4099u+p.seed*7919u);float2 j=float2(hash1(h),hash1(h+1));float2 t=(float2(id)+.12+.76*j)/p.n;float2 tt=float2(t.x,1-t.y);float2 g=p.geoUV.xy+tt*p.geoUV.zw;float c=A.sample(sLin,g,p.geoS).r*63.75;
+  float cell=p.size/p.n;float2 e=float2(p.geoUV.zw)*(1.6/p.size);float c2=max(max(A.sample(sLin,g+float2(e.x,0),p.geoS).r,A.sample(sLin,g-float2(e.x,0),p.geoS).r),max(A.sample(sLin,g+float2(0,e.y),p.geoS).r,A.sample(sLin,g-float2(0,e.y),p.geoS).r))*63.75;
+  if(c<2.4)return;float hgt=max(c,c2*.92);float keep=saturate(cell*cell/(sq(hgt*.23+.8)));if(hash1(h+2)>min(keep*1.5,.53))return;/*at most ~8700 trees a tile: Scenery.mm TCAP*/
+  float zq=H.sample(sLin,g,p.geoS).r*65535.0,z=zq*p.scale+p.base;float3 im=I.sample(sLinM,p.imgUV.xy+tt*p.imgUV.zw,p.imgS,level(2)).rgb;
+  uint k=atomic_fetch_add_explicit(cnt,1,memory_order_relaxed);if(k>=p.cap)return;TreeInst r;r.x=ushort(t.x*65535.0);r.y=ushort(t.y*65535.0);r.z=ushort(zq+.5);float H_=hgt*(.9+.25*hash1(h+3));r.h=ushort(H_*100);
+  float con=smoothstep(900.0,1250.0,z+300*(hash1(h+4)-.5))*.85+.12;float g2=(2*im.g-im.r-im.b)/(im.r+im.g+im.b+.01);con=clamp(con+(.10-g2)*1.6,.03,.97);float q1=hash1(h+6);uint sp;if(hash1(h+5)<con){float la=smoothstep(1300.0,1800.0,z)*.45;sp=q1<la?3:q1<la+.10?2:q1<.72?0:1;}else sp=hgt>9&&q1<.05?6:q1<.5?4:5;if(hgt<6.5&&(sp>=4||hash1(h+7)<.5))sp=7;
+  r.w=ushort(H_*SP[sp].x*(.88+.24*hash1(h+8))*100);r.pack=ushort(sp|(uint(hash1(h+9)*255)<<8));uint3 q=uint3(saturate(im)*255);r.tint=q.r|(q.g<<8)|(q.b<<16);o[k]=r;}
+struct TileT{float4 org;/*position from the eye, height of number 0, metres per number*/float4 k;/*size, width of the trees*/};
+struct TreeV{float3 p;float h,w;uint pack,tint;};
+// Impostor atlas from scanned trees (tools/trees): one layer per species, 16 azimuth frames x 2 rows (seen level, seen from 40 deg above)
+struct TVv{float4 pos[[position]];float x;float y;float3 P;float3 tint[[flat]];uint sp[[flat]];float frame[[flat]];float2 vh[[flat]];/*direction of the view over the ground*/float4 rows[[flat]];float fade[[flat]];float hh;float rad[[flat]];};
+constant float NF=16;
+vertex TVv vs_tree(uint vid[[vertex_id]],uint iid[[instance_id]],constant Frame&f[[buffer(0)]],const device TreeInst*T[[buffer(1)]],constant TileT&tl[[buffer(2)]],constant float4&mode[[buffer(3)]],constant float4*SP[[buffer(4)]]){
+  TreeInst ti=T[iid];TreeV t;t.p=float3(float2(ti.x,ti.y)*(tl.k.x/65535.0),0);t.h=ti.h*.01;t.w=ti.w*.01*tl.k.y;t.pack=ti.pack;t.tint=ti.tint;float3 P=float3(tl.org.xy+t.p.xy,tl.org.z+ti.z*tl.org.w);P.z-=curv(P.xy);TVv o;float2 q=float2(vid&1,vid>>1);float d=length(P);uint sp=t.pack&255;float4 A=SP[sp];
+  float3 v=mode.x>.5?-f.sunDir.xyz:normalize(P+float3(0,0,t.h*.5));float2 vh=normalize(v.xy+1e-5);float3 r=float3(vh.y,-vh.x,0);float se=clamp(-v.z,-.35,.985),ce=sqrt(1-sq(se));float3 up=float3(vh*se,ce);float w=t.w/t.h;se=max(se,0.0);
+  float s0=ce+.5*w*se,s1=(ce+2*w*se)/(.76604+2*w*.64279);float y0=-A.y*A.z*s1*step(.05,se),y1=max(s0,(1-A.y)*A.z*s1);float y=mix(y0,y1,q.y)*t.h; // metres along the image's up axis
+  float sw=sin(f.time*1.3+t.p.x*.7+t.p.y*.3)*.010*t.h*q.y;float3 B=P+r*((q.x*2-1)*t.w+sw)+up*y-v*(t.w*.7*sqrt(se))-float3(0,0,.25);
+  float yaw=float((t.pack>>8)&255)/255.0;o.frame=fract(atan2(v.y,v.x)/6.2831853+yaw)*NF;o.sp=sp;o.x=q.x;o.y=y/t.h;o.P=B;o.vh=vh;o.hh=q.y;o.rad=t.w;o.rows=float4(1/s0,1/(A.z*s1),A.y,smoothstep(.12,.46,se));
+  float3 tn=float3(t.tint&255,(t.tint>>8)&255,(t.tint>>16)&255)/255.0;o.tint=tn*tn*(tn*.305306+.682171)+tn*.012522878;o.fade=1;
+  if(mode.x>.5){o.pos=mode.y>=0?f.cascVP[uint(mode.y)]*float4(B,1):float4(0);return o;}
+  o.fade=saturate((mode.z-d)/(mode.z*.12));if(o.fade<=0||d<t.w*.8){o.pos=float4(0,0,-1,1);return o;}o.pos=f.viewProjJ*float4(B,1);return o;}
+// colour + coverage of both atlas rows blended by the view elevation; continuous coordinates give the gradients
+struct AtS{float2 u0,u1,dx0,dy0,dx1,dy1;float w0,w1;};
+inline AtS atuv(TVv i,float dith){AtS o;float fr=fmod(floor(i.frame+(dith-.5)*.3+.5),NF);float2 hx=clamp(float2(abs(dfdx(i.x))+abs(dfdy(i.x)))*.6,float2(.5/256),float2(.04));float x=(fr+clamp(i.x,hx.x,1-hx.x))/NF;float gx=dfdx(i.x)/NF,hx2=dfdy(i.x)/NF,gy=dfdx(i.y),hy=dfdy(i.y);const float S=.6;
+  float v0=i.y*i.rows.x,v1=i.y*i.rows.y+i.rows.z;float m0=clamp((abs(gy)+abs(hy))*i.rows.x*.6,.5/512,.04),m1=clamp((abs(gy)+abs(hy))*i.rows.y*.6,.5/512,.04);o.w0=(v0>=0&&v0<=1)?1-i.rows.w:0;o.w1=(v1>=0&&v1<=1)?i.rows.w:0;
+  o.u0=float2(x,clamp(1-v0,m0,1-m0)*.5);o.u1=float2(x,.5+clamp(1-v1,m1,1-m1)*.5);o.dx0=float2(gx,-gy*i.rows.x*.5)*S;o.dy0=float2(hx2,-hy*i.rows.x*.5)*S;o.dx1=float2(gx,-gy*i.rows.y*.5)*S;o.dy1=float2(hx2,-hy*i.rows.y*.5)*S;return o;}
+fragment GB fs_tree(TVv i[[stage_in]],constant Frame&f[[buffer(0)]],texture2d_array<float> C[[texture(0)]],texture2d_array<float> N[[texture(1)]]){
+  float dith=ign(i.pos.xy,f.frameIndex);AtS a=atuv(i,dith);float4 c0=a.w0>.02?C.sample(sAniso,a.u0,i.sp,gradient2d(a.dx0,a.dy0)):float4(0),c1=a.w1>.02?C.sample(sAniso,a.u1,i.sp,gradient2d(a.dx1,a.dy1)):float4(0);float k0=c0.a*a.w0,k1=c1.a*a.w1,cov=k0+k1;bool leaf=i.sp>=3;if(cov<mix(.42,.72,leaf?f.season.z:0)||dith>i.fade+.001)discard_fragment();
+  float4 n=0;if(k0>0)n+=N.sample(sAniso,a.u0,i.sp,gradient2d(a.dx0,a.dy0))*k0;if(k1>0)n+=N.sample(sAniso,a.u1,i.sp,gradient2d(a.dx1,a.dy1))*k1;n/=cov;float3 cc=(c0.rgb*k0+c1.rgb*k1)/cov;float3 nn=n.xyz*2-1;
+  float3 Nw=normalize(float3(i.vh.y,-i.vh.x,0)*nn.x+float3(0,0,1)*nn.y+float3(-i.vh,0)*nn.z);GB o;float lt=lum(i.tint);float3 tn=i.tint/max(lt,.02);float3 al=cc*float3(1.08,1.0,.80)*mix(float3(1),clamp(tn,.6,1.5),.35)*clamp(lt/.06,.70,1.30)*.78*mix(1.0,.60,smoothstep(900.0,4000.0,length(i.P)));/*far away the dark gaps between the crowns are smaller than a pixel*/
+  if(leaf){float L=lum(al),v=fract(i.rad*7.3+i.tint.g*31);al=mix(al,L*mix(float3(1.75,.98,.22),float3(1.75,1.28,.20),v)*1.25,f.season.y*(1-f.season.z)*(i.sp==3?1.0:.45+.5*v));al=mix(al,float3(1.12,.98,.82)*(L*.7+.018),f.season.z);}
+  if(f.snowLine<8000){float z=i.P.z+f.camAbs.z;float s=smoothstep(f.snowLine-100,f.snowLine+200,z)*smoothstep(.05,.7,Nw.z+(hash12(floor(float2(i.x,i.y)*48))-.5)*.6);al=mix(al,float3(.8,.83,.88),s*.85);}
+  o.a=float4(al,3/255.0);o.n=float4(octE(Nw),.85,saturate(i.rad/16));/*crown radius: the light pass offsets the shadow lookup by it*/o.mv=motionS(f,i.P);o.e=float4(0,0,0,mix(.35,1.0,n.a));return o;}
+fragment void fs_tree_sh(TVv i[[stage_in]],texture2d_array<float> C[[texture(0)]]){AtS a=atuv(i,.5);float cov=0;if(a.w0>.02)cov+=C.sample(sAniso,a.u0,i.sp,gradient2d(a.dx0,a.dy0)).a*a.w0;if(a.w1>.02)cov+=C.sample(sAniso,a.u1,i.sp,gradient2d(a.dx1,a.dy1)).a*a.w1;if(cov<.4)discard_fragment();}
+// ------------------------------------------------ buildings
+struct BV{float4 pos[[position]];float3 P;float3 n;float2 uv;float3 col;uint kind[[flat]];uint seed[[flat]];};
+vertex BV vs_bld(uint vid[[vertex_id]],constant Frame&f[[buffer(0)]],const device BldVtx*V[[buffer(1)]],constant BldTile&t[[buffer(2)]]){BldVtx v=V[vid];float3 P=float3(t.org.xy+float2(v.x,v.y)/32.0,float(v.z)*.1-100-f.camAbs.z);P.z-=curv(P.xy);BV o;o.P=P;o.n=octD(float2(v.nx,v.ny)/65535.0+.5);o.uv=float2(v.u,v.v)/16.0;float3 c=float3(v.col&255,(v.col>>8)&255,(v.col>>16)&255)/255.0;o.col=c*c;o.kind=v.kind;o.seed=v.seed;o.pos=f.viewProjJ*float4(P,1);return o;}
+vertex float4 vs_bld_sh(uint vid[[vertex_id]],constant Frame&f[[buffer(0)]],const device BldVtx*V[[buffer(1)]],constant BldTile&t[[buffer(2)]],constant uint&c[[buffer(3)]]){BldVtx v=V[vid];float3 P=float3(t.org.xy+float2(v.x,v.y)/32.0,float(v.z)*.1-100-f.camAbs.z);P.z-=curv(P.xy);return f.cascVP[c]*float4(P,1);}
+fragment GB fs_bld(BV i[[stage_in]],bool ff[[front_facing]],constant Frame&f[[buffer(0)]],texture2d_array<float> DC[[texture(0)]],texture2d_array<float> DN[[texture(1)]],texture2d_array<float> CA[[texture(2)]]){
+  float3 N=normalize(i.n);if(dot(N,i.P)>0)N=-N;float d=length(i.P);float px=d*f.up.w*2/f.renderSize.y;GB o;float3 al=i.col;float ro=.8,me=0;float3 em=0;float s1=hash1(i.seed*77u+13u),s2=hash1(i.seed*131u+7u),s3=hash1(i.seed*17u+91u),s4=hash1(i.seed*211u+3u);bool big=(i.kind&2)!=0;float occ=1;
+  if((i.kind&33)==32){ // bridges: concrete or (16) masonry
+    al=i.col;float r1=saturate(1-px/.30),r2=saturate(1-px/.05);float g=lum(DC.sample(sRep,i.uv/3.1,4).rgb)*4;al*=mix(1.0,clamp(g,.72,1.28),r1*.55);bool side=abs(N.z)<.6;
+    if(i.kind&16){float cr=i.uv.y/.42,ro2=floor(cr),sx=i.uv.x/.85+.5*fract(ro2*.5);float2 q=float2(fract(sx),fract(cr));float jn=smoothstep(0.0,.07,min(q.x,1-q.x)*2)*smoothstep(0.0,.10,min(q.y,1-q.y));al*=mix(.93,mix(.62,1.0,jn),r2)*mix(1.0,.84+.32*hash12(float2(floor(sx),ro2)),saturate(1-px/.25));ro=.92;}
+    else{float jn=min(smoothstep(0.0,.012,abs(fract(i.uv.x/5.2)-.5)),1.0);al*=mix(1.0,mix(.72,1.0,jn),saturate(1-px/.06));if(side){float st=hash12(float2(floor(i.uv.x*2.3),float(i.seed)))*.6+hash12(float2(floor(i.uv.x*.6),float(i.seed)+9))*.4;al*=1-.20*smoothstep(.45,.95,st)*r1;}ro=.88;}
+    if(N.z<-.4)occ=.75;}
+  else if((i.kind&33)==33){ // decks: asphalt with lane markings, or ballast with rails. seed = class (bake_roads.py), lanes<<3, 64 narrow gauge
+    uint cl=i.seed&7,ln=(i.seed>>3)&7;float x=i.uv.x,y=i.uv.y;float3 g3=DC.sample(sRep,i.uv/4.3,3).rgb;float g=clamp(lum(g3)*4,.55,1.5);auto stripe=[&](float c,float w){return saturate((w*.5-abs(y-c))/max(px,.004)+.5)*min(1.0,w/max(px,.001)+.0);};
+    if(cl==7){al=float3(.20,.172,.145)*mix(1.0,g,saturate(1-px/.35)*.8);for(uint t=0;t<max(ln,1u);t++){float c=(float(t)-.5*float(max(ln,1u)-1))*4.2,ga=(i.seed&64)?.53:.75,q=abs(y-c);float sl=step(q,ga+.5)*(1-smoothstep(.12,.15,abs(fract(x/.6)-.5)*.6));al=mix(al,float3(.27,.25,.225),mix(.42*step(q,ga+.5),sl,saturate(1.4-px/.12))*.8);float r=saturate((.045-abs(q-ga))/max(px,.004)+.5)*min(1.0,.09/max(px,.001));al=mix(al,float3(.22,.17,.14),r);}ro=.9;}
+    else{const float hw[7]={5.9,5.5,5.2,4.3,3.5,3.3,2.5};float h=hw[min(cl,6u)]+(cl==0?1.8*float(int(ln)-2):0.0);al=float3(.125,.125,.128)*(.86+.3*s1)*mix(1.0,g,saturate(1-px/.4)*.55);float lw=cl==0?h-2.3:h-.6;al*=1-.10*saturate(1-px/2)*(.5+.5*cos(6.283*(y+lw)/1.85));
+      float m=0;if(cl!=6&&cl!=4){m=stripe(h-(cl==0?(1.1):.45),cl==0?.2:.14)+stripe(-h+(cl==0?1.1:.45),cl==0?.2:.14);}float ds=cl==0?16.0:8.0,da=saturate((ds*(cl==0?.19:.28)-abs(fract(x/ds)-.5)*ds)/max(px,.02)+.5);da=mix(da,cl==0?.38:.56,saturate(px/ds*1.5));
+      if(cl==0){uint n=max(ln,1u);float w=(2*h-2.2-1.6)/n;for(uint k=1;k<n;k++)m+=stripe(-h+1.9+w*k,.15)*da;}else if(cl<5)m+=stripe(0,.13)*da;al=mix(al,float3(.62),saturate(m)*.85);ro=.82;}}
+  else if((i.kind&1)!=0){ // roof: colour of the building from the orthophoto, plus the photo itself projected from above
+    al=orthoAlb(al);float3 ph=al;float w=0;for(uint c=0;c<3;c++){float2 u=(i.P.xy-f.clip[c].orgRel)/f.clip[c].size;if(all(u>.004)&&all(u<.996)){ph=orthoAlb(CA.sample(sLinM,float2(u.x,1-u.y),c).rgb);w=c==0?.88:c==1?.7:.6;break;}}
+    if(i.kind&4)w*=.18;/*no sharp photo here: keep the roof colour of the building*/float lp=lum(ph),la=max(lum(al),.01);if(lp<.02)w*=lp/.02;float3 al0=al;al=mix(al,clamp(ph,al*.35,al*2.2+.03),w);
+    if(!big&&N.z<.985){float r=saturate(1-px/.12);float rows=fract(i.uv.y*3.2),cols=fract(i.uv.x*4.5+.5*step(.5,fract(i.uv.y*1.6)));float t=mix(1.0,.72+.28*smoothstep(0.0,.25,rows)*smoothstep(0.0,.12,cols),r);al*=t;N=normalize(N+float3(0,0,(rows-.5)*.25*r));}
+    else{float r=saturate(1-px/.35);float3 g=DC.sample(sRep,i.uv/3.7,3).rgb;al*=mix(1.0,clamp(lum(g)*4.2,.6,1.5),r*.6);}
+    (void)al0;(void)la;ro=.8;}
+  else{ // facade types: 0 plaster with shutters, 1 apartment block with balconies, 2 office, 3 industrial hall, 4 timber chalet, 5 stone city block
+    float2 w=i.uv;int ty=big?(s2<.42?2:s2<.74?1:s2<.86?5:3):(s2<.50?0:s2<.72?5:s2<.90?1:4);bool alps=f.camAbs.z+i.P.z>850;if(alps&&!big&&s2>.35)ty=4;if(i.kind&8)ty=(i.kind&16)?6:big?(s2<.45?2:3):2; // 6 airport terminal: glass front, metal cladding
+    float fl=ty==6?5.4:ty==2?3.5:ty==3?4.6:ty==5?3.4:2.85;float fw=ty==6?3.2:ty==2?mix(1.35,2.7,s1):ty==3?6.0:ty==1?mix(3.0,4.2,s1):ty==5?mix(2.2,2.9,s1):mix(2.4,3.6,s1);
+    float3 wall;if(ty==6)wall=mix(float3(.60,.62,.63),float3(.40,.43,.46),step(.6,s3));else if(ty==2)wall=mix(float3(.50,.50,.49),float3(.24,.26,.28),step(.5,s3));else if(ty==3)wall=mix(float3(.52,.54,.55),float3(.36,.41,.46),s3);else if(ty==4)wall=mix(float3(.20,.115,.06),float3(.12,.075,.045),s3);else if(ty==5)wall=mix(float3(.56,.50,.41),float3(.47,.44,.39),s3);else{const float3 K[6]={float3(.70,.66,.57),float3(.66,.57,.42),float3(.72,.70,.66),float3(.62,.50,.40),float3(.55,.55,.53),float3(.68,.60,.36)};wall=K[min(5,int(s3*6))];}
+    float base=w.y;float2 c=float2(w.x/fw,(w.y-(ty==5?.6:0.0))/fl);float2 id=floor(c),q=fract(c);
+    float2 lo,hi;if(ty==6){lo=float2(.015,.17);hi=float2(.985,.99);}else if(ty==2){lo=s4>.5?float2(.05,.24):float2(.12,.26);hi=s4>.5?float2(.95,.90):float2(.88,.86);}else if(ty==3){lo=float2(.1,.62);hi=float2(.9,.86);}else if(ty==1){lo=float2(.16,.05);hi=float2(.84,.80);}else if(ty==5){lo=float2(.29,.16);hi=float2(.71,.80);}else{lo=float2(.30,.30);hi=float2(.70,.80);}
+    if(ty==5&&id.y<1){lo=float2(.10,.05);hi=float2(.90,.84);} // shops
+    if(ty==6&&id.y<1){lo=float2(.08,.02);hi=float2(.92,.62);} // ramp level: doors and service rooms
+    // recessed reveals: shift the glass plane by the view direction
+    float3 T=normalize(float3(-N.y,N.x,0));float3 v=normalize(i.P);float vn=max(-dot(v,N),.15);float rec=(ty==1?.9:ty==2||ty==6?.10:.20)*saturate(1.5-px/.10);float2 sh=float2(dot(v,T),v.z)/vn*rec/float2(fw,fl);
+    float2 aa=max(float2(px/fw,px/fl)*.7,.0015);auto box=[&](float2 p,float2 a,float2 b){float2 m=smoothstep(a-aa,a+aa,p)*(1-smoothstep(b-aa,b+aa,p));return m.x*m.y;};
+    float open=box(q,lo,hi)*step(0.0,w.y-.3);float2 q2=q+sh;float gls=open*box(q2,lo,hi);float vis=saturate(1.6-px/1.1);float avg=(hi.x-lo.x)*(hi.y-lo.y);
+    float h=hash12(id+i.seed*3.7),h2=hash12(id*1.7+i.seed*1.3+5);float3 gl=mix(float3(.018,.024,.030),float3(.07,.075,.08),h2);if(h>.58&&ty!=6)gl=mix(gl,float3(.42,.40,.36),box(q2,lo,float2(mix(lo.x,hi.x,h2>.5?1.0:.35),hi.y))*.75); // curtains, blinds
+    float2 mul=abs(fract((q2.x-lo.x)/(hi.x-lo.x)*(ty==2?1.0:2.0))-.5)*2>1-.06*(1+aa.x*6)?1:0;float bar=mul.x*gls*saturate(1.3-px/.09);gl=mix(gl,ty==2?float3(.09):float3(.62),bar*.8);
+    float grain=(lum(DC.sample(sRep,w/2.6,4).rgb)*4-1)*.10*saturate(1-px/.25);float stain=.90+.13*hash12(floor(w*float2(.7,.22))+i.seed);wall*=stain+grain;
+    if(ty==6){float jn=max(smoothstep(.985,.997,fract(w.x/1.6)),smoothstep(.97,.99,fract(w.y/fl*3)));wall*=1-.28*jn*saturate(1-px/.10);if(id.y<1){float dr=step(.62,h);gl=mix(wall*mix(.55,.8,h2),gl,dr);}}
+    if(ty==3){float rib=.86+.14*smoothstep(.15,.5,abs(fract(w.x*3.3)-.5));wall*=mix(.93,rib,saturate(1-px/.12));}if(ty==4){float pl=.80+.2*smoothstep(0.0,.18,fract(w.y*5.5));wall*=mix(.9,pl,saturate(1-px/.08));if(w.y<2.6)wall=float3(.62,.60,.55)*stain;}
+    if(ty==5){float jl=smoothstep(0.0,.05,fract(w.y/fl));wall*=mix(.96,.84+.16*jl,saturate(1.2-px/.12));}
+    al=mix(wall,wall*.45,open*(1-gls)*vis);al=mix(al,gl,gls*vis);float mean=ty==1?avg*.8:avg;al=mix(mix(wall,float3(.12,.13,.14),mean*.9),al,vis);ro=mix(.9,.06,gls*vis*(1-bar));occ=mix(1.0,.6,open*(1-gls)*vis);
+    if(ty==1){ // balconies: slab, railing, shade
+      float railB=step(q.y,.34)*step(.02,q.y);float slab=smoothstep(.96-aa.y,.96+aa.y,q.y)+1-smoothstep(.03-aa.y,.03+aa.y,q.y);bool bal=hash1(uint(i.seed)*7u+uint(int(id.x)&3))>.3;if(bal){float3 rc=s4<.4?float3(.58):s4<.7?float3(.20,.22,.24):wall*.85;float glr=s4>.7?.5:1;al=mix(al,rc,railB*glr*vis*.92);ro=mix(ro,s4<.4?.8:.4,railB*vis);al*=mix(1.0,.55,smoothstep(.55,.96,q.y)*vis*(1-railB));}al=mix(al,float3(.56),saturate(slab)*vis*.8);}
+    if(ty==0||ty==4){float2 a=float2(lo.x-.13,lo.y),b=float2(lo.x-.005,hi.y);float shut=(box(q,a,b)+box(q,float2(hi.x+.005,lo.y),float2(hi.x+.13,hi.y)))*step(.30,s1);const float3 K2[4]={float3(.05,.10,.07),float3(.20,.07,.045),float3(.12,.13,.14),float3(.42,.38,.30)};al=mix(al,K2[min(3,int(s4*4))],shut*vis*.92);float sill=box(q,float2(lo.x-.03,lo.y-.05),float2(hi.x+.03,lo.y));al=mix(al,float3(.62),sill*vis*.8);}
+    if(ty==5){float fr=box(q,lo-.045,hi+.045)-open;al=mix(al,wall*1.22,saturate(fr)*vis);}
+    /*lit windows: some buildings many, most few. Too far to tell the windows apart, whole groups of rooms stay dark or shine, so that a town is points of light and not grey walls*/
+    float bz=pow(fract(s1*7.3+s4*3.1),2.6)*3.6,pr=ty==6?(id.y<1?.30:.92):min((ty==2?.15:ty==3?.05:.11)*bz,.8);float on=step(h,pr);float2 cg=floor(id/max(float2(1),exp2(ceil(log2(max(px*1.5/float2(fw,fl),1.0))))));float hc=hash12(cg*1.3+i.seed*2.9),pf=min(pr*2.2,1.0),far=ty==6?pr:pr/max(pf,1e-3)*step(hc,pf);
+    em=mix(float3(1,.66,.36),float3(.92,.96,1),ty==2?.65:step(.88,fract(h*37)))*mix(avg*.8,gls,vis)*mix(far,on,vis)*f.night*(ty==2||ty==6?1.3e-3:1.0e-3)*(.35+fract(h*71));if(ty==5&&id.y<1)em=float3(1,.86,.66)*mix(avg,gls,vis)*f.night*2.4e-3*step(.72,h);
+    al*=mix(.70,1.0,saturate(base/2.5));occ*=mix(.7,1.0,saturate(base/3));}
+  if(f.snowLine<8000&&(i.kind&1)!=0){float sn=smoothstep(f.snowLine-50,f.snowLine+100,i.P.z+f.camAbs.z)*step(.3,N.z);al=mix(al,float3(.8,.83,.88),sn);}
+  o.a=float4(al,4/255.0);o.n=float4(octE(N),ro,me);o.mv=motionS(f,i.P);o.e=float4(em*f.preExposure,occ);return o;}
+// ------------------------------------------------ point lights / light sprites
+struct PV{float4 pos[[position]];float2 q;float3 c;float3 g;float soft;};
+vertex PV vs_light(uint vid[[vertex_id]],uint iid[[instance_id]],constant Frame&f[[buffer(0)]],const device PointLight*L[[buffer(1)]],constant float4&org[[buffer(2)]],texture2d<float> dep[[texture(0)]],texture3d<float> aT[[texture(1)]],texture2d<float> cl[[texture(2)]],texture2d<float> cld[[texture(3)]]){
+  PointLight l=L[iid];float3 P=float3(l.p)+org.xyz;P.z-=curv(P.xy);PV o;float d=length(P);float4 c=f.viewProj*float4(P,1);float3 V=-P/d;float k=1;if(l.cone>-1){float a=dot(V,float3(l.dir));k=smoothstep(l.cone,mix(l.cone,1.0,.35),a);}
+  uint kd=l.kind&15;if(kd==2){float t=fract(f.time*float(l.kind>>4&255)/60.0+l.pad);k*=t<.06?1:0;} /*strobe*/ else if(kd==3){k*=.12+.88*pow(max(0.0,sin(6.283*(f.time*.75+l.pad))),6.0);}
+  /*in daylight and good visibility airports switch runway, taxiway and approach lights off; PAPI, strobes and beacons stay on*/k*=exp(-min(f.ash[3].x*length(float3(P)),60.0));if(org.w>.5&&kd<2&&f.haze<2&&f.fogDensity<.05&&f.precip<.1)k*=1-smoothstep(.05,.13,f.sunDir.z);
+  float2 q=float2(vid&1,vid>>1)*2-1;if(c.w<=.05||k<=0||l.intensity<=0){o.pos=float4(0,0,-1,1);return o;}
+  float2 uv=projUV(c);float vis=0;if(all(uv>0)&&all(uv<1)){for(int i=0;i<5;i++){float2 u=uv+float2(i==1?1:i==2?-1:0,i==3?1:i==4?-1:0)*1.6/f.renderSize;float dz=dep.sample(sPt,u,level(0)).r;float zz=dz>0?f.fwd.w/dz:1e9;vis+=zz>c.w-max(.6,c.w*.0035)?1:0;}vis/=5;}
+  if(vis>0){/*cloud and heavy rain between the eye and the lamp*/float T=cl.sample(sLin,uv,level(0)).a,cd=cld.sample(sPt,uv,level(0)).r;vis*=T<.98?mix(1.0,T,smoothstep(.35,1.3,d/max(cd,1.0))):1;}float I=l.intensity*k*vis;float3 col=float3(l.col&255,(l.col>>8)&255,(l.col>>16)&255)/255.0;col*=col;if(kd==4){float el=asin(clamp(-(P.z+curv(P.xy))/d,-1.0,1.0))*57.2958;col=mix(float3(1,.035,.015)*.55,col,smoothstep(l.pad-.03,l.pad+.03,el));}float3 tr=aT.sample(sLin,float3(uv,pow(clamp(d*.001/320,0.0,1.0),.4)),level(0)).rgb;
+  float pxA=f.up.w*2/f.renderSize.y;float size=max(l.size/d,pxA*1.15);float flare=0;float E=I/(d*d);float rad=E/(PI*size*size);float br=rad*f.exposure;flare=clamp(log2(1+br*.12)*.62,0.0,6.5);float ext=size*(1.6+flare*2.4);o.soft=1/(1.6+flare*2.4);bool pool=kd==5;/*lit patch of road in front of a car: no glare*/if(pool){ext=size;o.soft=.6;}
+  o.c=col*tr*rad*f.preExposure;/*glare in the lens or eye: its size grows with the brightness, its level stays moderate*/o.g=col*tr/max(max(col.r,col.g),max(col.b,1e-3))*(pool?0.0:min(br*.05,1.6))*f.preExposure/f.exposure;c.xy+=q*ext/float2(f.right.w,f.up.w)*c.w;o.pos=c;o.pos.z=c.w*.9999;o.q=q;return o;}
+fragment float4 fs_light(PV i[[stage_in]]){float r=length(i.q);if(r>1)discard_fragment();float core=1-smoothstep(i.soft*.6,i.soft*1.4,r);float x=r/max(i.soft,.02);float g=(1-r)*(1-r)/(1+x*x*.55);return float4(min(i.c*core+i.g*g,float3(400)),0);}

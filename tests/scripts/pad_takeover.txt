@@ -1,0 +1,33 @@
+# a hand on the thrust lever, the stick or the AUTO button takes over from the co-pilot, and the lever stays where the finger puts it (view 1600x1200 on the iPad; on the Mac MICROJET_VIEW=1600x1200)
+1 final LSZH 14 8 1
+8 log sim/copilot controls/tla-1 ap/ap1 ap/athr pos/ra-ft vel/ias-kt att/pitch-deg
+9 finger down 1 59 950
+9.2 finger move 1 59 1020
+9.4 finger move 1 59 1100
+9.6 finger move 1 59 1160
+9.8 finger up 1 59 1160
+10 log sim/copilot controls/tla-1 ap/ap1 ap/athr eng/1/n1 pos/ra-ft vel/ias-kt att/pitch-deg
+14 log sim/copilot controls/tla-1 ap/ap1 ap/athr eng/1/n1 pos/ra-ft vel/ias-kt att/pitch-deg
+14.2 shot logs/pad_takeover1.png
+15 finger down 2 1401 40
+15.1 finger up 2 1401 40
+16 shot logs/pad_takeover2.png
+17 set ap/cmd/disconnect 1
+18 finger down 3 1452 1000
+18.2 finger move 3 1452 1035
+18.4 finger move 3 1452 1075
+30 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/lever-match eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg controls/pitch
+40 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/lever-match eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg controls/pitch
+40.2 shot logs/pad_takeover3.png
+41 finger down 4 59 1000
+41.2 finger up 4 59 1000
+41.4 finger up 3 1452 1075
+42 log controls/tla-1 ap/athr eng/1/n1 vel/ias-kt
+46 log controls/tla-1 ap/athr eng/1/n1 vel/ias-kt att/pitch-deg pos/ra-ft
+46.2 fps
+47 final LSZH 14 8 1
+55 finger down 5 1452 1000
+55.2 finger move 5 1452 1022
+55.6 log sim/copilot controls/tla-1 ap/ap1 ap/athr controls/pitch
+56 finger up 5 1452 1022
+57 quit

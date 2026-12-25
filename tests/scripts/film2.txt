@@ -1,0 +1,44 @@
+size 1600 1000
+fps 20
+start final LSGG 22 10
+utc 15.5
+wx Fair
+fuel 20000
+payload 32000
+2 set ap/cmd/ap1 1
+2 set controls/tla-1 0.7
+2 set controls/tla-2 0.7
+3 set ap/cmd/appr 1
+60 set controls/flaps 3
+75 set controls/gear 1
+90 set controls/flaps 4
+150 view 0
+152 shot shots/f1.png
+175 view 14
+178 shot shots/f2.png
+200 view 0
+212 shot shots/f3.png
+214 log pos/ra-ft vel/ias-kt ap/fma/vert ap/fma/lat
+225 view 15
+230 log pos/ra-ft vel/ias-kt vel/vs-fpm ap/fma/vert gear/left/wow
+232 shot shots/f4.png
+234 orbit 220 4 60
+235 log pos/ra-ft vel/ias-kt vel/vs-fpm gear/left/wow callout/last sim/touchdown-fpm
+236 log pos/ra-ft vel/ias-kt vel/vs-fpm gear/left/wow callout/last sim/touchdown-fpm
+237 log pos/ra-ft vel/ias-kt vel/vs-fpm gear/left/wow callout/last sim/touchdown-fpm
+238 log pos/ra-ft vel/ias-kt vel/vs-fpm gear/left/wow callout/last sim/touchdown-fpm
+239 log pos/ra-ft vel/ias-kt vel/vs-fpm gear/left/wow callout/last sim/touchdown-fpm
+240 log pos/ra-ft vel/ias-kt vel/vs-fpm gear/left/wow callout/last sim/touchdown-fpm
+241 log pos/ra-ft vel/ias-kt vel/vs-fpm gear/left/wow callout/last sim/touchdown-fpm
+242 log pos/ra-ft vel/ias-kt vel/vs-fpm gear/left/wow callout/last sim/touchdown-fpm
+243 log pos/ra-ft vel/ias-kt vel/vs-fpm gear/left/wow callout/last sim/touchdown-fpm
+244 log pos/ra-ft vel/ias-kt vel/vs-fpm gear/left/wow callout/last sim/touchdown-fpm
+239 set controls/tla-1 0
+239 set controls/tla-2 0
+242 set controls/tla-1 -1
+242 set controls/tla-2 -1
+245 orbit 150 3 55
+246 shot shots/f5.png
+254 view 0
+256 shot shots/f6.png
+260 log vel/gs-kt pos/world-x pos/world-y sim/crash gear/autobrake-active

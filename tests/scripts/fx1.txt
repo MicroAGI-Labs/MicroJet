@@ -1,0 +1,13 @@
+size 1600 1000
+fps 30
+start air 46.35 6.75 37000 90 265
+utc 9.5
+wx Fair
+2 set controls/tla-1 0.7
+2 set controls/tla-2 0.7
+14 orbit 200 8 150
+15 shot shots/f1.png
+15.1 orbit 150 25 260
+17 shot shots/f2.png
+17.1 cam tower
+21 shot shots/f3.png

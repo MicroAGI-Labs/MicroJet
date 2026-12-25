@@ -1,0 +1,11 @@
+1 click 1022 221
+13 tap 48
+
+
+
+18 down 126
+62 up 126
+62 log sim/crash pos/ra-ft
+64 shot shots/u2.png
+65 log sim/crash
+66 quit

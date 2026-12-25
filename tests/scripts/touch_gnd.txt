@@ -1,0 +1,31 @@
+# the tablet and the flight-plan screens on the ground: change the destination, runway and departure with the buttons that the pages show (no graphics)
+norender
+start gate LSZH 28 E43 LSGG
+wx Fair
+utc 11
+2 is fms/dest LSGG
+2 touch ois l 4
+3 disp OIS_L shots/tb/ops0.png
+3.2 tap OIS_L pick LFSB
+5 disp OIS_L shots/tb/ops1.png
+5.2 tap OIS_L send
+7 is fms/dest LFSB
+7 disp OIS_L shots/tb/ops2.png
+7.2 log nav/route/count fms/crz-fl
+8 tap OIS_L edit find
+8.3 tap OIS_L char M
+8.6 tap OIS_L char I
+8.9 disp OIS_L shots/tb/ops3.png
+9 tap OIS_L enter
+9.5 touch ois l 5
+10 disp OIS_L shots/tb/perf.png
+10.2 touch ois l 6
+11 disp OIS_L shots/tb/log.png
+11.2 touch ois l 7
+12 disp OIS_L shots/tb/menu.png
+12.2 tap OIS_L ois l 2
+13 disp OIS_L shots/tb/apt.png
+13.2 touch ois l 1
+14 disp OIS_L shots/tb/folder.png
+15 disp MFD shots/tb/mfd1.png
+15.1 spots MFD

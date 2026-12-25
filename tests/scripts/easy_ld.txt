@@ -1,0 +1,21 @@
+# keyboard-only landing with gusts and turbulence: only key presses
+size 1680 1050
+fps 60
+utc 7.5
+wx Scattered
+simple
+start final LSZH 14 10
+0.5 keybot fly
+20 log vel/ias-kt pos/ra-ft controls/flaps controls/gear nav/ils/gs-dev nav/ils/loc-dev acc/nz
+60 log vel/ias-kt pos/ra-ft controls/flaps controls/gear nav/ils/gs-dev nav/ils/loc-dev acc/nz
+60.1 shot shots/ez4.png
+120 log vel/ias-kt pos/ra-ft controls/flaps controls/gear nav/ils/gs-dev nav/ils/loc-dev acc/nz
+180 log vel/ias-kt pos/ra-ft controls/flaps controls/gear nav/ils/gs-dev nav/ils/loc-dev acc/nz
+200 shot shots/ez5.png
+220 log vel/ias-kt pos/ra-ft controls/flaps controls/gear nav/ils/gs-dev nav/ils/loc-dev acc/nz
+290 log vel/gs-kt sim/touchdown-fpm sim/touchdown-nz gear/left/wow sim/crash sim/accident dmg/report
+290.1 expect vel/gs-kt 0 1
+290.2 expect sim/crash 0 0.1
+290.3 expect sim/accident 0 0.1
+290.4 shot shots/ez6.png
+291 end

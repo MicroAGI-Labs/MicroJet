@@ -1,0 +1,17 @@
+size 2560 1440
+scale 1
+fps 60
+detail 3
+start final LSZH 14 5
+utc 20.6
+wx Thunderstorm
+fuel 18000
+payload 30000
+1 set ap/cmd/ap1 1
+1 set ap/cmd/appr 1
+2 set controls/flaps 4
+2 set controls/gear 1
+14 look 6 -6 64
+16 rec shots/film/storm.mov 1920
+30 rec off
+30 end

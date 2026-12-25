@@ -1,0 +1,15 @@
+size 2560 1440
+scale 1
+fps 60
+detail 3
+start air 46.045 7.745 14800 205 270
+utc 16.6
+wx Fair
+fuel 30000
+payload 30000
+0.5 set ap/cmd/ap1 1
+2 orbit 330 6 95 42
+3 rec shots/film/matterhorn.mov 1920
+3 glide 13 262 9 74 46
+17 rec off
+17 end

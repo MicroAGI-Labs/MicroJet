@@ -1,0 +1,28 @@
+size 1800 1130
+scale 1
+fps 30
+utc 10
+wx Scattered
+start final LSGG 22 4
+1 set controls/efis-l-range 10
+2 look 6 -33 20
+14 set fail/microburst 1
+16 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+17.5 shot shots/hz_ws1.png
+18 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+20 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+22 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+24 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+24.5 shot shots/hz_ws_24.5.png
+26 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+28 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+28.5 shot shots/hz_ws_28.5.png
+30 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+32 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+32.5 shot shots/hz_ws_32.5.png
+34 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+36 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+36.5 shot shots/hz_ws_36.5.png
+38 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+40 log warn/ws-ahead warn/windshear wx/shear-ahead-nm air/shear-f pos/ra-ft vel/vs-fpm
+42 end

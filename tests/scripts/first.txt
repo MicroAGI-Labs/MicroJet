@@ -1,0 +1,11 @@
+size 1920 1200
+start runway LSGG 04
+utc 8.5
+wx Fair
+0.1 log pos/lat-deg pos/lon-deg pos/alt-msl-m pos/origin-z gear/left/wow gear/nose/wow eng/1/n1 att/pitch-deg pos/ra-ft fuel/total-kg
+0.5 orbit 40 6 75
+0.5 shot shots/ext1.png
+0.6 look 0 -10 62
+0.6 shot shots/cpt1.png
+2 log pos/alt-msl-m att/pitch-deg att/roll-deg gear/left/compression-m vel/gs-kt
+2.1 bench

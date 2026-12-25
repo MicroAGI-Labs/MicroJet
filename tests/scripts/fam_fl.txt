@@ -1,0 +1,7 @@
+# any type: two complete flights by the copilot, runway to runway:  AC=a340-300 tools/norun.sh tests/scripts/fam_fl.txt 600
+norender
+start runway LSGG 22
+wx Fair
+1 flight LSGG 22 LSZH
+1 flight LSZH 16 LSGG
+2 end

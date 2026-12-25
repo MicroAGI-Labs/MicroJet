@@ -1,0 +1,20 @@
+size 1600 1000
+scale 1
+fps 30
+utc 11
+wx Thunderstorm
+start air 46.60 6.90 21000 215 285
+2 set ap/cmd/ap1 1
+3 set controls/efis-l-range 2
+12 view 6
+14 log wx/shear-ahead dmg/radar air/lwc air/hail air/turb controls/efis-l-wx
+15 shot shots/hz_nd.png
+16 view 0
+17 look 0 -14 62
+18 set fail/lightning 1
+18.1 shot shots/hz_flash.png
+20 set fail/hail 1
+50 log dmg/hail air/hail eng/1/n1 eng/2/n1
+52 log dmg/report
+53 shot shots/hz_hail.png
+54 end

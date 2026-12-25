@@ -1,0 +1,15 @@
+2 shot logs/pad11_menu.png
+3 air 47.30 8.30 3500 50 260
+12 fps
+14 shot logs/pad11_a.png
+14.5 background
+17 foreground
+18 log pos/alt-ind-ft vel/ias-kt
+19 shot logs/pad11_pause.png
+20 tap 53
+21 finger down 1 990 40
+21.1 finger up 1 990 40
+22 shot logs/pad11_auto.png
+23 fps
+24 log pos/alt-ind-ft vel/ias-kt
+25 quit

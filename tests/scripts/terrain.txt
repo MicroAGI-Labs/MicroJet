@@ -1,0 +1,24 @@
+# The terrain warning looks far enough ahead: level flight at 9000 ft from Interlaken towards the Eiger (13000 ft): warned about 45 to 60 s before it
+norender
+fps 30
+calm
+start air 46.66 7.83 9000 124 280
+1 log nav/terrain-ahead-s pos/ra-ft sim/crash
+4 log nav/terrain-ahead-s pos/ra-ft sim/crash
+8 log nav/terrain-ahead-s pos/ra-ft sim/crash
+12 log nav/terrain-ahead-s pos/ra-ft sim/crash
+16 log nav/terrain-ahead-s pos/ra-ft sim/crash
+20 log nav/terrain-ahead-s pos/ra-ft sim/crash
+24 log nav/terrain-ahead-s pos/ra-ft sim/crash
+28 log nav/terrain-ahead-s pos/ra-ft sim/crash
+32 log nav/terrain-ahead-s pos/ra-ft sim/crash
+32.5 expect nav/terrain-ahead-s 0 0
+36 log nav/terrain-ahead-s pos/ra-ft sim/crash
+40 log nav/terrain-ahead-s pos/ra-ft sim/crash
+44 log nav/terrain-ahead-s pos/ra-ft sim/crash
+48 log nav/terrain-ahead-s pos/ra-ft sim/crash
+52 log nav/terrain-ahead-s pos/ra-ft sim/crash
+56 log nav/terrain-ahead-s pos/ra-ft sim/crash
+60 log nav/terrain-ahead-s pos/ra-ft sim/crash
+60.5 expect nav/terrain-ahead-s 34 38
+61 end

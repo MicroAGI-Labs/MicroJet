@@ -1,0 +1,37 @@
+# Ground proximity computer against the limits of the maker's guide (Honeywell 060-4241-000); the calls: SKY_SOUNDLOG=1.
+# Far below the glide slope of Geneva 22 with gear and flaps down: GLIDESLOPE from 1.3 dots below 1000 ft, TOO LOW TERRAIN under the clearance floor (400 ft above the ground, 4 to 12 NM from the runway)
+norender
+fps 30
+calm
+start final LSGG 22 10
+0.5 set controls/gear 1
+0.5 set controls/flaps 4
+1 set ap/cmd/ap1 1
+1.5 set ap/target-alt-ft 1000
+1.7 set ap/target-vs-fpm -1500
+2 set ap/cmd/vs-pull 1
+5 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+10 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+15 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+20 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+25 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+30 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+35 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+40 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+45 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+50 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+55 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+60 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+65 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+70 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+75 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+80 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+85 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+90 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+95 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+100 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+105 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+110 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+115 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+120 log pos/ra-ft vel/vs-fpm nav/ils/gs-dev nav/gpws/rwy-nm warn/glideslope warn/too-low-terrain ap/ap1 vel/ias-kt
+125 end

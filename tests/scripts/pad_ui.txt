@@ -1,0 +1,12 @@
+2 air 47.30 8.30 3500 50 260
+8 fps
+14 fps
+20 fps
+26 fps
+26.1 tap 8
+27 fps
+33 fps
+39 fps
+45 shot logs/pad_ui.png
+46 fps
+47 quit

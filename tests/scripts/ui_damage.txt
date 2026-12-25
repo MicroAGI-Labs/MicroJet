@@ -1,0 +1,18 @@
+3 click 1025 222
+12 shot shots/u0.png
+12.5 tap 53
+13 shot shots/u1.png
+13.5 click 726 440
+14.5 shot shots/u2.png
+15 log fail/random
+15.5 tap 53
+16 tap 53
+17 set fail/wing-r 1
+18 shot shots/u3.png
+19 log pos/ra-ft sim/crash dmg/wing-cut-r
+30 log pos/ra-ft sim/crash dmg/wing-cut-r
+40 log pos/ra-ft sim/crash dmg/wing-cut-r pos/agl-m
+50 log pos/ra-ft sim/crash dmg/wing-cut-r pos/agl-m
+58 shot shots/u4.png
+59 log pos/ra-ft sim/crash dmg/wing-cut-r pos/agl-m
+60 quit

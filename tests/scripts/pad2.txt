@@ -1,0 +1,10 @@
+size 2752 2064
+scale 0.5
+detail 2
+utc 15
+wx Fair
+start gate LSZH 28 E43 LSGG
+1 bench 40 gate_cockpit
+2 orbit 160 8 60
+3 bench 40 gate_outside
+3.1 end

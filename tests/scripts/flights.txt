@@ -1,0 +1,24 @@
+norender
+start runway LSGG 22
+wx Fair
+1 flight LSGG 04 LSZH
+1 flight LSZH 16 LSGG
+1 flight LSGG 22 LSGS
+1 flight LSGS 25 LSGG
+1 flight LSGS 25 LSZH
+1 flight LSZH 28 LSGS
+1 flight LSZH 28 LFSB
+1 flight LFSB 15 LIMF
+1 flight LSGG 22 LIMC
+1 flight LIMC 35L LSZH
+1 flight LIMF 36 LSGG
+1 flight LSZH 32 LIMC
+1 flight LSGS 25 LIMC
+1 flight LFLB 18 LSGG
+1 flight EDNY 24 LSGG
+1 flight LSZH 28 EDNY
+1 flight LSGG 22 LIME
+1 flight LSGG final 22 10
+1 flight LSZH final 14 9
+1 flight LSGS final 25 8
+1 flight LSZB final 14 8

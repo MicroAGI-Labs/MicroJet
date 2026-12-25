@@ -1,0 +1,16 @@
+size 1600 900
+start runway LSZH 16
+utc 11
+wx fair
+fuel 60000
+payload 30000
+0.5 set controls/parking-brake 1
+1.0 view 0
+1.5 shot shots/fam/ck.png
+1.6 look 0 -38 62
+2.0 shot shots/fam/ped.png
+2.1 orbit 205 12 80
+2.5 shot shots/fam/ext1.png
+2.6 orbit 35 6 60
+3.0 shot shots/fam/ext2.png
+3.1 end

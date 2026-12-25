@@ -1,0 +1,933 @@
+{
+ "//": "Normal and abnormal lists on the warning display. Item: text, action, then any number of [property, min, max]: with them the line follows the aircraft, without them the crew ticks it. Own wording, shortened; not for real use.",
+ "normal": [
+  {
+   "name": "BEFORE START",
+   "items": [
+    [
+     "COCKPIT PREP",
+     "COMPLETED"
+    ],
+    [
+     "SIGNS",
+     "ON/AUTO",
+     [
+      "controls/seat-belts",
+      0.4,
+      2
+     ],
+     [
+      "controls/no-mobile",
+      0.4,
+      2
+     ]
+    ],
+    [
+     "ADIRS",
+     "NAV",
+     [
+      "sys/ir-aligned",
+      3,
+      3
+     ]
+    ],
+    [
+     "FUEL QUANTITY",
+     "CHECKED"
+    ],
+    [
+     "T.O DATA",
+     "SET"
+    ],
+    [
+     "BARO REF",
+     "SET"
+    ],
+    [
+     "WINDOWS/DOORS",
+     "CLOSED",
+     [
+      "sys/doors/pax",
+      0,
+      0.05
+     ]
+    ],
+    [
+     "BEACON",
+     "ON",
+     [
+      "controls/light-beacon",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "THR LEVERS",
+     "IDLE",
+     [
+      "controls/tla-1",
+      -0.03,
+      0.03
+     ],
+     [
+      "controls/tla-2",
+      -0.03,
+      0.03
+     ]
+    ],
+    [
+     "PARK BRK",
+     "SET",
+     [
+      "controls/parking-brake",
+      0.5,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "AFTER START",
+   "items": [
+    [
+     "ENG START SEL",
+     "NORM",
+     [
+      "controls/engine-start",
+      -0.4,
+      0.4
+     ]
+    ],
+    [
+     "ANTI ICE",
+     "AS REQUIRED"
+    ],
+    [
+     "ECAM STATUS",
+     "CHECKED"
+    ],
+    [
+     "PITCH TRIM",
+     "SET"
+    ],
+    [
+     "RUDDER TRIM",
+     "ZERO",
+     [
+      "controls/rudder-trim-deg",
+      -0.3,
+      0.3
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "BEFORE TAKEOFF",
+   "items": [
+    [
+     "FLIGHT CONTROLS",
+     "CHECKED"
+    ],
+    [
+     "FLAPS",
+     "SET",
+     [
+      "controls/flaps",
+      0.9,
+      3.1
+     ]
+    ],
+    [
+     "GND SPLRS",
+     "ARMED",
+     [
+      "controls/spoilers-armed",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "AUTO BRK",
+     "MAX",
+     [
+      "controls/autobrake",
+      2.9,
+      3.1
+     ],
+     [
+      "controls/autobrake-arm",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "TAKEOFF BRIEFING",
+     "CONFIRMED"
+    ],
+    [
+     "CABIN",
+     "READY"
+    ],
+    [
+     "TCAS",
+     "TA/RA",
+     [
+      "controls/tcas-mode",
+      2.5,
+      3.5
+     ]
+    ],
+    [
+     "EXT LIGHTS",
+     "T.O",
+     [
+      "controls/light-landing",
+      0.5,
+      2
+     ],
+     [
+      "controls/light-strobe",
+      0.4,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "AFTER TAKEOFF",
+   "items": [
+    [
+     "L/G",
+     "UP",
+     [
+      "gear/left/pos",
+      0,
+      0.01
+     ]
+    ],
+    [
+     "FLAPS",
+     "ZERO",
+     [
+      "controls/flaps",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "PACKS",
+     "ON",
+     [
+      "sys/packs-running",
+      1.9,
+      3
+     ]
+    ],
+    [
+     "BARO REF",
+     "STD/QNH SET"
+    ]
+   ]
+  },
+  {
+   "name": "APPROACH",
+   "items": [
+    [
+     "BRIEFING",
+     "CONFIRMED"
+    ],
+    [
+     "ECAM STATUS",
+     "CHECKED"
+    ],
+    [
+     "SEAT BELTS",
+     "ON",
+     [
+      "sys/signs/belts",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "BARO REF",
+     "SET"
+    ],
+    [
+     "MINIMUM",
+     "SET"
+    ],
+    [
+     "ENG START SEL",
+     "AS REQUIRED"
+    ]
+   ]
+  },
+  {
+   "name": "LANDING",
+   "items": [
+    [
+     "CABIN",
+     "READY"
+    ],
+    [
+     "A/THR",
+     "SPEED/OFF"
+    ],
+    [
+     "AUTO BRK",
+     "AS REQUIRED",
+     [
+      "controls/autobrake-arm",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "L/G",
+     "DOWN",
+     [
+      "gear/nose/pos",
+      0.99,
+      2
+     ],
+     [
+      "gear/left/pos",
+      0.99,
+      2
+     ],
+     [
+      "gear/right/pos",
+      0.99,
+      2
+     ]
+    ],
+    [
+     "GND SPLRS",
+     "ARMED",
+     [
+      "controls/spoilers-armed",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "FLAPS",
+     "LDG CONF",
+     [
+      "controls/flaps",
+      2.9,
+      4.1
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PARKING",
+   "items": [
+    [
+     "PARK BRK/CHOCKS",
+     "SET",
+     [
+      "controls/parking-brake",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "ENGINES",
+     "OFF",
+     [
+      "controls/engine-master-1",
+      0,
+      0.1
+     ],
+     [
+      "controls/engine-master-2",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "BEACON",
+     "OFF",
+     [
+      "controls/light-beacon",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "WING LIGHTS",
+     "OFF",
+     [
+      "controls/light-wing",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "FUEL PUMPS",
+     "OFF",
+     [
+      "controls/ovhd/fuel-l-main-off",
+      0.5,
+      2
+     ],
+     [
+      "controls/ovhd/fuel-r-main-off",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "SEAT BELTS",
+     "OFF",
+     [
+      "controls/seat-belts",
+      0,
+      0.1
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "SECURING THE AIRCRAFT",
+   "items": [
+    [
+     "ADIRS",
+     "OFF",
+     [
+      "controls/ir-1",
+      0,
+      0.1
+     ],
+     [
+      "controls/ir-2",
+      0,
+      0.1
+     ],
+     [
+      "controls/ir-3",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "CREW OXYGEN",
+     "OFF",
+     [
+      "controls/ovhd/crew-oxy-off",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "APU BLEED",
+     "OFF",
+     [
+      "controls/apu-bleed",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "EMER EXIT LT",
+     "OFF",
+     [
+      "controls/emer-exit-lt",
+      -2,
+      -0.5
+     ]
+    ],
+    [
+     "SIGNS",
+     "OFF",
+     [
+      "controls/seat-belts",
+      0,
+      0.1
+     ],
+     [
+      "controls/no-mobile",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "APU MASTER",
+     "OFF",
+     [
+      "controls/apu-master",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "BATTERIES",
+     "OFF",
+     [
+      "controls/ovhd/bat-1-off",
+      0.5,
+      2
+     ],
+     [
+      "controls/ovhd/bat-2-off",
+      0.5,
+      2
+     ],
+     [
+      "controls/ovhd/bat-e1-off",
+      0.5,
+      2
+     ]
+    ]
+   ]
+  }
+ ],
+ "abnormal": [
+  {
+   "name": "EMERGENCY DESCENT",
+   "items": [
+    [
+     "CREW OXY MASKS",
+     "ON"
+    ],
+    [
+     "SIGNS",
+     "ON",
+     [
+      "controls/seat-belts",
+      0.9,
+      2
+     ]
+    ],
+    [
+     "DESCENT",
+     "INITIATE",
+     [
+      "vel/vs-fpm",
+      -20000,
+      -1500
+     ]
+    ],
+    [
+     "THR LEVERS",
+     "IDLE",
+     [
+      "controls/tla-1",
+      -0.03,
+      0.05
+     ],
+     [
+      "controls/tla-2",
+      -0.03,
+      0.05
+     ]
+    ],
+    [
+     "SPD BRK",
+     "FULL",
+     [
+      "controls/speedbrake",
+      0.9,
+      2
+     ]
+    ],
+    [
+     "ATC",
+     "NOTIFY"
+    ],
+    [
+     "MAX FL",
+     "100/MEA",
+     [
+      "pos/alt-press-ft",
+      -2000,
+      10500
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "DITCHING",
+   "items": [
+    [
+     "CABIN AND ATC",
+     "NOTIFY"
+    ],
+    [
+     "GPWS SYS",
+     "OFF",
+     [
+      "controls/surv-gpws-off",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "SIGNS",
+     "ON",
+     [
+      "controls/seat-belts",
+      0.9,
+      2
+     ]
+    ],
+    [
+     "L/G LEVER",
+     "UP",
+     [
+      "controls/gear",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "FLAPS",
+     "FULL",
+     [
+      "controls/flaps",
+      3.9,
+      4.1
+     ]
+    ],
+    [
+     "AT 2000 FT DITCHING PB",
+     "ON",
+     [
+      "controls/ovhd/ditching",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "TOUCHDOWN",
+     "PITCH 11 DEG"
+    ],
+    [
+     "ENG MASTERS",
+     "OFF",
+     [
+      "controls/engine-master-1",
+      0,
+      0.1
+     ],
+     [
+      "controls/engine-master-2",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "EVAC COMMAND",
+     "ON",
+     [
+      "controls/ovhd/evac",
+      0.5,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "FORCED LANDING",
+   "items": [
+    [
+     "CABIN AND ATC",
+     "NOTIFY"
+    ],
+    [
+     "GPWS SYS",
+     "OFF",
+     [
+      "controls/surv-gpws-off",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "L/G LEVER",
+     "DOWN",
+     [
+      "controls/gear",
+      0.9,
+      2
+     ]
+    ],
+    [
+     "FLAPS",
+     "FULL",
+     [
+      "controls/flaps",
+      3.9,
+      4.1
+     ]
+    ],
+    [
+     "RAM AIR",
+     "ON",
+     [
+      "controls/ovhd/ram-air",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "ENG MASTERS",
+     "OFF",
+     [
+      "controls/engine-master-1",
+      0,
+      0.1
+     ],
+     [
+      "controls/engine-master-2",
+      0,
+      0.1
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "EVACUATION",
+   "items": [
+    [
+     "AIRCRAFT/PARK BRK",
+     "STOP/SET",
+     [
+      "controls/parking-brake",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "ATC",
+     "NOTIFY"
+    ],
+    [
+     "ENG MASTERS",
+     "OFF",
+     [
+      "controls/engine-master-1",
+      0,
+      0.1
+     ],
+     [
+      "controls/engine-master-2",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "ENG FIRE PB",
+     "PUSH",
+     [
+      "controls/ovhd/fire-eng-1",
+      0.5,
+      2
+     ],
+     [
+      "controls/ovhd/fire-eng-2",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "AGENTS",
+     "AS REQUIRED"
+    ],
+    [
+     "EVAC COMMAND",
+     "ON",
+     [
+      "controls/ovhd/evac",
+      0.5,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "SMOKE/FUMES",
+   "items": [
+    [
+     "CREW OXY MASKS",
+     "100 %",
+     [
+      "controls/oxy-n100-l",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "CAB FANS",
+     "OFF",
+     [
+      "sys/cond/fans",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "GALLEY",
+     "OFF",
+     [
+      "controls/ovhd/galley-off",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "PAX SYS",
+     "OFF",
+     [
+      "controls/ovhd/pax-sys-off",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "AVNCS EXTRACT",
+     "AS REQUIRED"
+    ],
+    [
+     "DIVERSION",
+     "INITIATE"
+    ]
+   ]
+  },
+  {
+   "name": "SEVERE TURBULENCE",
+   "items": [
+    [
+     "SIGNS",
+     "ON",
+     [
+      "controls/seat-belts",
+      0.9,
+      2
+     ]
+    ],
+    [
+     "SPEED BELOW FL200",
+     "240-260 KT"
+    ],
+    [
+     "SPEED ABOVE FL200",
+     "260 KT/.78"
+    ],
+    [
+     "AP",
+     "KEEP ON"
+    ],
+    [
+     "A/THR",
+     "OFF IF UNSTABLE"
+    ]
+   ]
+  },
+  {
+   "name": "VOLCANIC ASH",
+   "items": [
+    [
+     "180 DEG TURN",
+     "INITIATE"
+    ],
+    [
+     "A/THR",
+     "OFF",
+     [
+      "ap/athr",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "THR LEVERS",
+     "REDUCE"
+    ],
+    [
+     "CREW OXY MASKS",
+     "100 %",
+     [
+      "controls/oxy-n100-l",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "AIR FLOW",
+     "HI",
+     [
+      "controls/ovhd/air-flow",
+      2.9,
+      3.1
+     ]
+    ],
+    [
+     "ENG A-ICE",
+     "ON",
+     [
+      "controls/anti-ice-eng",
+      0.5,
+      2
+     ],
+     [
+      "controls/anti-ice-eng2",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "WING A-ICE",
+     "ON",
+     [
+      "controls/anti-ice-wing",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "APU",
+     "START",
+     [
+      "sys/apu/running",
+      0.5,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "OVERWEIGHT LANDING",
+   "items": [
+    [
+     "LANDING DISTANCE",
+     "CHECKED"
+    ],
+    [
+     "APPROACH SPEED",
+     "VLS"
+    ],
+    [
+     "TOUCHDOWN",
+     "MAX 360 FT/MN"
+    ],
+    [
+     "MAX REVERSE",
+     "USE"
+    ],
+    [
+     "BRK FAN",
+     "ON",
+     [
+      "controls/brake-fan",
+      0.5,
+      2
+     ]
+    ]
+   ]
+  }
+ ]
+}

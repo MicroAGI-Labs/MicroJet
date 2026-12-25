@@ -1,0 +1,11 @@
+size 1600 1000
+fps 30
+start final LSGS 25 5
+utc 11
+wx Winter
+3 view 0
+4 shot shots/s1.png
+4.1 orbit 40 8 80
+5 shot shots/s2.png
+5.1 orbit 210 14 140
+6 shot shots/s3.png

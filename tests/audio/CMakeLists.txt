@@ -1,0 +1,12 @@
+# standalone: .venv/bin/cmake -S tests/audio -B build/audio -G Ninja -DCMAKE_MAKE_PROGRAM=$PWD/.venv/bin/ninja && .venv/bin/ninja -C build/audio
+cmake_minimum_required(VERSION 3.20)
+project(audiotest LANGUAGES CXX OBJCXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_OBJCXX_STANDARD 20)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+set(CMAKE_OBJCXX_FLAGS "${CMAKE_OBJCXX_FLAGS} -fobjc-arc -Wall -Wextra -Wno-deprecated-declarations -mmacosx-version-min=15.0")
+add_executable(audiotest main.mm "${ROOT}/src/audio/Audio.mm" "${ROOT}/src/audio/Synth.mm" "${ROOT}/src/audio/Speech.mm")
+target_link_libraries(audiotest "-framework AVFoundation" "-framework CoreAudio" "-framework Foundation")

@@ -1,0 +1,204 @@
+1 flight LSGG 22 LSGS
+15 fps
+15.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+30 fps
+30.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+45 fps
+45.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+60 fps
+60.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+75 fps
+75 shot logs/trip1.png
+75.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+90 fps
+90.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+105 fps
+105.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+120 fps
+120.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+135 fps
+135.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+150 fps
+150.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+165 fps
+165.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+180 fps
+180.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+195 fps
+195.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+210 fps
+210.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+225 fps
+225.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+240 fps
+240 shot logs/trip2.png
+240.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+255 fps
+255.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+270 fps
+270.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+285 fps
+285.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+300 fps
+300.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+315 fps
+315.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+330 fps
+330.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+345 fps
+345.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+360 fps
+360.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+375 fps
+375.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+390 fps
+390.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+405 fps
+405.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+420 fps
+420.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+435 fps
+435.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+450 fps
+450.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+465 fps
+465.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+480 fps
+480.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+495 fps
+495.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+510 fps
+510.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+525 fps
+525.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+540 fps
+540.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+555 fps
+555.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+570 fps
+570.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+585 fps
+585.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+600 fps
+600 shot logs/trip3.png
+600.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+615 fps
+615.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+630 fps
+630.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+645 fps
+645.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+660 fps
+660.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+675 fps
+675.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+690 fps
+690.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+705 fps
+705.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+720 fps
+720.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+735 fps
+735.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+750 fps
+750.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+765 fps
+765.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+780 fps
+780.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+795 fps
+795.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+810 fps
+810.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+825 fps
+825.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+840 fps
+840.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+855 fps
+855.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+870 fps
+870.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+885 fps
+885.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+900 fps
+900 shot logs/trip4.png
+900.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+915 fps
+915.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+930 fps
+930.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+945 fps
+945.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+960 fps
+960.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+975 fps
+975.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+990 fps
+990.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1005 fps
+1005.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1020 fps
+1020.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1035 fps
+1035.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1050 fps
+1050.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1065 fps
+1065.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1080 fps
+1080.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1095 fps
+1095.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1110 fps
+1110.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1125 fps
+1125.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1140 fps
+1140.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1155 fps
+1155.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1170 fps
+1170.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1185 fps
+1185.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1200 fps
+1200.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1215 fps
+1215.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1230 fps
+1230.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1245 fps
+1245.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1260 fps
+1260.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1275 fps
+1275.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1290 fps
+1290.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1305 fps
+1305.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1320 fps
+1320.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1335 fps
+1335.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1350 fps
+1350.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1365 fps
+1365.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1380 fps
+1380.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1395 fps
+1395.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1410 fps
+1410.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1425 fps
+1425.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1440 fps
+1440.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1455 fps
+1455.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1470 fps
+1470.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1485 fps
+1485.1 log sim/copilot pos/ra-ft vel/ias-kt pos/alt-ind-ft sim/touchdown-fpm vel/gs-kt sim/crash
+1500 quit

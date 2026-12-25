@@ -1,0 +1,12 @@
+size 1600 1000
+fps 30
+start air 46.35 6.75 13000 90 250
+utc 9
+wx Fair
+3 orbit 40 -8 60
+4 shot shots/c1.png
+4.1 orbit 130 12 70
+5 shot shots/c2.png
+5.1 view 0
+6 shot shots/c3.png
+6.2 log mass/gross-kg vel/ias-kt sim/crash

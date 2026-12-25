@@ -1,0 +1,13 @@
+2 click 175 307
+2.5 click 390 240
+3.2 click 726 336
+4.0 click 1059 700
+9 shot shots/ug1.png
+10 tap 42
+40 shot shots/ug2.png
+41 log eng/1/n1 eng/2/n1 ground/tug vel/gs-kt
+42 tap 42 shift
+100 log eng/1/n1 eng/2/n1 ground/tug vel/gs-kt controls/parking-brake
+130 log eng/1/n1 eng/2/n1 ground/tug vel/gs-kt controls/parking-brake
+131 shot shots/ug3.png
+132 quit

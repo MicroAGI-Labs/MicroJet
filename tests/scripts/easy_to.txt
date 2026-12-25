@@ -1,0 +1,24 @@
+# keyboard-only take-off with gusts and turbulence: only key presses
+size 1680 1050
+fps 60
+utc 7.5
+wx Scattered
+simple
+start runway LSGG 22
+0.5 keybot fly
+3 log ap/ap1 ap/athr controls/flaps controls/parking-brake controls/spoilers-armed controls/autobrake vel/gs-kt
+3.1 shot shots/ez1.png
+20 log vel/ias-kt eng/1/n1 spd/vr
+34 log vel/ias-kt att/pitch-deg pos/ra-ft
+34.1 shot shots/ez2.png
+44 log vel/ias-kt att/pitch-deg pos/ra-ft controls/gear
+70 log vel/ias-kt pos/ra-ft controls/flaps ap/athr
+70.1 shot shots/ez3.png
+110 log vel/ias-kt pos/ra-ft controls/flaps ap/athr controls/tla-1
+200 log vel/ias-kt pos/alt-msl-ft pos/alt-ind-ft controls/flaps ap/athr controls/baro-std
+200.1 expect controls/flaps 0 0.1
+200.2 expect controls/gear 0 0.1
+200.3 expect ap/athr 0 0.1
+200.4 expect ap/ap1 0 0.1
+200.5 expect sim/crash 0 0.1
+201 end

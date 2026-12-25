@@ -1,0 +1,27 @@
+3 air 46.75 7.1 14000 60 280
+12 tap 6
+14 tap 29
+15 shot shots/ud_0.png
+15.5 click 1037 164
+16.3 shot shots/ud_1.png
+17 click 470 192
+18 log ap/fma/lat nav/route/count
+18.5 shot shots/ud_2.png
+19 tap 29
+20 tap 27
+22.5 shot shots/ud_3.png
+23 press MCDU_1 mkey 1 L6
+24.5 shot shots/ud_4.png
+25 tap 37 l
+25.2 tap 3 f
+25.4 tap 1 s
+25.6 tap 11 b
+26.4 shot shots/ud_5.png
+26.6 press MCDU_1 mkey 1 R4
+28 shot shots/ud_6.png
+28.4 press MCDU_1 mkey 1 R6
+30 shot shots/ud_7.png
+30.2 is fms/dest LFSB
+31 tap 53
+33 shot shots/ud_8.png
+34 quit

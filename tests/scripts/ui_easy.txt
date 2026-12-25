@@ -1,0 +1,15 @@
+2 shot shots/uz_menu.png
+3 click 175 177
+9 shot shots/uz_rwy.png
+9.5 down 13
+22 shot shots/uz_roll.png
+40 down 125
+46 up 125
+47 tap 5
+52 shot shots/uz_air.png
+53 tap 6
+55 shot shots/uz_z.png
+56 up 13
+57 tap 53
+58.5 shot shots/uz_pause.png
+59.5 quit

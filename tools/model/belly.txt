@@ -1,0 +1,9 @@
+size 1920 1080
+scale 1
+start runway LSZH 28
+utc 9.5
+wx Clear
+fuel 100000
+20 at 50 -10 -2 45 -3.6 -3.4 20
+20.9 shot shots/be1.png
+22 end

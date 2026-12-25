@@ -1,0 +1,35 @@
+norender
+start air 46.75 7.1 14000 60 280
+wx Fair
+utc 11
+1 press Pb_AP1
+2 log ap/ap1 ap/fma/lat nav/route/count
+2 disp MFD_L shots/tb/m0.png
+3 tap MFD_L page l 8
+4 tap MFD_L edit dest
+4.3 touch char L
+4.4 touch char F
+4.5 touch char S
+4.6 touch char B
+4.8 touch enter
+6 disp MFD_L shots/tb/m1.png
+6.2 tap MFD_L tmpy ins
+7 is fms/dest LFSB
+8 disp MFD_L shots/tb/m2.png
+8.2 tap MFD_L wpt l 3
+8.6 disp MFD_L shots/tb/m2b.png
+9 tap MFD_L page l 12
+10 disp MFD_L shots/tb/m3.png
+10.5 tap MFD_L arwy 33
+12 tap MFD_L tmpy ins
+13 tap MFD_L page l 7
+14 disp MFD_L shots/tb/m4.png
+14 spots MFD_L
+16 touch page l 9
+17 disp MFD_L shots/tb/m5.png
+18 touch ois l 4
+19 disp OIS_L shots/tb/m6.png
+19.2 tap OIS_L pick LSZH
+21 tap OIS_L send
+22 is fms/dest LSZH
+60 log ap/fma/lat ap/fma/vert att/hdg-true-deg nav/route/active nav/route/xtk-nm

@@ -1,0 +1,11 @@
+size 2752 2064
+scale 0.5
+detail 2
+utc 6.2
+wx Fair
+start air 46.60 7.90 6500 120 320
+10 shot shots/cmp/VER_low1.png
+14 orbit 160 12 90
+16 shot shots/cmp/VER_low2.png
+22 shot shots/cmp/VER_low3.png
+22.1 end

@@ -1,0 +1,27 @@
+size 1920 1080
+fps 30
+utc 17
+wx Fair
+calm
+start gate LSZH 28 E43 LSGG dark
+1 view 0
+4 shot shots/cold_a.png
+5 set controls/ovhd/bat-1-off 0
+5 set controls/ovhd/bat-2-off 0
+5 set controls/ovhd/bat-e1-off 0
+5 set controls/ovhd/bat-e2-off 0
+8 shot shots/cold_b.png
+8.5 view 3
+10 shot shots/cold_ovhd.png
+11 taxi engines
+40 view 6
+42 shot shots/cold_c.png
+100 shot shots/cold_d.png
+110 view 3
+112 shot shots/cold_ovhd2.png
+200 view 0
+260 shot shots/cold_e.png
+261 log eng/1/n3 eng/2/n3 sys/apu/running sys/ir-aligned sys/elec/ac sys/bleed/duct-l-psi
+420 shot shots/cold_f.png
+421 log eng/1/n3 eng/2/n3 sys/apu/running sys/ir-aligned sys/elec/ac sys/bleed/duct-l-psi
+422 end

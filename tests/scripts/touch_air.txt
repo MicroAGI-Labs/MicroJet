@@ -1,0 +1,37 @@
+# new destination in flight: by the tablet, by the flight-plan pages (typed), direct to a waypoint, cruise level, runway; and the autopilot follows
+norender
+start air 46.75 7.1 14000 60 280
+wx Fair
+utc 11
+1 press Pb_AP1
+2 log ap/ap1 ap/fma/lat nav/route/count
+3 focus MFD
+3 tap MFD page l 8
+4 disp MFD shots/tb/init.png
+4 tap MFD edit dest
+4.2 disp MFD shots/tb/init_e.png
+4.3 touch char L
+4.4 touch char F
+4.5 touch char S
+4.6 touch char B
+4.8 touch enter
+6 disp MFD shots/tb/init2.png
+6 spots MFD
+6.2 tap MFD tmpy ins
+7 is fms/dest LFSB
+8 log nav/route/count nav/route/active nav/route/dist-nm ap/target-hdg-deg att/hdg-mag-deg
+8.5 disp MFD shots/tb/fpl.png
+9 tap MFD page l 12
+10 disp MFD shots/tb/arr.png
+10 spots MFD
+12 tap MFD arwy 33
+13 disp EFIS_L shots/tb/nd_tmpy.png
+13 disp MFD shots/tb/arr2.png
+13.5 tap MFD tmpy ins
+15 log nav/route/count
+15.2 tap MFD wpt l 2
+16 disp MFD shots/tb/rev.png
+16 spots MFD
+40 log ap/fma/lat ap/fma/vert att/hdg-true-deg nav/route/active nav/route/xtk-nm
+60 log ap/ap1 att/hdg-true-deg nav/route/active att/roll-deg
+200 log att/hdg-true-deg nav/route/active nav/route/xtk-nm pos/lat-deg pos/lon-deg

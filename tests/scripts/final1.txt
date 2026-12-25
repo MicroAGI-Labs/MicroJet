@@ -1,0 +1,13 @@
+size 1600 1000
+fps 20
+start final LSGG 22 6
+utc 15.5
+wx Fair
+2 set ap/cmd/appr 1
+2.5 set ap/cmd/ap1 1
+50 shot shots/f1.png
+50 log pos/ra-ft vel/ias-kt ap/fma/vert ap/fma/lat nav/ils/gs-dev nav/ils/loc-dev
+100 view 14
+105 shot shots/f2.png
+125 view 0
+127 shot shots/f3.png

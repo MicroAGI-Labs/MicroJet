@@ -1,0 +1,12 @@
+// The crew's take-off calculation in the game: which flaps and which thrust this runway, weight and weather allow (tables: TakeoffPerf.h).
+#include "Sim.h"
+#include <cmath>
+TakeoffPlan Sim::takeoffPlan(const RunwayEnd&r,double kg,int flaps)const{TakeoffPerf::Day d;d.elevFt=r.z/.3048;d.pAltFt=d.elevFt+(1013.25-wx.qnh)*27.3;d.isaC=wx.isa;const double a=(wx.windDir-r.hdg)*M_PI/180;d.headKt=wx.windKt*cos(a);d.lenM=r.len-45;d.wet=wx.wet;d.snow=wx.snowLine<r.z;d.gusty=wx.storm>.1||wx.windKt+wx.gust>38;
+  for(auto&q:nav.ends)if(q.apt==r.apt&&&q!=&r&&hypot(q.e-r.ee,q.n-r.en)<400&&r.len>500)d.slopePct=std::clamp((q.z-r.z)/r.len*100,-2.5,2.5);
+  return perf.plan(kg/1000,d,flaps,cfg.contains("defaults")?cfg["defaults"].value("takeoff_flaps",2):2);}
+void Sim::perfUpdate(double dt){if((perfT-=dt)>0||!ready)return;perfT=1;auto&b=bus;auto g=[&](const char*p){return b.get(p);};if(g("gear/left/wow")<.5||g("vel/gs-kt")>35||g("controls/tla-1")>.6)return;/*fixed once the take-off has begun*/
+  if(!perf.ok()){/*no take-off tables for this type: only what the crew typed*/if(const double m=g("fms/flex-man-c");m!=0){b.set("ap/flex-temp-c",std::max(0.0,m));b.set("fms/flex",m>0);}return;}
+  /*lined up on a runway: that one, from here to its end; before that the planned one*/
+  const RunwayEnd*r=nullptr;RunwayEnd q;const double E=g("pos/world-x"),N=g("pos/world-y"),h=g("att/track-true-deg"),hd=g("att/hdg-true-deg");(void)h;for(auto&e:nav.ends){const double L=hypot(e.ee-e.e,e.en-e.n);if(L<300||fabs(e.e-E)>6000||fabs(e.n-N)>6000)continue;const double ux=(e.ee-e.e)/L,uy=(e.en-e.n)/L,al=(E-e.e)*ux+(N-e.n)*uy,xt=(E-e.e)*uy-(N-e.n)*ux;if(fabs(xt)<e.wid*.5+5&&al>-e.disp-200&&al<L&&fabs(remainder(hd-e.hdg,360))<12){q=e;q.len=L-al+45;r=&q;break;}}
+  if(!r&&!flown)r=nav.find(last.apt,last.rwy);const int fl=(int)std::lround(g("controls/flaps"));if(!r||r->len<600){toPlan={};}else{toPlan=takeoffPlan(*r,g("mass/gross-kg"),fl>=1&&fl<=3?fl:0);if(planUnsafe)toPlan.flexC=0;/*every bit of climb is needed*/b.setStr("perf/runway",r->id);}
+  const double fx=g("fms/flex-man-c")!=0?std::max(0.0,g("fms/flex-man-c")):toPlan.flexC;/*typed on the MCDU: the crew's value; -1 = none, full thrust*/b.set("ap/flex-temp-c",fx);b.set("fms/flex",fx>0);b.set("perf/flaps",toPlan.flaps);b.set("perf/need-m",toPlan.needM);b.set("perf/have-m",toPlan.haveM);b.set("perf/climb-pct",toPlan.grad);b.set("perf/max-t",toPlan.maxT);b.set("perf/ok",toPlan.ok);}

@@ -1,0 +1,12 @@
+size 1280 720
+scale 1
+start runway LSZH 28
+utc 9.5
+wx Clear
+fuel 60000
+1 set controls/flaps 4
+18 view 14
+18.8 shot shots/win1.png
+19 view 15
+19.8 shot shots/win2.png
+20 end

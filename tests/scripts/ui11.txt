@@ -1,0 +1,15 @@
+3 click 175 307
+4 click 726 691
+5 shot shots/u1.png
+6 click 1059 691
+16 shot shots/u2.png
+60 tap 47
+61 tap 47
+66 shot shots/u3.png
+67 log sim/copilot pos/alt-msl-ft vel/ias-kt ap/ap1 gear/left/pos controls/flaps
+90 shot shots/u4.png
+91 log sim/copilot pos/alt-msl-ft vel/ias-kt ap/ap1 gear/left/pos controls/flaps
+92 tap 36
+93 log sim/copilot ap/ap1
+94 shot shots/u5.png
+95 quit

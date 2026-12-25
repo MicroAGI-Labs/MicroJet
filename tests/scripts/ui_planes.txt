@@ -1,0 +1,13 @@
+3 fps
+4 plane a330-200
+10 shot shots/pl1.png
+11 plane a380-800
+18 shot shots/pl2.png
+19 plane a340-600
+26 air 47.30 8.30 5500 50 250
+36 shot shots/pl3.png
+37 plane a350-900
+44 air 47.30 8.30 5500 50 250
+54 shot shots/pl4.png
+55 fps
+56 quit

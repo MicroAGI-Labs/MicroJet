@@ -1,0 +1,15 @@
+1 final LSZH 14 6 1
+14 fps
+24 fps
+34 fps
+44 fps
+54 fps
+64 fps
+64.5 shot logs/bench_a.png
+74 fps
+76 air 47.45 8.53 2300 140 250
+90 fps
+100 fps
+100.5 shot logs/bench_b.png
+110 fps
+111 quit

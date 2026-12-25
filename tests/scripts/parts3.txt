@@ -1,0 +1,9 @@
+size 1600 1000
+fps 30
+start runway LSGG 22
+utc 20.4
+wx Clear
+2 orbit 45 6 75
+4 shot shots/p7.png
+4.1 orbit 200 10 80
+6 shot shots/p8.png

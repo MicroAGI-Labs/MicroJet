@@ -1,0 +1,58 @@
+# The pages of the A350 and A380 for holds and speed limits: computed hold at a waypoint, course, side and time changed, inserted, deleted; speed limit typed, cleared; hold at the present position, exit
+norender
+fps 30
+utc 11
+wx Fair
+start air 46.95 7.10819 15000 90 290
+0.2 fms SET 1|||LSZH|14|AAA,46.95,7.108,0,1,0,0,0,0;FIX,46.95,7.65,0,1,0,0,0,0;GGG,46.95,8.06,9000,2,0,0,0,0;CI14,47.62,8.38,4000,2,0,0,0,0;FI14,47.55,8.48,4000,2,0,0,0,0;LSZH14,47.4823,8.5359,1402,2,0,0,0,0
+1 press Pb_AP1
+1.5 set ap/cmd/hdg-push 1
+1.6 set ap/cmd/spd-push 1
+3 touch wpt l 2
+3.5 tap MFD hold l 2
+4 expect fms/tmpy 1 1
+4 expect nav/tmpy/2/hold 1 1
+4 expect nav/tmpy/2/hold-crs 88 91
+4 expect controls/mfd-l-page 15 15
+4.2 tap MFD hturn 2 -1
+4.5 expect nav/tmpy/2/hold -1 -1
+5 tap MFD edit hcrs:2
+5.2 touch char 1
+5.4 touch char 8
+5.6 touch char 0
+5.8 touch enter
+6 expect nav/tmpy/2/hold-crs 181 186
+6.2 tap MFD edit hmin:2
+6.4 touch char 2
+6.6 touch enter
+7 expect nav/tmpy/2/hold-min 2 2
+7 expect nav/route/2/hold 0 0
+7.2 tap MFD tmpy ins
+8 expect fms/tmpy 0 0
+8 expect nav/route/2/hold -1 -1
+8 expect nav/route/2/hold-min 2 2
+8 expect nav/hold/idx 3 3
+9 touch page l 1
+9.5 tap MFD edit spd:3
+9.7 touch char 2
+9.9 touch char 1
+10.1 touch char 0
+10.3 touch enter
+11 expect nav/route/3/spd-kt 210 210
+11 expect nav/route/2/hold -1 -1
+12 touch hold l 2
+12.5 tap MFD hdel 2
+13 tap MFD tmpy ins
+14 expect nav/route/2/hold 0 0
+14 expect nav/route/3/spd-kt 210 210
+15 touch hold l ppos
+15.5 tap MFD tmpy ins
+16 expect nav/route/1/hold 1 1
+16 expect nav/route/active 1 1
+90 expect nav/hold/state 1 2
+91 touch page l 1
+91.5 tap MFD holdexit
+92 expect nav/hold/exit 1 1
+500 expect nav/hold/state 0 0
+500 expect nav/route/active 2 4
+501 end

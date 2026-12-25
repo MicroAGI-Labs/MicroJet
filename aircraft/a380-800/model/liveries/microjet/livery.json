@@ -1,0 +1,11 @@
+{
+ "name": "microagi Five bars",
+ "registration": "HB-AGZ",
+ "textures": [
+  "fuselage_basecolor.jpg",
+  "wing_basecolor.jpg",
+  "tail_basecolor.jpg",
+  "nacelle_basecolor.jpg",
+  "decals.png"
+ ]
+}

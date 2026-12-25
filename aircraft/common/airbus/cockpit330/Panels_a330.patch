@@ -1,0 +1,42 @@
+--- src/app/Panels.mm
++++ src/app/Panels.mm
+@@ -39,6 +39,23 @@
+     for (int n = 0; n < 2; n++) {
+         Rmp& r = rmp_[n]; const std::string q = "controls/rmp" + std::to_string(n + 1) + "-"; const bool pw = b.get(n ? "sys/elec/ac-2" : "sys/elec/dc-e1") > 0.5; for (int k = 0; k < 6; k++) if (hit(b, q + pk[k]) && pw) { r.page = k; r.typed.clear(); r.row = 0; }
+         const std::string kp = q + "key"; if (const double c = b.get("count/" + kp), v = b.get(kp); (c > last_[kp].second + 0.5 || v != last_[kp].first)) { last_[kp] = {v, c}; const int k = (int)std::lround(v); if (k > 0 && k <= 12 && pw) { const char ch = keys[k]; if (ch == 'C') { if (!r.typed.empty()) r.typed.pop_back(); } else if (r.typed.size() < (r.page == 3 ? 4u : 8u) && !(ch == '.' && (r.typed.find('.') != std::string::npos || r.page == 3))) r.typed += ch; } }
++        // A330/A340 panel (cfg/rmp-classic): a radio is chosen with its key, two knobs move the standby frequency, the transfer key makes it active
++        if (b.get("cfg/rmp-classic") > 0.5) {
++            auto turn = [&](const char* w) { const std::string p = q + w; const double v = b.get(p); auto it = last_.find(p); const double d = it == last_.end() ? 0 : v - it->second.first; last_[p] = {v, 0}; return pw && std::fabs(d) < 200 ? (int)std::lround(d) : 0; };
++            for (int k = 0; k < 2; k++) if (hit(b, q + (k ? "hf2" : "hf1")) && pw) { r.page = 1; r.row = k; r.typed.clear(); }
++            static const char* nk[3] = {"nav-vor", "nav-ls", "nav-adf"}; for (int k = 0; k < 3; k++) if (hit(b, q + nk[k]) && pw) { r.page = 5; r.row = k; r.typed.clear(); }
++            if (hit(b, q + "nav-key") && pw) { r.page = r.page == 5 ? 0 : 5; r.row = 0; r.typed.clear(); }
++            const int mhz = turn("tune-mhz"), khz = turn("tune-khz"), k = std::clamp(r.row, 0, 2); auto wrap = [](int v, int n) { return ((v % n) + n) % n; };
++            if ((mhz || khz) && r.page == 0) { int c = (int)std::lround((r.sby[k] - 118) * 40); if (c < 0 || c >= 760) c = 0; c = wrap(c / 40 + mhz, 19) * 40 + wrap(c % 40 + khz, 40); r.sby[k] = 118 + c * 0.025; }
++            else if ((mhz || khz) && r.page == 1 && k < 2) r.hf[k] = std::clamp(r.hf[k] + mhz * 100 + khz, 2000.0, 29999.0);
++            else if ((mhz || khz) && r.page == 5 && k < 2) {
++                double f = r.nav[k] > 0 ? r.nav[k] : k ? b.get("nav/ils/freq") : b.get("com/vor-freq"); int c = f >= 108 && f < 118 ? (int)std::lround((f - 108) * 20) : 0; c = wrap(c / 20 + mhz, 10) * 20 + wrap(c % 20 + khz, 20); r.nav[k] = f = 108 + c * 0.05;
++                if (k == 1) for (auto& e : s.nav.ends) if (e.ils && std::fabs(atof(e.freq.c_str()) - f) < 0.004 && nmBetween(la, lo, e.lat, e.lon) < 60) { s.selectILS(&e); s.say("ILS " + e.ident + ", " + e.apt + " runway " + e.id, 4); break; }
++            } else if ((mhz || khz) && r.page == 5) { double f = r.nav[2] > 0 ? r.nav[2] : b.get("com/adf-freq") > 0 ? b.get("com/adf-freq") : 350; r.nav[2] = std::clamp(f + mhz * 10 + khz, 190.0, 1749.0); }
++            if (hit(b, q + "xfr") && pw && r.page == 0) { std::swap(r.act[k], r.sby[k]); rmp_[n ^ 1].act[k] = r.act[k]; rmp_[n ^ 1].sby[k] = r.sby[k]; b.set("ui/rmp-seq", b.get("ui/rmp-seq") + 1); const std::string w = who(s, r.act[k]); if (!w.empty()) s.say("VHF" + std::to_string(k + 1) + "  " + fmt("%.3f", r.act[k]) + "  " + w, 3); }
++            if (hit(b, q + "reset")) for (const char* c : {"vhf1", "vhf2", "vhf3", "hf1", "hf2", "int", "cab", "pa", "vor1", "vor2", "adf1", "adf2", "ils", "mkr"}) b.set(q + "rx-" + c, 0);
++            if (r.page) for (int j = 0; j < 3; j++) if (hit(b, q + "lsk" + std::to_string(j + 1)) && pw) { r.page = 0; r.row = j; r.typed.clear(); }
++        }
+         for (int k = 0; k < 3; k++) if (hit(b, q + "lsk" + std::to_string(k + 1)) && pw) {
+             double v = r.typed.empty() ? 0 : atof(r.typed.c_str()); b.set("ui/rmp-seq", b.get("ui/rmp-seq") + 1);
+             if (r.page == 0) {
+@@ -60,12 +77,14 @@
+     if (!reply_.empty() && atcT_ < 0) { atcT_ += dt; if (atcT_ >= 0) { s.talk(reply_, replyKind_, 5); reply_.clear(); } }
+     // ATIS: read out what the weather is while its frequency is active
+     { const std::string w = who(s, rmp_[0].act[rmp_[0].row]); if (w.size() > 5 && w.rfind("ATIS") == w.size() - 4) { atisT_ -= dt; if (atisT_ <= 0) { atisT_ = 25; const auto& x = s.wx; s.talk(w + ": wind " + fmt("%03.0f degrees %.0f knots", x.windDir, x.windKt) + (x.gust > 3 ? fmt(" gusting %.0f", x.windKt + x.gust) : "") + (x.fog > 0.3 ? ", fog" : x.precip > 0.3 ? ", rain" : "") + fmt(", cloud base %.0f feet, QNH %.0f", std::round(x.base * 3.281 / 100) * 100, x.qnh), 0, 12); } } else atisT_ = 0; }
++    // transponder keys of the A330/A340: 0..7, 10 = CLR; the fourth digit sets the code
++    if (hit(b, "controls/xpdr-key")) { const int k = (int)std::lround(b.get("controls/xpdr-key")), m = (int)b.get("com/xpdr-digits"); const double c = b.get("com/xpdr-typed") * 10 + k; if (k > 7) b.set("com/xpdr-digits", 0), b.set("com/xpdr-typed", 0); else if (m >= 3) b.set("com/squawk", c), b.set("com/xpdr-digits", 0), b.set("com/xpdr-typed", 0), s.say("Transponder code " + fmt("%04.0f", c), 2); else b.set("com/xpdr-digits", m + 1), b.set("com/xpdr-typed", c); }
+     if (hit(b, "controls/surv-ident")) { b.set("com/ident-t", b.get("sys/surv/xpdr-off") > 0.5 || b.get("com/xpdr-stby") > 0.5 ? 0 : 18); s.say("Transponder IDENT", 2); } b.set("com/ident-t", std::max(0.0, b.get("com/ident-t") - dt)); for (int n = 1; n <= 2; n++) rmpDraw(s, n); (void)dir;
+ }
+ // four text columns per row: name, active, standby, state (0 off, 1 selected, 2 transmitting, 3 info)
+ void Panels::rmpDraw(Sim& s, int n) {
+     auto& b = s.bus; const Rmp& r = rmp_[n - 1]; const std::string P = "com/rmp" + std::to_string(n) + "/"; auto row = [&](int k, const std::string& nm, const std::string& a, const std::string& y, int st, const std::string& note = "") { const std::string q = P + "r" + std::to_string(k) + "/"; b.setStr(q + "name", nm); b.setStr(q + "act", a); b.setStr(q + "sby", y); b.set(q + "st", st); b.setStr(q + "note", note); };
+-    b.set(P + "page", r.page); b.setStr(P + "typed", r.typed); b.set(P + "row", r.row); const bool tx = b.get("com/ptt") > 0.5; static const char* dir[3] = {"DISPATCH", "MAINT CTL", "MEDICAL"};
++    b.set(P + "page", r.page); b.setStr(P + "typed", r.typed); b.set(P + "row", r.row); b.set(P + "sel", r.page == 1 ? 3 + r.row : r.page == 5 ? 10 + r.row : r.page ? 30 : r.row); const bool tx = b.get("com/ptt") > 0.5; static const char* dir[3] = {"DISPATCH", "MAINT CTL", "MEDICAL"};
+     switch (r.page) {
+         case 0: for (int k = 0; k < 3; k++) row(k, "VHF" + std::to_string(k + 1), r.act[k] > 0 ? fmt("%.3f", r.act[k]) : "DATA", fmt("%.3f", r.sby[k]), r.row == k ? (tx ? 2 : 1) : 0, r.act[k] > 0 ? who(s, r.act[k]) : "ACARS"); break;
+         case 1: for (int k = 0; k < 2; k++) row(k, "HF" + std::to_string(k + 1), fmt("%.0f", r.hf[k]), "USB", r.row == k ? (tx ? 2 : 1) : 0, "SELCAL AK-LM"); row(2, "", "", "", 0); break;

@@ -1,0 +1,15 @@
+size 2560 1440
+scale 1
+fps 60
+detail 3
+start air 46.02 6.95 14500 235 260
+utc 17.3
+wx Fair
+fuel 30000
+payload 30000
+1 set ap/cmd/ap1 1
+2.6 orbit 58 4 82 45
+3 rec shots/film/fleet_TYPE.mov 1920
+3 glide 3 66 6 76 45
+5 rec off
+5 end

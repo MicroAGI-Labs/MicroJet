@@ -1,0 +1,17 @@
+2 shot logs/pad11_menu.png
+2.5 finger down 1 178 401
+2.6 finger up 1 178 401
+3.5 shot logs/pad11_ctl.png
+4 finger down 1 975 175
+4.1 finger up 1 975 175
+5 air 47.30 8.30 3500 50 260
+14 finger down 1 990 40
+14.1 finger up 1 990 40
+15.5 shot logs/pad11_auto.png
+16 finger down 1 990 40
+16.1 finger up 1 990 40
+17 finger down 2 560 740
+17.1 finger up 2 560 740
+19 shot logs/pad11_scr.png
+19.5 log controls/roll controls/tla-1 pos/alt-ind-ft
+20 quit

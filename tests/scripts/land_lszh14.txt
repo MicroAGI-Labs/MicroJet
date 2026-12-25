@@ -1,0 +1,37 @@
+norender
+start final LSZH 14 10
+2 set ap/cmd/ap1 1
+2 set controls/tla-1 0.7
+2 set controls/tla-2 0.7
+2 set controls/autobrake 2
+2 set controls/spoilers-armed 1
+3 set ap/cmd/appr 1
+60 set controls/gear 1
+60 set controls/flaps 3
+75 set controls/flaps 4
+8 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+20 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+60 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+120 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+180 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+200 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+206 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+208 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+210 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+212 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+214 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+216 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+218 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+220 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+222 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+224 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+226 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+228 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+230 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+232 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+234 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+236 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+238 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+245 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+255 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash
+270 log ap/ap1 ap/fma/vert ap/fma/lat ap/fma/land nav/ils/gs-dev nav/ils/loc-dev vel/ias-kt vel/vs-fpm pos/ra-ft att/pitch-deg surf/spoiler-l3 sim/touchdown-fpm vel/gs-kt nav/ils/dist-nm sim/crash

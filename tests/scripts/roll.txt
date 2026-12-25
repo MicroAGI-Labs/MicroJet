@@ -1,0 +1,16 @@
+norender
+start runway LSGG 22
+utc 8.5
+wx Clear
+fuel 38000
+payload 32000
+1 log att/hdg-true-deg pos/world-x pos/world-y air/wind-dir-deg air/wind-kt
+2 set controls/parking-brake 0
+3 set controls/tla-1 1
+3 set controls/tla-2 1
+8 log att/hdg-true-deg pos/world-x pos/world-y vel/gs-kt eng/1/n1 eng/2/n1 att/roll-deg surf/rudder gear/nose/steer-deg vel/v-mps
+12 log att/hdg-true-deg pos/world-x pos/world-y vel/gs-kt eng/1/n1 eng/2/n1 att/roll-deg surf/rudder gear/nose/steer-deg vel/v-mps
+16 log att/hdg-true-deg pos/world-x pos/world-y vel/gs-kt eng/1/thrust-kn eng/2/thrust-kn att/roll-deg surf/rudder gear/nose/steer-deg vel/v-mps
+20 log att/hdg-true-deg pos/world-x pos/world-y vel/gs-kt eng/1/thrust-kn eng/2/thrust-kn att/roll-deg surf/rudder gear/nose/steer-deg vel/v-mps
+25 log att/hdg-true-deg pos/world-x pos/world-y vel/gs-kt eng/1/thrust-kn eng/2/thrust-kn att/roll-deg surf/rudder gear/nose/steer-deg vel/v-mps
+30 log att/hdg-true-deg pos/world-x pos/world-y vel/gs-kt eng/1/thrust-kn eng/2/thrust-kn att/roll-deg surf/rudder gear/nose/steer-deg vel/v-mps

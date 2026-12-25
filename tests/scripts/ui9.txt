@@ -1,0 +1,3 @@
+2 click 175 307
+3 shot shots/u4.png
+4 quit

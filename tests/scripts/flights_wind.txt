@@ -1,0 +1,6 @@
+norender
+start runway LSGG 22
+wind 60 24 0
+1 flight LSGG 04 LSZH
+1 flight LSZH 14 LSGG
+1 flight LSZH 10 LFSB

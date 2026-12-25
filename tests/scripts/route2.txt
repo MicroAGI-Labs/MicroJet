@@ -1,0 +1,38 @@
+norender
+start runway LSGG 22 LSZH
+utc 9
+wx Fair
+1 set controls/parking-brake 0
+1 set controls/tla-1 1
+1 set controls/tla-2 1
+45 set controls/pitch 0.35
+56 set controls/pitch 0
+58 set controls/gear 0
+75 set ap/cmd/ap1 1
+80 set controls/tla-1 0.7
+80 set controls/tla-2 0.7
+110 set controls/flaps 1
+140 set controls/flaps 0
+836 set ap/target-alt-ft 4000
+837 set ap/cmd/alt-push 1
+1450 set controls/flaps 1
+1465 set ap/cmd/appr 1
+1490 set controls/flaps 2
+1500 set controls/gear 1
+1530 set controls/flaps 3
+1550 set controls/flaps 4
+1550 set controls/spoilers-armed 1
+1550 set controls/autobrake 2
+1791 set controls/tla-1 0
+1791 set controls/tla-2 0
+1800 set controls/tla-1 -1
+1800 set controls/tla-2 -1
+1822 set controls/tla-1 0
+1822 set controls/tla-2 0
+1500 log nav/active/ident pos/alt-msl-ft vel/ias-kt
+1700 log pos/ra-ft vel/ias-kt nav/ils/loc-dev nav/ils/gs-dev ap/fma/vert ap/fma/lat
+1798 log sim/touchdown-fpm vel/gs-kt pos/ra-ft att/pitch-deg surf/spoiler-l3
+1815 log vel/gs-kt nav/ils/loc-dev
+1850 log vel/gs-kt sim/touchdown-fpm sim/crash fuel/total-kg
+1850 expect sim/crash 0 0
+1850.1 end

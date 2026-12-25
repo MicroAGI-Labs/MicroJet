@@ -1,0 +1,4 @@
+// Looks for spikes in the height field that the flight model stands on:  hqscan <world dir> <E0> <N0> <E1> <N1> <half width m> <step m> [jump m]
+#include "../../src/render/Terrain.h"
+int main(int n,char**v){if(n<8){puts("hqscan world e0 n0 e1 n1 halfwidth step [jump]");return 2;}TileStore st;if(!st.open(v[1]))return 3;HeightQuery hq(st);double e0=atof(v[2]),n0=atof(v[3]),e1=atof(v[4]),n1=atof(v[5]),w=atof(v[6]),s=atof(v[7]),J=n>8?atof(v[8]):12;double L=hypot(e1-e0,n1-n0),ux=(e1-e0)/L,uy=(n1-n0)/L;long bad=0,miss=0,tot=0;
+  for(double y=-w;y<=w;y+=s){double pz=1e9;for(double x=0;x<=L;x+=s){double e=e0+ux*x-uy*y,nn=n0+uy*x+ux*y,z=0;tot++;if(!hq.sample(e,nn,z,nullptr,nullptr)){if(miss++<5)printf("no data %.1f %.1f\n",e,nn);pz=1e9;continue;}if(pz<1e8&&fabs(z-pz)>J){if(bad++<30)printf("jump at along %.0f across %.0f  E %.1f N %.1f  %.1f -> %.1f\n",x,y,e,nn,pz,z);}pz=z;}}printf("%ld samples, %ld jumps, %ld without data\n",tot,bad,miss);return bad?1:0;}

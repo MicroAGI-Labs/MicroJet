@@ -1,0 +1,13 @@
+# iPad: does the picture stay steady? Three minutes from the flight deck, low over Zurich and climbing out. Count the lines "internal resolution" (AUTORES=1).
+1 final LSZH 14 9 1
+20 fps
+40 fps
+60 fps
+80 fps
+100 fps
+104 air 47.45 8.53 2600 140 200
+120 fps
+140 fps
+160 fps
+180 fps
+181 quit

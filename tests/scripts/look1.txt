@@ -1,0 +1,8 @@
+size 1920 1200
+start runway LSGG 04
+utc 8.5
+wx Fair
+0.5 orbit 40 6 75
+0.5 shot shots/ext1.png
+0.6 look 0 -14 66
+0.6 shot shots/cpt1.png

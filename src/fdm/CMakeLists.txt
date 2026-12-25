@@ -1,0 +1,22 @@
+# static lib `skyfdm`: flight dynamics, control laws, autoflight, systems. Uses the JSBSim archive in build/jsbsim if it exists, otherwise builds it once.
+cmake_minimum_required(VERSION 3.20)
+get_filename_component(SKY_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+set(JSBSIM_SRC "${SKY_ROOT}/third_party/jsbsim")
+set(JSBSIM_BUILD "${SKY_ROOT}/build/jsbsim")
+set(JSBSIM_LIB "${JSBSIM_BUILD}/src/libJSBSim.a")
+if(NOT TARGET jsbsim_static)
+  add_library(jsbsim_static STATIC IMPORTED GLOBAL)
+  if(NOT EXISTS "${JSBSIM_LIB}")
+    include(ExternalProject)
+    ExternalProject_Add(jsbsim_build SOURCE_DIR "${JSBSIM_SRC}" BINARY_DIR "${JSBSIM_BUILD}" CMAKE_GENERATOR Ninja
+      CMAKE_ARGS -DCMAKE_MAKE_PROGRAM=${CMAKE_MAKE_PROGRAM} -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CXX_FLAGS=-O2 -fno-math-errno" -DBUILD_SHARED_LIBS=OFF -DBUILD_DOCS=OFF -DBUILD_PYTHON_MODULE=OFF
+      BUILD_COMMAND ${CMAKE_MAKE_PROGRAM} libJSBSim INSTALL_COMMAND "" BUILD_BYPRODUCTS "${JSBSIM_LIB}")
+    add_dependencies(jsbsim_static jsbsim_build)
+  endif()
+  set_target_properties(jsbsim_static PROPERTIES IMPORTED_LOCATION "${JSBSIM_LIB}" INTERFACE_INCLUDE_DIRECTORIES "${JSBSIM_SRC}/src")
+endif()
+add_library(skyfdm STATIC JsbFlightModel.cpp Engine.cpp Gear.cpp Air.cpp Icing.cpp Ash.cpp Damage.cpp Systems.cpp Rops.cpp Overhead.cpp Fuel.cpp Performance.cpp ControlLaws.cpp AirbusFbw.cpp Autoflight.cpp AirbusAutoflight.cpp)
+target_compile_features(skyfdm PUBLIC cxx_std_20)
+target_compile_options(skyfdm PRIVATE -O2 -Wall -Wextra)
+target_include_directories(skyfdm PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}" "${SKY_ROOT}/src")
+target_link_libraries(skyfdm PRIVATE jsbsim_static)

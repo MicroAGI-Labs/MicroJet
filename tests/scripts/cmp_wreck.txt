@@ -1,0 +1,11 @@
+size 1920 1200
+start air 46.35 6.75 13000 90 300
+utc 9
+wx Fair
+2 set fail/fin 1
+3 orbit 160 18 90
+3.6 shot shots/cmp/VER_wreck1.png
+4 set fail/tail 1
+6 shot shots/cmp/VER_wreck2.png
+10 shot shots/cmp/VER_wreck3.png
+11 end

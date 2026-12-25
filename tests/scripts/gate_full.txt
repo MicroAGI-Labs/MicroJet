@@ -1,0 +1,9 @@
+norender
+start runway LSZH 28
+utc 10
+wx Fair
+1 flight LSZH gate E26 28 LSGG
+2 flight LSGG gate 70 22 LSZH
+3 flight LFSB gate 38 15 LIMC
+4 flight LIMF gate 204 36 LSGG
+5 end

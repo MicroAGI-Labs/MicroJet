@@ -1,0 +1,11 @@
+size 1600 1000
+fps 30
+start runway LSGG 22
+utc 13
+wx Fair
+1 set controls/parking-brake 1
+1 set controls/tla-1 0.6
+1 set controls/tla-2 0.6
+8 target 36 10 -2
+8 orbit 200 5 30
+9 shot shots/s4.png

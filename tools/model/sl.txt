@@ -1,0 +1,16 @@
+size 1920 1080
+scale 1
+start runway LSZH 28
+utc 9.5
+wx Clear
+fuel 60000
+1 set controls/flaps 4
+22 at 26 19 1.6 30.5 14.5 -.2 16
+22.4 shot shots/sl1.png
+22.5 at 30 27 2 34 21.5 .6 14
+22.9 shot shots/sl2.png
+23 at 24 12.5 .8 26.5 10.2 -.7 24
+23.4 shot shots/sl3.png
+23.5 at 21 8 .6 24.8 4.8 -1.2 16
+23.9 shot shots/sl4.png
+24 end

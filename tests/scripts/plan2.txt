@@ -1,0 +1,9 @@
+norender
+start runway LSGG 22
+1 plan LSGG 22 LIMC
+1 plan LSZH 16 LIMC
+1 plan LIMF 36 LIMC
+1 plan LFSB 15 LIMF
+1 plan LIMC 35L LSZH
+1 plan LSGG 22 LIMF
+1 plan LSZH 28 LFSB

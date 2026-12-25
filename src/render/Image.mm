@@ -1,0 +1,5 @@
+#include "Image.h"
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "../../third_party/single/stb_image_write.h"
+#include <algorithm>
+bool savePNG(Ctx&c,id<MTLTexture> t,const std::string&path){stbi_write_png_compression_level=2;/*speed counts more than size: the program waits for it*/size_t w=t.width,h=t.height,rb=w*8;id<MTLBuffer> b=[c.dev newBufferWithLength:rb*h options:MTLResourceStorageModeShared];id<MTLCommandBuffer> cb=[c.q commandBuffer];id<MTLBlitCommandEncoder> e=[cb blitCommandEncoder];[e copyFromTexture:t sourceSlice:0 sourceLevel:0 sourceOrigin:MTLOriginMake(0,0,0) sourceSize:MTLSizeMake(w,h,1) toBuffer:b destinationOffset:0 destinationBytesPerRow:rb destinationBytesPerImage:rb*h];[e endEncoding];[cb commit];[cb waitUntilCompleted];const __fp16*p=(const __fp16*)b.contents;std::vector<uint8_t> o(w*h*3);for(size_t i=0;i<w*h;i++)for(int k=0;k<3;k++){float v=std::min(1.f,std::max(0.f,(float)p[i*4+k]));v=v<=.0031308f?v*12.92f:1.055f*powf(v,1/2.4f)-.055f;o[i*3+k]=(uint8_t)(v*255+.5f);}return stbi_write_png(path.c_str(),(int)w,(int)h,3,o.data(),(int)w*3)!=0;}

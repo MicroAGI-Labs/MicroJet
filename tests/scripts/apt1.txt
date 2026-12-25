@@ -1,0 +1,10 @@
+size 1600 1000
+fps 30
+start air 47.462 8.545 9500 140 250
+utc 12
+wx Clear
+3 cam external
+3 orbit 180 60 60
+3 eye 0 0 0
+4 shot shots/ap1.png
+4.1 end

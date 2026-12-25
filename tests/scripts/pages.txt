@@ -1,0 +1,49 @@
+norender
+start gate LSZH 28 E43 LSGG
+utc 12
+wx Fair
+calm
+3 press Pb_ClMenu
+3.5 disp ECAM shots/pg_clm.png
+4 press Pb_EcTick
+4.5 press Pb_EcTick
+5 disp ECAM shots/pg_cl.png
+5.1 press Pb_Sd_FUEL
+6 disp ECAM shots/pg_fuel.png
+6.1 press Pb_Sd_EL_AC
+7 disp ECAM shots/pg_ac.png
+7.1 press Pb_Sd_EL_DC
+8 disp ECAM shots/pg_dc.png
+8.1 press Pb_Sd_BLEED
+9 disp ECAM shots/pg_bleed.png
+9.1 press Pb_Sd_COND
+10 disp ECAM shots/pg_cond.png
+10.1 press Pb_Sd_C_B
+11 disp ECAM shots/pg_cb.png
+11.1 press Pb_Sd_VIDEO
+12 disp ECAM shots/pg_video.png
+12.1 press Pb_Sd_HYD
+13 disp ECAM shots/pg_hyd.png
+13.1 press Pb_Sd_PRESS
+14 disp ECAM shots/pg_press.png
+14.1 press Pb_Sd_WHEEL
+15 disp ECAM shots/pg_wheel.png
+15.1 press Pb_EcMore
+16 disp ECAM shots/pg_more.png
+16.1 press Rmp1_SQWK
+17 disp RMP_1 shots/pg_rmp_sq.png
+17.1 press Rmp1_NAV
+18 disp RMP_1 shots/pg_rmp_nav.png
+18.1 press Rmp1_VHF
+18.5 press Rmp1_K0
+18.6 press Rmp1_K1
+18.7 press Rmp1_K7
+19 disp RMP_1 shots/pg_rmp_v.png
+19.1 press Rmp1_TEL
+19.5 press Rmp1_L1
+20 disp RMP_1 shots/pg_rmp_t.png
+20.1 press Sw_OisOts_l
+21 disp OIS_L shots/pg_oisav.png
+21.1 press Pb_DispCycleL
+22 disp OIS_L shots/pg_cyc.png
+23 end

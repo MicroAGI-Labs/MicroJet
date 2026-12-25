@@ -1,0 +1,15 @@
+// is everything there: trees, houses, ground (run it after every change of the scenery or its memory)
+start runway LSZH 16
+size 1600 900
+wx Clear
+utc 10
+2 cam external
+2 orbit 205 25 90
+8 bench
+8 expect stat/trees 20000 1e9
+8 expect stat/houses 20000 1e9
+8 expect stat/ground 60 4000
+8 shot shots/fx/tr1.png
+9 orbit 30 12 90
+12 shot shots/fx/tr2.png
+12.5 end

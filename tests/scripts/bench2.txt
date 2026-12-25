@@ -1,0 +1,9 @@
+size 2904 1652
+utc 10
+wx Fair
+start air 46.75 7.1 14000 60 280
+0.5 bench
+2.5 bench
+2.6 cam external
+2.7 bench
+4.7 bench

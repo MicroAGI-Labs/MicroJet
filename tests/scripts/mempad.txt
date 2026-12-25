@@ -1,0 +1,8 @@
+size 2752 2064
+scale 0.5
+detail 2
+utc 10
+wx Fair
+start gate LSZH 28 E43 LSGG
+6 bench
+20 end

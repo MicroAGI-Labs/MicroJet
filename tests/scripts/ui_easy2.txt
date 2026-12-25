@@ -1,0 +1,12 @@
+2 shot shots/uy_menu.png
+2.5 click 175 402
+4 shot shots/uy_set.png
+4.5 tap 53
+6 click 175 307
+8 shot shots/uy_fly.png
+8.5 tap 53
+10 click 175 177
+16 shot shots/uy_rwy.png
+17 tap 4
+18.5 shot shots/uy_keys.png
+19.5 quit

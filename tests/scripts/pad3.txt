@@ -1,0 +1,12 @@
+size 2752 2064
+scale 0.5
+detail 2
+utc 9
+wx Fair
+start air 47.30 8.30 3500 50 260
+2 bench
+12 bench low_flight_cockpit
+12.1 orbit 160 8 60
+14 bench
+22 bench low_flight_outside
+22.1 end

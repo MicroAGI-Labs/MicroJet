@@ -1,0 +1,54 @@
+1 final LSZH 14 8 1
+12 fps
+12.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+22 fps
+22.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+32 fps
+32.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+42 fps
+42.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+52 fps
+52.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+62 fps
+62.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+72 fps
+72.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+82 fps
+82.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+92 fps
+92.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+102 fps
+102.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+112 fps
+112.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+122 fps
+122.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+132 fps
+132.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+142 fps
+142.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+150 shot logs/padapp_land1.png
+152 fps
+152.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+162 fps
+162.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+172 fps
+172.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+182 fps
+182.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+192 fps
+192.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+202 fps
+202.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+212 fps
+212.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+222 fps
+222.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+232 fps
+232.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+242 fps
+242.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+252 fps
+252.1 log pos/ra-ft vel/ias-kt gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+255 shot logs/padapp_land2.png
+262 quit

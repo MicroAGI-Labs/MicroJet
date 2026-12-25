@@ -1,0 +1,4 @@
+norender
+start runway LSZH 28
+wx Fair
+1 flight LSZH gate E26 28 LSGG v

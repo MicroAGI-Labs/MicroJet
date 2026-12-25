@@ -1,0 +1,7 @@
+norender
+fps 30
+utc 7.5
+simple
+start runway LSGG 22
+5 ctlreset
+6 end

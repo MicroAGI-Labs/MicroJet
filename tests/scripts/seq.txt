@@ -1,0 +1,7 @@
+size 1400 900
+scale .67
+start runway LSGG 04
+utc 8.5
+wx Clear
+0.5 orbit 40 6 75
+0.5 seq shots/sq_ 8

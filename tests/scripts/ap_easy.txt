@@ -1,0 +1,46 @@
+# "Fly now" with real key codes: take-off by hand, then autopilot (Z) and autothrust (N), speed, heading and altitude selected
+norender
+simple
+start runway LSGG 22
+0.5 key 13 down
+38 key 125 down
+44 key 125 up
+46 key 5 tap
+62 log vel/ias-kt pos/ra-ft controls/tla-1 ap/athr ap/ap1 ap/athr-inhibit
+62 key 13 up
+63 key 6 tap
+63.5 log ap/athr ap/ap1 ap/fma/thrust ap/fma/vert ap/fma/lat controls/tla-1
+65 expect ap/ap1 1 1
+65 expect ap/athr 1 1
+70 key 9 tap
+80 key 9 tap
+88 expect ap/athr-active 1 1
+90 set ap/target-spd-kt 230
+92 expect ap/spd-preset 1 1
+92.1 expect ap/target-spd-kt 230 230
+93 key 31 tap
+95 expect ap/spd-managed 0 0
+95 expect ap/target-spd-kt 230 230
+95 log ap/fma/thrust ap/fma/vert ap/fma/lat vel/ias-kt pos/alt-ind-ft ap/target-alt-ft
+100 set ap/target-alt-ft 7000
+101 key 34 tap
+102 log ap/fma/thrust ap/fma/vert ap/fma/lat vel/ias-kt pos/alt-ind-ft ap/target-alt-ft
+240 log ap/fma/thrust ap/fma/vert ap/fma/lat vel/ias-kt pos/alt-ind-ft ap/target-alt-ft
+240 expect pos/alt-ind-ft 6900 7100
+240 expect vel/ias-kt 224 236
+241 set ap/target-spd-kt 250
+242 set ap/target-hdg-deg 90
+243 key 32 tap
+330 expect vel/ias-kt 245 255
+330 expect att/hdg-mag-deg 85 95
+# the hand on the levers takes the thrust back
+331 log eng/1/n1 controls/tla-1
+332 key 1 down
+332.3 key 1 up
+333 expect ap/athr 0 0
+333 log eng/1/n1 controls/tla-1
+334 key 45 tap
+340 expect ap/athr-active 1 1
+341 key 7 tap
+342 expect ap/ap1 0 0
+343 end

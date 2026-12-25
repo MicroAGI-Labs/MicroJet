@@ -1,0 +1,10 @@
+size 2752 2064
+scale 0.5
+detail 2
+utc 9
+wx Fair
+start air 47.375 8.53 2600 230 150
+1 bench 40 city_cockpit
+2 orbit 160 8 60
+3 bench 40 city_outside
+3.1 end

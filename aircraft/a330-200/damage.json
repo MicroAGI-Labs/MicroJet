@@ -1,0 +1,881 @@
+{
+"wreck": {
+"cuts": [
+{
+"prop": "dmg/wing-cut-l",
+"axis": [
+0,
+-1,
+0
+],
+"end": 30.15,
+"kg_per_m": 1296,
+"cd": 1.2,
+"nodes": [
+"AileronInbdL",
+"AileronOutbdL",
+"FlapInbdL",
+"FlapOutbdL",
+"FlapTrack1L",
+"FlapTrack2L",
+"FlapTrack3L",
+"FlapTrack4L",
+"Slat1L",
+"Slat2L",
+"Slat3L",
+"Slat4L",
+"Slat5L",
+"Slat6L",
+"Slat7L",
+"SpAct1aL",
+"SpAct1aLRod",
+"SpAct1bL",
+"SpAct1bLRod",
+"SpAct2aL",
+"SpAct2aLRod",
+"SpAct3aL",
+"SpAct3aLRod",
+"SpAct4aL",
+"SpAct4aLRod",
+"SpAct5aL",
+"SpAct5aLRod",
+"SpAct6aL",
+"SpAct6aLRod",
+"Spoiler1L",
+"Spoiler2L",
+"Spoiler3L",
+"Spoiler4L",
+"Spoiler5L",
+"Spoiler6L",
+"WingL",
+"Fan1",
+"FanBlur1",
+"Nacelle1",
+"Pylon1",
+"Spinner1",
+"SpinnerBlur1",
+"TRDoor1_1",
+"TRDoor1_2"
+],
+"leak": 1
+},
+{
+"prop": "dmg/wing-cut-r",
+"axis": [
+0,
+1,
+0
+],
+"end": 30.15,
+"kg_per_m": 1296,
+"cd": 1.2,
+"nodes": [
+"AileronInbdR",
+"AileronOutbdR",
+"FlapInbdR",
+"FlapOutbdR",
+"FlapTrack1R",
+"FlapTrack2R",
+"FlapTrack3R",
+"FlapTrack4R",
+"Slat1R",
+"Slat2R",
+"Slat3R",
+"Slat4R",
+"Slat5R",
+"Slat6R",
+"Slat7R",
+"SpAct1aR",
+"SpAct1aRRod",
+"SpAct1bR",
+"SpAct1bRRod",
+"SpAct2aR",
+"SpAct2aRRod",
+"SpAct3aR",
+"SpAct3aRRod",
+"SpAct4aR",
+"SpAct4aRRod",
+"SpAct5aR",
+"SpAct5aRRod",
+"SpAct6aR",
+"SpAct6aRRod",
+"Spoiler1R",
+"Spoiler2R",
+"Spoiler3R",
+"Spoiler4R",
+"Spoiler5R",
+"Spoiler6R",
+"WingR",
+"Fan2",
+"FanBlur2",
+"Nacelle2",
+"Pylon2",
+"Spinner2",
+"SpinnerBlur2",
+"TRDoor2_1",
+"TRDoor2_2"
+],
+"leak": 1
+},
+{
+"prop": "dmg/fus-cut",
+"axis": [
+1,
+0,
+0
+],
+"end": 57.51,
+"kg_per_m": 1010,
+"cd": 1.0,
+"nodes": [
+"Fuselage",
+"CabinWindows",
+"DoorPax*",
+"DoorCargo*",
+"Fin",
+"ElevatorL",
+"ElevatorR",
+"Rudder",
+"StabL",
+"StabR"
+]
+},
+{
+"prop": "dmg/nose-cut",
+"axis": [
+1,
+0,
+0
+],
+"from": 0,
+"kg_per_m": 1378,
+"cd": 1.0,
+"nodes": [
+"Fuselage",
+"CabinWindows",
+"DoorPax*",
+"DoorCargo*",
+"Cockpit*",
+"Nose*",
+"Wiper*"
+]
+}
+],
+"parts": [
+{
+"prop": "dmg/eng-1-on",
+"nodes": [
+"Fan1",
+"FanBlur1",
+"Nacelle1",
+"Pylon1",
+"Spinner1",
+"SpinnerBlur1",
+"TRDoor1_1",
+"TRDoor1_2"
+],
+"kg": 7300,
+"fire": "eng/1/fire-int"
+},
+{
+"prop": "dmg/eng-2-on",
+"nodes": [
+"Fan2",
+"FanBlur2",
+"Nacelle2",
+"Pylon2",
+"Spinner2",
+"SpinnerBlur2",
+"TRDoor2_1",
+"TRDoor2_2"
+],
+"kg": 7300,
+"fire": "eng/2/fire-int"
+},
+{
+"prop": "dmg/flap-in-l",
+"nodes": [
+"FlapInbdL",
+"FlapTrack1L"
+],
+"kg": 386
+},
+{
+"prop": "dmg/flap-out-l",
+"nodes": [
+"FlapOutbdL",
+"FlapTrack2L",
+"FlapTrack3L",
+"FlapTrack4L"
+],
+"kg": 478
+},
+{
+"prop": "dmg/slat-l",
+"nodes": [
+"Slat?L"
+],
+"kg": 60,
+"each": true
+},
+{
+"prop": "dmg/ail-in-l",
+"nodes": [
+"AileronInbdL"
+],
+"kg": 95
+},
+{
+"prop": "dmg/ail-out-l",
+"nodes": [
+"AileronOutbdL"
+],
+"kg": 90
+},
+{
+"prop": "dmg/stab-l",
+"nodes": [
+"ElevatorL",
+"StabL"
+],
+"kg": 1378
+},
+{
+"prop": "dmg/elev-l",
+"nodes": [
+"ElevatorL"
+],
+"kg": 220
+},
+{
+"prop": "dmg/gear-l",
+"nodes": [
+"MainGearBogieL",
+"MainGearHingedDoorL",
+"MainGearLegL",
+"MainGearPistonL",
+"MainLockAL",
+"MainLockBL",
+"MainPitchTrimAL",
+"MainPitchTrimBL",
+"MainRetractActuatorL",
+"MainRetractRodL",
+"MainStayLowerL",
+"MainStayUpperL",
+"MainTorqueLowerL",
+"MainTorqueUpperL",
+"MainWheelL1",
+"MainWheelL2",
+"MainWheelL3",
+"MainWheelL4"
+],
+"kg": 4300
+},
+{
+"prop": "dmg/gear-l-door",
+"nodes": [
+"MainGearDoorL",
+"MainGearHingedDoorL"
+],
+"kg": 160,
+"each": true
+},
+{
+"prop": "dmg/spoiler-l1",
+"nodes": [
+"SpAct1aLRod",
+"SpAct1bLRod",
+"Spoiler1L"
+],
+"kg": 38
+},
+{
+"prop": "dmg/spoiler-l2",
+"nodes": [
+"SpAct2aLRod",
+"Spoiler2L"
+],
+"kg": 38
+},
+{
+"prop": "dmg/spoiler-l3",
+"nodes": [
+"SpAct3aLRod",
+"Spoiler3L"
+],
+"kg": 38
+},
+{
+"prop": "dmg/spoiler-l4",
+"nodes": [
+"SpAct4aLRod",
+"Spoiler4L"
+],
+"kg": 38
+},
+{
+"prop": "dmg/spoiler-l5",
+"nodes": [
+"SpAct5aLRod",
+"Spoiler5L"
+],
+"kg": 38
+},
+{
+"prop": "dmg/spoiler-l6",
+"nodes": [
+"SpAct6aLRod",
+"Spoiler6L"
+],
+"kg": 38
+},
+{
+"prop": "dmg/flap-in-r",
+"nodes": [
+"FlapInbdR",
+"FlapTrack1R"
+],
+"kg": 386
+},
+{
+"prop": "dmg/flap-out-r",
+"nodes": [
+"FlapOutbdR",
+"FlapTrack2R",
+"FlapTrack3R",
+"FlapTrack4R"
+],
+"kg": 478
+},
+{
+"prop": "dmg/slat-r",
+"nodes": [
+"Slat?R"
+],
+"kg": 60,
+"each": true
+},
+{
+"prop": "dmg/ail-in-r",
+"nodes": [
+"AileronInbdR"
+],
+"kg": 95
+},
+{
+"prop": "dmg/ail-out-r",
+"nodes": [
+"AileronOutbdR"
+],
+"kg": 90
+},
+{
+"prop": "dmg/stab-r",
+"nodes": [
+"ElevatorR",
+"StabR"
+],
+"kg": 1378
+},
+{
+"prop": "dmg/elev-r",
+"nodes": [
+"ElevatorR"
+],
+"kg": 220
+},
+{
+"prop": "dmg/gear-r",
+"nodes": [
+"MainGearBogieR",
+"MainGearHingedDoorR",
+"MainGearLegR",
+"MainGearPistonR",
+"MainLockAR",
+"MainLockBR",
+"MainPitchTrimAR",
+"MainPitchTrimBR",
+"MainRetractActuatorR",
+"MainRetractRodR",
+"MainStayLowerR",
+"MainStayUpperR",
+"MainTorqueLowerR",
+"MainTorqueUpperR",
+"MainWheelR1",
+"MainWheelR2",
+"MainWheelR3",
+"MainWheelR4"
+],
+"kg": 4300
+},
+{
+"prop": "dmg/gear-r-door",
+"nodes": [
+"MainGearDoorR",
+"MainGearHingedDoorR"
+],
+"kg": 160,
+"each": true
+},
+{
+"prop": "dmg/spoiler-r1",
+"nodes": [
+"SpAct1aRRod",
+"SpAct1bRRod",
+"Spoiler1R"
+],
+"kg": 38
+},
+{
+"prop": "dmg/spoiler-r2",
+"nodes": [
+"SpAct2aRRod",
+"Spoiler2R"
+],
+"kg": 38
+},
+{
+"prop": "dmg/spoiler-r3",
+"nodes": [
+"SpAct3aRRod",
+"Spoiler3R"
+],
+"kg": 38
+},
+{
+"prop": "dmg/spoiler-r4",
+"nodes": [
+"SpAct4aRRod",
+"Spoiler4R"
+],
+"kg": 38
+},
+{
+"prop": "dmg/spoiler-r5",
+"nodes": [
+"SpAct5aRRod",
+"Spoiler5R"
+],
+"kg": 38
+},
+{
+"prop": "dmg/spoiler-r6",
+"nodes": [
+"SpAct6aRRod",
+"Spoiler6R"
+],
+"kg": 38
+},
+{
+"prop": "dmg/fin-cut",
+"min": 90,
+"nodes": [
+"Fin",
+"Rudder"
+],
+"kg": 2021
+},
+{
+"prop": "dmg/rudder",
+"nodes": [
+"Rudder"
+],
+"kg": 413
+},
+{
+"prop": "dmg/gear-n",
+"nodes": [
+"NoseDragLower",
+"NoseDragUpper",
+"NoseGearLeg",
+"NoseGearPiston",
+"NoseGearSteer",
+"NoseLockA",
+"NoseLockB",
+"NoseRetractActuator",
+"NoseRetractRod",
+"NoseTorqueLower",
+"NoseTorqueUpper",
+"NoseWheelL",
+"NoseWheelR"
+],
+"kg": 1100
+},
+{
+"prop": "dmg/gear-n-door",
+"nodes": [
+"NoseGearDoorAftL",
+"NoseGearDoorAftR",
+"NoseGearDoorFwdL",
+"NoseGearDoorFwdR"
+],
+"kg": 45,
+"each": true
+},
+{
+"prop": "dmg/cargo-door",
+"nodes": [
+"DoorCargoFwd"
+],
+"kg": 250
+}
+],
+"tyres": [
+{
+"prop": "dmg/tyre-0",
+"node": "NoseWheelL"
+},
+{
+"prop": "dmg/tyre-1",
+"node": "NoseWheelR"
+},
+{
+"prop": "dmg/tyre-2",
+"node": "MainWheelL1"
+},
+{
+"prop": "dmg/tyre-3",
+"node": "MainWheelL2"
+},
+{
+"prop": "dmg/tyre-4",
+"node": "MainWheelL3"
+},
+{
+"prop": "dmg/tyre-5",
+"node": "MainWheelL4"
+},
+{
+"prop": "dmg/tyre-6",
+"node": "MainWheelR2"
+},
+{
+"prop": "dmg/tyre-7",
+"node": "MainWheelR1"
+},
+{
+"prop": "dmg/tyre-8",
+"node": "MainWheelR4"
+},
+{
+"prop": "dmg/tyre-9",
+"node": "MainWheelR3"
+}
+],
+"scars": [
+{
+"scrape": "dmg/scrape-tail",
+"pos": [
+44.21,
+0,
+-1.84
+],
+"half": [
+5.5,
+1.5,
+0.9
+]
+},
+{
+"scrape": "dmg/scrape-belly",
+"pos": [
+25.55,
+0,
+-3.15
+],
+"half": [
+17,
+2.2,
+0.8
+]
+},
+{
+"scrape": "dmg/scrape-nose",
+"pos": [
+5.5,
+0,
+-2.65
+],
+"half": [
+6,
+1.4,
+0.8
+]
+},
+{
+"scrape": "dmg/scrape-pod-l",
+"pos": [
+20.68,
+-9.265,
+-3.975
+],
+"half": [
+4.2,
+1.4,
+0.8
+]
+},
+{
+"scrape": "dmg/scrape-pod-r",
+"pos": [
+20.68,
+9.265,
+-3.975
+],
+"half": [
+4.2,
+1.4,
+0.8
+]
+},
+{
+"scrape": "dmg/scrape-tip-l",
+"pos": [
+36.28,
+-28.65,
+1.85
+],
+"half": [
+3.5,
+2.0,
+1.6
+]
+},
+{
+"scrape": "dmg/scrape-tip-r",
+"pos": [
+36.28,
+28.65,
+1.85
+],
+"half": [
+3.5,
+2.0,
+1.6
+]
+},
+{
+"burn": "eng/1/fire-int",
+"pos": [
+23.48,
+-9.265,
+-1.57
+],
+"half": [
+6.0,
+2.4,
+2.2
+]
+},
+{
+"burn": "eng/2/fire-int",
+"pos": [
+23.48,
+9.265,
+-1.57
+],
+"half": [
+6.0,
+2.4,
+2.2
+]
+},
+{
+"burn": "dmg/fire-apu",
+"pos": [
+55.21,
+0,
+1.8
+],
+"half": [
+3.0,
+1.4,
+1.6
+]
+}
+],
+"fires": [
+{
+"prop": "eng/1/fire-int",
+"alive": "dmg/eng-1-on",
+"pos": [
+22.88,
+-9.265,
+-1.67
+],
+"size": 1.1
+},
+{
+"prop": "eng/2/fire-int",
+"alive": "dmg/eng-2-on",
+"pos": [
+22.88,
+9.265,
+-1.67
+],
+"size": 1.1
+},
+{
+"prop": "dmg/fire-apu",
+"alive": "dmg/tail",
+"pos": [
+56.31,
+0,
+1.9
+],
+"size": 0.5
+},
+{
+"prop": "dmg/fire-tank",
+"pos": [
+28.85,
+3,
+-1.55
+],
+"size": 3.2
+},
+{
+"prop": "dmg/wheel-fire-l",
+"alive": "dmg/gear-l",
+"pos": [
+28.85,
+-5.342,
+-4.96
+],
+"size": 0.55
+},
+{
+"prop": "dmg/wheel-fire-r",
+"alive": "dmg/gear-r",
+"pos": [
+28.85,
+5.342,
+-4.96
+],
+"size": 0.55
+}
+],
+"leaks": [
+{
+"prop": "dmg/fuel-leak-l",
+"pos": [
+31.37,
+-12.06,
+0.2
+]
+},
+{
+"prop": "dmg/fuel-leak-r",
+"pos": [
+31.37,
+12.06,
+0.2
+]
+},
+{
+"prop": "dmg/eng-1-leak",
+"pos": [
+25.28,
+-9.265,
+-2.27
+]
+},
+{
+"prop": "dmg/eng-2-leak",
+"pos": [
+25.28,
+9.265,
+-2.27
+]
+}
+],
+"sparks": [
+{
+"prop": "dmg/scrape-tail",
+"pos": [
+43.21,
+0,
+-2.34
+]
+},
+{
+"prop": "dmg/scrape-belly",
+"pos": [
+29.55,
+0,
+-3.35
+]
+},
+{
+"prop": "dmg/scrape-nose",
+"pos": [
+9,
+0,
+-2.85
+]
+},
+{
+"prop": "dmg/scrape-pod-l",
+"pos": [
+21.28,
+-9.265,
+-4.275
+]
+},
+{
+"prop": "dmg/scrape-pod-r",
+"pos": [
+21.28,
+9.265,
+-4.275
+]
+},
+{
+"prop": "dmg/scrape-tip-l",
+"pos": [
+36.78,
+-29.15,
+1.55
+]
+},
+{
+"prop": "dmg/scrape-tip-r",
+"pos": [
+36.78,
+29.15,
+1.55
+]
+},
+{
+"prop": "dmg/rim",
+"pos": [
+29.05,
+0,
+-5.71
+],
+"spread": 5.342,
+"split": true
+}
+],
+"engine_pos": [
+[
+17.88,
+-9.27,
+-2.77
+],
+[
+17.88,
+9.27,
+-2.77
+]
+],
+"glass": {
+"prop": "dmg/windshield",
+"at": [
+1.66,
+-0.55,
+1.01
+]
+}
+}
+}

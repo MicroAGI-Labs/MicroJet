@@ -1,0 +1,9 @@
+size 1600 1000
+fps 20
+start final LSGG 22 3
+utc 20.5
+wx Fair
+4 view 0
+5 shot shots/u3.png
+5.2 view 4
+7 shot shots/u4.png

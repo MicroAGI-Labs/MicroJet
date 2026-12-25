@@ -1,0 +1,7 @@
+2 click 175 177
+12 fps
+16 fps
+16.2 tap 8
+17.5 fps
+21.5 fps
+22 quit

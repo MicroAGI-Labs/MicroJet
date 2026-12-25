@@ -1,0 +1,8 @@
+size 2904 1652
+utc 20
+wx Rain
+start runway LSGG 22
+1.5 shot shots/cmp/VER_night_cockpit.png
+1.6 cam external
+3.0 shot shots/cmp/VER_night_ext.png
+3.2 end

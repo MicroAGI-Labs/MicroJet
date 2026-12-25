@@ -1,0 +1,22 @@
+size 1600 1000
+start runway LSGG 22 LSZH
+utc 9
+wx Fair
+1 set controls/parking-brake 0
+1 set controls/tla-1 1
+1 set controls/tla-2 1
+45 set controls/pitch 0.35
+56 set controls/pitch 0
+58 set controls/gear 0
+75 set ap/cmd/ap1 1
+80 set controls/tla-1 0.7
+80 set controls/tla-2 0.7
+110 set controls/flaps 1
+140 set controls/flaps 0
+4 view 6
+6 shot shots/r1.png
+225 view 6
+228 shot shots/r2.png
+229 view 0
+231 shot shots/r3.png
+232 end

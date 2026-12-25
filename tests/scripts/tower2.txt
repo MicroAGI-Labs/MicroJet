@@ -1,0 +1,8 @@
+size 1600 1000
+fps 30
+start air 46.22 7.40 3500 73 190
+utc 11
+wx Clear
+2 cam tower
+5 shot shots/f5.png
+12 shot shots/f6.png

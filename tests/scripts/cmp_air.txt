@@ -1,0 +1,10 @@
+size 2904 1652
+utc 10
+wx Fair
+start air 46.75 7.1 14000 60 280
+1.5 shot shots/cmp/VER_air_cockpit.png
+1.6 view 2
+2.5 shot shots/cmp/VER_air_v2.png
+2.6 cam external
+4.0 shot shots/cmp/VER_air_ext.png
+4.2 end

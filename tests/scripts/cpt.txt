@@ -1,0 +1,6 @@
+size 2904 1652
+start runway LSGG 04
+utc 3.92
+wx Fair
+0.5 shot shots/cq_new.png
+2.5 bench

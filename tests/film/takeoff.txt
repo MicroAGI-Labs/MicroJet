@@ -1,0 +1,19 @@
+size 2560 1440
+scale 1
+fps 60
+detail 3
+start runway LSGG 04
+utc 4.35
+wx Fair
+fuel 30000
+payload 25000
+0.5 set controls/parking-brake 0
+1 set controls/tla-1 1
+1 set controls/tla-2 1
+24 cam flyby
+24.5 rec shots/film/takeoff.mov 1920
+29 set controls/pitch 0.42
+35 set controls/pitch 0.1
+38 set controls/gear 0
+44 rec off
+44 end

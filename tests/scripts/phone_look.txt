@@ -1,0 +1,11 @@
+# the interface at the size of an iPhone Air: MICROJET_PHONE=1 MICROJET_VIEW=1231x567 MICROJET_INSET=78 tools/padtest.sh tests/scripts/phone_look.txt 80
+6 shot shots/ph_menu.png
+8 air 47.3 8.4 5000 200 230
+24 fps
+24.5 shot shots/ph_fly.png
+26 tap 53
+27.5 shot shots/ph_pause.png
+29 tap 53
+31 tap 4
+33 shot shots/ph_help.png
+35 quit

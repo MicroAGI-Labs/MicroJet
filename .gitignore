@@ -1,0 +1,19 @@
+/MicroJet.app
+/build/
+/data/
+/refs/
+/logs/
+/shots/
+/.venv/
+/.download/
+/.gpu.lock
+.DS_Store
+__pycache__/
+.cache/
+previews/
+# models, pictures and sounds of the aircraft come with the download (install.sh, tools/setup.sh)
+/aircraft/**/*.glb
+/aircraft/**/*.png
+/aircraft/**/*.jpg
+/aircraft/**/*.wav
+/aircraft/**/*.npz

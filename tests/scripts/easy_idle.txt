@@ -1,0 +1,41 @@
+# easy flying by hand, off the plan, idle and too slow: the aircraft may protect itself (A.FLOOR), but the levers must not move by themselves, and idle must stay idle once the pilot takes them back
+norender
+fps 60
+utc 9.5
+wx Clear
+fuel 30000
+simple
+start air 47.62 8.45 3800 60 170
+1 set controls/flaps 2
+1 set controls/gear 1
+2 key 1 down
+6 key 1 up
+7 log controls/tla-1 vel/ias-kt spd/vls ap/athr ap/athr-active eng/1/n1 ap/ap1
+8 key 125 down
+10 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+12 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+14 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+16 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+18 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+20 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+22 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+24 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+26 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+28 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+30 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+32 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+34 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+36 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+38 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+40 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+42 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+44 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+46 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+48 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+50 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+52 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+54 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+56 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+58 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+60 log controls/tla-1 vel/ias-kt spd/vls fbw/alpha-floor warn/alpha-floor ap/athr ap/athr-active eng/1/n1 att/pitch-deg pos/ra-ft controls/pitch
+61 end

@@ -1,0 +1,9 @@
+size 2904 1652
+start runway LSGG 04
+utc 3.92
+wx Fair
+0.5 bench
+2.5 bench
+2.6 cam external
+2.7 bench
+4.7 bench

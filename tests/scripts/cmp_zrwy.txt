@@ -1,0 +1,11 @@
+size 2752 2064
+scale 0.67
+detail 2
+start runway LSZH 28
+utc 9
+wx Fair
+1 look 0 -8 50
+3 shot shots/cmp/VER_zrwy.png
+3.1 orbit 200 6 45
+5 shot shots/cmp/VER_zrwy2.png
+5.1 end

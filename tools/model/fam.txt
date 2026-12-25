@@ -1,0 +1,20 @@
+size 1920 1080
+scale 1
+start runway LSZH 28
+utc 9.5
+wx Clear
+fuel 60000
+1 set controls/flaps 4
+20 view 9
+20.8 shot shots/fam1.png
+21 view 10
+21.8 shot shots/fam2.png
+22 view 11
+22.8 shot shots/fam3.png
+23 view 12
+23.8 shot shots/fam4.png
+24 view 13
+24.8 shot shots/fam5.png
+25 view 14
+25.8 shot shots/fam6.png
+26 end

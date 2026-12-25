@@ -1,0 +1,28 @@
+2 air 47.30 8.30 3500 50 260
+11 finger down 1 800 300
+11.1 finger move 1 700 300
+11.2 finger move 1 560 300
+11.3 finger up 1 560 300
+12.5 finger down 2 768 540
+12.6 finger up 2 768 540
+15 shot logs/pad11_s2.png
+15.05 log ap/target-hdg-deg ap/target-spd-kt
+15.2 finger down 3 765 608
+15.7 finger move 3 765 580
+15.8 finger move 3 765 540
+15.9 finger move 3 765 500
+16 finger up 3 765 500
+16.5 log ap/target-hdg-deg ap/target-spd-kt
+16.6 finger down 11 765 608
+16.65 finger down 12 850 608
+16.7 finger up 11 765 608
+16.72 finger up 12 850 608
+17.4 log ap/target-hdg-deg ap/fma/lat ap/hdg-managed ap/hdg-preset-on
+17.5 finger down 3 1090 40
+17.6 finger up 3 1090 40
+19 finger down 4 500 575
+19.1 finger up 4 500 575
+21 finger down 13 1140 370
+21.1 finger up 13 1140 370
+21.5 shot logs/pad11_s3.png
+22 quit

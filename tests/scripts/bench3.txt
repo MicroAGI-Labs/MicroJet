@@ -1,0 +1,9 @@
+size 2904 1652
+utc 10
+wx Fair
+start gate LSZH 28 E43 LSGG
+0.5 bench
+2.5 bench
+2.6 cam external
+2.7 bench
+4.7 bench

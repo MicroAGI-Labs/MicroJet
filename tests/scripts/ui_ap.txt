@@ -1,0 +1,34 @@
+3 click 175 177
+9.5 down 13
+40 down 125
+45 up 125
+46 tap 5
+56 up 13
+57 tap 29
+58 click 400 41
+60 log ap/ap1 ap/athr ap/fma/thrust ap/fma/vert ap/fma/lat
+61 tap 9
+66 tap 9
+70 click 525 54
+70.5 tap 19 2
+70.7 tap 23 5
+70.9 tap 29 0
+71.2 shot shots/ua_type.png
+71.5 tap 36
+73 log ap/spd-managed ap/target-spd-kt
+74 click 800 54
+74.5 tap 26 7
+74.7 tap 29 0
+75 tap 36
+76 log ap/target-alt-ft ap/fma/vert
+77 click 834 89
+78 click 713 54
+78.5 click 713 54
+80 log ap/target-hdg-deg ap/fma/lat ap/fma/vert ap/fma/thrust controls/tla-1
+82 shot shots/ua_on.png
+83 click 400 81
+84.5 log ap/athr controls/tla-1
+85 click 400 41
+86 log ap/ap1
+86.5 shot shots/ua_off.png
+87 quit

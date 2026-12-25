@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.20)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)   # stand-alone: cmake -S tests/fdm -B build/fdm -G Ninja
+  project(fdm_test CXX)
+  if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+  endif()
+  add_subdirectory(../../src/fdm skyfdm)
+endif()
+add_executable(fdm_test fdm_test.cpp)
+target_compile_features(fdm_test PRIVATE cxx_std_20)
+target_link_libraries(fdm_test PRIVATE skyfdm)

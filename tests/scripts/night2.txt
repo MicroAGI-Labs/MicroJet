@@ -1,0 +1,10 @@
+size 1600 1000
+fps 30
+start runway LSGG 22
+utc 20.4
+wx Clear
+2 orbit 60 4 48
+3.98 set controls/light-landing 0
+4 shot shots/n1.png
+4.1 view 9
+5 shot shots/n2.png

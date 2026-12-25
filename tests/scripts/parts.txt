@@ -1,0 +1,13 @@
+size 1600 1000
+fps 30
+start air 46.35 6.75 13000 90 200
+utc 9
+wx Fair
+1 set controls/gear 1
+1 set controls/flaps 2
+14 orbit 40 -8 60
+15 shot shots/p1.png
+15.1 set controls/gear 0
+19 shot shots/p2.png
+23 shot shots/p3.png
+30 shot shots/p4.png

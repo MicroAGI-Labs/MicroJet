@@ -1,0 +1,1446 @@
+{
+"kinds": [
+{
+"name": "sedan",
+"cls": "car",
+"lod": [
+"sedan_0",
+"sedan_1",
+"sedan_2",
+"sedan_3"
+],
+"len": 4.58,
+"wid": 1.7,
+"hgt": 1.51,
+"paint": "photo"
+},
+{
+"name": "hatch",
+"cls": "car",
+"lod": [
+"hatch_0",
+"hatch_1",
+"hatch_2",
+"hatch_3"
+],
+"len": 4.02,
+"wid": 1.66,
+"hgt": 1.51,
+"paint": "photo"
+},
+{
+"name": "suv",
+"cls": "car",
+"lod": [
+"suv_0",
+"suv_1",
+"suv_2",
+"suv_3"
+],
+"len": 4.36,
+"wid": 1.71,
+"hgt": 1.54,
+"paint": "photo"
+},
+{
+"name": "coupe",
+"cls": "car",
+"lod": [
+"coupe_0",
+"coupe_1",
+"coupe_2",
+"coupe_3"
+],
+"len": 4.42,
+"wid": 1.9,
+"hgt": 1.38,
+"paint": "photo"
+},
+{
+"name": "smart",
+"cls": "car",
+"lod": [
+"smart_0",
+"smart_1",
+"smart_2",
+"smart_3"
+],
+"len": 2.7,
+"wid": 1.53,
+"hgt": 1.51,
+"paint": "photo"
+},
+{
+"name": "small",
+"cls": "car",
+"lod": [
+"small_0",
+"small_1",
+"small_2",
+"small_3"
+],
+"len": 3.86,
+"wid": 1.7,
+"hgt": 1.43,
+"paint": "photo"
+},
+{
+"name": "city",
+"cls": "car",
+"lod": [
+"city_0",
+"city_1",
+"city_2",
+"city_3"
+],
+"len": 3.9,
+"wid": 1.68,
+"hgt": 1.46,
+"paint": "photo"
+},
+{
+"name": "limo",
+"cls": "car",
+"lod": [
+"limo_0",
+"limo_1",
+"limo_2",
+"limo_3"
+],
+"len": 4.86,
+"wid": 1.8,
+"hgt": 1.43,
+"paint": "photo"
+},
+{
+"name": "van",
+"cls": "van",
+"lod": [
+"van_0",
+"van_1",
+"van_2",
+"van_3"
+],
+"len": 5.41,
+"wid": 2.27,
+"hgt": 2.43,
+"paint": "photo"
+},
+{
+"name": "van2",
+"cls": "van",
+"lod": [
+"van2_0",
+"van2_1",
+"van2_2",
+"van2_3"
+],
+"len": 5.92,
+"wid": 1.71,
+"hgt": 2.22,
+"paint": "photo"
+},
+{
+"name": "truck",
+"cls": "truck",
+"lod": [
+"truck_0",
+"truck_1",
+"truck_2",
+"truck_3"
+],
+"len": 6.3,
+"wid": 2.33,
+"hgt": 2.79,
+"paint": "photo"
+},
+{
+"name": "truck9",
+"cls": "truck",
+"lod": [
+"truck9_0",
+"truck9_1",
+"truck9_2",
+"truck9_3"
+],
+"len": 9.5,
+"wid": 2.33,
+"hgt": 3.26,
+"paint": "photo"
+},
+{
+"name": "semi",
+"cls": "truck",
+"lod": [
+"semi_0",
+"semi_1",
+"semi_2",
+"semi_3"
+],
+"len": 16.1,
+"wid": 2.33,
+"hgt": 3.73,
+"paint": "photo"
+},
+{
+"name": "bus",
+"cls": "bus",
+"lod": [
+"bus_0",
+"bus_1",
+"bus_2",
+"bus_3"
+],
+"len": 11.6,
+"wid": 2.37,
+"hgt": 2.87,
+"paint": ""
+},
+{
+"name": "tractor",
+"cls": "gse",
+"lod": [
+"tractor_0",
+"tractor_1",
+"tractor_2",
+"tractor_3"
+],
+"len": 3.05,
+"wid": 1.53,
+"hgt": 1.35,
+"paint": ""
+},
+{
+"name": "cart",
+"cls": "gse",
+"lod": [
+"cart_0",
+"cart_1",
+"cart_2",
+"cart_3"
+],
+"len": 2.95,
+"wid": 1.45,
+"hgt": 2.0,
+"paint": ""
+},
+{
+"name": "dolly",
+"cls": "gse",
+"lod": [
+"dolly_0",
+"dolly_1",
+"dolly_2",
+"dolly_3"
+],
+"len": 3.55,
+"wid": 1.9,
+"hgt": 0.51,
+"paint": ""
+},
+{
+"name": "towbar",
+"cls": "gse",
+"lod": [
+"towbar_0",
+"towbar_1",
+"towbar_2",
+"towbar_3"
+],
+"len": 4.9,
+"wid": 0.25,
+"hgt": 0.78,
+"paint": ""
+},
+{
+"name": "catering",
+"cls": "gse",
+"lod": [
+"catering_0",
+"catering_1",
+"catering_2",
+"catering_3"
+],
+"len": 9.13,
+"wid": 2.41,
+"hgt": 3.42,
+"paint": ""
+},
+{
+"name": "a321",
+"cls": "plane",
+"lod": [
+"a321_0",
+"a321_1",
+"a321_2",
+"a321_3"
+],
+"len": 44.3,
+"wid": 33.74,
+"hgt": 11.72,
+"paint": "tail",
+"vis": 14
+},
+{
+"name": "a320",
+"cls": "plane",
+"lod": [
+"a320_0",
+"a320_1",
+"a320_2",
+"a320_3"
+],
+"len": 37.36,
+"wid": 33.74,
+"hgt": 11.72,
+"paint": "tail",
+"vis": 14
+},
+{
+"name": "a220",
+"cls": "plane",
+"lod": [
+"a220_0",
+"a220_1",
+"a220_2",
+"a220_3"
+],
+"len": 38.48,
+"wid": 32.22,
+"hgt": 11.19,
+"paint": "tail",
+"vis": 14
+},
+{
+"name": "e190",
+"cls": "plane",
+"lod": [
+"e190_0",
+"e190_1",
+"e190_2",
+"e190_3"
+],
+"len": 36.04,
+"wid": 27.67,
+"hgt": 9.61,
+"paint": "tail",
+"vis": 14
+},
+{
+"name": "b738",
+"cls": "plane",
+"lod": [
+"b738_0",
+"b738_1",
+"b738_2",
+"b738_3"
+],
+"len": 39.47,
+"wid": 12.79,
+"hgt": 12.47,
+"paint": "tail",
+"vis": 14
+},
+{
+"name": "a333",
+"cls": "plane",
+"lod": [
+"a333_0",
+"a333_1",
+"a333_2",
+"a333_3"
+],
+"len": 63.63,
+"wid": 59.22,
+"hgt": 16.48,
+"paint": "tail",
+"vis": 14
+},
+{
+"name": "b789",
+"cls": "plane",
+"lod": [
+"b789_0",
+"b789_1",
+"b789_2",
+"b789_3"
+],
+"len": 62.56,
+"wid": 21.64,
+"hgt": 16.74,
+"paint": "tail",
+"vis": 14
+},
+{
+"name": "a343",
+"cls": "plane",
+"lod": [
+"a343_0",
+"a343_1",
+"a343_2",
+"a343_3"
+],
+"len": 63.69,
+"wid": 53.79,
+"hgt": 16.47,
+"paint": "tail",
+"vis": 14
+},
+{
+"name": "b77w",
+"cls": "plane",
+"lod": [
+"b77w_0",
+"b77w_1",
+"b77w_2",
+"b77w_3"
+],
+"len": 73.86,
+"wid": 60.51,
+"hgt": 21.22,
+"paint": "tail",
+"vis": 14
+},
+{
+"name": "atr",
+"cls": "plane",
+"lod": [
+"atr_0",
+"atr_1",
+"atr_2",
+"atr_3"
+],
+"len": 27.17,
+"wid": 10.39,
+"hgt": 7.74,
+"paint": "tail",
+"vis": 12
+},
+{
+"name": "global",
+"cls": "plane",
+"lod": [
+"global_0",
+"global_1",
+"global_2",
+"global_3"
+],
+"len": 30.3,
+"wid": 26.11,
+"hgt": 9.25,
+"paint": "tail",
+"vis": 11
+},
+{
+"name": "learjet",
+"cls": "plane",
+"lod": [
+"learjet_0",
+"learjet_1",
+"learjet_2",
+"learjet_3"
+],
+"len": 16.8,
+"wid": 13.28,
+"hgt": 4.25,
+"paint": "tail",
+"vis": 9
+},
+{
+"name": "falcon",
+"cls": "plane",
+"lod": [
+"falcon_0",
+"falcon_1",
+"falcon_2",
+"falcon_3"
+],
+"len": 18.52,
+"wid": 6.86,
+"hgt": 6.8,
+"paint": "",
+"vis": 9
+},
+{
+"name": "sr22",
+"cls": "plane",
+"lod": [
+"sr22_0",
+"sr22_1",
+"sr22_2",
+"sr22_3"
+],
+"len": 7.92,
+"wid": 7.19,
+"hgt": 2.71,
+"paint": "",
+"vis": 6
+},
+{
+"name": "pc12",
+"cls": "plane",
+"lod": [
+"pc12_0",
+"pc12_1",
+"pc12_2",
+"pc12_3"
+],
+"len": 14.4,
+"wid": 14.28,
+"hgt": 4.35,
+"paint": "",
+"vis": 7
+},
+{
+"name": "c172",
+"cls": "plane",
+"lod": [
+"c172_0",
+"c172_1",
+"c172_2",
+"c172_3"
+],
+"len": 8.28,
+"wid": 4.8,
+"hgt": 2.91,
+"paint": "",
+"vis": 6
+},
+{
+"name": "loader",
+"cls": "gse",
+"lod": [
+"loader_0",
+"loader_1",
+"loader_2",
+"loader_3"
+],
+"len": 9.3,
+"wid": 3.9,
+"hgt": 2.92,
+"paint": ""
+},
+{
+"name": "belt",
+"cls": "gse",
+"lod": [
+"belt_0",
+"belt_1",
+"belt_2",
+"belt_3"
+],
+"len": 7.72,
+"wid": 2.04,
+"hgt": 1.92,
+"paint": ""
+},
+{
+"name": "stairs",
+"cls": "gse",
+"lod": [
+"stairs_0",
+"stairs_1",
+"stairs_2",
+"stairs_3"
+],
+"len": 9.8,
+"wid": 2.28,
+"hgt": 6.16,
+"paint": ""
+},
+{
+"name": "fuel",
+"cls": "gse",
+"lod": [
+"fuel_0",
+"fuel_1",
+"fuel_2",
+"fuel_3"
+],
+"len": 5.93,
+"wid": 2.2,
+"hgt": 2.43,
+"paint": ""
+},
+{
+"name": "lavatory",
+"cls": "gse",
+"lod": [
+"lavatory_0",
+"lavatory_1",
+"lavatory_2",
+"lavatory_3"
+],
+"len": 5.67,
+"wid": 2.2,
+"hgt": 2.18,
+"paint": ""
+},
+{
+"name": "gpu",
+"cls": "gse",
+"lod": [
+"gpu_0",
+"gpu_1",
+"gpu_2",
+"gpu_3"
+],
+"len": 3.81,
+"wid": 1.8,
+"hgt": 1.95,
+"paint": ""
+},
+{
+"name": "jetfix",
+"cls": "gse",
+"lod": [
+"jetfix_0",
+"jetfix_1",
+"jetfix_2",
+"jetfix_3"
+],
+"len": 18.0,
+"wid": 3.84,
+"hgt": 8.18,
+"paint": ""
+},
+{
+"name": "jet0h",
+"cls": "gse",
+"lod": [
+"jet0h_0",
+"jet0h_1",
+"jet0h_2",
+"jet0h_3"
+],
+"len": 14.45,
+"wid": 5.2,
+"hgt": 7.95,
+"paint": ""
+},
+{
+"name": "jet0l",
+"cls": "gse",
+"lod": [
+"jet0l_0",
+"jet0l_1",
+"jet0l_2",
+"jet0l_3"
+],
+"len": 14.45,
+"wid": 5.2,
+"hgt": 7.66,
+"paint": ""
+},
+{
+"name": "jet1h",
+"cls": "gse",
+"lod": [
+"jet1h_0",
+"jet1h_1",
+"jet1h_2",
+"jet1h_3"
+],
+"len": 17.45,
+"wid": 5.2,
+"hgt": 7.95,
+"paint": ""
+},
+{
+"name": "jet1l",
+"cls": "gse",
+"lod": [
+"jet1l_0",
+"jet1l_1",
+"jet1l_2",
+"jet1l_3"
+],
+"len": 17.45,
+"wid": 5.2,
+"hgt": 7.63,
+"paint": ""
+},
+{
+"name": "jet2h",
+"cls": "gse",
+"lod": [
+"jet2h_0",
+"jet2h_1",
+"jet2h_2",
+"jet2h_3"
+],
+"len": 21.05,
+"wid": 5.2,
+"hgt": 7.95,
+"paint": ""
+},
+{
+"name": "jet2l",
+"cls": "gse",
+"lod": [
+"jet2l_0",
+"jet2l_1",
+"jet2l_2",
+"jet2l_3"
+],
+"len": 21.05,
+"wid": 5.2,
+"hgt": 7.64,
+"paint": ""
+},
+{
+"name": "jet3h",
+"cls": "gse",
+"lod": [
+"jet3h_0",
+"jet3h_1",
+"jet3h_2",
+"jet3h_3"
+],
+"len": 25.25,
+"wid": 5.2,
+"hgt": 7.95,
+"paint": ""
+},
+{
+"name": "jet3l",
+"cls": "gse",
+"lod": [
+"jet3l_0",
+"jet3l_1",
+"jet3l_2",
+"jet3l_3"
+],
+"len": 25.25,
+"wid": 5.2,
+"hgt": 7.64,
+"paint": ""
+},
+{
+"name": "jet4h",
+"cls": "gse",
+"lod": [
+"jet4h_0",
+"jet4h_1",
+"jet4h_2",
+"jet4h_3"
+],
+"len": 30.05,
+"wid": 5.2,
+"hgt": 7.95,
+"paint": ""
+},
+{
+"name": "jet4l",
+"cls": "gse",
+"lod": [
+"jet4l_0",
+"jet4l_1",
+"jet4l_2",
+"jet4l_3"
+],
+"len": 30.05,
+"wid": 5.2,
+"hgt": 7.64,
+"paint": ""
+},
+{
+"name": "jetcab_h",
+"cls": "gse",
+"lod": [
+"jetcab_h_0",
+"jetcab_h_1",
+"jetcab_h_2",
+"jetcab_h_3"
+],
+"len": 4.94,
+"wid": 3.88,
+"hgt": 8.36,
+"paint": ""
+},
+{
+"name": "jetcab_l",
+"cls": "gse",
+"lod": [
+"jetcab_l_0",
+"jetcab_l_1",
+"jetcab_l_2",
+"jetcab_l_3"
+],
+"len": 4.94,
+"wid": 3.88,
+"hgt": 6.81,
+"paint": ""
+}
+],
+"materials": {
+"void": {
+"kind": "paint"
+},
+"plastic": {
+"kind": "paint"
+},
+"grey": {
+"kind": "paint"
+},
+"silver": {
+"kind": "paint"
+},
+"white": {
+"kind": "paint"
+},
+"red": {
+"kind": "paint"
+},
+"orange": {
+"kind": "paint"
+},
+"lamp": {
+"kind": "paint"
+},
+"rubber": {
+"kind": "rubber"
+},
+"yellow": {
+"kind": "paint"
+},
+"blue": {
+"kind": "paint"
+},
+"brown": {
+"kind": "paint"
+},
+"window": {
+"kind": "paint"
+},
+"paint": {
+"kind": "paint"
+},
+"gse_white": {
+"kind": "paint"
+},
+"tex_7fd6e157_1": {
+"kind": "paint"
+},
+"tex_7fd6e157_2": {
+"kind": "paint"
+},
+"tex_7fd6e157_6": {
+"kind": "paint"
+},
+"tex_055ff8a2_0": {
+"kind": "paint"
+},
+"paint_055ff8a2": {
+"kind": "paint"
+},
+"tex_2866efdf_0": {
+"kind": "paint"
+},
+"tex_2866efdf_1": {
+"kind": "paint"
+},
+"tex_2866efdf_2": {
+"kind": "paint"
+},
+"tex_22abe528_3": {
+"kind": "paint"
+},
+"tex_22abe528_4": {
+"kind": "paint"
+},
+"tex_22abe528_7": {
+"kind": "paint"
+},
+"tex_22abe528_9": {
+"kind": "paint"
+},
+"tex_25c6874d_0": {
+"kind": "paint"
+},
+"tex_25c6874d_1": {
+"kind": "paint"
+},
+"tex_25c6874d_4": {
+"kind": "paint"
+},
+"tex_f57b9138_0": {
+"kind": "paint"
+},
+"tex_f57b9138_1": {
+"kind": "paint"
+},
+"tex_f57b9138_2": {
+"kind": "paint"
+},
+"tex_f57b9138_4": {
+"kind": "paint"
+},
+"tex_f57b9138_6": {
+"kind": "paint"
+},
+"tex_f57b9138_7": {
+"kind": "paint"
+},
+"tex_f57b9138_8": {
+"kind": "paint"
+},
+"tex_122a22d2_0": {
+"kind": "paint"
+},
+"tex_122a22d2_3": {
+"kind": "paint"
+},
+"tex_122a22d2_4": {
+"kind": "paint"
+},
+"tex_122a22d2_5": {
+"kind": "paint"
+},
+"tex_122a22d2_6": {
+"kind": "paint"
+},
+"tex_1b3c8d3f_4": {
+"kind": "paint"
+},
+"tex_1b3c8d3f_6": {
+"kind": "paint"
+},
+"tex_1b3c8d3f_8": {
+"kind": "paint"
+},
+"tex_1b3c8d3f_9": {
+"kind": "paint"
+},
+"tex_1b3c8d3f_10": {
+"kind": "paint"
+},
+"tex_f69de131_1": {
+"kind": "paint"
+},
+"paint_f69de131": {
+"kind": "paint"
+},
+"tex_f69de131_4": {
+"kind": "paint"
+},
+"tex_f69de131_5": {
+"kind": "paint"
+},
+"tex_f69de131_7": {
+"kind": "paint"
+},
+"tex_f69de131_9": {
+"kind": "paint"
+},
+"tex_3be03b6a_2": {
+"kind": "paint"
+},
+"tex_3be03b6a_4": {
+"kind": "paint"
+},
+"tex_3be03b6a_5": {
+"kind": "paint"
+},
+"tex_3be03b6a_9": {
+"kind": "paint"
+},
+"tex_3be03b6a_10": {
+"kind": "paint"
+},
+"tex_14fe03d7_0": {
+"kind": "paint"
+},
+"tex_14fe03d7_3": {
+"kind": "paint"
+},
+"tex_14fe03d7_4": {
+"kind": "paint"
+},
+"tex_2e9a078c_0": {
+"kind": "paint"
+},
+"tex_7ae8444b_0": {
+"kind": "paint"
+},
+"tex_a8f78d2c_2": {
+"kind": "paint"
+},
+"tex_243b9d40_0": {
+"kind": "paint"
+},
+"tex_289f4e2c_0": {
+"kind": "paint"
+},
+"tex_289f4e2c_2": {
+"kind": "paint"
+},
+"paint_tail": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_6": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_7": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_8": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_9": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_12": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_13": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_15": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_16": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_18": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_20": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_22": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_23": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_24": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_26": {
+"kind": "paint"
+},
+"tex_zl1ZHdqC_27": {
+"kind": "paint"
+},
+"tex_f0f1089f_15": {
+"kind": "paint"
+},
+"tex_796b6de2_63": {
+"kind": "paint"
+},
+"tex_796b6de2_60": {
+"kind": "paint"
+},
+"tex_796b6de2_61": {
+"kind": "paint"
+},
+"tex_796b6de2_56": {
+"kind": "paint"
+},
+"tex_796b6de2_55": {
+"kind": "paint"
+},
+"tex_796b6de2_53": {
+"kind": "paint"
+},
+"tex_796b6de2_52": {
+"kind": "paint"
+},
+"tex_796b6de2_50": {
+"kind": "paint"
+},
+"tex_796b6de2_48": {
+"kind": "paint"
+},
+"tex_796b6de2_49": {
+"kind": "paint"
+},
+"tex_796b6de2_44": {
+"kind": "paint"
+},
+"tex_796b6de2_43": {
+"kind": "paint"
+},
+"tex_796b6de2_41": {
+"kind": "paint"
+},
+"tex_796b6de2_40": {
+"kind": "paint"
+},
+"tex_796b6de2_39": {
+"kind": "paint"
+},
+"tex_796b6de2_38": {
+"kind": "paint"
+},
+"tex_796b6de2_37": {
+"kind": "paint"
+},
+"tex_796b6de2_36": {
+"kind": "paint"
+},
+"tex_796b6de2_32": {
+"kind": "paint"
+},
+"tex_796b6de2_31": {
+"kind": "paint"
+},
+"tex_796b6de2_30": {
+"kind": "paint"
+},
+"tex_796b6de2_29": {
+"kind": "paint"
+},
+"tex_796b6de2_28": {
+"kind": "paint"
+},
+"tex_796b6de2_27": {
+"kind": "paint"
+},
+"tex_796b6de2_26": {
+"kind": "paint"
+},
+"tex_796b6de2_25": {
+"kind": "paint"
+},
+"tex_796b6de2_23": {
+"kind": "paint"
+},
+"tex_796b6de2_24": {
+"kind": "paint"
+},
+"tex_796b6de2_22": {
+"kind": "paint"
+},
+"tex_796b6de2_21": {
+"kind": "paint"
+},
+"tex_796b6de2_20": {
+"kind": "paint"
+},
+"tex_796b6de2_19": {
+"kind": "paint"
+},
+"tex_796b6de2_18": {
+"kind": "paint"
+},
+"tex_796b6de2_35": {
+"kind": "paint"
+},
+"tex_796b6de2_17": {
+"kind": "paint"
+},
+"tex_796b6de2_16": {
+"kind": "paint"
+},
+"tex_796b6de2_15": {
+"kind": "paint"
+},
+"tex_796b6de2_14": {
+"kind": "paint"
+},
+"tex_796b6de2_13": {
+"kind": "paint"
+},
+"tex_796b6de2_12": {
+"kind": "paint"
+},
+"tex_796b6de2_11": {
+"kind": "paint"
+},
+"tex_796b6de2_10": {
+"kind": "paint"
+},
+"tex_796b6de2_9": {
+"kind": "paint"
+},
+"tex_796b6de2_8": {
+"kind": "paint"
+},
+"tex_796b6de2_7": {
+"kind": "paint"
+},
+"tex_796b6de2_6": {
+"kind": "paint"
+},
+"tex_796b6de2_4": {
+"kind": "paint"
+},
+"tex_796b6de2_5": {
+"kind": "paint"
+},
+"tex_796b6de2_3": {
+"kind": "paint"
+},
+"tex_796b6de2_2": {
+"kind": "paint"
+},
+"tex_796b6de2_1": {
+"kind": "paint"
+},
+"tex_796b6de2_0": {
+"kind": "paint"
+},
+"tex_dea10ede_0": {
+"kind": "paint"
+},
+"gse_dark": {
+"kind": "paint"
+},
+"gse_tyre": {
+"kind": "rubber"
+},
+"gse_rim": {
+"kind": "paint"
+},
+"gse_yellow": {
+"kind": "paint"
+},
+"gse_steel": {
+"kind": "paint"
+},
+"gse_lamp": {
+"kind": "paint"
+},
+"gse_red": {
+"kind": "paint"
+},
+"gse_alu": {
+"kind": "paint"
+},
+"gse_blue": {
+"kind": "paint"
+},
+"gse_canvas": {
+"kind": "paint"
+},
+"gse_beacon": {
+"kind": "paint"
+},
+"gse_bag2": {
+"kind": "paint"
+},
+"gse_bag1": {
+"kind": "paint"
+},
+"gse_navy": {
+"kind": "paint"
+},
+"gse_glass": {
+"kind": "paint"
+},
+"bridge_wall": {
+"kind": "paint"
+},
+"bridge_dark": {
+"kind": "paint"
+},
+"bridge_trim": {
+"kind": "paint"
+},
+"bridge_win": {
+"kind": "paint"
+},
+"bridge_steel": {
+"kind": "paint"
+},
+"bridge_concrete": {
+"kind": "paint"
+},
+"bridge_yellow": {
+"kind": "paint"
+},
+"bridge_tyre": {
+"kind": "paint"
+},
+"bridge_canopy": {
+"kind": "paint"
+},
+"bridge_beacon": {
+"kind": "paint"
+}
+},
+"sources": {
+"7fd6e157": {
+"title": "Generic sedan 2010",
+"author": "Daniel Zhabotinsky",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/7fd6e15785fa4aa9bfd6e31eb7c97ba6"
+},
+"055ff8a2": {
+"title": "Modern Hatchback",
+"author": "Daniel Zhabotinsky",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/055ff8a21b8d4d279debca089e2fafcd"
+},
+"2866efdf": {
+"title": "Generic SUV",
+"author": "Daniel Zhabotinsky",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/2866efdfa943484391ef8313768e074d"
+},
+"22abe528": {
+"title": "'07 Generic Coupe",
+"author": "Daniel Zhabotinsky",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/22abe5284d4c4b55920b8462eb24a8c1"
+},
+"25c6874d": {
+"title": "Smart ForTwo w451",
+"author": "Daniel Zhabotinsky",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/25c6874d173a4f6ca63e150bbd505686"
+},
+"f57b9138": {
+"title": "Fiat Punto mk2",
+"author": "Daniel Zhabotinsky",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/f57b9138ff96450e8d359304b15fc3de"
+},
+"122a22d2": {
+"title": "City Compact '95",
+"author": "Daniel Zhabotinsky",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/122a22d210234596ad23623588d0d166"
+},
+"1b3c8d3f": {
+"title": "Cadillac CTS 2003",
+"author": "Daniel Zhabotinsky",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/1b3c8d3f862e46608773c50aef1fea7e"
+},
+"3be03b6a": {
+"title": "Light Commercial Truck '07",
+"author": "Daniel Zhabotinsky",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/3be03b6a43aa41898c9ca806b8787052"
+},
+"8a651ad1": {
+"title": "2014 Fiat Ducato",
+"author": "razor24",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/8a651ad182414bb0a8b6c6d8d5bd7c01"
+},
+"f69de131": {
+"title": "Mercedes Benz Sprinter 2006",
+"author": "Max",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/f69de1315bb049c8946d57f6006acd73"
+},
+"14fe03d7": {
+"title": "Generic Town Bus",
+"author": "own.guest",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/14fe03d792914d51b6c6250b393c44fd"
+},
+"289f4e2c": {
+"title": "Airport Catering Truck",
+"author": "spot1studios",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/289f4e2cfa3f4722b0476b1fc37681d8"
+},
+"2e9a078c": {
+"title": "Aircraft tractor lowpoly model",
+"author": "propmaker1",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/2e9a078c365243c888f4c70f85be7b85"
+},
+"7ae8444b": {
+"title": "Airport baggage equipment (cart) lowpoly",
+"author": "propmaker1",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/7ae8444bb5044376a04ee7bb0664ff39"
+},
+"a8f78d2c": {
+"title": "AIRPORT GROUND LEVEL SUPPORT DOLLIES",
+"author": "killer456",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/a8f78d2c15044ea38c5a8fd26a8428fa"
+},
+"243b9d40": {
+"title": "Aircraft Towbar for B737",
+"author": "Astrocyclone71",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/243b9d405282432cb0aab53eeec2a93a"
+},
+"c199ee83": {
+"title": "Private Jet (UNTEXTURED)",
+"author": "Am BORED",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/c199ee8389f94f90a561b50f3cdbf48e"
+},
+"82e03e41": {
+"title": "A321-200",
+"author": "Yo Boy",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/82e03e41cbfd457591b541e8451f693e"
+},
+"1e0c6c5c": {
+"title": "A330-300",
+"author": "Yo Boy",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/1e0c6c5cd9fd450ea166a94a1e46ee37"
+},
+"44892d37": {
+"title": "Boeing 737-800",
+"author": "Yo Boy",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/44892d3760284d51a4849dd322b610a1"
+},
+"c9a83c76": {
+"title": "Boeing 787-9",
+"author": "Yo Boy",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/c9a83c761e42408a91299f256c90a055"
+},
+"17050ee3": {
+"title": "Air New Zealand Boeing 777 219 ER updated livery",
+"author": "A Random Modeler",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/17050ee33dfb4fe1981cac462893c158"
+},
+"cf63ac12": {
+"title": "A340-300",
+"author": "Yo Boy",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/cf63ac12b21e42f184ebf096b6b3f45d"
+},
+"c3be63d0": {
+"title": "ATR 72-600",
+"author": "Isidor Goo",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/c3be63d009f546b697f542cfc4d6f56b"
+},
+"zl1ZHdqC": {
+"title": "falcon50.zip",
+"author": "helijah",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/zl1ZHdqCY5bYbwbWNypasS7VT6N"
+},
+"ee63b26a": {
+"title": "Learjet-55",
+"author": "aarohan.das",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/ee63b26a22bd496d9b6fbb53fb43908d"
+},
+"f0f1089f": {
+"title": "Cirrus SR 22",
+"author": "helijah",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/f0f1089f374f4d398f0483403fe6af7a"
+},
+"796b6de2": {
+"title": "Pc12",
+"author": "manilov.ap",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/796b6de21be54e4995fc102ea0b09d05"
+},
+"dea10ede": {
+"title": "Cessna Final Textured",
+"author": "Mysticmojo",
+"licence": "CC BY 4.0",
+"url": "https://sketchfab.com/3d-models/dea10ede1b4d42289bb36aceebdbf288"
+}
+}
+}

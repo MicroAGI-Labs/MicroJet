@@ -1,0 +1,32 @@
+norender
+start runway LSGG 22 LSZH
+utc 9
+wx Fair
+1 set controls/parking-brake 0
+1 set controls/tla-1 1
+1 set controls/tla-2 1
+45 set controls/pitch 0.35
+56 set controls/pitch 0
+58 set controls/gear 0
+75 set ap/cmd/ap1 1
+80 set controls/tla-1 0.7
+80 set controls/tla-2 0.7
+110 set controls/flaps 1
+140 set controls/flaps 0
+30 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+50 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+60 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+80 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+110 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+150 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+200 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+300 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+400 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+500 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+600 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+700 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+800 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+900 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+1000 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+1200 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash
+1400 log nav/active/ident nav/active/dist-nm nav/active/xtk-nm nav/tod-dist-nm pos/alt-msl-ft vel/ias-kt att/roll-deg ap/fma/thrust ap/fma/vert ap/fma/lat ap/ap1 surf/conf sim/crash

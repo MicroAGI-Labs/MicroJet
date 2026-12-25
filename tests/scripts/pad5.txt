@@ -1,0 +1,7 @@
+size 2420 1668
+start final LSZH 14 4
+utc 10
+8 bench 150 cockpit
+11 cam orbit
+14 bench 150 outside
+17 end

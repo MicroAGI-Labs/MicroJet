@@ -1,0 +1,30 @@
+# autopilot disconnect tone: one press of the button on the stick = three bursts; a second press silences it; switched off at the FCU = it goes on until the button is pressed (run with SKY_SOUNDLOG=1 tools/norun.sh)
+norender
+fps 30
+utc 11
+wx Fair
+calm
+start air 46.9 7.4 15000 90 290
+2 press Pb_AP1
+8 expect ap/ap1 1 1
+10 set ap/cmd/disconnect 1
+10.2 expect ap/ap1 0 0
+10.2 expect ap/disc-seq 1 1
+10.2 expect ap/off-warn 1 1
+10.4 set ap/cmd/disconnect 1
+10.6 expect ap/disc-cut 1 1
+10.6 expect ap/off-warn 0 0
+14 expect ap/disc-seq 1 1
+15 press Pb_AP1
+20 press Pb_AP1
+20.2 expect ap/off-warn 2 2
+26.1 expect ap/disc-seq 7 7
+26.2 set ap/cmd/disconnect 1
+26.4 expect ap/disc-cut 2 2
+32 expect ap/disc-seq 7 7
+33 press Pb_AP1
+38 set ap/cmd/disconnect 1
+42 set ap/cmd/disconnect 1
+43 expect ap/disc-cut 2 2
+43 expect ap/disc-seq 8 8
+44 end

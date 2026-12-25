@@ -1,0 +1,42 @@
+3 air 46.75 7.1 14000 60 280
+12 tap 6
+13 log ap/ap1
+13.2 shot shots/ut_0.png
+13.6 tap 24
+15 shot shots/ut_tab.png
+15.4 press OIS_L ois l 4
+16.5 press OIS_L pick LSZH
+18 shot shots/ut_ops.png
+18.4 press OIS_L send
+19.5 is fms/dest LSZH
+19.6 log ap/fma/lat nav/route/count
+20 press OIS_L edit find
+20.3 tap 37 l
+20.5 tap 3 f
+20.7 tap 1 s
+20.9 tap 11 b
+21.1 shot shots/ut_find.png
+21.4 tap 36
+22.5 press OIS_L send
+23.5 is fms/dest LFSB
+24 tap 53
+25 tap 27
+26.5 shot shots/ut_mfd.png
+27 press MFD page l 8
+28 press MFD edit dest
+28.3 tap 37 l
+28.5 tap 1 s
+28.7 tap 5 g
+28.9 tap 5 g
+29.2 tap 36
+30.5 shot shots/ut_init.png
+31 press MFD tmpy ins
+32 is fms/dest LSGG
+33 rclick 700 400
+38 tap 53
+40 tap 29
+41 shot shots/ut_ap.png
+41.5 click 999 162
+42.2 shot shots/ut_ap2.png
+43 log ap/fma/lat att/hdg-true-deg
+44 quit

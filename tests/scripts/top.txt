@@ -1,0 +1,7 @@
+size 1400 900
+start runway LSGG 04
+utc 8.5
+wx Clear
+0.1 log pos/lat-deg att/hdg-true-deg
+0.5 orbit 40 75 90
+0.5 shot shots/top.png

@@ -1,0 +1,27 @@
+2 click 175 307
+3 shot shots/ui_fly.png
+3.5 log
+4 tap 53
+4.5 log
+5 click 175 353
+6 shot shots/ui_controls.png
+6.5 tap 53
+7 click 175 402
+8 shot shots/ui_settings.png
+8.5 tap 53
+9.5 log
+10 click 493 221
+11 log
+13 shot shots/ui_load.png
+22 log position/latitude-deg position/altitude-m velocities/ias-kt
+23 shot shots/ui_cockpit.png
+23.5 move 726 640
+24 log
+24.5 fps
+26.5 fps
+27 tap 53
+28 shot shots/ui_pause.png
+28.5 log
+29 tap 53
+29.5 log
+30 quit

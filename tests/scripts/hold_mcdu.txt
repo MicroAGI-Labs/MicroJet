@@ -1,0 +1,33 @@
+# The keypad computers of the A330 and A340 (AC=a330-900, a340-300): HOLD on the page LAT REV, course, side and time changed, inserted; speed limit typed; IMM EXIT in the hold; a second hold deleted
+norender
+fps 30
+utc 11
+wx Fair
+start air 46.95 7.10819 15000 90 290
+0.2 fms SET 1|||LSZH|14|AAA,46.95,7.108,0,1,0,0,0,0;FIX,46.95,7.45,0,1,0,0,0,0;GGG,46.95,8.06,9000,2,0,0,0,0;CI14,47.62,8.38,4000,2,0,0,0,0;FI14,47.55,8.48,4000,2,0,0,0,0;LSZH14,47.4823,8.5359,1402,2,0,0,0,0
+1 press Pb_AP1
+1.5 set ap/cmd/hdg-push 1
+1.6 set ap/cmd/spd-push 1
+3 mkeys 1 FPLN L2 L3
+5 mcdu 1
+5 mkeys 1 L L2 1 DOT 2 L3 0 8 0 L1
+8 mcdu 1
+8.1 expect nav/route/1/hold 0 0
+8.2 mkeys 1 R6
+10 expect nav/route/1/hold -1 -1
+10 expect nav/route/1/hold-min 1.2 1.2
+10 expect nav/route/1/hold-crs 81 85
+11 mkeys 1 2 1 5 SLASH R5
+13 mcdu 1
+13.5 mkeys 1 R6
+15 expect nav/route/2/spd-kt 215 215
+15 expect nav/route/1/hold -1 -1
+240 expect nav/hold/state 1 8
+241 mcdu 1
+241.5 mkeys 1 R3
+243 expect nav/hold/exit 1 1
+700 expect nav/hold/state 0 0
+700 expect nav/route/active 2 4
+701 mkeys 1 FPLN
+702 mcdu 1
+703 end

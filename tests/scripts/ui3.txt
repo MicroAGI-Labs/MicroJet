@@ -1,0 +1,26 @@
+1 click 493 221
+13 tap 48
+14 log controls/parking-brake vel/ias-kt pos/world-x pos/world-y
+14.2 tap 35 p
+14.5 tap 17 t
+15 log controls/parking-brake controls/tla-1 pos/world-x pos/world-y
+30 shot shots/u1.png
+35 log vel/ias-kt spd/vr pos/world-x pos/world-y controls/yaw
+40 log vel/ias-kt spd/vr pos/world-x pos/world-y controls/yaw
+44 log vel/ias-kt spd/vr pos/world-x pos/world-y controls/yaw
+45 down 125
+49 up 125
+49 log vel/ias-kt pos/ra-ft att/pitch-deg controls/pitch
+50 shot shots/u2.png
+52 tap 5 g
+56 log vel/ias-kt pos/ra-ft att/pitch-deg vel/vs-fpm gear/left/pos controls/gear
+57 tap 6 z
+58 fps
+60 log ap/ap1 vel/vs-fpm vel/ias-kt
+62 tap 8 c
+64 shot shots/u3.png
+66 fps
+67 tap 40 k
+69 shot shots/u4.png
+70 log ap/ap1 vel/vs-fpm vel/ias-kt sim/crash
+71 quit

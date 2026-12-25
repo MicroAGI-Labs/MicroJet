@@ -1,0 +1,14 @@
+size 1600 1000
+fps 30
+start runway LSGG 22
+utc 10
+wx Rain
+1 set controls/parking-brake 0
+1 orbit 60 5 75
+3 shot shots/f1.png
+3 set controls/tla-1 1
+3 set controls/tla-2 1
+26 log vel/gs-kt gear/left/wow
+26 shot shots/f2.png
+26.1 orbit 200 4 70
+28 shot shots/f3.png

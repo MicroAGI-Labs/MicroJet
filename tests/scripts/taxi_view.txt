@@ -1,0 +1,17 @@
+size 1452 826
+start gate LSZH 28 E26 LSGG
+utc 10
+wx Fair
+1 copilot 1
+150 look 0 -4 62
+150.5 shot shots/tx1.png
+185 shot shots/tx2.png
+200 start gate LSZH 28 E26 LSGG
+200.1 utc 19.5
+201 copilot 1
+260 orbit 150 14 75 50
+261 shot shots/tx3.png
+330 view 1
+330.2 look 0 -4 62
+351 shot shots/tx4.png
+352 end

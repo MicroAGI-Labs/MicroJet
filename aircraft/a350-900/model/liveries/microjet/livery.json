@@ -1,0 +1,11 @@
+{
+ "name": "microagi Ink",
+ "registration": "HB-AGI",
+ "textures": [
+  "fuselage_basecolor.jpg",
+  "wing_basecolor.jpg",
+  "tail_basecolor.jpg",
+  "nacelle_basecolor.jpg",
+  "decals.png"
+ ]
+}

@@ -1,0 +1,10 @@
+size 1600 1600
+fps 20
+start air 46.35 6.75 8000 90 250
+utc 15.2
+wx Fair
+4 orbit 318 10 118
+4 target 33 0 0
+6 shot shots/icon.png
+6.1 orbit 325 14 105
+8 shot shots/icon2.png

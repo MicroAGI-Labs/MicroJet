@@ -1,0 +1,10 @@
+size 1600 1000
+fps 30
+start final LSGG 22 0.9
+utc 20.3
+wx Rain
+1 set controls/wiper-l 3
+1 set controls/wiper-r 3
+4 shot shots/f4.png
+4.1 view 9
+6 shot shots/f5.png

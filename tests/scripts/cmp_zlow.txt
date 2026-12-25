@@ -1,0 +1,9 @@
+size 2752 2064
+scale 0.67
+detail 2
+start air 47.375 8.53 2600 230 150
+utc 9
+wx Fair
+2 orbit 160 8 60
+4 shot shots/cmp/VER_zlow.png
+4.1 end

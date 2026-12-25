@@ -1,0 +1,10 @@
+size 1600 1000
+fps 30
+start air 46.40 6.45 9000 60 260
+utc 14
+wx Fair
+4 orbit 235 16 120
+7 shot shots/w5.png
+7.1 view 0
+9 shot shots/w6.png
+9.1 end
