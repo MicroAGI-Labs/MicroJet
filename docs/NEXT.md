@@ -24,9 +24,8 @@ Landing light beams and strobe flashes in fog and cloud; nose wheel shimmy; a vo
 * Most published figures exist for the A350-900 (`docs/PHYSICS.md`). The other types are fitted to fewer, and the A340-200 and A330-800 to the fewest.
 * Three departures from Sion 25 are refused by the co-pilot in the A330 and A340 (high ground ahead). That is on purpose.
 
-## Where the work stands (25 December, 23:00)
-* All eleven aircraft types and the Shift jet were gone over up close (outside views, wing window, gear, cockpits): slat edges, fairing crease, gear parts through the skin, bay lining, stray paint lines are fixed. 586 physics checks pass.
-* Flashing on the iPad after every change of the internal resolution: found and fixed (`Renderer::resize`, `cs_carry` in `taau.metal`; calmer control in `Game.h autoRes`). Measured on the Mac with `tests/render/rescale.py`; a slowed Mac made one change in three minutes. Still to be installed and checked on the iPad (`AUTORES=1 tools/ipad_run.sh tests/scripts/ipad_steady.txt 230`).
-* The tablet and phone draw no moving cars (`Roads(world,still)`, `tools/still_cars.py`).
-* iPhone: `Budget.phone` (Game.h), `viewK`, `pad.inset`, `Plat.inset` (src/pad/main.mm): the interface is laid out in a view of 567 points height and drawn smaller, clear of the camera edge. Looks right on the Mac at the size of an iPhone Air (`MICROJET_PHONE=1 MICROJET_VIEW=1231x567 MICROJET_INSET=78 tools/padtest.sh tests/scripts/phone_look.txt 80`). Not yet on a phone; `tools/install_pad.sh` and `ipad_sign.py device` still look for an iPad only.
-* Then: iPad build and test, random tests, publish, iPhone.
+## Where the work stands (26 December 2026)
+* All eleven aircraft types and the Shift jet were gone over up close (outside views, wing window, gear, cockpits). 598 physics checks pass.
+* The pilot always has the last word (`Sim::leverHand`, `Sim::yourControls` in `Autopilot.mm`): a hand on levers, stick or autopilot buttons takes over from the co-pilot; levers to idle end A.FLOOR and TOGA LK, and the levers never jump. Test: `tests/scripts/pad_takeover.txt`, `easy_idle.txt`, `scProtect` in the physics tests.
+* iPad: no flashing after a change of the internal resolution (`Renderer::resize`, `cs_carry`; measured with `tests/render/rescale.py`), light scenery (`tools/light_world.py`, airports in `TileStore::airport` stay sharp), no moving cars (`tools/still_cars.py`).
+* iPhone: `Budget.phone` (Game.h), `viewK`, `pad.inset` (src/pad/main.mm). Looks right on the Mac at the size of an iPhone Air (`MICROJET_PHONE=1 MICROJET_VIEW=1231x567 MICROJET_INSET=78 tools/padtest.sh tests/scripts/phone_look.txt 80`). `KIND=iphone tools/install_pad.sh` installs it. Not yet tried on a phone.

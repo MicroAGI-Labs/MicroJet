@@ -1,7 +1,7 @@
 #!/bin/sh
 # Updates the aircraft and scenery files on the iPad: only what has changed since the last time is copied (build/ship/MicroJet is the record of what is there); files no longer used are deleted by the app at its next start.
-# usage: tools/sync_pad.sh [look]      then tools/install_pad.sh app for a changed program
-set -e; cd "$(dirname "$0")/.."; export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}; W=build/ipadsign; S=build/ship; TO=${TO:-MicroJet}
+# usage: [KIND=iphone] tools/sync_pad.sh [look]      then tools/install_pad.sh app for a changed program
+set -e; cd "$(dirname "$0")/.."; export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}; export KIND; W=build/ipadsign; S=build/ship; [ "$KIND" = iphone ] && S=build/ship/phone; TO=${TO:-MicroJet}
 tools/ship_pad.sh $S/new >/dev/null; rm -rf $S/push
 .venv/bin/python - $S <<'P'
 import filecmp,os,subprocess,sys
@@ -16,4 +16,4 @@ P
 [ "$1" = look ] && { rm -rf $S/push $S/new; exit 0; }
 xcrun devicectl list devices --json-output $W/devices.json >/dev/null 2>&1; D=$(.venv/bin/python tools/ipad_sign.py device $W/devices.json) || { echo "STOP: $D"; exit 1; }; U=${D%% *}
 xcrun devicectl device copy to --device "$U" --domain-type appDataContainer --domain-identifier "$(cat $W/id)" --source $S/push --destination "Documents/$TO" > $W/copy.log 2>&1 || { tail -5 $W/copy.log; echo "STOP: copying failed"; exit 1; }
-rm -rf $S/old; mv $S/MicroJet $S/old; mv $S/new $S/MicroJet; rm -rf $S/old $S/push; echo "the iPad has the new files"
+rm -rf $S/old; mv $S/MicroJet $S/old; mv $S/new $S/MicroJet; rm -rf $S/old $S/push; echo "the device has the new files"
