@@ -32,13 +32,13 @@ inline void damageLook(thread float3&c,thread float&ro,thread float&me,thread fl
     if(s.r.w<.5){float k=saturate((1.15-r)*2.2+(g-.5)*1.2+s.p.w*1.6-1.6)*step(.02,s.p.w);float deep=smoothstep(.45,.8,h+.35*s.p.w);/*paint gone, then the glass layer, then carbon or metal ground bright*/c=mix(c,mix(float3(.17,.155,.12),mix(float3(.028),float3(.42,.41,.39),smoothstep(.6,.95,vn3(L*float3(2.5,46,46)+7))),deep),k);ro=mix(ro,.5+.3*h,k);me=mix(me,.45*deep,k);N=normalize(N+float3(0,h-.5,(g-.5)*.6)*.30*k);}
     else{float k=saturate((1.25-r)*1.3+(g-.5)*1.1+(vn3(L*6)-.5)*.6)*saturate(s.p.w*1.5);c=mix(c,float3(.011,.010,.010)+.05*float3(.9,.75,.6)*smoothstep(.55,.9,vn3(L*9+3))*k,k*.96);ro=mix(ro,.95,k);me*=1-k;}}}
 fragment GB fs_model(MV i[[stage_in]],bool front[[front_facing]],constant Frame&f[[buffer(0)]],const device ModelInst*M[[buffer(1)]],const device MatGPU*T[[buffer(2)]]){
-  const device ModelInst&m=M[i.inst];const device MatGPU&t=T[m.material];float2 uv=i.uv*t.uvScale;float4 b=t.base.sample(sRep,uv)*t.baseF;if(t.cut>0&&b.a<t.cut)discard_fragment();float edge=broken(m,t.kind,i.L);if(edge<0)discard_fragment();
-  float3 N=normalize(i.n);if(!front)N=-N;float3 nm=t.normal.sample(sRep,uv).xyz*2-1;nm.xy*=t.nScale;if(dot(nm.xy,nm.xy)>1e-5)N=perturb(N,i.P,uv,nm);float4 mr=t.mr.sample(sRep,uv);
+  const device ModelInst&m=M[i.inst];const device MatGPU&t=T[m.material];float2 uv=i.uv*t.uvScale;/*the flight deck is drawn smaller than it is shown, but its lettering must be as fine as the finished picture can show: choose the texture level for that size*/const float mb=(m.flags&1)!=0?log2(f.renderSize.x/max(f.displaySize.x,f.renderSize.x))+f.sharpIn:0;float4 b=t.base.sample(sRep,uv,bias(mb))*t.baseF;if(t.cut>0&&b.a<t.cut)discard_fragment();float edge=broken(m,t.kind,i.L);if(edge<0)discard_fragment();
+  float3 N=normalize(i.n);if(!front)N=-N;float3 nm=t.normal.sample(sRep,uv,bias(mb)).xyz*2-1;nm.xy*=t.nScale;if(dot(nm.xy,nm.xy)>1e-5)N=perturb(N,i.P,uv,nm);float4 mr=t.mr.sample(sRep,uv);
   float me=mr.b*t.metal,r0=mr.g*t.rough;if(t.flags&2){float3 bc=b.rgb;wear(bc,r0,me,N,i.L,normalize(cross(dfdx(i.L),dfdy(i.L))),length(i.P));b.rgb=bc;}
   if((m.flags&28)!=0){float3 bc=b.rgb;damageLook(bc,r0,me,N,i.L,f,m,edge,front,t.kind);b.rgb=bc;}
   // specular AA from normal derivatives
   float3 dx=dfdx(N),dy=dfdy(N);float va=min(.18,.25*(dot(dx,dx)+dot(dy,dy)));float ro=clamp(r0,.04,1.0);ro=sqrt(sqrt(saturate(ro*ro*ro*ro+va)));
-  bool in=(m.flags&1)!=0;GB o;float3 em=t.emis.sample(sRep,uv).rgb*t.emisF.rgb*t.emisF.a*m.alpha;float id=in?6:5;if(t.kind==4)id=7;
+  bool in=(m.flags&1)!=0;GB o;float3 em=t.emis.sample(sRep,uv,bias(mb)).rgb*t.emisF.rgb*t.emisF.a*m.alpha;float id=in?6:5;if(t.kind==4)id=7;
   o.a=float4(b.rgb,id/255.0);o.n=float4(octE(N),ro,saturate(me));o.mv=motion(f.viewProj*float4(i.P,1),f.prevViewProj*float4(i.Q,1));o.e=float4(em*f.preExposure,mr.r);return o;}
 // ------------------------------------------------ parked cars, trucks and ground equipment (Props.mm), instanced
 struct PropI{packed_float3 p;float hd;float nx,ny;uint col;float sc;float vx,vy;};
@@ -101,6 +101,13 @@ fragment FO fs_hud(MV i[[stage_in]],constant Frame&f[[buffer(0)]],const device M
   const device ModelInst&m=M[i.inst];const device MatGPU&t=T[m.material];if(broken(m,3,i.L)<0)discard_fragment();float2 x=i.pos.xy/f.displaySize*f.renderSize+f.jitter-.5,k=fract(x);int2 q=int2(floor(x)),mx=int2(f.renderSize)-1;float see=0;/*what stands in front of it*/
   for(int j=0;j<4;j++){int2 o=int2(j&1,j>>1);see+=(D.read(uint2(clamp(q+o,int2(0),mx))).r<=i.pos.z*1.002?1:0)*(o.x?k.x:1-k.x)*(o.y?k.y:1-k.y);}
   float4 h=t.emis.sample(sRep,i.uv);return {float4(h.rgb*t.emisF.a*m.alpha*f.preExposure,saturate(.10+.62*max(h.r,h.g)))*see};}
+// The screens of the flight deck: their light goes into the finished picture at full size, after the upscaler, so that numbers and lines are as sharp as the display allows from every seat, at every sharpness setting, and do not smear when they move. The dark glass with its reflections was drawn before (lighting.metal, mid 7).
+constexpr sampler sScreen(filter::linear,mip_filter::linear,address::clamp_to_edge,max_anisotropy(16));
+fragment FO fs_screen(MV i[[stage_in]],constant Frame&f[[buffer(0)]],const device ModelInst*M[[buffer(1)]],const device MatGPU*T[[buffer(2)]],texture2d<float> D[[texture(0)]]){
+  const device ModelInst&m=M[i.inst];const device MatGPU&t=T[m.material];if(broken(m,t.kind,i.L)<0)discard_fragment();const float slope=2*fwidth(i.pos.z)*f.displaySize.x/f.renderSize.x;float2 x=i.pos.xy/f.displaySize*f.renderSize+f.jitter-.5,k=fract(x);int2 q=int2(floor(x)),mx=int2(f.renderSize)-1;float see=0;/*what stands in front of it: yoke, hands, frame*/
+  for(int j=0;j<4;j++){int2 o=int2(j&1,j>>1);see+=(D.read(uint2(clamp(q+o,int2(0),mx))).r<=i.pos.z*1.002+slope?1:0)*(o.x?k.x:1-k.x)*(o.y?k.y:1-k.y);}
+  const float2 uv=i.uv*t.uvScale,a=dfdx(uv),b=dfdy(uv);float3 c=0;const float2 g[4]={{.125,.375},{-.375,.125},{.375,-.125},{-.125,-.375}};for(int j=0;j<4;j++)c+=t.emis.sample(sScreen,uv+a*g[j].x+b*g[j].y,gradient2d(a*.5,b*.5)).rgb;/*four finer samples per point: neither soft nor jagged*/
+  return {float4(c*.25*t.emisF.rgb*t.emisF.a*m.alpha*f.preExposure*see,0)};}
 // the head-up display of the view without a cockpit: one rectangle that stands still in front of the aircraft
 struct HV{float4 pos[[position]];float2 uv;};
 vertex HV vs_hudview(uint i[[vertex_id]],constant float4*C[[buffer(0)]]){HV o;o.pos=C[i];o.uv=float2(i&1,i>>1);return o;}

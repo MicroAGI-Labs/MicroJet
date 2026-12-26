@@ -34,7 +34,23 @@ Double-click `MicroJet.app`. It reads `data/`, `aircraft/` and `src/render/shade
 
 The game needs about 14 GB on disk with the starter scenery (Zurich and Geneva) and about 35 GB with the whole one. What was tested used up to 15 GB of memory on a Mac with plenty of it.
 
-If the frame rate is too low: *Settings → Render resolution → Fast*, and lower *Terrain and scenery detail* to 2. On a MacBook Pro with M5 Max (2904 x 1658, no limit from the screen) *High* gave between about 50 and 200 pictures a second: lowest in the cockpit on a runway, highest outside in flight. The same scene varied by a factor of two between runs, so close other heavy programs. At its best *Fast* gave about 150 to 230 and *Native* 65 to 135 (`tools/maxfps.sh`).
+**Computer getting hot, loud or slow?** *Settings → Graphics*:
+* **Cool**: 40 pictures a second, trees and houses reach 60 % as far, simpler clouds, a little less sharp. The aircraft and the runways keep every detail.
+* **Balanced** (as delivered): 60 pictures a second, the whole picture.
+* **Full**: as many pictures as the screen can show, up to 120. The graphics chip then hardly ever rests.
+
+| Whole MacBook Pro (M5 Max), same flight, 2904 x 1672 | Pictures a second | Power |
+|---|---|---|
+| Full | 116 | 97 W |
+| Balanced | 60 | 56 W |
+| Cool | 40 | 35 W |
+| game not running | | 15 W |
+
+The screens in the cockpit are drawn at the full size of your display in all three modes, so they stay sharp in Cool as well.
+
+Below the three buttons every value can be set by itself. *Less when hot* follows the temperature state that macOS reports: when the Mac is hot, the game goes down to 40 pictures and simpler scenery (30 when it is very hot), and back a minute and a half after it has cooled down. In menus, during a pause and behind another window it draws 30 pictures a second.
+
+Still too slow: *Sharpness → Fast*, and lower *Terrain and scenery detail* to 2. On a MacBook Pro with M5 Max (2904 x 1658, no limit from the screen) *High* gave between about 50 and 200 pictures a second: lowest in the cockpit on a runway, highest outside in flight. The same scene varied by a factor of two between runs, so close other heavy programs. At its best *Fast* gave about 150 to 230 and *Native* 65 to 135 (`tools/maxfps.sh`).
 
 ![Evening approach to Zurich](pictures/cockpit.jpg)
 

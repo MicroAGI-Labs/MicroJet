@@ -15,7 +15,7 @@ class Renderer{ public:
     Renderer(Ctx&,const std::string&world);
     void resize(int outW,int outH,float scale,int uiW,int uiH);
     void render(id<MTLCommandBuffer>,id<MTLTexture> target,const SceneIn&);
-    Terrain terrain;Scenery scenery;Props props;int rw=0,rh=0,ow=0,oh=0;float detail=3.0f;float exposure=2.5f;bool freezeExposure=false;double gpuMs=0;id<MTLTexture> outTex=nil;int dbg=0;bool taa=true;void debugPrint();float wxCover=-1;
+    Terrain terrain;Scenery scenery;Props props;int rw=0,rh=0,ow=0,oh=0;float detail=3.0f;float exposure=2.5f;bool freezeExposure=false;double gpuMs=0;bool lightClouds=false;/*longer steps through the clouds: tablet, and the cool setting of the computer*/float calm=0;/*how much of the distant scenery the upscaler keeps although the newest sample missed it (taau.metal); 0 on the tablet*/id<MTLTexture> outTex=nil;int dbg=0;bool taa=true;void debugPrint();float wxCover=-1;
     /*latest pictures of the external cameras, RGBA 640 x 400*/std::shared_ptr<const std::vector<uint8_t>> camPic[2];std::mutex camMx;static constexpr int CW=640,CH=400;
 private: Ctx&c;AircraftModel::Cull cull{};void external(id<MTLCommandBuffer>,const SceneIn&,const Frame&,const simd_float4x4&M,bool hasAc);struct ExtCam{id<MTLTexture> depth,g[4],rt[3],rtR,rtG,ao,cl,cld,lit;id<MTLBuffer> fb[3],fg[3],lb[3],pic[2],st[2];float exp[2]={1,1};bool have[2]={false,false};int next=0;uint32_t seen[2]={0,0};}xc;id<MTLBuffer> fb[3],lb[3],hist[3],shB[3],mb[3][2],mbS[3];int k=0;uint32_t fr=0,warm=0;float wb[3]={1,1,1};
     id<MTLTexture> trans,ms,skyv,aS,aT,env,envArr,noiseB,noiseD,noiseW,weather,cshadow,clipH,clipA,shBack,shFront,csm,dcol,dnrm;id<MTLBuffer> dmean;bool noiseDone=false;
@@ -24,7 +24,7 @@ private: Ctx&c;AircraftModel::Cull cull{};void external(id<MTLCommandBuffer>,con
     /*what the ground maps, sun horizons and sky tables were last made from: they are only redone when that changed*/uint64_t clipHave[NCLIP]={};uint32_t clipVer[NCLIP]={},shVer[NCLIP]={},jobVer=0;simd_float4 shSun[NCLIP];std::vector<TerrainInst> clipLast;double3 clipLastC;bool clipDirty[NCLIP]={};double3 cshPos;float skM[3]={-1,-1,-1},skV[9]={};
     id<MTLBuffer> clipInst[3];
     struct Casc{double3 cen;simd_double3 r,u,s;float rad=0;float zr=0;bool ok=false;}casc[NCASC];double3 prevCam;simd_double3 pr,pu,pf;float4x4 prevVP;simd_float4x4 prevM;simd_float2 prevJ;simd_double2 wind={0,0};float sh[9][4]={};bool shInit=false;float preE=2.5f;
-    id<MTLRenderPipelineState> psM,psG,psHud,psHudV,psClip,psPost,psMsh,psV,psR;id<MTLTexture> litC;id<MTLBuffer> vb_[3];id<MTLDepthStencilState> dsW,dsR;
+    id<MTLRenderPipelineState> psM,psG,psHud,psHudV,psScreen,psClip,psPost,psMsh,psV,psR;id<MTLTexture> litC;id<MTLBuffer> vb_[3];id<MTLDepthStencilState> dsW,dsR;
     void drawModel(id<MTLRenderCommandEncoder>,const SceneIn&,bool interior,bool transp,int slot,const simd_float4x4&M,const simd_float4x4*Mprev=nullptr,const AircraftModel::Pose*po=nullptr);std::unordered_map<int,simd_float4x4> prevT;
 };
 void sunMoon(double jd,double latDeg,double lonDeg,double3&sunENU,double3&moonENU,float&phase);

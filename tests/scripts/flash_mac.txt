@@ -1,0 +1,25 @@
+# the computer's picture when the sharpness changes by itself (a hot graphics chip): forced steps over a town, by day and at night; compare "changes" with "steady". tools/uitest.sh tests/scripts/flash_mac.txt 120
+1 air 47.42 8.45 3500 90 190
+6 set ap/cmd/ap1 1
+14 flash on
+14.1 sharp 0
+22 flash report cockpit_steady
+22.1 sharp 1
+24 sharp 2
+26 sharp 1
+28 sharp 0
+30 sharp 2
+32 sharp 0
+34 flash report cockpit_changes
+34.1 view 1
+38 flash on
+46 flash report ahead_steady
+46.1 sharp 1
+48 sharp 2
+50 sharp 1
+52 sharp 0
+54 sharp 3
+56 sharp 0
+58 flash report ahead_changes
+58.1 fps
+59 quit

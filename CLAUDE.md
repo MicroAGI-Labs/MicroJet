@@ -29,4 +29,6 @@ macOS flight simulator, C++20/Objective-C++ and Metal, no Xcode. Read `docs/ARCH
 * Film scenes: `tests/film/*.txt` (command `rec <file.mov>`, `SKY_FILM=1` for sound), cut by `tools/film/cut.py`, music from `tools/film/music.py`
 * Publishing: `tools/release.py repo` copies the public sources to `build/repo/MicroJet`, `tools/release.py assets core|starter|alps` packs the downloads. Nothing private, no fonts or logos of others in there
 * Voices are made by `tools/audio/build_voices.py` (Kokoro-82M). Speech while playing: macOS 27 no longer sends an empty last buffer, the end comes from the delegate (`Speech.mm`)
+* Screens and lettering of the flight deck must be readable from the seat in every graphics mode: `tests/scripts/sharp.txt` (compare at true pixel size)
+* Computer: heat and glitter: `tools/power.sh` (watts of the whole Mac in each graphics mode; leave the machine alone meanwhile), `MICROJET_GFX=0|1|2` picks a mode for a test, `SKY_HEAT=0..3` pretends a hot Mac. Flashing in the distance: `tests/scripts/flicker.txt` + `tools/flicker.py` (still pictures: under 0.02 % of the points), after every change of the upscaler or of far scenery
 * Shortcuts: `tools/b.sh [targets]` builds, prints errors and ends with BUILD OK or BUILD FAILED; `tools/norun.sh <script> [max s]` runs a script without graphics or sound (safe to run several)

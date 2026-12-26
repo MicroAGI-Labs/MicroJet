@@ -1,0 +1,16 @@
+# The flight deck from the seat, to judge how sharp screens and lettering are. SKY_OLDSCREENS=1: screens go through the upscaler as before 26 December; SKY_SHARPIN=.58: lettering as before (now -.7)
+size 2904 1672
+scale .67
+detail 3
+fps 60
+utc 9
+wx Scattered
+start final LSZH 14 8
+3 shot shots/sh/seat.png
+3.1 look 0 -22
+4 shot shots/sh/down.png
+4.1 look 30 -14
+5 shot shots/sh/side.png
+5.1 look 0 0
+5.2 cmd bank
+5.9 end

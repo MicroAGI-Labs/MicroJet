@@ -1,0 +1,10 @@
+# a steady flight for tools/power.sh: cockpit and outside in turn
+1 approach LSZH 14 14 0 copilot
+40 view 3
+70 view 0
+100 view 3
+130 view 0
+160 view 3
+190 fps
+215 fps
+216 quit

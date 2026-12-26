@@ -37,6 +37,7 @@ struct Frame {
   float4x4 acInv;                                   // camera-relative -> aircraft frame
   float4 acPos;                                     // aircraft position camera-relative, w = bounding radius (0 none)
   uint numLights; uint flags; float interior; float cabinLight;
+  float lateScr, sharpIn; float padS[2];            // 1: the light of the cockpit screens is added to the finished picture at full size (fs_screen) | flight deck: texture level finer (< 0) than one texel per shown point
   float4 rtK;                                       // x = exposure now / in the last frame, for the ray-tracing results kept from it
   float4 sh[9];                                     // sky irradiance SH (rgb)
   float4 rainOff;                                   // accumulated fall/wind drift of the drops modulo 32 m (xyz), w = 1 snow

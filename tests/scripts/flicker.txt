@@ -1,4 +1,5 @@
-# Five moving scenes at the size and settings of the Mac game, to look for flashing in the distance: ./build/main/microjet --script tests/scripts/flicker.txt, then tools/flicker.py shots/fk/<a..e> 14 shots/fk/<a..e>.png
+# Moving scenes at the size and settings of the Mac game, to look for flashing in the distance (upscaler, src/render/shaders/taau.metal: "calm"):
+# MICROJET_NO_AUDIO=1 ./build/main/microjet --script tests/scripts/flicker.txt, then for each letter: .venv/bin/python tools/flicker.py shots/fk/a 14 shots/fk/a.png ; SKY_CALM=0 shows the fault as it was
 size 2904 1672
 scale .67
 detail 3
@@ -16,4 +17,18 @@ start final LSZH 14 5
 5.7 seq shots/fk/d 14 30 60
 6 start runway LSGG 22
 8 seq shots/fk/e 14 30 60
-8.5 end
+8.5 utc 20
+8.6 start final LSZH 14 5
+10.5 seq shots/fk/f 14 30 60
+11 cam external
+11.1 seq shots/fk/g 14 30 60
+11.5 utc 15.2
+11.6 start air 47.33 8.50 3200 90 190
+13.5 seq shots/fk/h 14 30 60
+14 cam external
+14.1 seq shots/fk/i 14 30 60
+14.5 utc 11
+14.6 wx Rain
+14.7 start final LSGG 22 4
+16.7 seq shots/fk/j 14 30 60
+17 end

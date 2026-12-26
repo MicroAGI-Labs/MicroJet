@@ -105,7 +105,7 @@ In total it took about 45 short messages, many of them "continue", plus some tes
 * Not for training or navigation. Systems follow public documents; where those say nothing, behaviour is estimated. Several such places are listed in the documents.
 * Not a whole Earth. It ends outside the Alps.
 * Not compared side by side with Microsoft Flight Simulator, so we claim nothing about that.
-* Tested on two devices only: a MacBook Pro with M5 Max and an iPad Pro M5. On smaller Macs choose *Settings → Render resolution → Fast*. Please [tell us](https://github.com/MicroAGI-Labs/MicroJet/issues) how it runs on yours.
+* Tested on two devices only: a MacBook Pro with M5 Max and an iPad Pro M5. On smaller Macs, or when yours gets hot, choose *Settings → Graphics → Cool*. Please [tell us](https://github.com/MicroAGI-Labs/MicroJet/issues) how it runs on yours.
 
 ## Licence
 Code, aircraft and sounds: [MIT](LICENSE). Names, logos and liveries, map data and works of others have their own terms: [NOTICE](NOTICE.md) and [sources and licences](docs/LICENCES.md).
