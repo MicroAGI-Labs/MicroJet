@@ -1,0 +1,19 @@
+# Five moving scenes at the size and settings of the Mac game, to look for flashing in the distance: ./build/main/microjet --script tests/scripts/flicker.txt, then tools/flicker.py shots/fk/<a..e> 14 shots/fk/<a..e>.png
+size 2904 1672
+scale .67
+detail 3
+fps 60
+utc 9
+wx Scattered
+start final LSZH 14 5
+2 seq shots/fk/a 14 30 60
+2.5 cam external
+2.6 seq shots/fk/b 14 30 60
+3 start air 46.35 6.35 6500 60 230
+5 seq shots/fk/c 14 30 60
+5.5 cam external
+5.6 orbit 200 6 75
+5.7 seq shots/fk/d 14 30 60
+6 start runway LSGG 22
+8 seq shots/fk/e 14 30 60
+8.5 end

@@ -1,0 +1,18 @@
+# head-up view, crash and going back with another type on the iPad: AC=a380-800 tools/ipad_run.sh tests/scripts/ipad_types.txt 120
+5 approach LSZH 14 5
+30 fps
+31 view 2
+37 fps
+38 shot shots/i_type.png
+39 set fail/sep-1 1
+46 state
+47 tap 51
+48 state
+56 state
+57 log fail/sep-1 dmg/any eng/1/n1 att/roll-deg
+58 fps
+59 tap 8
+60 tap 8
+61 tap 8
+62 state
+63 quit

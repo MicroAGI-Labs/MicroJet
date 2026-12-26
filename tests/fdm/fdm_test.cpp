@@ -70,6 +70,7 @@ struct Every { double dt, next = 0; bool operator()(double t) { if (t + 1e-9 < n
 #include "damage.inc"
 #include "weather.inc"
 #include "replay.inc"
+#include "rewind.inc"
 #include "scenarios.inc"
 #include "fueltest.inc"
 #include "types.inc"
@@ -77,7 +78,7 @@ struct Every { double dt, next = 0; bool operator()(double t) { if (t + 1e-9 < n
 
 int main(int argc, char** argv) {
     std::string filt; for (int i = 1; i < argc; i++) { if (!std::strcmp(argv[i], "-v")) g_verbose = true; else if (!std::strncmp(argv[i], "--dir=", 6)) g_dir = argv[i] + 6; else filt = argv[i]; } g_ty.load(g_dir);
-    if (filt.rfind("type", 0) == 0) { static const std::pair<const char*, void (*)()> one[] = {{"type-stance", tyStance}, {"type-margin", tyMargin}, {"type-high", tyHigh}, {"type-jdn", tyJdn}, {"type-turn", tyTurn}, {"type-fuel", typeFuel}, {"type-engine", tyEngine}, {"type-speeds", tySpeeds}, {"type-climbout", tyClimbOut}, {"type-landing", tyLanding}, {"type-climb", tyClimb}, {"type-autoland", tyLand}, {"type-hand", tyHand}, {"type-rops", tyRops}, {"type-range", tyRange}, {"type-sar", tySar}, {"type-mach", tyMach}, {"type-ceil", tyCeil}, {"type-tofl", tyTofl}, {"type-surface", tySurface}}; g_scen = filt; bool any = false; for (auto& [n, f] : one) if (filt == n) { f(); any = true; } if (!any) scType(); }
+    if (filt.rfind("type", 0) == 0) { static const std::pair<const char*, void (*)()> one[] = {{"type-stance", tyStance}, {"type-rewind", scRewind}, {"type-margin", tyMargin}, {"type-high", tyHigh}, {"type-jdn", tyJdn}, {"type-turn", tyTurn}, {"type-fuel", typeFuel}, {"type-engine", tyEngine}, {"type-speeds", tySpeeds}, {"type-climbout", tyClimbOut}, {"type-landing", tyLanding}, {"type-climb", tyClimb}, {"type-autoland", tyLand}, {"type-hand", tyHand}, {"type-rops", tyRops}, {"type-range", tyRange}, {"type-sar", tySar}, {"type-mach", tyMach}, {"type-ceil", tyCeil}, {"type-tofl", tyTofl}, {"type-surface", tySurface}}; g_scen = filt; bool any = false; for (auto& [n, f] : one) if (filt == n) { f(); any = true; } if (!any) scType(); }
     for (int i = 1; i + 1 < argc; i++) if (!std::strcmp(argv[i], "--fuzz")) return fuzz(std::atoi(argv[i + 1]), i + 2 < argc && argv[i + 2][0] != '-' ? std::atoi(argv[i + 2]) : 1);
     for (int i = 1; i + 1 < argc; i++) if (!std::strcmp(argv[i], "--replay")) return replay(argv[i + 1], i + 2 < argc ? std::atof(argv[i + 2]) : 0);
     for (int i = 1; i < argc; i++) if (!std::strcmp(argv[i], "--seg") || !std::strcmp(argv[i], "--vmcg") || !std::strcmp(argv[i], "--aeo") || !std::strcmp(argv[i], "--pitch-n1") || !std::strncmp(argv[i], "--tofl", 6)) g_ty.raw = true;
@@ -87,7 +88,7 @@ int main(int argc, char** argv) {
     for (int i = 1; i + 1 < argc; i++) if (!std::strcmp(argv[i], "--bus")) return busDump(argv[i + 1]);
     for (int i = 1; i + 6 < argc; i++) if (!std::strcmp(argv[i], "--aeo")) { aeoRun(std::atof(argv[i + 1]), std::atof(argv[i + 2]), std::atof(argv[i + 3]), std::atoi(argv[i + 4]), std::atof(argv[i + 5]), std::atof(argv[i + 6]), i + 7 < argc && argv[i + 7][0] != '-' ? std::atof(argv[i + 7]) : 1); return 0; }
     for (int i = 1; i + 5 < argc; i++) if (!std::strcmp(argv[i], "--tofl") || !std::strcmp(argv[i], "--tofl-raw")) { g_rawTofl = !std::strcmp(argv[i], "--tofl-raw"); toflTable(std::atof(argv[i + 1]), std::atof(argv[i + 2]), std::atof(argv[i + 3]), std::atof(argv[i + 4]), std::atof(argv[i + 5])); return 0; }
-    for (auto& [n, f] : kScenarios) if (filt.empty() || n.find(filt) != std::string::npos) { g_scen = n; g_expect = n == "recorded flights" || n == "damage" || n == "weather" || n == "robustness" || n == "restart"; if (g_verbose) std::printf("== %s\n", n.c_str()); auto t0 = std::chrono::steady_clock::now(); f(); if (g_verbose) std::printf("   (%.2f s)\n", std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count()); }
+    for (auto& [n, f] : kScenarios) if (filt.empty() || n.find(filt) != std::string::npos) { g_scen = n; g_expect = n == "rewind" || n == "recorded flights" || n == "damage" || n == "weather" || n == "robustness" || n == "restart"; if (g_verbose) std::printf("== %s\n", n.c_str()); auto t0 = std::chrono::steady_clock::now(); f(); if (g_verbose) std::printf("   (%.2f s)\n", std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count()); }
     if (filt.empty() && g_ty.a350) check("scenarios with unexpected damage", g_unexpected, 0, 0, "-", "normal flying never exceeds a limit load");
     int bad = 0; std::string last; std::printf("\n%-6s %-52s %11s   %-23s %-8s %s\n", "", "check", "measured", "accepted", "unit", "reference");
     for (auto& c : g_checks) { bool ok = std::isfinite(c.v) && c.v >= c.lo && c.v <= c.hi; bad += !ok; if (c.scen != last) { std::printf("-- %s\n", c.scen.c_str()); last = c.scen; } char r[64]; std::snprintf(r, sizeof r, "%.4g .. %.4g", c.lo, c.hi); std::printf("%-6s %-52s %11.3f   %-23s %-8s %s\n", ok ? "PASS" : "FAIL", c.name.c_str(), c.v, r, c.unit.c_str(), c.ref.c_str()); }

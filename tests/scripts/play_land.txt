@@ -1,0 +1,14 @@
+# the co-pilot lands, the landing gets its points; "Land again" goes back a minute: tools/uitest.sh tests/scripts/play_land.txt 200
+3 approach LSGG 22 3 1
+20 state
+115 state
+124 log sim/touchdown-fpm vel/gs-kt pos/ra-ft
+134 state
+134.5 shot shots/l_card.png
+135 button Land again
+136 state
+137 shot shots/l_again.png
+143 state
+144 tap 36
+145 state
+146 quit

@@ -1,0 +1,33 @@
+# does the picture flash when the sharpness changes? Forced changes in the cockpit and seen from outside, then the automatic (measured by src/app/FlashMeter.h; on the Mac: MICROJET_TABLET=1 ./build/main/microjet --uitest ..., SKY_NOCARRY=1 shows the old fault)
+1 air 47.45 8.53 3500 140 220
+6 set ap/cmd/ap1 1
+18 flash on
+18.1 sharp 1
+26 flash report cockpit_steady
+26.1 sharp 2
+28 sharp 1
+30 sharp 0
+32 sharp 1
+34 sharp 2
+36 sharp 1
+38 flash report cockpit_changes
+38.1 fps
+38.5 tap 14
+41 flash on
+48 flash report outside_steady
+48.1 sharp 2
+50 sharp 1
+52 sharp 0
+54 sharp 1
+56 sharp 2
+58 sharp 1
+60 flash report outside_changes
+60.1 sharp -1
+60.2 shot logs/flash_out.png
+60.5 tap 18
+64 flash on
+64.1 fps
+94 fps
+94.1 flash report cockpit_automatic
+94.2 shot logs/flash_in.png
+95 quit

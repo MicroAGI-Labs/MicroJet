@@ -1,0 +1,16 @@
+# The same in the real game loop: pictures overlap, scenery streams in. Marks every point that jumps there and back (src/app/FlashMeter.h). tools/uitest.sh tests/scripts/flicker_live.txt 120; MICROJET_SLOW=2.5: with a slower, hot graphics chip
+1 approach LSZH 14 6 0 0
+12 flicker on
+22 flicker report logs/fk_cockpit.pgm
+22.1 shot shots/fk_cockpit.png
+22.5 view 3
+26 flicker on
+36 flicker report logs/fk_chase.pgm
+36.1 shot shots/fk_chase.png
+37 air 46.4 6.6 7000 90 250
+48 view 1
+50 flicker on
+60 flicker report logs/fk_ahead.pgm
+60.1 shot shots/fk_ahead.png
+60.2 fps
+61 quit

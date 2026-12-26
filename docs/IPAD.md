@@ -41,6 +41,8 @@ Thrust lever on the left, stick on the right, rudder and buttons below. The stic
 
 You always have the last word: a finger on the thrust lever or the stick, or the AUTO button, takes over from the co-pilot. If the aircraft gets too slow it gives full thrust by itself, as the real one does (A.FLOOR); one touch of the thrust lever, or pulling it to idle, ends that.
 
+*VIEW* goes round the views and back into the cabin, held down it returns there at once. *FLY TO* lists the airports. *MENU* goes back in time, changes between easy, realistic and co-pilot, and jumps to the landing.
+
 Elsewhere: tap = click, hold = press or turn, slide = look around, two fingers = zoom, two-finger tap = pull a knob. A tap on a display brings it closer, BACK returns.
 
 ## How it is built

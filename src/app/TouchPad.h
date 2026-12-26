@@ -8,7 +8,7 @@
 class TouchPad{public:
     struct Btn{int key;bool shift=false;const char*name;double x=0,y=0,w=66,h=50;int mode=0;/*0 press, 1 held down, 2 long press = with shift*/};
     std::vector<Btn> btn;std::function<void(int key,bool shift)> onKey;/*keys the game itself handles (menu)*/bool shown=false,fingersOn=false;double vw=0,vh=0,inset=0;/*free at both sides*/uint32_t seq=0;/*changes when the labels must be drawn again*/
-    struct Box{double x,y,w,h;};Box lever{},rud{};double sx=0,sy=0,sr=98;/*stick*/double out=0,R=0,P=0,Y=0;bool ground=false,still=false,near=false;/*close to a screen: only the way back*/static constexpr int BACK=1000;bool has(const Btn&b)const{return near?b.key==BACK||b.key==53:b.key==BACK?false:b.key==35?ground:b.key==42?still:true;}/*parking brake and pushback only where they make sense*/
+    struct Box{double x,y,w,h;};Box lever{},rud{};double sx=0,sy=0,sr=98;/*stick*/double out=0,R=0,P=0,Y=0;bool ground=false,still=false,near=false;/*close to a screen: only the way back*/static constexpr int BACK=1000,DEST=1001;bool has(const Btn&b)const{return near?b.key==BACK||b.key==53:b.key==BACK?false:b.key==35?ground:b.key==42?still:true;}double topW()const{/*room the buttons in the upper right corner need*/double x=vw;for(auto&b:btn)if(b.y<30&&has(b))x=std::min(x,b.x);return vw-x;}/*parking brake and pushback only where they make sense*/
     void layout(double w,double h);
     bool begin(int id,double x,double y,Sim&,Input&,double now);void move(int id,double x,double y,Sim&);void end(int id,Sim&,Input&,double now);void drop(Sim&,Input&);
     void update(Sim&,Input&,double now,bool show,bool close);

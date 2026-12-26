@@ -1,0 +1,29 @@
+# Landings with keys only at eight runways, in the easy way of flying: no ground warning on a normal approach, float or roll-out. AC=<type> tools/norun.sh tests/scripts/handland.txt 300
+norender
+fps 60
+utc 10
+wx Scattered
+simple
+start final LSZH 14 4
+0.5 keybot fly
+130 log gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+131 start final LSGG 22 4
+260 log gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+261 start final LSGG 04 4
+390 log gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+391 start final LSZH 28 4
+520 log gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+521 start final LFSB 15 4
+650 log gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+651 start final LIMC 35R 4
+780 log gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+781 start final LIMF 36 4
+910 log gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+911 start final LSZH 16 4
+1040 log gear/left/wow vel/gs-kt sim/touchdown-fpm sim/crash
+1041 said 0 0 TERRAIN
+1041 said 0 0 PULL UP
+1041 said 0 0 TOO LOW
+1041 said 0 0 DONT SINK
+1041 said 0 8 PITCH PITCH
+1042 end

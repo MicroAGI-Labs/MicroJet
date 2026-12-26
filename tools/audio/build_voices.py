@@ -28,7 +28,7 @@ def say(voice, text, rate):
         _k = Kokoro(KOKORO + '/kokoro-v1.0.onnx', KOKORO + '/voices-v1.0.bin')
     parts = [w for w in text.split('. ') if w]                                                                     # "terrain. terrain.": one recording played twice, as the real computer does
     if len(parts) > 1 and len({w.strip('.!') for w in parts}) == 1:
-        one = trim(say(voice, parts[-1], rate)); return np.concatenate([np.concatenate([one, np.zeros(int(.11 * SR))]) for _ in parts])
+        one = trim(say(voice, parts[-1], rate)); w = parts[-1].strip('.!'); one = clean_end(one, CLEAN[w]) if w in CLEAN else one; return np.concatenate([np.concatenate([one, np.zeros(int(.11 * SR))]) for _ in parts])
     x, sr = _k.create(text, voice=voice, speed=float(min(2.0, max(.5, rate / 175))), lang='en-gb' if voice[0] == 'b' else 'en-us')
     return signal.resample_poly(np.asarray(x, dtype=float), SR // 1000, sr // 1000)
 def trim(x, gap=.13):
@@ -41,6 +41,16 @@ def trim(x, gap=.13):
             if len(s) > g and i < len(x): h = g // 2; w = np.linspace(1, 0, 96); s = np.concatenate([s[:h], s[-h:]]); s[h - 96:h] *= w; s[h:h + 96] *= w[::-1]
             o.append(s)
     return np.concatenate(o)
+def clean_end(x, keep):
+    """The model lets a vowel follow a hard last consonant ("pitch-y"): cut the voiced rest after the last hiss or closure, keep the first seconds of it."""
+    n = int(.01 * SR); m = len(x) // n; pk = max(np.sqrt((x[i * n:i * n + n] ** 2).mean()) for i in range(m)); f = np.fft.rfftfreq(n, 1 / SR); v = []
+    for i in range(m):
+        q = x[i * n:i * n + n]; S = np.abs(np.fft.rfft(q * np.hanning(n))) ** 2; v.append(np.sqrt((q ** 2).mean()) > .06 * pk and S[f < 1000].sum() > S[f > 2500].sum())
+    j = max([k for k in range(m) if v[k]], default=0)                                                             # end of the last voiced stretch ...
+    while j > 0 and any(v[max(0, j - 2):j + 1]): j -= 1                                                           # ... and what comes before it: three frames without voice
+    if j < m // 3: return x
+    y = x[:int((j + 1) * n + keep * SR)].copy(); h = min(len(y), int(.022 * SR)); y[-h:] *= .5 + .5 * np.cos(np.linspace(0, np.pi, h)); return y
+CLEAN = {'pitch': 0, "don't sink": .035}
 def process(x):
     x = highpass(x, 270, 4); x = lowpass(x, 5600, 3)
     b, a = signal.iirpeak(2600, 1.1, SR); x = x + .75 * signal.lfilter(b, a, x)                                   # presence of a small cone loudspeaker

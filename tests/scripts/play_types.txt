@@ -1,0 +1,13 @@
+# the head-up view and going back with another type: MICROJET_AIRCRAFT=a380-800 tools/uitest.sh tests/scripts/play_types.txt 80
+3 approach LSZH 14 6
+22 view 2
+24 state
+24.5 shot shots/hud_type.png
+25 set fail/sep-1 1
+34 state
+35 tap 51
+36 state
+41 state
+42 log fail/sep-1 dmg/any eng/1/n1 att/roll-deg
+50 state
+51 quit

@@ -29,6 +29,7 @@ public:
         else if (id == "FCU_SPDHDG" || id == "FCU_ALTVS") { if (off(dc)) return; v.begin(w, h, 512, 160); id == "FCU_SPDHDG" ? fcuSpdHdg(f) : fcuAltVs(f); dim(0, 0, 512, 160, p_.g("controls/light-fcu", .8)); v.end(); }
         else if (id == "EFISCP_L" || id == "EFISCP_R") { if (off(pw)) return; v.begin(w, h, 256, 128); efisWindow(f, id == "EFISCP_R"); dim(0, 0, 256, 128, p_.g("controls/light-fcu", .8)); v.end(); }
         else if (id == "RMP_1" || id == "RMP_2" || id == "RMP_3") { if (off(pw && !p_.on(id == "RMP_1" ? "com/rmp1/reset" : "com/rmp2/reset"))) return; v.begin(w, h, 640, 320); rmp(f, id.back() - '0'); v.end(); }
+        else if (id == "HUD_V") { CGContextClearRect(ctx, CGRectMake(0, 0, w, h)); v.begin(w, h, 1280, 960); hud(f, 2); v.end(); }      // the view without a cockpit: always there
         else if (id == "HUD" || id == "HUD_R") { CGContextClearRect(ctx, CGRectMake(0, 0, w, h)); if (!pw || p_.g("controls/hud-brightness", 1) < .02 || p_.on(id == "HUD_R" ? "controls/hud-stow-r" : "controls/hud-stow-l")) return; v.begin(w, h, 1280, 960); hud(f, id == "HUD_R"); v.end(); }
     }
     static std::unique_ptr<DisplaySuite> make(PropertyBus& b, const std::string& d) { return std::make_unique<Suite>(b, d); }

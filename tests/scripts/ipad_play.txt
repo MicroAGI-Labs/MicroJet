@@ -1,0 +1,41 @@
+# the new things on the real iPad: tools/ipad_run.sh tests/scripts/ipad_play.txt 200
+5 shot shots/i_main.png
+6 button Fly now
+24 state
+25 fps
+26 view 1
+31 fps
+32 view 2
+33 fps
+40 fps
+40.5 shot shots/i_hud.png
+41 tap 8
+42 state
+43 tap 8
+44 state
+45 tap 8
+46 state
+47 tap 53
+48 button Fly to …
+50 shot shots/i_dest.png
+51 button Zurich
+53 state
+54 approach LSZH 14 5
+76 fps
+77 view 2
+78 fps
+84 fps
+85 set fail/wing-r 1
+88 state
+110 state
+110.5 shot shots/i_lost.png
+111 button 20 s
+113 state
+114 shot shots/i_321.png
+120 state
+121 fps
+126 fps
+127 log dmg/any fail/wing-r att/roll-deg eng/1/n1
+128 tap 8
+130 state
+131 quit

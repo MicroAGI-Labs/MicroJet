@@ -46,7 +46,7 @@ int Sim::avoidWeather(){auto&b=bus;const int N=(int)route.size();if(wx.storm<.1|
 double Sim::groundAhead(double sec){const double3 A=acPos();const double v=bus.get("vel/gs-kt")*.5144*sec,vx=bus.get("vel/wx-mps"),vy=bus.get("vel/wy-mps"),k=std::max(1.0,hypot(vx,vy));return terrainMax(A.x,A.y,A.x+vx/k*v,A.y+vy/k*v,true)/.3048;}
 /* Terrain warning system: seconds until the present flight path comes too close to the ground of the terrain data base; 0 = clear for a minute. The clearance asked for shrinks towards a runway,
    and a climbing aircraft is only warned about ground it will not climb over. */
-double Sim::terrainAhead(){auto&b=bus;const double3 A=acPos();const double vx=b.get("vel/wx-mps"),vy=b.get("vel/wy-mps"),v=hypot(vx,vy),vz=b.get("vel/wz-mps");if(v<50||!ren)return 0;double rw=1e9;for(auto&r:nav.ends)if(r.len>1000)rw=std::min(rw,hypot(r.e-A.x,r.n-A.y));
+double Sim::terrainAhead(){auto&b=bus;const double3 A=acPos();const double vx=b.get("vel/wx-mps"),vy=b.get("vel/wy-mps"),v=hypot(vx,vy),vz=b.get("vel/wz-mps");if(v<50||!ren)return 0;double rw=1e9;for(auto&r:nav.ends)if(r.len>1000)rw=std::min(rw,runwayDist(r,A.x,A.y));
   const double w=v>60&&fabs(b.get("att/roll-deg"))>4?std::clamp(9.81*tan(b.get("att/roll-deg")*M_PI/180)/v,-.12,.12):0;/*along the turn it is flying, 90 degrees at most*/double px=A.x,py=A.y,a=atan2(vx,vy);
   for(int i=1;i<=30;i++){const double t=i*2;if(fabs(w)*t<1.57)a+=w*2;px+=sin(a)*v*2;py+=cos(a)*v*2;const double e=px,n=py,z=A.z+vz*t;double g;if(!ren->terrain.hq.sample(e,n,g,nullptr,nullptr,7/*a point every 26 m; the finest level would read thirty tiles at once*/))continue;const double d=(rw-v*t)/1852,cl=std::clamp((d-1.5)*22,0.0,vz<-2?150.0:210.0);if(cl>0&&z-g<cl)return t;}
   return 0;}

@@ -1,6 +1,8 @@
 // FlightModel implementation: JSBSim integrates the airframe (6-DoF, WGS-84, atmosphere, aerodynamic tables), everything else is co-simulated here.
 #include <cstdio>
 #include <fstream>
+#include <optional>
+#include <type_traits>
 #include "Autoflight.h"
 #include "ControlLaws.h"
 #include "Damage.h"
@@ -74,12 +76,15 @@ public:
     bool ok() const { return ok_; }
     bool reset(const InitState&) override;
     void step(double dt) override;
+    std::shared_ptr<const void> save() const override;
+    bool load(const std::shared_ptr<const void>&) override;
     void setEnvironment(const EnvCallbacks& e) override { env_ = e; applyAtmosphere(); }
 
 private:
-    double tank0_[kTanks][2] = {}; void placeFuel(); void tick();
+    struct Snap; double tank0_[kTanks][2] = {}; void placeFuel(); void tick();
     // A/BRK: turning the selector arms the mode, the push-button arms and disarms it, and braking with the pedals ends it for good
     double abMed_ = 3.0; int thrLimN_ = 0; bool toVls_ = false; int toConf_ = 0; int abSel_ = -1; bool abWas_ = false; int brakeArm(int sel) { if (sel != abSel_) { bus_.set("controls/autobrake-arm", sel > 0); abSel_ = sel; } const bool now = gear_.autobrakeActive > 0; if (abWas_ && !now && s_.wow && std::max(in_.brakeL, in_.brakeR) > 0.35) bus_.set("controls/autobrake-arm", 0); abWas_ = now; return bus_.get("controls/autobrake-arm") > 0.5 ? sel : 0; }
+    template <class F> void nodes(F f) { for (auto& n : sky_) f(n); for (auto& n : fThr_) f(n); for (auto& n : fGear_) f(n); for (auto& n : tank_) f(n); for (auto& t : tankX_) for (auto& n : t) f(n); for (auto& n : pay_) f(n); for (auto& n : lost_) f(n); for (auto& t : lostX_) for (auto& n : t) f(n); }   // what this model writes into JSBSim
     void readInputs();
     void readState(double dt);
     void sampleGround();
@@ -273,6 +278,45 @@ bool JsbFlightModel::reset(const InitState& n) {
 void JsbFlightModel::step(double dt) {
     if (!ready_ || !(dt > 0) || bus_.get(c_.paused) > 0.5) return; acc_ += std::min(dt, 0.25); int n = 0;
     while (acc_ >= kTick - 1e-9) { acc_ -= kTick; tick(); n++; } if (n) publish(n * kTick);
+}
+// ---- rewinding: everything that changes during a flight. JSBSim itself is started again at the saved place, attitude and speed.
+#define SNAP_VALUES(X) \
+    X(abMed_) X(thrLimN_) X(toVls_) X(toConf_) X(abSel_) X(abWas_) X(ice_) X(air_) X(wakeB_) X(gustB_) X(aiN1_) X(stallA_) X(shF_) X(shLp_) X(crys_) X(wkAcc_) X(turb_) X(spOn_) X(frlsT_) X(spHyd_) X(deg_) X(suH_) X(windLp_) X(s_) X(f_) X(cmd_) \
+    X(in_) X(gd_) X(v_) X(li_) X(ao_) X(ec_) X(eo_) X(gp_) X(bend_) X(nzCk_) X(wind_) X(turbSev_) X(gearCmd_) X(acc_) X(tasLp_) X(buffet_) X(leverConf_) X(conf1F_) X(crashT_) X(spGndT_) X(pldT_) X(crashed_) X(crashReason_) X(rng_) X(wetness_) X(trackLp_) X(turnRate_) X(magCount_) X(eng_)
+#define SNAP_PARTS(X) X(gear_) X(dmg_) X(sys_) X(spd_) X(flex_)
+template <class T> static void take(T& a, const T& b) { if constexpr (std::is_array_v<T>) { for (size_t i = 0; i < std::extent_v<T>; i++) take(a[i], b[i]); } else a = b; }
+struct JsbFlightModel::Snap {
+#define X(m) std::remove_cv_t<decltype(JsbFlightModel::m)> m;
+    SNAP_VALUES(X)
+#undef X
+#define X(m) std::optional<decltype(JsbFlightModel::m)> m;
+    SNAP_PARTS(X)
+#undef X
+    std::unique_ptr<ControlLaw> law; std::unique_ptr<Autoflight> af; double geo[3], euler[3], uvw[3], pqr[3]; std::vector<double> node;
+};
+std::shared_ptr<const void> JsbFlightModel::save() const {
+    if (!ready_) return nullptr; auto o = std::make_shared<Snap>();
+#define X(m) take(o->m, m);
+    SNAP_VALUES(X)
+#undef X
+#define X(m) o->m.emplace(m);
+    SNAP_PARTS(X)
+#undef X
+    o->law = law_->clone(); o->af = af_->clone(); auto P = fdm_->GetPropagate(); o->geo[0] = P->GetGeodLatitudeDeg(); o->geo[1] = P->GetLongitudeDeg(); o->geo[2] = P->GetAltitudeASL(); for (int i = 0; i < 3; i++) { o->euler[i] = P->GetEuler(i + 1); o->uvw[i] = P->GetUVW(i + 1); o->pqr[i] = P->GetPQR(i + 1); }
+    const_cast<JsbFlightModel*>(this)->nodes([&](SGPropertyNode_ptr& n) { if (n) o->node.push_back(n->getDoubleValue()); }); return o;
+}
+bool JsbFlightModel::load(const std::shared_ptr<const void>& q) {
+    if (!q || !ok_) return false; const Snap& o = *static_cast<const Snap*>(q.get());
+#define X(m) take(m, o.m);
+    SNAP_VALUES(X)
+#undef X
+#define X(m) m = *o.m;
+    SNAP_PARTS(X)
+#undef X
+    law_ = o.law->clone(); af_ = o.af->clone(); size_t k = 0; nodes([&](SGPropertyNode_ptr& n) { if (n) n->setDoubleValue(o.node[k++]); });
+    auto ic = fdm_->GetIC(); ic->InitializeIC(); applyAtmosphere(); ic->SetGeodLatitudeDegIC(o.geo[0]); ic->SetLongitudeDegIC(o.geo[1]); ic->SetAltitudeASLFtIC(o.geo[2]); ic->SetPsiRadIC(o.euler[2]); ic->SetThetaRadIC(o.euler[1]); ic->SetPhiRadIC(o.euler[0]);
+    ic->SetUBodyFpsIC(o.uvw[0]); ic->SetVBodyFpsIC(o.uvw[1]); ic->SetWBodyFpsIC(o.uvw[2]); ic->SetPRadpsIC(o.pqr[0]); ic->SetQRadpsIC(o.pqr[1]); ic->SetRRadpsIC(o.pqr[2]); ground_->elevM = o.s_.groundElev;
+    fdm_->GetWinds()->SetWindNED(o.s_.windNed.x / kFt, o.s_.windNed.y / kFt, o.s_.windNed.z / kFt); fdm_->RunIC(); readState(0); take(s_, o.s_); good_ = fdm_->GetPropagate()->GetVState(); ready_ = true; return true;
 }
 void JsbFlightModel::placeFuel() { if (!sys_.net.on()) return; for (int i = 0; i < std::min(nt_, 2); i++) { double x, y; sys_.net.centroid(i, x, y); tankX_[i][0]->setDoubleValue(tank0_[i][0] + x / 0.0254); tankX_[i][1]->setDoubleValue(tank0_[i][1] + y / 0.0254); } }      // the centre of the fuel moves as the tanks of a wing empty one after the other
 void JsbFlightModel::tick() {

@@ -31,5 +31,7 @@ public:
     virtual ~FlightModel() = default;
     virtual bool reset(const InitState&) = 0;
     virtual void step(double dt) = 0;            // fixed 1/120 s ticks inside (1/240 s airframe, 1/1920 s wheels)
+    virtual std::shared_ptr<const void> save() const = 0;       // the whole state of the aircraft and its systems, without the properties on the bus
+    virtual bool load(const std::shared_ptr<const void>&) = 0;  // back to a saved state of this same aircraft; the caller puts the bus back
     virtual void setEnvironment(const EnvCallbacks&) = 0;   // QNH / ISA deviation / callbacks may change in flight
 };

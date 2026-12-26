@@ -11,6 +11,7 @@ public:
         accAlt_ = g("acceleration_alt_ft", 1500); redAlt_ = g("thrust_reduction_alt_ft", 1500); climbCas_ = g("climb_cas_kt", 310) * kKt; desCas_ = g("descent_cas_kt", 300) * kKt; crzMach_ = g("cruise_mach", 0.85); clbMach_ = g("climb_mach", crzMach_); desMach_ = g("descent_mach", crzMach_); limCas_ = g("speed_limit_kt", 250) * kKt; limAlt_ = g("speed_limit_alt_ft", 10000);
         bank_ = g("bank_limit_deg", 25) * kRad; flareH_ = g("flare_height_ft", 50) * kFt; tdVs_ = g("touchdown_vs_mps", 0.85); maxLandGs_ = g("autoland_max_gs_deg", 3.5); mmo_ = c["limits"]["mmo"]; vmo_ = (double)c["limits"]["vmo_kt"] * kKt; appIdle_ = 3;
     }
+    std::unique_ptr<Autoflight> clone() const override { return std::make_unique<AirbusAutoflight>(*this); }
     void reset(const State&, PropertyBus&, bool onGround) override;
     void step(double dt, const AfIn&, PropertyBus&, Guidance&, AfOut&) override;
 

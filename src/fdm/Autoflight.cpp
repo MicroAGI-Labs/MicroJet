@@ -12,6 +12,7 @@ double Autoflight::leverN1c(double t, const EngineDeck& d, const EngineAmb& a, b
 }
 namespace {
 class NoAutoflight : public Autoflight {
+    std::unique_ptr<Autoflight> clone() const override { return std::make_unique<NoAutoflight>(*this); }
     void reset(const State&, PropertyBus& b, bool) override { for (auto n : {"ap/ap1", "ap/ap2", "ap/fd", "ap/athr", "ap/athr-active"}) b.set(n, 0); }
     void step(double, const AfIn& i, PropertyBus& b, Guidance& g, AfOut& o) override {
         g = Guidance{}; bool gnd = i.s.wow;

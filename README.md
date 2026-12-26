@@ -26,7 +26,7 @@ curl -fsSL https://raw.githubusercontent.com/MicroAGI-Labs/MicroJet/main/install
 > The game is not signed with a paid Apple developer account. The line above avoids macOS's warning. If you load the files with a browser instead, macOS blocks the first start: open *System Settings → Privacy & Security* and choose *Open Anyway*.
 
 ## The first flight
-Press **Fly now**. You stand on the runway with everything set.
+Press **Fly now**. You stand on the runway with everything set. *Easy* (stick, thrust, flaps and gear, the rest is looked after) or *Realistic* (every switch is yours) is chosen above it and counts for every flight; the physics are the same.
 
 | Key | |
 |---|---|
@@ -36,7 +36,9 @@ Press **Fly now**. You stand on the runway with everything set.
 | **Space**, **R** | wheel brakes, reverse thrust |
 | **Z**, **0** | autopilot, panel for speed, heading and altitude |
 | **Enter** | the co-pilot takes over, from take-off to landing |
-| **C**, **1–9**, mouse | views |
+| **C**, **1–9**, mouse | views: cabin, straight ahead, head-up display, outside, and back |
+| **'** | fly to another airport: a list, nearest first |
+| **Backspace** | 20 seconds back and try again, also after a crash |
 
 A line at the top always tells the next step. Everything else is in the [manual](docs/MANUAL.md): flight plans, cold and dark starts, failures, weather, game controllers.
 
@@ -44,13 +46,15 @@ A line at the top always tells the next step. Everything else is in the [manual]
 <p align="center"><img src="docs/pictures/fleet.jpg" alt="The twelve aircraft and their paint schemes" width="100%"></p>
 
 * **Aircraft:** Airbus A350-900 and -1000, A330-200, -300, -800 and -900, A340-200, -300, -500 and -600, A380-800. Each has its own numbers, cockpit family and paint. The twelfth is the Shift jet.
-* **Physics:** flight dynamics on top of [JSBSim](https://github.com/JSBSim-Team/jsbsim), with flight computers, engines, hydraulics, electrics, fuel, brakes, ice, ground effect and wake turbulence written for this project. 598 automatic checks; [how close it comes to published A350 figures](docs/PHYSICS.md).
+* **Physics:** flight dynamics on top of [JSBSim](https://github.com/JSBSim-Team/jsbsim), with flight computers, engines, hydraulics, electrics, fuel, brakes, ice, ground effect and wake turbulence written for this project. 642 automatic checks; [how close it comes to published A350 figures](docs/PHYSICS.md).
 * **Damage:** every main part has the strength that certification asks for. Overload it and that part bends or comes off, there, at that load, and the aircraft flies on without it, or does not.
 * **Cockpit:** displays, overhead, flight computer, checklists, radios, warnings and 71 failures. Buttons are clicked with the mouse or tapped with a finger.
+* **Another try:** after a crash, or at any time, go back 10 seconds to 5 minutes and fly it again. Every landing gets points. Three quick flights are challenges, the co-pilot can take over at any moment, and any airport within reach is one click away.
 * **World:** Switzerland and its neighbours from open aerial photos and elevation data, with buildings, forests, airports, traffic, volumetric clouds, storms, snow and night. Live weather if you want it.
 * **Renderer:** its own, in Metal, with ray-traced reflections and shadows.
 
 <p align="center"><img src="docs/pictures/cockpit.jpg" alt="Evening approach to Zurich" width="49%"> <img src="docs/pictures/breakup.jpg" alt="Pulling up too hard at 465 knots" width="49%"></p>
+<p align="center"><img src="docs/pictures/headup.jpg" alt="Head-up view without the cockpit, on approach to Zurich" width="49%"> <img src="docs/pictures/again.jpg" alt="After a crash: go back and try again" width="49%"></p>
 
 ## On the iPad
 <p align="center"><img src="docs/pictures/ipad.jpg" alt="The iPad app near the Matterhorn" width="70%"></p>

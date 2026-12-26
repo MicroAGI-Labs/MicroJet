@@ -5,18 +5,23 @@ A flight simulator for Apple-silicon Macs with the Airbus A350-900 and -1000, A3
 ## Start
 Double-click `MicroJet.app`. It reads `data/`, `aircraft/` and `src/render/shaders/` from the folder it sits in, so keep them together. The first start takes a little longer while the shaders are compiled.
 
-* **Fly now** is the quickest way to fly: you stand on the runway with everything set, and use the keyboard only. See the next section.
-* **Quick flights** on the first page start at once. **Plan a flight** lets you choose aircraft, airport, runway, time, month, weather (or the live report), fuel and payload. The month changes the sun, the snow line, the temperature and the colours of the forests.
+* **Easy or Realistic**, above *Fly now*, counts for every flight you start: *Easy* leaves you stick, thrust, flaps and gear and looks after the rest, *Realistic* gives you every switch. The aircraft and the air behave the same in both. **Esc** changes it during a flight, or lets the co-pilot fly.
+* **Fly now** is the quickest way to fly: you stand on the runway with everything set. See the next section.
+* **Quick flights** on the first page start at once; three of them are challenges (an engine fails after take-off, no engine at all, a strong crosswind). *Surprise me* picks one. **Plan a flight** lets you choose aircraft, airport, runway, time, month, weather (or the live report), fuel and payload. The month changes the sun, the snow line, the temperature and the colours of the forests.
 * With all keys: *Plan a flight → Start flight*, then **P** (parking brake off), **T** (take-off thrust), pull **↓** gently at "Rotate", **G** (gear up).
-* A flight plan to the chosen destination (Geneva, Zurich, Basel, Sion, Milan or Turin) is loaded for you: once airborne, **Z** (autopilot) follows it.
+* A flight plan to the chosen destination is loaded for you: once airborne, **Z** (autopilot) follows it.
 * **Enter** hands the whole flight to the co-pilot, from wherever you are: take-off, climb, cruise, approach, landing and braking. Enter again, a firm pull on the stick, a hand on the thrust levers (**W**, **S**) or the autopilot button (**Z**) gives it back; a message says whether the autopilot is still on. *Plan a flight* has a "Co-pilot flies" switch too.
 * **From stand to stand:** at Geneva, Zurich, Basel, Milan and Turin a flight can begin parked at a stand with cold engines (*Plan a flight → Parked at a stand*). **\\** starts and stops the pushback, **Shift \\** starts the engines, and green lights and the map on the left tablet show the way to the runway. After landing they lead to a free stand. The co-pilot can do all of it. Some of the other stands are taken by parked aircraft. Stands at a terminal have a boarding bridge that docks at the door and pulls back before pushback. Loaders, catering, fuel and baggage trains serve your aircraft; they clear the stand first when you ask for pushback (about 45 seconds) and come back after you park.
 * **Autopilot for the mouse:** **0** opens a panel with speed, heading, altitude and climb rate. Change a number and it is flown; the thrust levers go where the autothrust needs them. **O**, **U** and **I** do the same with the keys.
-* **Change where you are going:** the same panel has *Change destination*; one click plans the new route from where you are. Or do it as the crew does: **-** brings the flight-plan screen closer (MFD on the A350 and A380, MCDU on the A330 and A340), **=** the tablet, whose *FLT OPS* page has a map and a search. Click any screen to come closer, click its buttons, type into its fields; **Esc** or a right click goes back.
+* **Change where you are going:** **'** (on the iPad *FLY TO*, also in the pause menu) lists all airports the aircraft can land at, nearest first. One click plans the new route from where you are. Below the list you choose who flies there: you, the autopilot, or the co-pilot with the landing. *Esc → Skip to the landing* puts you ten miles before its runway. Or do it as the crew does: **-** brings the flight-plan screen closer (MFD on the A350 and A380, MCDU on the A330 and A340), **=** the tablet, whose *FLT OPS* page has a map and a search. Click any screen to come closer, click its buttons, type into its fields; **Esc** or a right click goes back.
+* **Ground warnings on the approach** ("too low, terrain", "too low, gear", "too low, flaps") come as in the real aircraft when gear or flaps are missing, or when you are too near the ground for the distance to the runway. A line on the screen says which of them it is.
 * **Too slow?** With autothrust available the aircraft gives full thrust by itself, whatever the levers say, as the real one does (A.FLOOR, then TOGA LK). Levers to idle (**S**) or autothrust off (**N**) end it, and the thrust follows the levers again.
 * **.** and **,** run time up to 8 times faster and slower again; it returns to normal by itself for the landing.
 * **Cold and dark:** at a stand, *Cold and dark* leaves the aircraft without power. Start batteries, APU, fuel pumps and engines from the overhead panel (key **4**), or let **Shift \\** do it.
 * **Take-off data:** flaps, thrust (FLEX or TOGA) and speeds fit the runway, weight, wind and temperature. The T.O page of the centre display shows the length needed and the heaviest weight allowed, and the game says so when the runway is too short.
+* **Go back and try again:** **Backspace** goes back 20 seconds, at any time and after a crash. The pause menu and the crash report offer 10 seconds to 5 minutes. After damage the time counts from the first thing that broke. Everything returns as it was (speed, fuel, systems, broken parts), and 3, 2, 1 gives you time to take the controls.
+* **Views:** **C** (on the iPad *VIEW*) goes from the cabin to straight ahead, the head-up display without the cockpit, outside, the wing, and back to the cabin; a row of buttons shows them for a few seconds. **Shift C**, or holding *VIEW*, returns to the cabin at once. **E** steps through all outside cameras.
+* **How was the landing?** After every landing you get points out of 100 for sink rate, centre line, touchdown point, speed and bounces, and *Land again* goes back to one minute before the touchdown. The best landing by hand is kept.
 * Hands-off landing: quick flight on final → **J** (approach mode), **Z** (autopilot). At "Retard" bring the levers back with **S**.
 * The airports are alive: other aircraft stand where the aerial photo shows them, with boarding bridges, baggage trains, service vehicles and ground crew, and about 95,000 cars and lorries stand where they were photographed. Those parked vehicles do not move.
 * The roads are in use (on the Mac; the iPad saves this for the aircraft): cars and lorries drive on about 40,000 mapped routes on the correct side, more at rush hour and few at night, with headlights and tail lights in the dark. About 28,000 road and railway bridges and 8,000 tunnel and underpass entrances stand in 3D. The traffic does not stop at junctions, and there are no trains.
@@ -33,7 +38,7 @@ If the frame rate is too low: *Settings → Render resolution → Fast*, and low
 
 ![Evening approach to Zurich](pictures/cockpit.jpg)
 
-## Fly now: runway, keyboard, nothing else to do
+## Easy flying: runway, keyboard, nothing else to do
 Press **Fly now**. The two rows below it change the airport and the weather (wind and gusts are shown). The runway is the longest one into the wind.
 
 | Key | |
@@ -45,12 +50,15 @@ Press **Fly now**. The two rows below it change the airport and the weather (win
 | **A / D** | rudder, steering on the ground |
 | **Space**, **R** | wheel brakes, reverse thrust after landing |
 | **C**, **1–9**, mouse | views |
+| **'** | fly to another airport |
+| **Backspace** | 20 seconds back and try again |
+| **Enter** | the co-pilot flies; again: you fly |
 
 * A line at the top tells the next step and its key: hold **W**, lift the nose at the right speed, gear up, flaps up, and later slow down, flaps, gear, flare. The strip below shows thrust, flaps, gear and the nearest runway.
 * You start by hand. When you want help, **Z** switches the autopilot on, **N** the autothrust, and **0** opens a panel for both. The first officer looks after lights, altimeter, anti-ice, spoilers and autobrake.
 * **Stalling it:** like the real A350 it does not stall while its flight computers work: with the stick held back it stops at the highest safe angle and lowers the nose by itself. To stall it, choose **Esc → Failures and damage → Control computers (direct law)**, close the throttle at 15,000 ft or higher and hold **↓**. To recover, press **↑** first, then add thrust.
 * Nothing is simplified in the air. Wind, gusts, turbulence, engine, stall, flutter and damage are the same as in every other flight. The keys only move the stick more gently (hold **Shift** for full travel).
-* *Settings → Keyboard-only flying* makes this the way of flying for every flight. *Plan a flight* has the same switch.
+* The key letters **P**, **Y**, **L** and **\\** are off in this way of flying. *Realistic* brings them back.
 
 ## Change it
 * New aircraft or variants: [docs/ADD_AIRCRAFT.md](ADD_AIRCRAFT.md)

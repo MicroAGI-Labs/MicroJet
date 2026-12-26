@@ -23,7 +23,7 @@ public:
 };
 class Engine {
 public:
-    Engine(const EngineDeck& d) : d_(d) {}
+    Engine() = default; Engine(const EngineDeck& d) : d_(&d) {}
     void init(bool running, const EngineAmb&, bool flight);
     void step(double dt, const EngineCmd&, const EngineAmb&);
     void seedPower(double n1c, const EngineAmb&);
@@ -37,7 +37,7 @@ public:
     int phase() const { return ph_; }
 private:
     enum { Off, Crank, Light, Run };
-    const EngineDeck& d_;
+    const EngineDeck* d_ = nullptr;
     int ph_ = Off; double x_ = 0, n1c_ = 0, n3_ = 0, n2_ = 0, n1_ = 0, egt_ = 15, tLight_ = 0, oilT_ = 15, dry_ = 0, pop_ = 0, popAge_ = 9; Rng rng_;
 };
 }  // namespace fdm

@@ -1,0 +1,31 @@
+# round trip through the views
+4 air 46.35 6.45 9000 40 250
+22 state
+23 shot shots/v0.png
+24 tap 8
+25 state
+26 shot shots/v1.png
+27 tap 8
+28 state
+29 shot shots/v2.png
+30 tap 8
+31 state
+31.5 shot shots/v3.png
+32 tap 8
+33 state
+33.5 shot shots/v4.png
+34 tap 8
+35 state
+36 tap 14
+36.5 state
+37 tap 14
+37.5 state
+38 tap 8
+38.5 state
+39 tap 8
+39.5 state
+40 tap 46
+40.5 state
+41 tap 8
+41.5 state
+42 quit

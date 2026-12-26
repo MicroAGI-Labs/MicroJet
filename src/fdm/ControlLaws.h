@@ -9,10 +9,12 @@ struct LawIn { const State& s; const Surfaces& surf; const Inputs& in; const Gui
 class ControlLaw {
 public:
     virtual ~ControlLaw() = default;
+    virtual std::unique_ptr<ControlLaw> clone() const = 0;                                    // with its whole state (rewinding a flight)
     virtual void reset(const State&, const Surfaces&) = 0;
     virtual void step(double dt, const LawIn&, SurfaceCmd&, LawInfo&) = 0;
     using Factory = std::function<std::unique_ptr<ControlLaw>(const json& fdmCfg)>;
     static std::map<std::string, Factory>& registry();
     static std::unique_ptr<ControlLaw> make(const std::string& name, const json& fdmCfg);     // falls back to "direct"
 };
+struct LawPtr { std::unique_ptr<ControlLaw> p; LawPtr(std::unique_ptr<ControlLaw> q) : p(std::move(q)) {} LawPtr(const LawPtr& o) : p(o.p ? o.p->clone() : nullptr) {} ControlLaw* operator->() const { return p.get(); } };   // copies what it points to
 }  // namespace fdm

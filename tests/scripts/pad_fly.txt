@@ -1,5 +1,4 @@
-3 finger down 1 179 177
-3.1 finger up 1 179 177
+3 button Fly now
 14 shot logs/pad_a.png
 14.2 log sim/time-s controls/tla-1 controls/parking-brake
 14.5 finger down 2 59 940

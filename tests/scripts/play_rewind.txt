@@ -1,0 +1,25 @@
+# break the aircraft, crash it, go back, fly on: tools/uitest.sh tests/scripts/play_rewind.txt 150
+3 shot shots/p_main.png
+4 button Challenge: no engines
+22 state
+36 state
+37 set fail/wing-r 1
+41 state
+43 button 20 s
+44 state
+47 tap 51
+48 state
+53 state
+54 log dmg/any dmg/wing-cut-r att/roll-deg
+55 set fail/wing-l 1
+60 set fail/wing-r 1
+104 state
+104.5 shot shots/p_lost.png
+105 button 30 s
+106 state
+110 state
+112 tap 53
+113 button 10 s
+114 state
+118 state
+119 quit

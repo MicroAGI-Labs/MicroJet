@@ -1,0 +1,43 @@
+# Floats along the whole runway with a restless hand: no terrain call over a runway, and PITCH PITCH only now and then (26 December: both never stopped)
+norender
+fps 60
+start final LSZH 14 1.7
+utc 10
+0.5 set ap/cmd/appr 1
+0.7 set ap/cmd/ap1 1
+34 set ap/cmd/ap-off 1
+1 log ap/ap1 ap/athr vel/ias-kt pos/ra-ft controls/flaps
+34 log ap/ap1 vel/ias-kt pos/ra-ft nav/gpws/rwy-nm
+34.1 float 16 1.1
+46 log vel/ias-kt pos/ra-ft att/pitch-deg nav/gpws/rwy-nm
+51 log vel/ias-kt pos/ra-ft att/pitch-deg nav/gpws/rwy-nm
+56 log vel/ias-kt pos/ra-ft att/pitch-deg nav/gpws/rwy-nm
+61 log vel/ias-kt pos/ra-ft att/pitch-deg nav/gpws/rwy-nm
+66 log vel/ias-kt pos/ra-ft att/pitch-deg nav/gpws/rwy-nm
+72 said 0 0 TERRAIN
+72 said 0 6 PITCH PITCH
+72 said 0 0 SINK
+73 float 0 0
+74 start final LSGG 22 1.7
+74.5 set ap/cmd/appr 1
+74.7 set ap/cmd/ap1 1
+95 set ap/target-spd-kt 158
+95 set ap/cmd/spd-pull 1
+108 set ap/cmd/ap-off 1
+108 set ap/cmd/athr 1
+108.1 float 24 .08 150
+112 log vel/ias-kt pos/ra-ft vel/vs-fpm controls/tla-1 eng/1/n1 ap/athr sys/phase nav/gpws/rwy-nm
+115 log vel/ias-kt pos/ra-ft vel/vs-fpm controls/tla-1 eng/1/n1 ap/athr sys/phase nav/gpws/rwy-nm
+118 log vel/ias-kt pos/ra-ft vel/vs-fpm controls/tla-1 eng/1/n1 ap/athr sys/phase nav/gpws/rwy-nm
+121 log vel/ias-kt pos/ra-ft vel/vs-fpm controls/tla-1 eng/1/n1 ap/athr sys/phase nav/gpws/rwy-nm
+124 log vel/ias-kt pos/ra-ft vel/vs-fpm controls/tla-1 eng/1/n1 ap/athr sys/phase nav/gpws/rwy-nm
+127 log vel/ias-kt pos/ra-ft vel/vs-fpm controls/tla-1 eng/1/n1 ap/athr sys/phase nav/gpws/rwy-nm
+130 log vel/ias-kt pos/ra-ft vel/vs-fpm controls/tla-1 eng/1/n1 ap/athr sys/phase nav/gpws/rwy-nm
+133 log vel/ias-kt pos/ra-ft vel/vs-fpm controls/tla-1 eng/1/n1 ap/athr sys/phase nav/gpws/rwy-nm
+136 log vel/ias-kt pos/ra-ft vel/vs-fpm controls/tla-1 eng/1/n1 ap/athr sys/phase nav/gpws/rwy-nm
+139 log vel/ias-kt pos/ra-ft vel/vs-fpm controls/tla-1 eng/1/n1 ap/athr sys/phase nav/gpws/rwy-nm
+142 log vel/ias-kt pos/ra-ft vel/vs-fpm controls/tla-1 eng/1/n1 ap/athr sys/phase nav/gpws/rwy-nm
+144 said 0 0 TERRAIN
+144 said 0 6 PITCH PITCH
+144 said 0 0 PULL UP
+145 end

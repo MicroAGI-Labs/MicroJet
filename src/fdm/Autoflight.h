@@ -15,6 +15,7 @@ struct AfOut { double n1c[kEng] = {0.22, 0.22, 0.22, 0.22}; bool spdManaged = tr
 class Autoflight {
 public:
     virtual ~Autoflight() = default;
+    virtual std::unique_ptr<Autoflight> clone() const = 0;
     virtual void reset(const State&, PropertyBus&, bool onGround) = 0;
     virtual void step(double dt, const AfIn&, PropertyBus&, Guidance&, AfOut&) = 0;
     using Factory = std::function<std::unique_ptr<Autoflight>(const json& fdmCfg)>;

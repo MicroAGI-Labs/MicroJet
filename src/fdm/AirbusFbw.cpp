@@ -15,6 +15,7 @@ public:
         auto& l = c["limits"]; nzC_[0] = l["nz_clean"][0]; nzC_[1] = l["nz_clean"][1]; nzF_[0] = l["nz_flaps"][0]; nzF_[1] = l["nz_flaps"][1]; pMax_ = (double)l["roll_rate_dps"] * kRad; phN_ = (double)l["bank_hold_deg"] * kRad; phX_ = (double)l["bank_max_deg"] * kRad; thHi_ = (double)l["pitch_deg"][1] * kRad; thLo_ = (double)l["pitch_deg"][0] * kRad; vmo_ = (double)l["vmo_kt"] * kKt; mmo_ = l["mmo"]; bMax_ = Table1(s["sideslip_limit"]);
         flareFt_ = l["flare_ft"]; flDn_ = l.value("flare_down_deg", 0.0) * kRad; thTail_ = (double)l["tailstrike_deg"] * kRad; toTrim_ = Table1(s["takeoff_trim"]);
     }
+    std::unique_ptr<ControlLaw> clone() const override { return std::make_unique<AirbusFbw>(*this); }
     void reset(const State& s, const Surfaces& f) override {
         qdF_ = pdF_ = rdF_ = gamT_ = 0; gamR_ = s.gamA; eF_ = f.elevL; rF_ = f.rudder; clF_ = 0; nzF1_ = s.nzS; nzD_ = s.nzS - clamp(cla_ * s.qbar * S_ / (s.mass * kG), 1.2, 25) * std::atan2(s.uvwA.z, std::max(s.uvwA.x, 30.0)); phiH_ = s.phi; sx_ = sy_ = 0; stab_ = f.stab; el_ = f.elevL; ground_ = s.wow; blend_ = s.wow ? 0 : 1; flare_ = false; aProt_ = false; aNeutral_ = 0; bF_ = 0; elLp_ = 0; armFlare_ = false; direct_->reset(s, f); nzCmd_ = 1; hsp_ = false; laf_ = 0; pRef_ = 0; sbF_ = bD_ = 0; sbCl_ = sbQ_ = abT_ = osT_ = sbOk_ = 0; sbIn_ = false;
     }
@@ -28,7 +29,7 @@ private:
     double ail_, up_, dn_, rud_, spRoll_, spOn_, spK_, gsp_, stabLo_, stabHi_, Kq_, tNz_, vCo_, Ka_, Kp_, Kphi_, Kr_, Kb_, wf_, trimK_, nzC_[2], nzF_[2], pMax_, phN_, phX_, thHi_, thLo_, vmo_, mmo_, flareFt_, thTail_;
     std::vector<double> cl0_; double flLift(double conf) const { if (cl0_.size() < 6) return 0; const double x = clamp(conf, 0, 5); const size_t n = std::min<size_t>(4, (size_t)x); return lerp(cl0_[n], cl0_[n + 1], x - (double)n) - cl0_[0]; }
     double flS_, flQ_, fl0_ = 0, flDn_ = 0, flB_ = 0, sbF_ = 0, bD_ = 0, spB_, bR_; double qdF_ = 0, pdF_ = 0, rdF_ = 0, eF_ = 0, rF_ = 0, clF_ = 0, nzF1_ = 1, phiH_ = 0, sx_ = 0, sy_ = 0, stab_ = 0, el_ = 0, blend_ = 1, bF_ = 0, elLp_ = 0, aNeutral_ = 0, thM_ = 0, nzCmd_ = 1, laf_ = 0, alF_ = 0, pRef_ = 0; double spGang_ = 0.743, nzD_ = 0, nzT_ = 1.0, gamT_ = 0, gamR_ = 0; bool ground_ = true, flare_ = false, aProt_ = false, armFlare_ = false, hsp_ = false, osb_ = false, trimMan_ = false, sbIn_ = false; double abT_ = 0, osT_ = 0, sbOk_ = 0, sbCl_ = 0, sbQ_ = 0, spMx_ = 1; std::vector<double> sbLf_, spW_; Table1 spAl_;
-    std::unique_ptr<ControlLaw> direct_; int spN_ = 7, spA_ = 2, spG_ = 3; double lk_ = 250, laI_ = 1;      // spoilers per side, first one used for roll, first one used to relieve the wing; the outer ailerons are held at neutral above lk_ kt
+    LawPtr direct_; int spN_ = 7, spA_ = 2, spG_ = 3; double lk_ = 250, laI_ = 1;      // spoilers per side, first one used for roll, first one used to relieve the wing; the outer ailerons are held at neutral above lk_ kt
 };
 void AirbusFbw::step(double dt, const LawIn& i, SurfaceCmd& c, LawInfo& f) {
     const State& s = i.s; const Surfaces& u = i.surf; const int cf = (int)std::lround(clamp(u.conf, 0, 5)); const double V = std::max(s.tas, 45.0), q = std::max(s.qbar, 700.0), kt = s.cas / kKt, ra = s.ra / kFt; const bool normal = i.degrade == 0, clean = u.conf < 0.99;

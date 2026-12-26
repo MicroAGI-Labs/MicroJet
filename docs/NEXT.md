@@ -25,7 +25,8 @@ Landing light beams and strobe flashes in fog and cloud; nose wheel shimmy; a vo
 * Three departures from Sion 25 are refused by the co-pilot in the A330 and A340 (high ground ahead). That is on purpose.
 
 ## Where the work stands (26 December 2026)
-* All eleven aircraft types and the Shift jet were gone over up close (outside views, wing window, gear, cockpits). 598 physics checks pass.
+* All eleven aircraft types and the Shift jet were gone over up close (outside views, wing window, gear, cockpits). 642 physics checks pass.
+* Going back in time (`src/app/Rewind.mm`, `FlightModel::save/load`): once a second the whole state is kept for five minutes. A second flight from the same moment is the same to the last digit in calm air (`tests/fdm/rewind.inc`, all types). Views without a cockpit (`CamMode::Ahead`, `HeadUp`), destination page, landing points, challenges: `tests/scripts/play_*.txt`, `pad_play.txt`, `ipad_play.txt`.
 * The pilot always has the last word (`Sim::leverHand`, `Sim::yourControls` in `Autopilot.mm`): a hand on levers, stick or autopilot buttons takes over from the co-pilot; levers to idle end A.FLOOR and TOGA LK, and the levers never jump. Test: `tests/scripts/pad_takeover.txt`, `easy_idle.txt`, `scProtect` in the physics tests.
 * A340-500/-600: wing lift limit at high Mach corrected (`tune.json` "buffet", `DATA.md` last section); every type is tested at its highest altitude (`type-high`), and a recorded A340 incident is flown again (`type-jdn`).
 * iPad: no flashing after a change of the internal resolution (`Renderer::resize`, `cs_carry`; measured with `tests/render/rescale.py`), light scenery (`tools/light_world.py`, airports in `TileStore::airport` stay sharp), no moving cars (`tools/still_cars.py`).

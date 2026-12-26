@@ -5,6 +5,7 @@ namespace {
 class DirectLaw : public ControlLaw {
 public:
     explicit DirectLaw(const json& c) { auto& e = c["surfaces"]; eu_ = e["elevator"][0]; ed_ = e["elevator"][1]; ail_ = e["aileron_max"]; rud_ = e["rudder_max"]; warn_ = c["aero"].value("alpha_warn", std::vector<double>{13}); }
+    std::unique_ptr<ControlLaw> clone() const override { return std::make_unique<DirectLaw>(*this); }
     void reset(const State&, const Surfaces& s) override { stab_ = s.stab; }
     void step(double dt, const LawIn& i, SurfaceCmd& c, LawInfo& f) override {
         double k = clamp(1.6 - i.s.cas / 200, 0.45, 1.0), p = i.in.pitch;
@@ -16,7 +17,7 @@ public:
 private:
     double eu_, ed_, ail_, rud_, stab_ = 0; std::vector<double> warn_;
 };
-class NoLaw : public ControlLaw { void reset(const State&, const Surfaces&) override {} void step(double, const LawIn& i, SurfaceCmd& c, LawInfo& f) override { c = SurfaceCmd{}; c.stab = i.surf.stab; f.law = "NONE"; } };
+class NoLaw : public ControlLaw { std::unique_ptr<ControlLaw> clone() const override { return std::make_unique<NoLaw>(*this); } void reset(const State&, const Surfaces&) override {} void step(double, const LawIn& i, SurfaceCmd& c, LawInfo& f) override { c = SurfaceCmd{}; c.stab = i.surf.stab; f.law = "NONE"; } };
 }  // namespace
 std::unique_ptr<ControlLaw> makeAirbusFbw(const json&);
 std::map<std::string, ControlLaw::Factory>& ControlLaw::registry() {

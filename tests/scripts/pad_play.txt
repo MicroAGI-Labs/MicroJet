@@ -1,0 +1,37 @@
+# the new things on a tablet: MICROJET_VIEW=1376x1032 tools/padtest.sh tests/scripts/pad_play.txt 150   phone: MICROJET_PHONE=1 MICROJET_VIEW=1231x567 MICROJET_INSET=78
+6 shot shots/t_main.png
+7 button Fly now
+20 state
+21 shot shots/t_gnd.png
+22 view 1
+23 shot shots/t_ahead.png
+24 view 2
+26 shot shots/t_hud.png
+27 view 0
+28 tap 53
+28.5 shot shots/t_pause.png
+29 button Fly to …
+31 shot shots/t_dest.png
+32 button Zurich
+33 state
+34 shot shots/t_after.png
+35 tap 29
+36 shot shots/t_auto.png
+37 tap 29
+38 final LSZH 14 8
+58 state
+60 set fail/wing-r 1
+66 state
+67 shot shots/t_wing.png
+95 state
+95.5 shot shots/t_lost.png
+96 button 20 s
+97.5 shot shots/t_321.png
+103 state
+104 tap 53
+105 button Settings
+106 shot shots/t_set.png
+107 button Back
+108 button Controls
+109 shot shots/t_ctl.png
+110 quit

@@ -16,18 +16,18 @@ void Input::hidCb(void*s,IOReturn,void*,IOHIDValueRef v){Input*I=(Input*)s;IOHID
 void thrustTo(Sim&s,double v){v=std::max(-1.0,std::min(1.0,v));setLevers(s.bus,v);}
 static void click(Sim&s,const char*t="button"){s.bus.setStr("ui/click-type",t);s.bus.set("ui/click-seq",s.bus.get("ui/click-seq")+1);}
 static void tog(Sim&s,const char*p,const char*name,const char*a="ON",const char*b="OFF"){bool n=s.bus.get(p)<.5;s.bus.set(p,n);click(s,"toggle");s.say(std::string(name)+" "+(n?a:b),2);}
-enum{kA=0,kS=1,kD=2,kF=3,kH=4,kG=5,kZ=6,kX=7,kC=8,kV=9,kB=11,kQ=12,kW=13,kE=14,kR=15,kY=16,kT=17,k1=18,kEq=24,k9=25,k7=26,kMinus=27,k8=28,k0=29,kRB=30,kO=31,kU=32,kLB=33,kI=34,kP=35,kL=37,kJ=38,kK=40,kBackslash=42,kComma=43,kN=45,kM=46,kDot=47,kTab=48,kSpace=49,kLeft=123,kRight=124,kDown=125,kUp=126,kReturn=36,kPgUp=116,kPgDn=121};
+enum{kA=0,kS=1,kD=2,kF=3,kH=4,kG=5,kZ=6,kX=7,kC=8,kV=9,kB=11,kQ=12,kW=13,kE=14,kR=15,kY=16,kT=17,k1=18,kEq=24,k9=25,k7=26,kMinus=27,k8=28,k0=29,kRB=30,kO=31,kU=32,kLB=33,kI=34,kP=35,kL=37,kJ=38,kK=40,kBackslash=42,kComma=43,kN=45,kM=46,kDot=47,kTab=48,kSpace=49,kLeft=123,kRight=124,kDown=125,kUp=126,kReturn=36,kBack=51,kPgUp=116,kPgDn=121};
 void Input::key(Sim&s,unsigned short c,NSString*,bool dn,bool rep){auto&b=s.bus;if(!dn){down.erase(c);if(c==kW||c==kS)latched=false;return;}down.insert(c);auto num=[&]{switch(c){case 18:return 1;case 19:return 2;case 20:return 3;case 21:return 4;case 23:return 5;case 22:return 6;case 26:return 7;case 28:return 8;case 25:return 9;}return 0;};
   if(c==kLB||c==kRB){s.utc+=(c==kRB?1:-1)*(shift?1:10/60.);if(s.utc<0)s.utc+=24;s.bus.set("sim/time-utc-s",fmod(s.utc,24)*3600);double l=fmod(s.utc+2,24);char q[32];snprintf(q,32,"Local time %02d:%02d",(int)l,(int)(fmod(l,1)*60));s.say(q,1.5);return;}
-  if(s.easy.on&&!rep&&(c==kP||c==kL||c==kReturn||c==kBackslash||c==kY)){s.say("Keyboard-only flying: this key is off. Settings bring it back",2);return;}
+  if(s.easy.on&&!rep&&(c==kP||c==kL||c==kBackslash||c==kY)){s.say("Easy flying: this key is off. Esc switches to realistic",2);return;}
   if(rep)return;int n=num();if(n){s.setView(n-1);s.say(s.viewName,1.5);return;}
   auto cmd=[&](const char*p,const char*m){b.set(std::string("ap/cmd/")+p,1);click(s);if(m)s.say(m,2);};
   switch(c){
     case kG:{double g=b.get("controls/gear");if(g>.5&&(b.get("gear/left/wow")>.5||b.get("gear/right/wow")>.5))b.set("controls/gear",0);/*the interlock in Sim::step answers*/else{b.set("controls/gear",g<.5);click(s,"lever-detent");s.say(g<.5?"Gear down":"Gear up",2);}break;}
     case kF:{double f=b.get("controls/flaps")+(shift?-1:1);f=std::max(0.,std::min(4.,f));b.set("controls/flaps",f);click(s,"lever-detent");static const char*N[]={"0","1","2","3","FULL"};s.say(std::string("Flaps ")+N[(int)f],2);break;}
     case kV:{double f=std::max(0.,b.get("controls/flaps")-1);b.set("controls/flaps",f);click(s,"lever-detent");static const char*N[]={"0","1","2","3","FULL"};s.say(std::string("Flaps ")+N[(int)f],2);break;}
-    case kB:if(shift)tog(s,"controls/spoilers-armed","Ground spoilers","armed","disarmed");else{double v=b.get("controls/speedbrake");v=v<.25?.5:v<.75?1:0;b.set("controls/speedbrake",v);click(s,"lever-detent");s.say(v==0?"Speedbrakes in":v<.75?"Speedbrakes half":"Speedbrakes full",2);}break;
-    case kReturn:s.setCopilot(!s.cp.phase);break;case kBackslash:if(shift)s.autoStart();else s.pushback();break;
+    case kB:if(shift)tog(s,"controls/spoilers-armed","Ground spoilers","armed","disarmed");else{double v=b.get("controls/speedbrake");v=s.easy.on?(v<.25?1:0):v<.25?.5:v<.75?1:0;b.set("controls/speedbrake",v);click(s,"lever-detent");s.say(v==0?"Speedbrakes in":s.easy.on?"Speedbrakes out":v<.75?"Speedbrakes half":"Speedbrakes full",2);}break;
+    case kReturn:if(!s.cp.phase&&s.easy.on){/*an easy flight: the co-pilot takes over with everything, and gives it back the same way*/s.easyKeys(false);s.setCopilot(true);s.easyBack=true;}else s.setCopilot(!s.cp.phase);break;case kBackslash:if(shift)s.autoStart();else s.pushback();break;
     case kDot:case kComma:{double k=s.timeScale*(c==kDot?2:.5);k=std::max(1.0,std::min(8.0,k));s.timeScale=k;char q[64];snprintf(q,64,k>1?"Time runs %.0f times faster":"Normal time",k);s.say(q,2);break;}
     case kP:tog(s,"controls/parking-brake","Parking brake","set","released");break;
     case kL:if(shift){bool on=b.get("controls/light-dome")<.5;b.set("controls/light-dome",on);s.say(on?"Cockpit light on":"Cockpit light off",2);}else{bool on=b.get("controls/light-landing")<.5;for(auto*x:{"controls/light-landing","controls/light-taxi","controls/light-turnoff"})b.set(x,on);click(s,"toggle");s.say(on?"Landing and taxi lights on":"Landing and taxi lights off",2);}break;
@@ -35,8 +35,8 @@ void Input::key(Sim&s,unsigned short c,NSString*,bool dn,bool rep){auto&b=s.bus;
     case kT:s.leverHand(false);thrustTo(s,1);click(s,"lever-detent");s.say("TOGA thrust",2);break;
     case kJ:cmd("appr",b.get("nav/ils/tuned")<.5&&b.get("ap/appr-armed")<.5?"No instrument approach in range":nullptr);break;case kU:cmd(shift?"hdg-push":"hdg-pull",shift&&b.get("nav/route/count")<1?"No flight plan to follow":nullptr);break;case kI:cmd(shift?"alt-push":"alt-pull",nullptr);break;case kO:cmd(shift?"spd-push":"spd-pull",nullptr);break;
     case kH:s.nextExit(shift?-1:1);click(s);break;
-    case kC:s.cycle(shift?CamMode::Cockpit:s.mode==CamMode::Cockpit||s.mode==CamMode::External||s.mode==CamMode::Wing?CamMode::External:CamMode::Cockpit);s.say(s.viewName,1.5);break;
-    case kE:s.cycle(CamMode::External);s.say(s.viewName,1.5);break;case kK:s.cycle(CamMode::FlyBy);s.say(s.viewName,1.5);break;case kM:s.cycle(CamMode::Tower);s.say(s.viewName,1.5);break;case kQ:s.cycle(s.mode==CamMode::Free?CamMode::Cockpit:CamMode::Free);s.say(s.viewName,1.5);break;
+    case kC:if(shift)s.showView(0);else s.nextView();break;case kBack:if(s.rewind(20))s.say("20 seconds back",2);break;
+    case kE:if(shift)s.showView(s.mode==CamMode::Ahead?2:1);else s.showView(3);break;case kK:s.showView(5);break;case kM:s.showView(4);break;case kQ:s.cycle(s.mode==CamMode::Free?CamMode::Cockpit:CamMode::Free);s.say(s.viewName,1.5);break;
     case kY:mouseYoke=!mouseYoke;s.say(mouseYoke?"Mouse flies the aircraft":"Mouse yoke off",2);break;}}
 void Input::update(Sim&s,double dt){auto&b=s.bus;auto h=[&](int c){return down.count(c)>0;};bool freeCam=s.mode==CamMode::Free;double tr=0,tp=0,ty=0;double g=shift?1:.62;
   double throttle=-9;double brakeT=h(kSpace)?.85:0;

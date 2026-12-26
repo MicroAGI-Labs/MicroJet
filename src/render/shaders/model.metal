@@ -101,6 +101,10 @@ fragment FO fs_hud(MV i[[stage_in]],constant Frame&f[[buffer(0)]],const device M
   const device ModelInst&m=M[i.inst];const device MatGPU&t=T[m.material];if(broken(m,3,i.L)<0)discard_fragment();float2 x=i.pos.xy/f.displaySize*f.renderSize+f.jitter-.5,k=fract(x);int2 q=int2(floor(x)),mx=int2(f.renderSize)-1;float see=0;/*what stands in front of it*/
   for(int j=0;j<4;j++){int2 o=int2(j&1,j>>1);see+=(D.read(uint2(clamp(q+o,int2(0),mx))).r<=i.pos.z*1.002?1:0)*(o.x?k.x:1-k.x)*(o.y?k.y:1-k.y);}
   float4 h=t.emis.sample(sRep,i.uv);return {float4(h.rgb*t.emisF.a*m.alpha*f.preExposure,saturate(.10+.62*max(h.r,h.g)))*see};}
+// the head-up display of the view without a cockpit: one rectangle that stands still in front of the aircraft
+struct HV{float4 pos[[position]];float2 uv;};
+vertex HV vs_hudview(uint i[[vertex_id]],constant float4*C[[buffer(0)]]){HV o;o.pos=C[i];o.uv=float2(i&1,i>>1);return o;}
+fragment float4 fs_hudview(HV i[[stage_in]],texture2d<float> t[[texture(0)]],constant float&g[[buffer(0)]]){float4 h=t.sample(sRep,i.uv);return float4(h.rgb*g,saturate(.8*max(h.r,h.g)));}
 // depth-only for shadow cascades
 struct SV{float4 pos[[position]];float cd[[clip_distance]][2];};
 vertex SV vs_model_sh(uint vid[[vertex_id]],uint iid[[instance_id]],const device ModelInst*M[[buffer(1)]],const device Vtx*V[[buffer(2)]],constant float4x4&VP[[buffer(3)]]){SV o;const device ModelInst&m=M[iid];float3 p=float3(V[vid].p);if(m.flags&2)p=mix(p,float3(V[int(vid)+int(m.node)].p),m.flexL);o.pos=VP*(m.m*float4(p,1));float u=dot(m.cutAx.xyz,p);bool br=(m.flags&4)!=0;o.cd[0]=br?u-m.cut.x:1;o.cd[1]=br?m.cut.y-u:1;return o;}

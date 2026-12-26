@@ -1,0 +1,38 @@
+# manual approach on the tablet: flight directors on, no autopilot, no autothrust, the lever set by finger, nothing else touched; then idle. Thrust and nose must not move by themselves (view 1600x1200)
+1 final LSZH 14 9 1
+20 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+20.5 finger down 1 59 963
+20.7 finger move 1 59 985
+20.9 finger move 1 59 1005
+21.1 finger move 1 59 1018
+21.3 finger up 1 59 1018
+21.5 set ap/cmd/athr-disconnect 1
+22 set ap/cmd/disconnect 1
+24 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+28 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+32 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+36 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+40 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+40.5 shot logs/pad_hand1.png
+44 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+48 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+52 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+56 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+60 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+61 finger down 2 59 1018
+61.2 finger move 2 59 1060
+61.4 finger move 2 59 1100
+61.6 finger move 2 59 1160
+61.8 finger up 2 59 1160
+64 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+66 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+68 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+70 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+72 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+74 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+76 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+78 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+80 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+82 log sim/copilot controls/tla-1 ap/ap1 ap/athr ap/fd1 eng/1/n1 pos/ra-ft vel/ias-kt spd/vls att/pitch-deg vel/vs-fpm controls/pitch
+84 shot logs/pad_hand2.png
+84.5 quit
