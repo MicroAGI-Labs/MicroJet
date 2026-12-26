@@ -27,6 +27,15 @@ To save space, cut the light scenery out of the whole one before step 5 (29 GB b
    tools/light_world.py data/world data/world_ipad
    ```
 
+## On an iPhone (experimental)
+The same app also runs in an iPhone layout, with the interface drawn smaller and the land simpler still. It has only been tried on a Mac, in a window the size of an iPhone Air, and never on a phone. There it used about 4.5 GB of memory, so expect to need a phone with 12 GB. With the iPhone connected instead of the iPad (about 15 GB free space):
+   ```bash
+   tools/light_world.py data/world data/world_phone .4
+   ```
+   ```bash
+   KIND=iphone tools/install_pad.sh
+   ```
+
 ## Flying with fingers
 Thrust lever on the left, stick on the right, rudder and buttons below. The stick follows the finger directly, so it reacts faster than the keyboard of the Mac, which moves the stick step by step. The aircraft behind it is the same.
 
