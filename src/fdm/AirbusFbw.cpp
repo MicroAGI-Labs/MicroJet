@@ -2,6 +2,7 @@
 // Inner loops are incremental (sensor-based) inversions: surface increment = (wanted - measured angular acceleration) / control power, so no gain schedule per configuration is needed.
 #include "ControlLaws.h"
 namespace fdm {
+bool g_aoaLaw2000 = false;   // only for the test that flies AAIB 6/2001 again: the software of that time kept the angle with the stick neutral until it was pushed
 class AirbusFbw final : public ControlLaw {
 public:
     explicit AirbusFbw(const json& c) : direct_(ControlLaw::make("direct", c)) {
@@ -53,9 +54,9 @@ void AirbusFbw::step(double dt, const LawIn& i, SurfaceCmd& c, LawInfo& f) {
     double nzAl = clamp(cla_ * s.qbar * S_ / (s.mass * kG), 1.2, 25), Kn = i.g.ap ? clamp(V / (kG * nzAl * tNz_) - 1, 0.2, 3.0) : clamp(V / vCo_, 0.4, 1.0), gV = kG / V; double qr = gV * (nzCmd_ - cg) + Kn * gV * (nzCmd_ - nzF1_) + clamp(-2 * nzF1_ / nzAl * s.vdot / V, -0.03, 0.03) + (ground_ ? 0 : sbQ_);   // last term: angle-of-attack rate needed to keep nz while the speed changes
     double aRate = s.q - gV * (nzF1_ - cg); alF_ = lag(alF_, aRate, 0.2, dt);
     if (normal && !ground_) {
-        double qa = gV * (nzF1_ - cg); bool above = al > aP + (i.g.ap ? 1.0 : -0.2) && kt > 40;   /* with the autopilot on the protection takes over a degree later and after half a second: a gust alone does not throw it off (E) */ abT_ = above ? abT_ + dt : 0; if (i.g.ap && abT_ < 0.5) above = false;
-        if (!aProt_ && above && (alF_ > -0.02) && ra > 50) aProt_ = true; if (aProt_) { if (sx_ < -0.5 || (sx_ < 0.02 && al < aP - 1.0)) aNeutral_ += dt; else aNeutral_ = 0; if (aNeutral_ > (sx_ < -0.5 ? 0.1 : 0.6) || ra < 20) aProt_ = false; } else aNeutral_ = 0;
-        double aT = (aP + clamp(sx_, 0, 1) * (aM - aP)) * kRad, aLead = s.alpha + 0.18 * alF_, lim = qa + Ka_ * (aT - aLead); if (aProt_) qr = std::min(qr, lim); else qr = std::min(qr, qa + Ka_ * 1.3 * (aM * kRad - aLead));
+        double qa = gV * (nzF1_ - cg); bool above = al > aP + (i.g.ap ? 1.0 : -0.2 * (1 - smooth(s.mach, 0.5, 0.7))) && kt > 40;   /* slow: a little early, so that it is caught without overshoot; at cruise Mach, where 0.2 deg are 4 % of the lift, when the angle is reached (AAIB 6/2001, TC-JDN) */   /* with the autopilot on the protection takes over a degree later and after half a second: a gust alone does not throw it off (E) */ abT_ = above ? abT_ + dt : 0; if (i.g.ap && abT_ < 0.5) above = false;
+        if (!aProt_ && above && (alF_ > -0.02) && ra > 50) aProt_ = true; if (aProt_) { if (sx_ < -0.5 || (sx_ < 0.02 && al < aP - 1.0 && !g_aoaLaw2000)) aNeutral_ += dt; else aNeutral_ = 0; if (aNeutral_ > (sx_ < -0.5 ? 0.1 : 0.6) || ra < 20) aProt_ = false; } else aNeutral_ = 0;
+        double aT = (aP + clamp(sx_, 0, 1) * (aM - aP)) * kRad, aLead = s.alpha + 0.18 * alF_, lim = qa + Ka_ * (aT - aLead); if (aProt_) qr = g_aoaLaw2000 && sx_ > -0.02 ? lim : std::min(qr, lim); else qr = std::min(qr, qa + Ka_ * 1.3 * (aM * kRad - aLead));
         double hi = (clean || i.leverConf < 4 ? thHi_ : thHi_ - 5 * kRad), lo = thLo_; qr = clamp(qr, 1.0 * (lo - s.theta) / std::max(cph, 0.4), std::max(1.0 * (hi - s.theta) / std::max(cph, 0.4), -0.1)); f.alphaFloor = al > aF && ra > 100 && s.mach < 0.60;
     } else { aProt_ = false; f.alphaFloor = false; }
     f.alphaProt = aProt_;

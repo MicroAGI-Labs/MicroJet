@@ -45,19 +45,31 @@ Difference from the charts of the Airbus airport manuals, mean / largest (number
 
 | aircraft | take-off length | landing length | range | approach speed | turn radii | certified fuel per km | all tests passed |
 |---|---|---|---|---|---|---|---|
-| A350-1000 | 3.0 % / 7.8 % (8) | 3.4 % / 3.4 % (1) | 0.8 % / 0.9 % (2) | 0.0 % / 0.0 % (1) | 1.9 % / 2.9 % (9) | 0.2 % / 0.2 % (1) | 89 of 89 |
-| A330-200 | 2.4 % / 5.3 % (8) | 0.1 % / 0.1 % (2) | 3.2 % / 3.3 % (2) | 0.0 % / 0.0 % (1) | 1.1 % / 2.4 % (7) | - | 102 of 102 |
-| A330-300 | 2.5 % / 5.3 % (8) | 0.5 % / 0.5 % (1) | 3.7 % / 3.8 % (2) | 0.0 % / 0.0 % (1) | 1.0 % / 2.0 % (7) | - | 101 of 101 |
-| A330-800 | 3.0 % / 6.6 % (8) | 2.1 % / 4.0 % (2) | 3.0 % / 4.5 % (2) | 0.0 % / 0.0 % (1) | 1.1 % / 2.8 % (7) | 1.5 % / 1.5 % (1) | 103 of 103 |
-| A330-900 | 2.4 % / 6.4 % (8) | 0.8 % / 1.4 % (2) | 4.1 % / 5.1 % (2) | 0.0 % / 0.0 % (1) | 0.8 % / 1.8 % (7) | 1.0 % / 1.0 % (1) | 103 of 103 |
-| A340-200 | 8.2 % / 10.9 % (8) | 5.6 % / 6.8 % (2) | 0.0 % / 0.0 % (2) | 0.0 % / 0.0 % (1) | 1.7 % / 4.5 % (7) | - | 109 of 109 |
-| A340-300 | 8.0 % / 10.5 % (8) | 4.7 % / 5.0 % (2) | 1.0 % / 1.0 % (2) | 0.0 % / 0.0 % (1) | 0.8 % / 2.7 % (7) | - | 109 of 109 |
-| A340-500 | 2.1 % / 4.4 % (8) | 0.5 % / 0.7 % (2) | 1.2 % / 1.2 % (2) | 0.0 % / 0.0 % (1) | 0.8 % / 2.1 % (7) | - | 109 of 109 |
-| A340-600 | 1.9 % / 2.5 % (7) | 0.6 % / 0.6 % (2) | 0.0 % / 0.0 % (2) | 0.0 % / 0.0 % (1) | 0.8 % / 1.7 % (7) | - | 108 of 108 |
-| A380-800 | 2.4 % / 7.7 % (8) | 0.5 % / 0.9 % (2) | 0.3 % / 0.4 % (2) | 0.0 % / 0.0 % (1) | 1.5 % / 2.5 % (6) | - | 108 of 108 |
+| A350-1000 | 3.0 % / 7.8 % (8) | 3.4 % / 3.4 % (1) | 0.8 % / 0.9 % (2) | 0.0 % / 0.0 % (1) | 1.9 % / 2.9 % (9) | 0.2 % / 0.2 % (1) | 91 of 91 |
+| A330-200 | 2.4 % / 5.3 % (8) | 0.1 % / 0.1 % (2) | 3.2 % / 3.3 % (2) | 0.0 % / 0.0 % (1) | 1.1 % / 2.4 % (7) | - | 104 of 104 |
+| A330-300 | 2.5 % / 5.3 % (8) | 0.5 % / 0.5 % (1) | 3.7 % / 3.8 % (2) | 0.0 % / 0.0 % (1) | 1.0 % / 2.0 % (7) | - | 103 of 103 |
+| A330-800 | 3.0 % / 6.6 % (8) | 2.1 % / 4.0 % (2) | 3.0 % / 4.5 % (2) | 0.0 % / 0.0 % (1) | 1.1 % / 2.8 % (7) | 1.5 % / 1.5 % (1) | 105 of 105 |
+| A330-900 | 2.4 % / 6.4 % (8) | 0.8 % / 1.4 % (2) | 4.1 % / 5.1 % (2) | 0.0 % / 0.0 % (1) | 0.8 % / 1.8 % (7) | 1.0 % / 1.0 % (1) | 105 of 105 |
+| A340-200 | 8.2 % / 10.9 % (8) | 5.6 % / 6.8 % (2) | 0.0 % / 0.0 % (2) | 0.0 % / 0.0 % (1) | 1.7 % / 4.5 % (7) | - | 111 of 111 |
+| A340-300 | 8.0 % / 10.5 % (8) | 4.7 % / 5.0 % (2) | 1.0 % / 1.0 % (2) | 0.0 % / 0.0 % (1) | 0.8 % / 2.7 % (7) | - | 114 of 114 |
+| A340-500 | 2.1 % / 4.4 % (8) | 0.5 % / 0.7 % (2) | 1.2 % / 1.2 % (2) | 0.0 % / 0.0 % (1) | 0.8 % / 2.1 % (7) | - | 111 of 111 |
+| A340-600 | 1.9 % / 2.5 % (7) | 0.6 % / 0.6 % (2) | 0.0 % / 0.0 % (2) | 0.0 % / 0.0 % (1) | 0.8 % / 1.7 % (7) | - | 110 of 110 |
+| A380-800 | 2.4 % / 7.7 % (8) | 0.5 % / 0.9 % (2) | 0.3 % / 0.4 % (2) | 0.0 % / 0.0 % (1) | 1.5 % / 2.5 % (6) | - | 110 of 110 |
 
 ## A second check, reported by others
 Pitch angle at the moment of lift-off, flown by the co-pilot in calm air at Geneva: 7.3° at 212 t, 7.8° at 250 t, 8.5° at 280 t (4.0° at 170 t, where flaps 2 are used). iniBuilds, the maker of an A350 for Microsoft Flight Simulator, [reports](https://msfsaddons.com/2026/12/12/inibuilds-a350-v2-welcome-video-control-response-msfs-2024/) roughly 7° at medium weight from a full-flight simulator. Nothing here was adjusted to it. It is a second-hand figure without weight or flap setting, so it is only a rough check.
+
+## A recorded incident, flown again (26 December)
+British investigators described what an A340-300 (TC-JDN) did at 36,000 ft on 2 October 2000 after turbulence had taken its angle of attack to the protection and nobody touched the stick (AAIB bulletin 6/2001). The simulator's A340-300, with the protection rule of that time, does nearly the same by itself:
+
+| | flight recorder | simulator |
+|---|---|---|
+| Height gained | 2,400 ft | 2,290 ft |
+| Speed at the top | 205 kt, Mach 0.67 | 217 kt, Mach 0.68 |
+| Highest nose attitude | 15° | 18° |
+| Highest climb rate | about 6,000 ft/min | 9,500 ft/min |
+
+The climb rate does not fit. The report does not give the weight (204 t assumed: the one whose highest altitude is the reported 37,000 ft), and the real flight was in severe turbulence, the simulated one in still air. The same work showed that the A340-500 and -600 reached the protection far too early at high Mach; their wing is corrected, and every type is now tested for the 1.3 g it needs at its highest altitude. Sources: `aircraft/common/airbus/DATA.md`.
 
 ## Fuel economy: an error found on 25 December
 The [EASA CO2 database](https://www.easa.europa.eu/en/domains/environment/easa-aeroplane-co2-emissions-database-0) gives the certified fuel per km of the A350-900, A350-1000, A330-800 and A330-900 (ICAO Annex 16 Volume III: three weights, best level and speed). It had not been used before, and against it the A350-900 used 8 % too little fuel in the cruise, the A350-1000 5 % and the A330neo 3 %. The range test had hidden this: it flew the 200 nm diversion at Mach 0.85 at FL250 and so kept too much fuel in reserve. Lift-dependent drag and the drag rise were raised for all types and the clean drag fitted again; flap drag was left alone. The certificate divides by a power (0.24) of the cabin floor area, which is not published: 300, 341, 250 and 280 m2 are estimates, and 3 % in the area changes the result by 0.7 %. After this the figure is an input for the A350-900 and A330neo; for the A350-1000 it is nearly a free check, because its drag hardly had to be changed.
