@@ -7,7 +7,7 @@ def device(p):
     try: d = json.load(open(p))['result']['devices']
     except Exception: d = []
     g = lambda x, *k: g(x.get(k[0]) or {}, *k[1:]) if len(k) > 1 else x.get(k[0])
-    pads = [x for x in d if k in str(g(x, 'hardwareProperties', 'deviceType')).lower()]; on = [x for x in pads if g(x, 'connectionProperties', 'pairingState') == 'paired' and g(x, 'connectionProperties', 'tunnelState') != 'unavailable']
+    pads = [x for x in d if g(x, 'hardwareProperties', 'reality') != 'simulated' and k in str(g(x, 'hardwareProperties', 'deviceType')).lower()]; on = [x for x in pads if g(x, 'connectionProperties', 'pairingState') == 'paired' and g(x, 'connectionProperties', 'tunnelState') != 'unavailable']
     if not pads: print(f'no {K} found: connect it with the cable, unlock it and tap Trust'); return 1
     if not on: print(f'the {K} is known but not connected: cable in, unlock it, tap Trust'); return 1
     x = on[0]; v = str(g(x, 'deviceProperties', 'osVersionNumber') or '0'); dev = g(x, 'deviceProperties', 'developerModeStatus')

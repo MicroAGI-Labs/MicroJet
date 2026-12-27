@@ -4,7 +4,7 @@
 #include <functional>
 struct Settings{int gfx=1;/*computer only: 0 cool 1 balanced 2 full; a choice sets the four values below*/int fps=60;/*computer only: pictures per second, 0 as many as the screen shows*/bool ease=true;/*computer only: does less while macOS reports heat*/int quality=2;float volume=.8f;bool hdr=true;bool hud=true;bool units=false;float detail=3;bool steer=true;bool vignette=true;bool autoRes=true;bool traffic=true;bool damage=true;bool simple=true;/*easy flying: stick, thrust, flaps and gear, the rest is looked after*/int best=0;/*best landing, points*/bool flip=false;/*arrow down = nose down*/bool handTrim=false;/*tablet, Boeing with cables: the pilot trims the elevator with the two trim buttons*/bool yoke=true;/*Boeing: the control columns are drawn; without them the screens behind are free*/bool maleVoice=false;/*voice of the automatic callouts*/int failures=0;/*random failures: 0 off 1 realistic 2 frequent*/};
 class Ui{public:
-    Ui(Ctx&);~Ui();void resize(int w,int h,double scale);id<MTLTexture> tex()const{return t;}void encode(id<MTLCommandBuffer>);
+    Ui(Ctx&);~Ui();void resize(int w,int h,double scale);id<MTLTexture> tex()const{return t;}CGContextRef canvas()const{return g[k];}/*tests: what was drawn last*/void encode(id<MTLCommandBuffer>);
     enum Page{None,Main,Fly,SettingsPage,Controls,Pause,Crash,Loading,About,Failures,Planes,Dest};Page page=Main;bool menu()const{return page!=None;}
     void frame(Sim&,Input&,Settings&,double dt);bool dirty=true;
     // mouse in points, y down

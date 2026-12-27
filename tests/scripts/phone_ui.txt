@@ -1,0 +1,31 @@
+# every page of the touch interface at the size of an iPhone Air, drawn without the graphics chip: MICROJET_TABLET=1 MICROJET_PHONE=1 [AC=<type>] tools/norun.sh tests/scripts/phone_ui.txt 120
+# red at both sides: camera and round corners, nothing to press may be there
+norender
+start runway LSZH 16 LSGG
+utc 10
+1 touch 1231 567 78 1 shots/pu_main.png
+1 touch 1231 567 78 2 shots/pu_fly.png
+1 touch 1231 567 78 2 shots/pu_fly2.png More airports …
+1 touch 1231 567 78 2 shots/pu_fly3.png Final approach
+1 touch 1231 567 78 2 shots/pu_fly4.png Parked at a stand
+1 touch 1231 567 78 3 shots/pu_settings.png
+1 touch 1231 567 78 4 shots/pu_controls.png
+1 touch 1231 567 78 5 shots/pu_pause.png
+1 touch 1231 567 78 8 shots/pu_about.png
+1 touch 1231 567 78 9 shots/pu_failures.png
+1 touch 1231 567 78 9 shots/pu_failures2.png Page 1 of 2 ›
+1 touch 1231 567 78 10 shots/pu_planes.png
+1 touch 1231 567 78 11 shots/pu_dest.png
+1 touch 1231 567 78 0 shots/pu_ground.png
+1.5 set controls/parking-brake 0
+2 set controls/tla-1 1
+2 set controls/tla-2 1
+2 set controls/tla-3 1
+2 set controls/tla-4 1
+20 touch 1231 567 78 0 shots/pu_roll.png
+24 set controls/tla-1 0
+24 set controls/tla-2 0
+24 set controls/tla-3 0
+24 set controls/tla-4 0
+26 touch 1231 567 78 0 shots/pu_stop.png
+27 end

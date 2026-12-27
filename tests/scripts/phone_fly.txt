@@ -1,0 +1,16 @@
+# the touch interface in flight and in the landing at the size of an iPhone Air (see phone_ui.txt)
+norender
+start final LSZH 14 8
+utc 10
+4 touch 1231 567 78 0 shots/pf_air.png
+5 set ap/athr 1
+6 touch 1231 567 78 5 shots/pf_pause.png
+7 key 29
+9 touch 1231 567 78 0 shots/pf_auto.png
+10 key 29
+11 cam outside
+12 touch 1231 567 78 0 shots/pf_out.png
+13 cam cockpit
+14 set ap/cmd/ap1 1
+18 touch 1231 567 78 0 shots/pf_ap.png
+19 end

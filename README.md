@@ -74,6 +74,8 @@ tools/install_pad.sh
 
 With a free Apple ID the app opens for seven days; then run `tools/install_pad.sh app` again. Details: [docs/IPAD.md](docs/IPAD.md).
 
+There is also an **iPhone layout** (experimental, meant for phones with 12 GB of memory such as the iPhone Air): `KIND=iphone tools/install_pad.sh`. So far it has only been tested on a Mac at the size of that phone, not on a phone itself.
+
 ## Build it yourself
 With the Command Line Tools (`xcode-select --install`), Xcode is not needed:
 
