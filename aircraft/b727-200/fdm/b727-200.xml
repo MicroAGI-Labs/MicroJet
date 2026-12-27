@@ -874,12 +874,12 @@
           <property>metrics/cbarw-ft</property>
           <property>sky/sp-lift</property>
           <table><independentVar lookup="row">sky/conf</independentVar><tableData>
-            0 0.04
-            1 0.045
-            2 0.04
-            3 0.035
-            4 0.03
-            5 0.02
+            0 0.06
+            1 0.07
+            2 0.085
+            3 0.1
+            4 0.115
+            5 0.13
           </tableData></table>
         </product>
       </function>
@@ -887,7 +887,10 @@
         <product>
           <property>aero/qbar-area</property>
           <property>metrics/cbarw-ft</property>
+          <sum>
           <property>aero/sky/CL-free</property>
+          <property>aero/sky/CL-sp</property>
+          </sum>
           <property>aero/sky/att-tail</property>
           <property>aero/sky/att-b</property>
           <table><independentVar lookup="row">aero/h_b-mac-ft</independentVar><independentVar lookup="column">aero/alpha-deg</independentVar><tableData>

@@ -18,11 +18,14 @@ void flag(Canvas& v, double x, double y, const std::string& s, double size) { co
 int efis(Props& p, int side) { const double s = p.g("b/sw/dspl-ctl", 1); return s < .5 ? 0 : s > 1.5 ? 1 : side; }
 Source source(Props& p, int side) {
     Source r; const double si = p.g("b/sw/irs", 1), sf = p.g("b/sw/fmc", 1), sd = p.g("b/sw/dspl-source", 1); r.irs = si < .5 ? 0 : si > 1.5 ? 1 : side; r.fms = sf < .5 ? 0 : sf > 1.5 ? 1 : side; r.adc = sd < .5 ? 0 : sd > 1.5 ? 1 : side;
-    const double m = p.g(r.irs ? "sys/ir-2" : "sys/ir-1", 2); const bool on = p.on("sys/adirs", 1); r.att = on && m > 1.5; r.nav = on && m > 1.5 && m < 2.5 && p.on("sys/adirs-nav", 1); r.hdg = on && m > 1.5 && p.on("sys/adirs-hdg", 1);
-    r.air = p.on("sys/adr-data", 1) && !p.on(r.adc ? "sys/adr-2-lamp" : "sys/adr-1-lamp") && !p.on("sys/spd-backup"); if (p.on(side ? "b/sw/adata-r" : "b/sw/adata-l")) r.adc ^= 1, r.irs ^= 1; if (std::lround(p.g(side ? "b/sw/nav-r" : "b/sw/nav-l")) == 1) r.fms ^= 1; r.fmc = !p.on(r.fms ? "fms/off-2" : "fms/off-1") && p.on("sys/adirs-nav", 1); return r;
+    if (p.has(side ? "b/x/src-irs-r" : "b/x/src-irs-l")) { const int k = (int)std::lround(p.g(side ? "b/x/src-irs-r" : "b/x/src-irs-l")); if (k) r.irs = k == 1 ? 2 : 1 - side; }      // 747: own, centre or other unit; 757 and 767: ALTN is the centre unit
+    static const char* const ir[3] = {"sys/ir-1", "sys/ir-2", "sys/ir-3"}; const double m = p.g(ir[r.irs], 2); const bool on = p.on("sys/adirs", 1); r.att = on && m > 1.5; r.nav = on && m > 1.5 && m < 2.5 && p.on("sys/adirs-nav", 1); r.hdg = on && m > 1.5 && p.on("sys/adirs-hdg", 1);
+    r.air = p.on("sys/adr-data", 1) && !p.on(r.adc ? "sys/adr-2-lamp" : "sys/adr-1-lamp") && !p.on("sys/spd-backup"); if (p.on(side ? "b/sw/adata-r" : "b/sw/adata-l")) r.adc ^= 1; if (r.irs < 2 && !p.has("b/x/src-irs-l") && p.on(side ? "b/sw/adata-r" : "b/sw/adata-l")) r.irs ^= 1; if (std::lround(p.g(side ? "b/sw/nav-r" : "b/sw/nav-l")) == 1) r.fms ^= 1; r.fmc = !p.on(r.fms ? "fms/off-2" : "fms/off-1") && p.on("sys/adirs-nav", 1); return r;
 }
 bool stdBaro(Props& p, int side) { const char* n = efis(p, side) ? "controls/efis-r-std" : "controls/efis-l-std"; return p.has(n) ? p.on(n) : p.on("controls/baro-std"); }
-double altitude(Props& p, int side) {
+static double altitude0(Props& p, int side);
+double altitude(Props& p, int side) { return altitude0(p, side) + staticError(p, side).alt; }
+static double altitude0(Props& p, int side) {
     const double a = p.g("pos/alt-ind-ft"); if (!p.has("controls/baro-std") || !p.has("pos/alt-press-ft")) return a; const bool s = stdBaro(p, side); if (s == p.on("controls/baro-std")) return a;
     const double q = p.g("controls/baro-hpa"); return s ? p.g("pos/alt-press-ft") : p.g("pos/alt-press-ft") - baroAlt(q > 800 ? q : 1013.25);
 }
@@ -153,7 +156,7 @@ void gsScale(Frame& f, double x, double cy, double dev, bool dots, bool valid) {
 
 // ---------------------------------------------------------------- bugs and bands from the flight model
 SpeedTape speeds(Props& p, int side) {
-    SpeedTape s; const Source q = source(p, side); const bool gnd = ground(p); s.valid = q.air; s.ias = std::max(45.0, p.g("vel/ias-kt")); s.trend = p.g("vel/accel-kt-per-s") * 10; const double m = p.g("vel/mach"); s.mach = m > .4 ? m : 0;
+    SpeedTape s; const Source q = source(p, side); const bool gnd = ground(p); s.valid = q.air; s.ias = std::max(45.0, p.g("vel/ias-kt") + staticError(p, q.adc).ias); s.trend = p.g("vel/accel-kt-per-s") * 10; const double m = p.g("vel/mach"); s.mach = m > .4 ? m : 0;
     s.selOn = p.on("ap/b/spd-window", 1) || p.g("ap/speed-target-kt") > 40; s.sel = p.g("ap/speed-target-kt") > 40 ? p.g("ap/speed-target-kt") : p.g("ap/target-spd-kt"); if (isMach(p) && p.on("ap/b/spd-window", 1)) s.mcp = p.g("ap/target-mach"); else if (isMach(p) && p.g("vel/mach") > .3 && p.g("vel/ias-kt") > 60) s.mcp = s.sel / p.g("vel/ias-kt") * p.g("vel/mach");
     s.max = p.g("spd/vmax"); if (!gnd) { s.manMin = p.g("spd/vls"); s.shaker = p.g("spd/shaker"); s.manMax = p.g("spd/man-max"); }
     auto fmc = [&](const char* n, const char* f) { return p.has(n) ? p.g(n) : p.g(f); }; const double v1 = fmc("b/spd/v1", "spd/v1"), vr = fmc("b/spd/vr", "spd/vr"), v2 = fmc("b/spd/v2", "spd/v2"), ref = fmc("b/spd/vref", ""), bug = p.g("b/spd/bug"); const int fl = (int)std::lround(p.g("surf/flap-detent", p.g("controls/flaps"))); const double alt = p.g("pos/alt-ind-ft"), climb = p.g("b/fmc/phase");

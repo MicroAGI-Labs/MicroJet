@@ -20,9 +20,9 @@ def flag(p,x,y,t,nd,pr,z=1.95,w=9.,h=4.4,plate=True):
     m=flat_rect(w-.8,h-.8,z+.05); m.UV=LIT.cell(t,'PRINTR',w-.8,h-.8); p.put(m,x,y,'legend_print',nd)
 def adi(p,x,y,R,s,n):
     """attitude director indicator: ball, command bars of the flight director, glide slope at the left, localiser below, slip ball"""
-    nm='Adi_'+s; G.horizon(p,x,y,R,nm,valid=PWR[s],wings=False,bez=3.,Rb=R*1.10,key='adi'); flag(p,x+R*.62,y+R*.60,'GYRO','Flag_'+nm,PWR[s],plate=False); k=np.radians(1)*R*1.10*.001; fd=f'ap/fd{n}'
+    nm='Adi_'+s; G.horizon(p,x,y,R,nm,valid=PWR[s],wings=False,bez=3.,Rb=R*1.10,key='adi'); flag(p,x+R*.62,y+R*.60,'GYRO','Flag_'+nm,PWR[s],plate=False); k=np.radians(1)*R*1.10*.001; fd=f'b/ins/{s}/fd-on'
     p.put(join([slab(R*.34,2.2,3.0,3.8,.3,.2,cx=e*R*.53) for e in(-1,1)]+[slab(2.2,R*.12,3.0,3.8,.3,.2,cx=e*R*.37,cy=-R*.05) for e in(-1,1)]+[slab(2.8,2.8,3.0,3.8,.3,.2)]),x,y,'needle_amber')
-    for t,pr,ax,w,h,r,q,z in(('Roll','ap/fd-roll-deg',p.u,1.5,R*1.02,30.,R*.00042/30,2.1),('Pitch','ap/fd-pitch-deg',-p.v,R*1.02,1.5,16.,k,2.5)): nd=f'Fd{t}_{s}'; p.put(slab(w,h,z,z+.3,.3,0),x,y,'needle_amber',nd); anim(nd,'translate',ax,None,pr,table=[[-r,-r*q],[r,r*q]]); anim(nd,'visible',prop=fd,min=.5,max=2)
+    for t,pr,ax,w,h,r,q,z in(('Roll',f'b/ins/{s}/fd-roll',p.u,1.5,R*1.02,30.,R*.00042/30,2.1),('Pitch',f'b/ins/{s}/fd-pitch',-p.v,R*1.02,1.5,16.,k,2.5)): nd=f'Fd{t}_{s}'; p.put(slab(w,h,z,z+.3,.3,0),x,y,'needle_amber',nd); anim(nd,'translate',ax,None,pr,table=[[-r,-r*q],[r,r*q]]); anim(nd,'visible',prop=fd,min=.5,max=2)
     # deviation scales in front of the ball
     gx,gy=x-R*.86,y; p.put(slab(6.4,R*.92,3.9,4.3,1.2,.2),gx,gy,'black_plastic'); p.put(join([q.xf(np.eye(3),(1.2,0,0)) for q in dots(R*.19,.95,4.31,False)]+[slab(4.6,.7,4.31,4.36,.1,0)]),gx,gy,'needle_white')
     nd='AdiGs_'+s; p.put(prism([(-2.8,-2.2),(1.8,0),(-2.8,2.2)],4.5,4.9),gx,gy,'needle_amber',nd); anim(nd,'translate',-p.v,None,f'b/cdi/{s}/gs',table=[[-2.2,-2.2*R*.00019],[2.2,2.2*R*.00019]]); anim(nd,'visible',prop=f'b/cdi/{s}/gs-ok',min=.5,max=2)
@@ -35,7 +35,7 @@ def hsi(p,x,y,R,s,n):
     def draw(q,cx,cy):
         q.c.drawCircle(cx,cy,Rc,q.paint(FACE)); q.e.drawCircle(cx,cy,Rc,q.paint(0)); q.ticks(cx,cy,Rc*.87,Rc*.99,range(0,360,10),float,.6); q.ticks(cx,cy,Rc*.93,Rc*.99,range(5,360,10),float,.4)
         for v in range(0,360,30): a=np.radians(v); q.text(cx+Rc*.76*np.sin(a),cy-Rc*.76*np.cos(a),{0:'N',90:'E',180:'S',270:'W'}.get(v,str(v//10)),4.6*R/55,WHT,rot=v)
-    p.ticks(x,y,R*.87,R*.97,[45,90,135,180,225,315],float,.7); c='HsiCard_'+s; disc(p,x,y,Rc,.35,draw,c,key=('hsi',R)); anim(c,'rotate',p.n,p.P(x,y),'att/hdg-mag-deg',factor=1.)
+    p.ticks(x,y,R*.87,R*.97,[45,90,135,180,225,315],float,.7); c='HsiCard_'+s; disc(p,x,y,Rc,.35,draw,c,key=('hsi',R)); anim(c,'rotate',p.n,p.P(x,y),f'b/ins/{s}/hdg',factor=1.)
     b='HsiBug_'+s; p.put(prism([(-3.4,Rc*1.10),(-3.4,Rc*.955),(-1.6,Rc*.955),(0,Rc*1.02),(1.6,Rc*.955),(3.4,Rc*.955),(3.4,Rc*1.10)],.9,1.5),x,y,'needle_amber',b,parent=c); anim(b,'rotate',-p.n,p.P(x,y),'ap/target-hdg-deg',factor=1.)
     a='HsiCourse_'+s; r=Rc*.66; w=.9; ds=r*.29
     p.put(join([prism([(-w,r*.50),(w,r*.50),(w,r*.80),(3.,r*.80),(0,r),(-3.,r*.80),(-w,r*.80)],1.,1.4),slab(1.8,r*.48,1.,1.4,.2,0,cy=-r*.76)]+dots(ds,1.05,.9)),x,y,'needle_white',a,parent=c); anim(a,'rotate',-p.n,p.P(x,y),f'b/cdi/{s}/crs-deg',factor=1.)
@@ -56,7 +56,7 @@ RA=(0,100,200,300,400,500,1000,1500,2000,2500)
 def radalt(p,x,y,R,s):
     """radio altimeter: 0 to 2500 ft, spread below 500 ft, decision height bug with its knob"""
     kt=p.ts; k=R/31; an=lambda v: float(np.interp(v,RA,(0,36,72,108,144,180,220,252,282,312))); black(p,x,y,R); p.ticks(x,y,R*.82,R*.97,RA,an,.8); p.ticks(x,y,R*.90,R*.97,[v for v in range(0,500,20) if v%100],an,.4); p.nums(x,y,R*.64,RA[:-1],an,2.7*k/kt,fmt=lambda v: str(v//100)); p.text(x,y-R*.32,'RADIO ALT',1.6*k/kt,WHT); p.text(x,y+R*.32,'X 100 FT',1.6*k/kt,WHT)
-    tb=[[-20.,-7.]]+[[float(v),an(v)] for v in RA]+[[2700.,330.]]; hand(p,x,y,R*.90,'RadAlt_'+s,'pos/ra-ft',z=1.3,w=2.2,table=tb); hand(p,x,y,R,'RadAlt_'+s+'_Dh',f'b/efis/{s}/mins',z=1.9,w=2.4,mat='needle_amber',hub=0,shape='bug',table=[[0.,0.]]+tb[2:]); case(p,x,y,R,3.,square=True)
+    tb=[[-20.,-7.]]+[[float(v),an(v)] for v in RA]+[[2700.,330.]]; hand(p,x,y,R*.90,'RadAlt_'+s,f'b/ins/{s}/ra',z=1.3,w=2.2,table=tb); hand(p,x,y,R,'RadAlt_'+s+'_Dh',f'b/efis/{s}/mins',z=1.9,w=2.4,mat='needle_amber',hub=0,shape='bug',table=[[0.,0.]]+tb[2:]); case(p,x,y,R,3.,square=True)
     p.turn(x-R,y+R,f'b/efis/{s}/mins','Mins_'+s,'Decision height: scroll to set the bug, press = reset',10,[0,2500],d=9.5,h=13,fac=1.8,push=f'b/efis/{s}/mins-rst'); p.push(x+R,y+R,8.,8.,None,f'b/x/ra-test-{s}','RaTest_'+s,'Radio altimeter: press to test',z=6.)
 def turnbank(p,x,y,R,s):
     """turn and slip indicator"""
@@ -108,16 +108,16 @@ def main_panel():
         hs=[hole(xa,YA,55.)]+rowholes(xa,177.)+G.masiholes(xs,YS[0],37.)+G.althole(xt,YS[0],37.)+([hole(x5,Y5[1],31.)]+G.althole(x5,Y5[2],31.) if sd<0 else [chole(x5,Y5[0]+12.4,4.4,6.6,3)])
         p.poly_mod([(X(sd*x),y) for x,y in a],[(X(sd*x),y) for x,y in((i0+5,6),(i0+5,337),(664,166),(664,336),(436,338),(504,8))],holes=hs)
         adi(p,xa,YA,55.,sx,n); hsi(p,xa,YH,55.,sx,n); courserow(p,xa,177.,sx); comparator(p,xa,47.,sx)
-        G.masi(p,xs,YS[0],37.,'Ias_'+sx,390.,.90,marks=('b/spd/v1','b/spd/vr','b/spd/v2','b/spd/vref')); p.turn(xs-37,YS[0]+37,'ap/target-spd-kt','SpdBug_'+sx,'Airspeed command bug: scroll to set',1,[100,390],d=9.5,h=13,fac=4.)
-        G.rmi(p,xs,YS[1],37.,'Rmi_'+sx,sx); flag(p,xs,YS[1]-37*.40,'OFF',f'RmiFlagHdg_{sx}',PWR[sx],z=2.25); [p.sel(xs+(-29 if i==1 else 29),YS[1]+50.,[(-42,'VOR',0),(42,'ADF',1)],f'b/rmi/n{i}-adf',f'RmiSw{i}_{sx}',f'Radio magnetic indicator: {"thin" if i==1 else "hollow"} pointer shows VOR {i} / ADF {i}',d=8.,ts=1.3,lr=9.2,h=9.) for i in(1,2)]
-        G.altimeter(p,xt,YS[0],37.,'Alt_'+sx,'pos/alt-ind-ft','controls/baro-hpa','controls/baro-hpa','Altimeter setting: scroll to set, press = 1013',push=f'controls/efis-{sx}-std',bug='ap/target-alt-ft'); G.vsi(p,xt,YS[1],37.,'Vsi_'+sx)
+        G.masi(p,xs,YS[0],37.,'Ias_'+sx,390.,.90,marks=('b/spd/v1','b/spd/vr','b/spd/v2','b/spd/vref'),src=[f'b/ins/{sx}/'+q for q in('ias','mach','alt-press')],modeb=('b/x/airspeed-warning-mode',350.)); p.turn(xs-37,YS[0]+37,'ap/target-spd-kt','SpdBug_'+sx,'Airspeed command bug: scroll to set',1,[100,390],d=9.5,h=13,fac=4.)
+        G.rmi(p,xs,YS[1],37.,'Rmi_'+sx,sx,hdg=f'b/ins/{"r" if sx=="l" else "l"}/hdg'); flag(p,xs,YS[1]-37*.40,'OFF',f'RmiFlagHdg_{sx}',PWR[sx],z=2.25); [p.sel(xs+(-29 if i==1 else 29),YS[1]+50.,[(-42,'VOR',0),(42,'ADF',1)],f'b/rmi/n{i}-adf',f'RmiSw{i}_{sx}',f'Radio magnetic indicator: {"thin" if i==1 else "hollow"} pointer shows VOR {i} / ADF {i}',d=8.,ts=1.3,lr=9.2,h=9.) for i in(1,2)]
+        G.altimeter(p,xt,YS[0],37.,'Alt_'+sx,f'b/ins/{sx}/alt','controls/baro-hpa','controls/baro-hpa','Altimeter setting: scroll to set, press = 1013',push=f'controls/efis-{sx}-std',bug='ap/target-alt-ft'); G.vsi(p,xt,YS[1],37.,'Vsi_'+sx)
         for j,(t,pr) in enumerate((('MDA',f'b/efis/{sx}/mins-seen'),('ALT',LT('alt-alert')))): u,v=(xt-12+j*24,58) if sd<0 else (xt-22,47+j*11); p.ann(u,v,22,9.,t,'AMBER',lt(pr),t.title()+'Light_'+sx)
         progress(p,x5,68.,sx); radalt(p,*((x5,Y5[0],29.) if sd<0 else (xo,YS[2],31.)),sx)
         x=X(sd*637); p.sel(x,188,[(-40,'NORM',0),(40,'ALT',1)],f'b/x/static-{sx}','Static_'+sx,'STATIC SOURCE: NORMAL / ALTERNATE',d=12,ts=1.5,lr=11.6); p.text(x,166,'STATIC\nSOURCE',1.6); p.sel(x,238,[(-40,'SLAVED',0),(40,'FREE',1)],f'b/x/compass-free-{n}',f'CompassFree{n}',f'COMPASS {n}: SLAVED / FREE',d=12,ts=1.4,lr=11.6); p.text(x,217,f'COMPASS {n}',1.6); p.dim(x,288,f'controls/loudspeaker-{sx}','Speaker_'+sx,'SPEAKER',tip='Loudspeaker volume',d=13); p.push(x,324,17,11,'TEST',f'b/x/fd-test-{n}',f'FdTest{n}',f'Flight director {n}: test',label='F/D',side='t',ls=1.6)
     [turnbank(p,X(q),YS[2],31.,s) for q,s in((-555,'l'),(345,'r'))]                                             # third row at the airspeed side
     xl=X(-345); p.box(xl-36,250,72,40,lw=.4); p.text(xl,256.5,'MARKER BEACON',1.6); [p.ann(xl-23+i*23,270,21,11,t,c,lt('nav/marker/'+q),f'Marker{i}') for i,(t,c,q) in enumerate((('OUTER','BLUE','outer'),('MIDDLE','AMBER','middle'),('AIRWAYS','WHITE','inner')))]; p.sel(xl,318,[(-40,'LOW',0),(40,'HIGH',1)],'b/x/marker-high','MarkerSens','MARKER BEACON sensitivity LOW / HIGH',d=12,ts=1.6,lr=11.6); p.text(xl,302,'SENSITIVITY',1.6)
     # captain: standby horizon and altimeter; first officer: air temperature with true airspeed, brake pressures
-    xc=X(-262); G.horizon(p,xc,Y5[1],31.,'Stby'); p.put(turned([(0,0),(5.,0),(5.,3.),(4.,3.6),(4.,8.),(0,8.4)],18),xc+31,Y5[1]+31,'knob_grey','Pb_StbyCage'); anim('Pb_StbyCage','translate',p.n,None,'controls/press/Pb_StbyCage',factor=.004); ctl('Pb_StbyCage','b/x/stby-cage','momentary','Standby horizon: pull to cage')
+    xc=X(-262); G.horizon(p,xc,Y5[1],31.,'Stby','b/ins/stby/pitch','b/ins/stby/roll'); p.put(turned([(0,0),(5.,0),(5.,3.),(4.,3.6),(4.,8.),(0,8.4)],18),xc+31,Y5[1]+31,'knob_grey','Pb_StbyCage'); anim('Pb_StbyCage','translate',p.n,None,'controls/press/Pb_StbyCage',factor=.004); ctl('Pb_StbyCage','b/x/stby-cage','momentary','Standby horizon: pull to cage')
     G.altimeter(p,xc,Y5[2],31.,'StbyAlt','pos/alt-ind-ft','controls/baro-hpa',None,None); p.text(xc,326,'STANDBY',1.8)
     xc=X(262); tv=list(range(-80,51,10)); y=Y5[0]; black(p,xc,y,31.); an=lambda v: -100+(v+80)*200/130.; p.ticks(xc,y,25.4,30.,tv,an,.7); p.nums(xc,y,19.8,tv[::2],an,1.55); p.text(xc,y-9.4,'STATIC AIR\nTEMP °C',.85,WHT); counter(p,xc,y+12.4,4.4,6.6,'Tas','vel/tas-kt',(100,10,1),700.,cont=False); p.text(xc,y+20.6,'TAS KT',.95,WHT); hand(p,xc,y,27.,'Sat','air/sat-c',z=1.2,w=1.8,table=[[-80.,an(-80)],[50.,an(50)]]); case(p,xc,y,31.,3.,square=True)
     for y,t,k,nm in((Y5[1],'PNEUMATIC','b/x/pneu-brake-psi','PneuBrake'),(Y5[2],'HYDRAULIC','sys/brakes/accu-psi','HydBrake')): pressure(p,xc,y,31.,t,k,nm)
@@ -187,7 +187,7 @@ def kick(sd,sx,n):
     if sd<0:                                                                # x counts from the left edge here: the outer part with the air outlet is at the left (0..150), the knobs from 152 on
         X_=lambda a: w-a; head(X_(142),134,'WARNING TESTS',84.)
         for i,(t,k,l) in enumerate((('MACH 1','b/test/mach-1','Mach airspeed warning 1: clacker'),('MACH 2','b/test/mach-2','Mach airspeed warning 2: clacker'),('STALL 1','b/test/stall-1','Stall warning 1: stick shaker'),('STALL 2','b/test/stall-2','Stall warning 2: stick shaker'))): p.push(X_(125-i*32),44,18,12,'TEST',k,'WarnTest'+str(i),l+' test',label=t.replace(' ','\n'),side='t',ls=1.8)
-        p.sel(X_(112),78,[(-40,'A',0),(40,'B',1)],'b/x/airspeed-warning-mode','AirspeedWarn','AIRSPEED WARNING mode A / B',d=11,ts=1.7,lr=8.6); p.text(X_(62),78,'AIRSPEED\nWARNING MODE',1.7)
+        p.sel(X_(112),78,[(-40,'A',0),(40,'B',1)],'b/x/airspeed-warning-mode','AirspeedWarn','AIRSPEED WARNING: mode A = 390 kt / B = 350 kt',d=11,ts=1.7,lr=8.6); p.text(X_(62),78,'AIRSPEED\nWARNING MODE',1.7)
         K=((234,31,'MAIN PANEL','controls/light-panel','PanelLt_l','Lettering of the main panel and pedestal'),(198,31,'BACKGROUND','controls/light-flood','Background','Light over the main panel'),(162,31,'PEDESTAL','controls/light-flood-ped','PedFlood','Light over the pedestal'),(234,80,'RADAR','controls/wxr-bright-l','WxBrt_l','Weather radar picture brightness'),(198,80,'GLARESHIELD','controls/light-console-l','GlareLt','Light on the glareshield panels'),(162,80,'COMPASS','controls/light-stby-compass','CompassLt','Light of the magnetic compass'))
         for a,y,t,pr,nm,tip in K: p.dim(X_(a),y,pr,nm,t,tip=tip,d=13,ls=1.5)
     else:

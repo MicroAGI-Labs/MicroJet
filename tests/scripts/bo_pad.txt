@@ -1,4 +1,4 @@
-# a Boeing on the tablet: final approach in the easy way and with the co-pilot, all views, settings page (SKY_ALL_AIRCRAFT=1 MICROJET_AIRCRAFT=<id> tools/padtest.sh tests/scripts/bo_pad.txt 160)
+# a Boeing on the tablet: final approach in the easy way and with the co-pilot, all views, settings page; the fly-by-wire types (777, 787) have no trim button, so its line fails there (SKY_ALL_AIRCRAFT=1 MICROJET_AIRCRAFT=<id> tools/padtest.sh tests/scripts/bo_pad.txt 160)
 3 button Fly now
 18 state
 18.5 shot shots/bo/pad/gnd.png

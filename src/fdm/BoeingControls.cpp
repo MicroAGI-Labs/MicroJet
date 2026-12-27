@@ -88,7 +88,7 @@ void BoeingLaw::step(double dt, const LawIn& i, SurfaceCmd& c, LawInfo& f) {
             if (tailProt_ && ground_ && !s.wowNose && s.theta > thT - 2.0 * kRad) e = std::max(e, std::min(eF_ - (2.2 * (1.4 * (thT - 0.6 * kRad - s.theta) - s.q) - qdF_) / Me, el_ + 10.0));
             el_ = clamp(e, -up_, dn_); elLp_ = lag(elLp_, u.elevL - mt, 0.6, dt);
             const double r = lerp(trimR_[0], trimR_[1], clamp(u.conf, 0, 1));
-            if (handTrim) { const bool against = (i.in.pitchTrim > 0 && sx_ < -0.35) || (i.in.pitchTrim < 0 && sx_ > 0.35); if (!against) rate = i.in.pitchTrim * r; stsT_ = -5; stsV_ = s.cas; helpT_ = 0; }         // column cut-out: trim against a firm push or pull stops
+            if (handTrim) { const bool against = !i.cutOvrd && ((i.in.pitchTrim > 0 && sx_ < -0.35) || (i.in.pitchTrim < 0 && sx_ > 0.35)); if (!against) rate = i.in.pitchTrim * r; stsT_ = -5; stsV_ = s.cas; helpT_ = 0; }         // column cut-out: trim against a firm push or pull stops
             else if (flying && i.trimHelp && s.airTime > 4 && ra > 40 && s.nzS < 1.4 && s.nzS > 0.6) {                                                      // easy flying: the second pilot trims away what the pilot holds for longer than a moment, with the same switches
                 helpT_ = std::fabs(elLp_) > 0.35 ? helpT_ + dt : std::max(0.0, helpT_ - 3 * dt); if (helpT_ > 0.5) rate = clamp(-0.5 * elLp_ * cmE_ / cmS_, -r, r);
             } else if (sts_ > 0 && flying && !i.stabCut && s.airTime > 10 && kt > 100 && s.mach < 0.68 && i.in.tlaMax() > 0.55) {                                  // speed trim of the 737: with high thrust and low speed the stabiliser moves against changes of speed

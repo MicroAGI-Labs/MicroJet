@@ -181,9 +181,9 @@ void Gear::step(double dt, State& s, const GearIn& in, const GroundPlane* g, V3&
     onLights = lag(onLights, leg[0].wow ? onL : 0, 0.12, dt); planing = lag(planing, plan, 0.15, dt);
     s.wowNose = leg[0].wow; s.wowL = leg[1].wow; s.wowR = leg[2].wow; if (n == 5) { s.wowL |= leg[3].wow; s.wowR |= leg[4].wow; } s.wow = s.wowL || s.wowR || (s.wowNose && anyWow);
     if (s.wow) { noWowT_ = 0; } else noWowT_ += dt;
-    if (sinkNow > 0 && !wasWow_) { tdSink = sinkNow; tdSeq++; tdNz = s.nz; tdRoll = s.phi * kDeg; tdPitch = s.theta * kDeg; tdDrift = std::atan2(s.uvw.y, std::max(s.uvw.x, 5.0)) * kDeg; if (sinkNow > 3.05) event = "HARD LANDING"; }
+    if (sinkNow > 0 && !wasWow_ && (s.wowL || s.wowR)) { tdSink = sinkNow; tdSeq++; tdNz = s.nz; tdRoll = s.phi * kDeg; tdPitch = s.theta * kDeg; tdDrift = std::atan2(s.uvw.y, std::max(s.uvw.x, 5.0)) * kDeg; if (sinkNow > 3.05) event = "HARD LANDING"; }
     if (tdSeq && s.wowTime < 0.8 && s.wow) tdNz = std::max(tdNz, s.nz);                                                                       // peak while the struts take the load
-    if (sinkNow > 0) wasWow_ = true; else if (noWowT_ > 0.5) wasWow_ = false;
+    if (s.wowL || s.wowR) wasWow_ = true; else if (noWowT_ > 0.5) wasWow_ = false;
     // ---- structure touching the ground: spring + damping normal to the surface, friction; what breaks is decided by Damage
     tailGap = 99;
     for (auto& c : contacts) {

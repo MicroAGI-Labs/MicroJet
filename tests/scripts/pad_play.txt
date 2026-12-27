@@ -31,7 +31,7 @@
 104 tap 53
 105 button Settings
 106 shot shots/t_set.png
-107 button Back
+107 button Done
 108 button Controls
 109 shot shots/t_ctl.png
 110 quit

@@ -25,11 +25,14 @@ protected:
     int turned(PropertyBus& b, const std::string& n) { const double v = b.get(n); auto i = last_.find(n); const double d = i == last_.end() ? 0 : v - i->second.first; last_[n] = {v, 0}; return std::fabs(d) < 300 ? (int)std::lround(d) : 0; }
     bool moved(PropertyBus& b, const std::string& n) { const double v = b.get(n); auto i = last_.find(n); const bool m = i != last_.end() && std::fabs(i->second.first - v) > 1e-6; last_[n] = {v, 0}; return m; }
     void flat(Layer& L, CGContextRef ctx, int w, int h, Col k, uint64_t key) { L.blit(ctx, w, h, key, [&](CGContextRef c) { CGContextSetRGBFillColor(c, k.r, k.g, k.b, 1); CGContextFillRect(c, CGRectMake(0, 0, w, h)); }); }
-    static void dim(Canvas& v, double lw, double lh, double b) { const double g = b < .03 ? 0 : std::min(1.0, .06 + 1.18 * b); if (g < .995) v.fillRect(0, 0, lw, lh, rgb(0, 1 - g)); }
+    double master_ = 0;      // MASTER BRIGHT of the 777 and 787: added to every brightness knob while it is on
+    void dim(Canvas& v, double lw, double lh, double b) { if (master_ != 0 && b >= .03) b = clampd(b + master_, .08, 1); const double g = b < .03 ? 0 : std::min(1.0, .06 + 1.18 * b); if (g < .995) v.fillRect(0, 0, lw, lh, rgb(0, 1 - g)); }
     bool noCockpit(const std::string& id, CGContextRef ctx, int w, int h, double t);      // screen HUD_V: head-up display of the view without a cockpit, for every type; false: another screen
-    void cancelRecall(PropertyBus& b); bool engineWanted(PropertyBus& b, bool& allRun); void statusCue(PropertyBus& b, bool open); void needles(PropertyBus& b, double dt), glareshield(PropertyBus& b);      // CANC/RCL; status cue on the EICAS; altitude knob by thousands, answers to the controller
+    void cancelRecall(PropertyBus& b); bool engineWanted(PropertyBus& b, bool& allRun); void statusCue(PropertyBus& b, bool open); void needles(PropertyBus& b, double dt), glareshield(PropertyBus& b), instruments(PropertyBus& b, double dt), irsKeys(PropertyBus& b), recorder(PropertyBus& b, double dt);      // CANC/RCL; status cue on the EICAS; altitude knob by thousands, answers to the controller
     void lists(PropertyBus& b, const char* const* windows, int n, bool keys);      // checklist and COMM page in any of n windows (properties with the page shown); keys: the pad has a key for each window
     std::map<std::string, double> ease_; std::vector<std::string> known_; std::deque<std::string> keys_; int rest_ = 0; double alt_ = -1;
+    // step() works on the simulation's own bus, p_ belongs to the display thread and its copy of it
+    std::unique_ptr<Props> live_; Props& live(PropertyBus& b) { if (!live_ || &live_->bus != &b) live_ = std::make_unique<Props>(b); return *live_; }
     FmsUi ui_; Props p_; State st_; std::map<std::string, Layer> layers_; FmcLogic* fmc_; std::map<std::string, std::pair<double, double>> last_;
     bool fresh_ = false; double flight_ = 0, squawk_ = -1; std::deque<std::function<void(PropertyBus&)>> seq_; double sby_[3][5] = {}, seen_[2][3] = {}, act_[5] = {0, 0, 0, 8891, 5598}; int wait_ = 0;
 };

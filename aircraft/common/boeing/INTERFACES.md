@@ -34,7 +34,7 @@ Control format (see `aircraft/a330-300/cockpit/cockpit.json`): `{"node","prop","
 ## 2. New properties
 | Property | Meaning |
 |---|---|
-| `b/start-<n>` | engine start selector 0 GND/GRD (springs back itself), 1 OFF or AUTO, 2 CONT, 3 FLT; ignition L/BOTH/R is `b/x/ign` |
+| `b/start-<n>` | engine start selector 0 GND/GRD (springs back itself), 1 OFF or AUTO, 2 CONT, 3 FLT; ignition L/BOTH/R is `b/x/ign` (-1, 0, 1): igniter 1 hangs on the main AC bus, igniter 2 on the standby bus |
 | `b/autobrake` | selector position, names in `fdm.json` systems.boeing.autobrake (737: RTO OFF 1 2 3 MAX) |
 | `b/recall` | press the system annunciator (737, 727); `warn/ack` MASTER CAUTION / fire warning cap |
 | `eicas/cancel`, `eicas/recall` | message screens of 747, 757, 767, 777, 787 |
@@ -84,7 +84,7 @@ Mode texts: `ap/ann/thrust`, `lat`, `vert` (green), `lat-armed`, `vert-armed` (w
 ### 747-400 (suite `b747`)
 As the 777 with `DU_OL`, `DU_IL`, `DU_UP` (EICAS), `DU_LO` (secondary EICAS), `DU_IR`, `DU_OR` 1024x1024; standby `STBY_ATT`, `STBY_ASI`, `STBY_ALT` are mechanical needles of the cockpit model unless `ISFD` is there; `CDU_1..3`; `MCP` four fields; `CLOCK_L/R`; `RAD_1..3`; `XPDR`; `OVH_PRESS` 512x128 (landing altitude); fuel quantities are on the EICAS.
 ### 757-200 and 767-300ER (suite `b757`)
-`ADI_L`, `ADI_R` 960x768 (5:4), `HSI_L`, `HSI_R` 960x960 (square) (EADI, EHSI; the glass is small, the pixels are for sharp letters), `DU_UP`, `DU_LO` 1024x768 (EICAS), `CDU_1`, `CDU_2` 960x768, `MCP` 1536x128 four fields, `SEI` 256x384 (standby engine indicator), `CLOCK_L/R` 256x256, `RAD_1..5` 768x192, `XPDR` 384x128, `OVH_FUEL` 512x256 (fuel quantities), `OVH_PRESS` 512x128; `ISFD` 512x512 if the flight deck has one; speed, altitude, vertical speed, RMI are mechanical instruments of the cockpit model (needles bound to properties).
+`ADI_L`, `ADI_R` 960x768 (5:4), `HSI_L`, `HSI_R` 960x960 (square) (EADI, EHSI; the glass is small, the pixels are for sharp letters), `DU_UP`, `DU_LO` 1024x768 (EICAS), `CDU_1`, `CDU_2` 960x768, `MCP` 1536x128 four fields, `SEI` 256x384 (standby engine indicator), `CLOCK_L/R` 256x256, `RAD_1..5` 768x192, `XPDR` 384x128, `OVH_FUEL` 512x256 (fuel quantities), `OVH_PRESS` 512x128, `IRS` 768x192 (inertial display unit); `ISFD` 512x512 if the flight deck has one; speed, altitude, vertical speed, RMI are mechanical instruments of the cockpit model (needles bound to properties).
 ### 727-200 (suite `b727`)
 Everything mechanical (needles, drums, flags of the cockpit model); small screens only for radio and transponder windows: `RAD_1`, `RAD_2` (VHF 1, 2), `RAD_3`, `RAD_4` (NAV 1, 2) 768x192, `XPDR` 384x128, `DME_L`, `DME_R` 384x128. `CDU_1`, `CDU_2` 960x768 only for the tablet, or for a unit fitted later.
 
@@ -244,7 +244,7 @@ Added by the flight deck of the 787 (overhead and stand, everything else as on t
 | APU GEN L, R; second and third ground power | `controls/ovhd/apu-gen-off`, `b/x/apu-gen-2-off`; `controls/ext-power`, `b/x/ext-power-2`, `b/x/ext-power-3` | the simulator has one of each |
 | Hydraulic pumps | L, R ENG and L, R ELEC as on the 777; `controls/ovhd/hyd-y-elec-off` (C1), `b/hyd/c2-elec-off` (C2) | FAULT lamps of C1, C2 from `sys/hyd/c1-run`, `c2-run` |
 | IRS L, R | `controls/ir-1`, `controls/ir-2` | default 1 |
-| Fuel CROSSFEED, BALANCE | `controls/fuel-xfeed`, `b/x/fuel-balance` | one crossfeed valve |
+| Fuel CROSSFEED, BALANCE | `controls/fuel-xfeed`, `b/x/fuel-balance` | one crossfeed valve; BALANCE pumps 0.9 kg/s (E) from the fuller to the emptier main tank and switches itself off |
 | EQUIP COOLING FWD, AFT; VENTILATION | `b/x/equip-cool-fwd-ovrd`, `b/x/equip-cool-aft-ovrd`; `b/x/ventilation-off` | |
 | Flap lever | `controls/flaps` | 0..9 = UP 1 5 10 15 17 18 20 25 30 |
 
@@ -385,3 +385,18 @@ Made by `aircraft/common/boeing/model/build.py` (`AC_TYPE=b737-800`). Node names
 **Damage.** Nodes that can come off have the names of the A330 (`check.py` tests them), so `damage.json` can be written the same way.
 
 **Next type.** 1. `types_/<type>.py` after the example of the 737-800 (doors, windows, bays, gear hinges, tracks, antennas, lights). 2. `build.py --quality .6 --textures --no-lod`, look with `softview.py` (draws on the processor, not the graphics chip). 3. `check.py <type>`. 4. `build.py --quality 1.25 --textures`. The modules cover underwing engines, single-axle main legs and the 737's open wells; bogies, body gear, rear engines (727) and wheel doors still have to be added.
+
+## 8. Switches that work since 27 December 2026 (the others of `b/x/` move only: `cockpit/NO_EFFECT*.md`)
+Values that somebody else reads:
+| Property | Meaning |
+|---|---|
+| `b/ins/<l,r>/hdg`, `ias`, `mach`, `alt`, `alt-press`, `ra`, `fd-roll`, `fd-pitch`, `fd-on` | 727: what the needles of each pilot show, with the errors of a free compass or the alternate static port and the self tests; made in `Instr.mm` |
+| `b/ins/stby/pitch`, `roll` | standby horizon with its gyro (all types with a mechanical one) |
+| `b/ins/sync-<n>` | 727: difference between gyro and magnetic sensor of compass system n (deg, at most 10) |
+| `b/excd/<e>/<value>`, `b/excd-s/...`, `b/max/...` | 757, 767: highest value above a limit, seconds above it, value shown until MAX IND RESET |
+| `b/evt/<man,auto>/...`, `have` | 757, 767: stored engine figures |
+| `b/irs/dspl`, `sys`, `key`, `typed` | inertial display unit of the 737, 757 and 767 (`sys` 0 L, 1 C or R of the 737, 2 R) |
+| `ice/washer` | water of the windscreen washers on the glass, 0 to 1 |
+| `sys/fire/ovrd-s-<n>`, `sys/gear/lock-ovrd-s` | seconds an overridden lock stays open |
+
+Switches: `ign`, `stby-ign`, `con-ign`, `autostart-off` (start by hand: fuel too early makes a hot start), `backup-gen-1/2-off`, `isln-l/r`, `split-breaker`, `gen-field-<n>`, `apu-gen-2-off`, `apu-start-src`, `equip-supply`, `equip-exhaust`, `equip-cool-*`, `recirc-*`, `gasper-off`, `foot-air-*`, `shoulder-heat-*`, `windshield-air-*`, `temp-mid/aft/bulk`, `cab-rate`, `cargo-disch` (with ARM), `oxy-test-l/r`, `ext-test`, `stab-trim-ovrd`, `stab-brake-release`, `nws-alt`, `altn-le`, `scav-pump`, `fuel-balance`, `csd-cooler`, `fuel-used-reset`, `flt-rec`, `compass-free/set-<n>`, `static-l/r`, `ra-test-l/r`, `fd-test-<n>`, `airspeed-warning-mode`, `stby-cage`, `src-irs-l/r`, `nav-test-navl/navr`, `wxr-test`, `event-record`, `event-man/auto`, `eicas-rec/erase/conf/excd/comp`, `max-ind`, `master-bright(-on)`, `washer-l/r`, `gear-lock-ovrd`, `fire-ovrd-l/r`, `light-wheel-well`.

@@ -101,18 +101,17 @@ ENGINES = [(25.6, -10.5, -2.80), (25.6, 10.5, -2.80)]       # where the thrust a
 GROUND = os.path.join(HERE, "ground.json")
 GE_747, GE_LAT747 = False, -0.0973                                      # True for the Boeing types (gen_fdm.py there)
 def ge_moment(g):
-    """Nose-down moment near the ground per unit of lift. Airbus: from the lattice; with it the A350 follows its flight recordings (Heathrow, Johannesburg), with the curve below it does not. Boeing: measured on the 747 (D6-30643,
-    pages 19.0-3 and 19.0-9 in NASA CR-114494): -0.061 per CL with the wheels on the ground, within 10 % the same at all angles of attack, fading with the height of the wheels; scaled with the size of the effect that the lattice
-    gives the shape at 0.10 spans and small angles."""
-    if not GE_747: return g["cm"]
-    ft = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 83, 999]; k = [1, .955, .90, .82, .74, .655, .57, .48, .40, .32, .25, .15, .07, 0, 0]; lat = g["cm"][g["hb"].index(.1)]; size = (lat[0] + lat[1]) / 2 / GE_LAT747
+    """Nose-down moment near the ground per unit of lift, measured by Boeing on the 747 (D6-30643, pages 19.0-3 and 19.0-9 in NASA CR-114494): -0.061 per CL with the wheels on the ground, within 10 % the same at all angles of
+    attack, fading with the height of the wheels. Boeing types: scaled with the size of the effect that the lattice gives the shape at 0.10 spans and small angles. Airbus types: as measured. The lattice alone grows with the angle
+    of attack; held at the recorded attitude, the A330 (Taipei 2016) then needs up to 5 degrees and the A350-1000 (Heathrow 2022) up to 9 degrees more elevator than the recorder shows, with the measured curve 2 and 2.5."""
+    ft = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 83, 999]; k = [1, .955, .90, .82, .74, .655, .57, .48, .40, .32, .25, .15, .07, 0, 0]; lat = g["cm"][g["hb"].index(.1)]; size = (lat[0] + lat[1]) / 2 / GE_LAT747 if GE_747 else 1.0
     return [[round(-.061 * size * float(np.interp((h - .078) * 195.7, ft, k)), 4)] * len(g["alpha"]) for h in g["hb"]]
 CLA_RAD = 5.05
 FLEX_WING, FLEX_TAIL = -0.0045, -0.0085                     # lift lost per kPa of dynamic pressure: wing, tail
 CL_STAB, CL_ELEV, CL_Q, CL_AD = 0.628, 0.300, 6.6, 1.65     # per rad, tailplane: size of the change
 CM_STAB, CM_ELEV, CM_Q, CM_AD = 2.17, 1.04, -18.0, -5.7
 CD_SP = [0.052, 0.058, 0.070, 0.080, 0.090, 0.100]
-CM_SP = [0.040, 0.045, 0.040, 0.035, 0.030, 0.020]
+CM_SP = [0.060, 0.070, 0.085, 0.100, 0.115, 0.130]             # all spoilers out: the nose tends up, the more the flaps are out, because the lift that is lost sits far back; from the 747 (D6-30643 pages 4.0-23 to -25: 0.08 flaps up, 0.12 to 0.14 flaps 30)
 CY_B, CY_R, CY_P, CY_RUD = -0.80, 0.38, 0.08, 0.195
 CL_B = (0.155, 0.130, 0.0748)                               # dihedral effect: clean and flaps at no lift, and per unit of lift
 CL_P = (0.39, 0.10)                                         # roll damping, and its rise to Mach .85
@@ -218,7 +217,7 @@ def aerodynamics():
       + func("aero/moment/m-q", qSc + P("aero/sky/q-hat") + V(CM_Q))
       + func("aero/moment/m-ad", qSc + P("aero/sky/ad-hat") + V(CM_AD))
       + func("aero/moment/m-sp", qSc + P("sky/sp-lift") + t1(CF, CONF, CM_SP))
-      + func("aero/moment/m-ge", qSc + P("aero/sky/CL-free") + P("aero/sky/att-tail") + P("aero/sky/att-b") + t2("aero/h_b-mac-ft", AL, hb, GE["alpha"], lambda h, a: GE["cm"][hb.index(h)][GE["alpha"].index(a)])))
+      + func("aero/moment/m-ge", qSc + "          <sum>\n" + P("aero/sky/CL-free") + P("aero/sky/CL-sp") + "          </sum>\n" + P("aero/sky/att-tail") + P("aero/sky/att-b") + t2("aero/h_b-mac-ft", AL, hb, GE["alpha"], lambda h, a: GE["cm"][hb.index(h)][GE["alpha"].index(a)])))
     x += ax("YAW",
         func("aero/moment/n-beta", qSb + P("aero/beta-rad") + t1("aero/beta-deg", [-60, -30, -20, 0, 20, 30, 60], [round(v * CN_B / 0.105, 5) for v in (0.05, 0.10, 0.108, 0.105, 0.108, 0.10, 0.05)]) + t1(MA, cnb, [1, 1.05, 1.18, 1.15, 1.05]) + t1(CF, CONF, [1, 1, 1.05, 1.08, 1.14, 1.20]) + P("aero/sky/flex-tail"))
       + func("aero/moment/n-r", qSb + P("aero/sky/r-hat") + V(CN_R) + t1(CF, CONF, [1, 1.02, 1.05, 1.10, 1.20, 1.30]))

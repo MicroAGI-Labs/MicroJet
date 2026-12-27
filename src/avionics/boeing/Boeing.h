@@ -55,6 +55,8 @@ void locScale(Frame&, double cx, double y, double dev, bool dots, bool valid, bo
 void drum(Canvas&, double xr, double yc, double value, int step, int digits, double size, Col c, double hh);      // rolling last digits: value modulo 10^digits in steps
 SpeedTape speeds(Props&, int side);      // bugs and bands from spd/...
 AltTape altitudes(Props&, int side);
+struct StaticErr { double alt = 0, ias = 0; }; StaticErr staticError(Props&, int side);      // what the alternate static port adds to altitude (ft) and speed (kt)
+const std::vector<std::string>& eventNames();      // figures an event record of the 757 and 767 keeps
 Attitude attitudeOf(Frame&, int side);
 
 // ---- 777 (and later 747, 787): EICAS, pages of the multifunction display, checklist

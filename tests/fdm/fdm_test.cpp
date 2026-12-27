@@ -1,3 +1,4 @@
+#include <random>
 #include <array>
 // Headless flight tests: flies automated scenarios and compares with published A350-900 numbers (sources: aircraft/a350-900/fdm/SOURCES.md).
 //   fdm_test [filter] [-v]     filter = substring of the scenario name, -v prints traces.   exit code = number of failed checks
@@ -37,10 +38,10 @@ static const Runway APP22{46.250312, 6.127024, 415.55, 225.384, 3900, 0.0036, 3,
 static int g_unexpected = 0; static bool g_expect = false;                                       // damage in scenarios that fly normally
 struct Sim {
     ~Sim() { if (!g_expect && b.get("dmg/any") > .5) { g_unexpected++; std::printf("UNEXPECTED DAMAGE in %s:\n%s", g_scen.c_str(), b.str("dmg/report").c_str()); } }
-    PropertyBus b; EnvCallbacks env; std::unique_ptr<FlightModel> m; double t = 0, wE = 0, wN = 0, turb = 0; Runway rw = SEA; bool useRw = true, ils = false; double locErr = 0;
+    PropertyBus b; EnvCallbacks env; std::unique_ptr<FlightModel> m; double t = 0, wE = 0, wN = 0, wU = 0, turb = 0; Runway rw = SEA; bool useRw = true, ils = false; double locErr = 0;
     explicit Sim(double elev = 0, double isa = 0) {
         rw = SEA; rw.elev = elev; env.isa_dev_C = isa; env.ground = [this](double la, double lo) { GroundSample g; double n, e; geo::offset(rw.lat, rw.lon, la, lo, n, e); double c = rw.course * kRad, a = n * std::cos(c) + e * std::sin(c); g.elevation_m = rw.elev + rw.slope * clamp(a, 0, rw.len); double sl = a > 0 && a < rw.len ? rw.slope : 0; g.nx = -sl * std::sin(c); g.ny = -sl * std::cos(c); g.nz = 1; return g; };
-        env.wind = [this](double, double, double) { WindSample w; w.e = wE; w.n = wN; w.turb = turb; return w; }; env.rough = std::getenv("FDMT_ROUGH") ? std::atof(std::getenv("FDMT_ROUGH")) : 0; m = FlightModel::create(g_dir, b, env); if (g_ty.bo) { b.set("ap/assist", 1); b.set("fbw/trim-help", 1); } if (!m) { std::printf("cannot create model\n"); std::exit(99); }
+        env.wind = [this](double, double, double) { WindSample w; w.e = wE; w.n = wN; w.u = wU; w.turb = turb; return w; }; env.rough = std::getenv("FDMT_ROUGH") ? std::atof(std::getenv("FDMT_ROUGH")) : 0; m = FlightModel::create(g_dir, b, env); if (g_ty.bo) { b.set("ap/assist", 1); b.set("fbw/trim-help", 1); } if (!m) { std::printf("cannot create model\n"); std::exit(99); }
     }
     double g(const char* n) const { return b.get(n); }
     void set(const char* n, double v) { b.set(n, v); }
@@ -77,11 +78,12 @@ struct Every { double dt, next = 0; bool operator()(double t) { if (t + 1e-9 < n
 #include "fueltest.inc"
 #include "types.inc"
 #include "boeing.inc"
+#include "flare.inc"
 #include "fuzz.inc"
 
 int main(int argc, char** argv) {
     std::string filt; for (int i = 1; i < argc; i++) { if (!std::strcmp(argv[i], "-v")) g_verbose = true; else if (!std::strncmp(argv[i], "--dir=", 6)) g_dir = argv[i] + 6; else filt = argv[i]; } g_ty.load(g_dir);
-    if (filt.rfind("type", 0) == 0) { static const std::pair<const char*, void (*)()> one[] = {{"type-break", boBreak}, {"type-share", boShare}, {"type-stance", tyStance}, {"type-rewind", scRewind}, {"type-margin", tyMargin}, {"type-high", tyHigh}, {"type-jdn", tyJdn}, {"type-turn", tyTurn}, {"type-fuel", typeFuel}, {"type-engine", tyEngine}, {"type-speeds", tySpeeds}, {"type-climbout", tyClimbOut}, {"type-landing", tyLanding}, {"type-climb", tyClimb}, {"type-autoland", tyLand}, {"type-hand", tyHand}, {"type-rops", tyRops}, {"type-range", tyRange}, {"type-sar", tySar}, {"type-mach", tyMach}, {"type-ceil", tyCeil}, {"type-tofl", tyTofl}, {"type-surface", tySurface}, {"type-stall", boStall}, {"type-trim", boTrim}, {"type-modes", boModes}, {"type-extra", boExtra}, {"type-switches", boSwitches}, {"type-auto", boAuto}, {"type-run", boRun}}; g_scen = filt; bool any = false; for (auto& [n, f] : one) if (filt == n) { f(); any = true; } if (!any) { scType(); tyBoeing(); } }
+    if (filt.rfind("type", 0) == 0) { static const std::pair<const char*, void (*)()> one[] = {{"type-break", boBreak}, {"type-share", boShare}, {"type-stance", tyStance}, {"type-rewind", scRewind}, {"type-margin", tyMargin}, {"type-high", tyHigh}, {"type-jdn", tyJdn}, {"type-turn", tyTurn}, {"type-fuel", typeFuel}, {"type-engine", tyEngine}, {"type-speeds", tySpeeds}, {"type-climbout", tyClimbOut}, {"type-landing", tyLanding}, {"type-climb", tyClimb}, {"type-autoland", tyLand}, {"type-hand", tyHand}, {"type-flare", tyFlare}, {"type-rops", tyRops}, {"type-range", tyRange}, {"type-sar", tySar}, {"type-mach", tyMach}, {"type-ceil", tyCeil}, {"type-tofl", tyTofl}, {"type-surface", tySurface}, {"type-stall", boStall}, {"type-trim", boTrim}, {"type-modes", boModes}, {"type-extra", boExtra}, {"type-switches", boSwitches}, {"type-small", boSmall}, {"type-auto", boAuto}, {"type-run", boRun}}; g_scen = filt; bool any = false; for (auto& [n, f] : one) if (filt == n) { f(); any = true; } if (!any) { scType(); tyBoeing(); } }
     for (int i = 1; i + 1 < argc; i++) if (!std::strcmp(argv[i], "--fuzz")) return fuzz(std::atoi(argv[i + 1]), i + 2 < argc && argv[i + 2][0] != '-' ? std::atoi(argv[i + 2]) : 1);
     for (int i = 1; i + 1 < argc; i++) if (!std::strcmp(argv[i], "--replay")) return replay(argv[i + 1], i + 2 < argc ? std::atof(argv[i + 2]) : 0);
     for (int i = 1; i < argc; i++) if (!std::strcmp(argv[i], "--seg") || !std::strcmp(argv[i], "--vmcg") || !std::strcmp(argv[i], "--aeo") || !std::strcmp(argv[i], "--pitch-n1") || !std::strncmp(argv[i], "--tofl", 6)) g_ty.raw = true;

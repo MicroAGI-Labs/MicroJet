@@ -286,7 +286,7 @@
   {"name":"nav-aft-right","type":"nav","pos":[24.733,16.6035,0.5535],"dir":[1.0,0.0,0.0],"cone":140,"color":[1,0.96,0.9],"intensity":60,"prop":"controls/light-nav","pattern":"steady"},
   {"name":"landing-right","type":"landing","pos":[15.1479,2.6541,-0.8684],"dir":[-0.997,0.0199,-0.0748],"cone":16,"color":[1,0.965,0.9],"intensity":450000,"prop":"controls/light-landing","pattern":"steady"},
   {"name":"turnoff-right","type":"turnoff","pos":[14.9928,2.4926,-0.8859],"dir":[-0.7202,0.6842,-0.1152],"cone":58,"color":[1,0.965,0.9],"intensity":45000,"prop":"controls/light-turnoff","pattern":"steady"},
-  {"name":"logo-right","type":"spot","pos":[36.7369,3.3722,1.6373],"dir":[0.0249,-0.554,0.8321],"cone":34,"color":[1,0.95,0.86],"intensity":2600,"prop":"controls/light-logo","pattern":"steady"},
+  {"name": "wheel-well", "type": "spot", "pos": [19.69, 0.0, -1.15], "dir": [0.0, 0.0, -1.0], "cone": 140, "color": [1, 0.93, 0.82], "intensity": 260, "prop": "b/x/light-wheel-well", "pattern": "steady"}, {"name":"logo-right","type":"spot","pos":[36.7369,3.3722,1.6373],"dir":[0.0249,-0.554,0.8321],"cone":34,"color":[1,0.95,0.86],"intensity":2600,"prop":"controls/light-logo","pattern":"steady"},
   {"name":"nav-left","type":"nav","pos":[23.1475,-16.9411,0.7291],"dir":[-0.7433,-0.669,0.0],"cone":110,"color":[1,0.03,0.02],"intensity":120,"prop":"controls/light-nav","pattern":"steady"},
   {"name":"strobe-left","type":"strobe","pos":[22.961,-16.7053,0.5449],"dir":[-0.5145,-0.8575,0.0],"cone":180,"color":[0.92,0.96,1],"intensity":14000,"prop":"controls/light-strobe","pattern":"strobe"},
   {"name":"nav-aft-left","type":"nav","pos":[24.733,-16.6035,0.5535],"dir":[1.0,0.0,0.0],"cone":140,"color":[1,0.96,0.9],"intensity":60,"prop":"controls/light-nav","pattern":"steady"},

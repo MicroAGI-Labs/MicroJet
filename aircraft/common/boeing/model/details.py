@@ -91,6 +91,7 @@ def build(sc):
         for nd,ks in el: [wick(nd,T.HL.pt(T.hte(H*k),H*k,.5),unit([1,.1,.0])) for k in ks]
         wick('Stab'+l,T.HL.pt(T.hte(H*.955),H*.955,.5),unit([1,.15,0.])); y=.47*H; x=float(T.hle(y))+.60; P=T.HL.pt(x,y,1.)*[1,sd,1]; sc.add('Stab'+l,'light_logo',base(P+[0,0,.001],Y,X,Z,.075,.003,.05)); zm=T.ZF+.62*(T.V1-T.ZF); Li.append(dict(name='logo-'+rn,type='spot',pos=P+[0,0,.05],dir=unit(np.array([float(T.vle(zm)+T.vte(zm))/2,sd*.2,zm])-P),cone=34,color=[1,.95,.86],intensity=2600,prop='controls/light-logo',pattern='steady'))
     for k in (.62,.76,.90): z=T.ZF+(T.V1-T.ZF)*k; r=revolve(np.array([(-.03,.0),(-.03,.0055),(.02,.0048),(.021,.0026),(.17,.0016),(.171,0)]),8,T.FL.pt(T.vte(z),z,.5),unit([1,0,.12]),crease=25); sc.add('Rudder' if z<ty.S.v['hinge'][-1][1]-.12 else 'Fin','static_wick',r)
+    if str(ty.T).startswith('b737'): Li.append(dict(name='wheel-well',type='spot',pos=np.array([19.69,0,-1.15]),dir=np.array([0,0,-1.]),cone=140,color=[1,.93,.82],intensity=260,prop='b/x/light-wheel-well',pattern='steady'))      # lamp of the open main wheel well
     # ---- air inlet door of the APU
     if ty.APU_IN: A.append(fus.apu_door())
     # ---- lettering on the wing: patches with their own (never mirrored) picture coordinates

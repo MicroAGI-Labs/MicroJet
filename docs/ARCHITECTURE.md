@@ -226,7 +226,7 @@ Reverse-Z G-buffer -> ray-traced sun shadows, ambient light and reflections of t
 
 ## Tests
 * `tools/monkey.sh <seconds> [seed] [1]`: random fingers (`MOUSE=1`: mouse and keys), failures, new flights and, with `1`, other aircraft, in the build with checks (`build/chk`: undefined behaviour, library bounds, graphics errors stop it). `monkey done: ... 0 problems` is the good ending. The same seed repeats the same run.
-* `build/fdm/fdm_test`: 646 automated checks, most of them against published A350-900 figures (sources: `aircraft/a350-900/fdm/SOURCES.md`); all pass. A single check: `fdm_test <part of its name> -v`. The climb statistics (OpenAP) are those of the 787-9, because none are published for the A350
+* `build/fdm/fdm_test`: 650 automated checks, most of them against published A350-900 figures (sources: `aircraft/a350-900/fdm/SOURCES.md`); all pass. A single check: `fdm_test <part of its name> -v`. The climb statistics (OpenAP) are those of the 787-9, because none are published for the A350
 * `--script <file>`: scripted flights, pictures, `expect` checks, `bench`, `gputimes`. `norender` runs only the physics.
 * `tests/scripts/flights.txt`, `flights_wind.txt`: the co-pilot flies 24 trips and approaches from take-off or final to a stop. All pass (needs about 2 minutes). `gate_full.txt`: four trips from stand to stand; `gate2.txt`: landings with taxi-in. `tools/norun.sh <script> [max s]` runs such scripts without graphics; several can run side by side.
 * `--uitest <file>`: replays clicks and keys in the real menus without a window (`tools/uitest.sh`); `ctltest` works every cockpit control. `ui_easy.txt`: menu, take-off and hints of the keyboard-only mode.

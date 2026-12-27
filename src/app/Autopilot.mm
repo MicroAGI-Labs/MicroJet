@@ -29,7 +29,9 @@ void Sim::apUpdate(double dt){auto&b=bus;auto g=[&](const char*p){return b.get(p
   const bool at=g("ap/athr")>.5;if(easy.on&&atWas&&!at&&g("ap/athr-inhibit")<.5)b.set("ap/athr-inhibit",2);atWas=at;/*switched off by hand: full thrust does not bring it back, only the pilot does*/
   /*a message from the controllers rings every 15 s until somebody answers it: with a second pilot flying or helping, that pilot does*/
   msgT=g("atc/msg-pending")>.5&&(easy.on||cp.phase)?msgT+dt:0;if(msgT>8){b.set("atc/ack",1);msgT=0;}
-  if(easy.on&&at&&leverTo<0&&!wow&&b.str("ap/fma/msg")=="LVR CLB")leverTo=.70;
+  if(easy.on&&at&&leverTo<0&&!wow&&g("pos/ra-ft")>100&&b.str("ap/fma/msg")=="LVR CLB")leverTo=.70;
+  /*landing by hand with autothrust: a Boeing closes its levers itself, on an Airbus the pilot has to do it at the call RETARD. In an easy flight the other pilot does*/
+  if(easy.on&&mine&&!H.bo&&!wow&&g("ap/athr-active")>.5&&g("ap/ap1")+g("ap/ap2")<.5&&g("pos/ra-ft")<20&&g("vel/vs-fpm")<0&&g("controls/gear")>.5&&tla>.02&&tla<.75&&leverTo<0){leverTo=0;say("RETARD: levers to idle",3);}
   // the other pilot silences the warning of an autopilot that went off by itself (with X, the button on the stick, or MASTER WARN it is quiet at once)
   if(g("ap/off-warn")>1.5&&g("ap/off-time")>(easy.on||cp.phase?3:8))b.set("ap/off-ack",1);
   {/*why there is suddenly full thrust, and how to end it*/const bool fl=b.str("ap/fma/thrust")=="A.FLOOR";if(fl&&!floorWas&&mine)say(c.budget.tablet?"Too slow: the aircraft gives full thrust by itself. Touch the thrust lever to take over":"Too slow: the aircraft gives full thrust by itself. Levers to idle ( S ) take over",7);floorWas=fl;}

@@ -1,0 +1,14 @@
+# Frame time of the tablet at night with all lamps of the aircraft on, then without wing and logo lights: from the seat and from outside. MICROJET_VIEW=1376x1032 SKY_STAY=1 tools/padtest.sh tests/scripts/pad_night.txt 90
+1 final LSZH 14 6 1
+11 utc 22
+12 set controls/light-logo 1
+12 set controls/light-wing 1
+20 fps
+20.5 view 4
+22 log sim/utc controls/light-logo controls/light-wing
+30 fps
+30.1 shot shots/pad_night1.png
+31 set controls/light-logo 0
+31 set controls/light-wing 0
+40 fps
+41 quit

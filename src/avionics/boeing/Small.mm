@@ -83,7 +83,7 @@ void elecMeter(Frame& f) {
 }
 // ---------------------------------------------------------------- inertial display unit
 void irsWindow(Frame& f) {
-    Canvas& v = f.v; Props& p = f.p; const int d = (int)std::lround(p.g("b/irs/dspl", 2)), s = p.g("b/irs/sys") > .5; const double st = p.g(s ? "sys/ir-2" : "sys/ir-1", 2), left = p.g(s ? "sys/ir-2-align-s" : "sys/ir-1-align-s"); const Col k = kLcdOn; const double h = 86, y = 96; std::string a, b; const bool nav = st > 1.5 && st < 2.5; const std::string typed = p.s("b/irs/typed"); v.line(384, 22, 384, 170, k.dim(.25), 2);
+    Canvas& v = f.v; Props& p = f.p; const int d = (int)std::lround(p.g("b/irs/dspl", 2)), s0 = (int)clampd(std::lround(p.g("b/irs/sys")), 0, 2), s = f.st.type == 757 ? s0 == 1 ? 2 : s0 / 2 : std::min(1, s0); static const char* const ir[3] = {"sys/ir-1", "sys/ir-2", "sys/ir-3"}; static const char* const al[3] = {"sys/ir-1-align-s", "sys/ir-2-align-s", "sys/ir-3-align-s"}; const double st = p.g(ir[s], 2), left = p.g(al[s]); const Col k = kLcdOn; const double h = 86, y = 96; std::string a, b; const bool nav = st > 1.5 && st < 2.5; const std::string typed = p.s("b/irs/typed"); v.line(384, 22, 384, 170, k.dim(.25), 2);
     auto ll = [&](double q, char pos, char neg, int deg) { const double m = std::fabs(q); int di = (int)m; double mi = (m - di) * 60; if (mi > 59.95) mi = 0, di++; return fmt("%c%0*d%04.1f", q < 0 ? neg : pos, deg, di, mi); };
     if (d == 0 || lampTest(f)) a = "888888", b = "888888"; else if (!typed.empty()) (typed[0] == 'E' || typed[0] == 'W' ? b : a) = typed == "ERROR" ? "Error" : typed; else if (st < .5) {} else switch (d) {
         case 1: if (nav) { a = fmt("%03.0f", wrap360(std::round(p.g("att/track-true-deg")))); b = fmt("%.0f", p.g("vel/gs-kt")); } break;

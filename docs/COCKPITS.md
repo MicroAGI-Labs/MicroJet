@@ -75,6 +75,6 @@ The complete list of names, one table per panel, is `aircraft/common/boeing/INTE
 | warnings | lamps and horns | lamps, MASTER CAUTION, six-pack | EICAS | EICAS | EICAS, electronic checklist | EICAS, electronic checklist |
 
 * **Build** one: `AC=747 aircraft/common/boeing/cockpit/b.sh` (1 to 2 min), then `tools/merge_aircraft.py aircraft/b747-400`; the game reads only the merged `aircraft.json`. `cockpit/check.py <type>` looks for controls and lamps without a partner.
-* **Names**: a switch that every aircraft has uses the general name (`controls/...`). Whatever only a Boeing has starts with `b/`, its lamps with `b/lt/`. A control without a function in the simulation starts with `b/x/` and is listed in `cockpit/NO_EFFECT*.md`.
+* **Names**: a switch that every aircraft has uses the general name (`controls/...`). Whatever only a Boeing has starts with `b/`, its lamps with `b/lt/`. Names with `b/x/` were given to controls that no Airbus has a counterpart for; most have a function now (`INTERFACES.md`, section 8). Those that still only move are listed in `cockpit/NO_EFFECT*.md`, written by `cockpit/check.py`.
 * **Keys that count**: a push button raises `count/<name>` by one. Read it with `push()` (screens) or by comparing the counter with the last step. Do not look at the value of the property: it may be zero again before you see it.
 * **Tests**: `AC=b767-300er sh tests/controls/audit.sh boeing` presses everything in 16 situations, then `AC=b767-300er .venv/bin/python tests/controls/report.py dead`.

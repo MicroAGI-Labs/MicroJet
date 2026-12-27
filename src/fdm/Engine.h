@@ -4,7 +4,7 @@
 #include "State.h"
 namespace fdm {
 struct EngineAmb { double p, T, mach, tas, qbar, pAlt, isaDev, antiIce = 0; };       // antiIce: corrected N1 that the air taken for the anti-ice costs
-struct EngineCmd { bool master = false, starter = false, fuelAvail = true; double n1c = 0.23; double rev = 0; bool flightIdle = false, approachIdle = false; };
+struct EngineCmd { bool master = false, starter = false, fuelAvail = true; double n1c = 0.23; double rev = 0; bool flightIdle = false, approachIdle = false, ignite = true /* a spark is there */, early = false /* fuel as soon as the lever moves, also below light-off speed */; };
 class EngineDeck {
 public:
     explicit EngineDeck(const json&);
@@ -39,6 +39,6 @@ public:
 private:
     enum { Off, Crank, Light, Run };
     const EngineDeck* d_ = nullptr;
-    int ph_ = Off; double x_ = 0, n1c_ = 0, n3_ = 0, n2_ = 0, n1_ = 0, egt_ = 15, tLight_ = 0, oilT_ = 15, dry_ = 0, pop_ = 0, popAge_ = 9; Rng rng_;
+    int ph_ = Off; double x_ = 0, n1c_ = 0, n3_ = 0, n2_ = 0, n1_ = 0, egt_ = 15, tLight_ = 0, wet_ = 0 /* s of unburnt fuel */, hot_ = 0 /* K too much at light-up */, oilT_ = 15, dry_ = 0, pop_ = 0, popAge_ = 9; Rng rng_;
 };
 }  // namespace fdm

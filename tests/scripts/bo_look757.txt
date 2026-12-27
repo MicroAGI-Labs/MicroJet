@@ -1,0 +1,23 @@
+# 757 and 767: inertial display, stored engine figures, radar test, receiver test (pictures)
+size 1920 1200
+start air 47.0 8.0 12000 90 280
+utc 11
+wx fair
+1 set b/irs/dspl 2
+2 set b/x/event-record 1
+4 view 3
+6 shot shots/bo/ins/ovh57.png
+6.1 set b/irs/dspl 1
+6.2 set b/x/event-man 1
+7 view 2
+9 shot shots/bo/ins/man57.png
+9.1 set b/x/eicas-excd 1
+9.2 set b/x/nav-test-navl 1
+9.2 set controls/efis-l-wx 1
+9.3 set b/x/wxr-test 1
+10 view 0
+12 shot shots/bo/ins/cap57.png
+12.1 set b/x/eicas-conf 1
+12.2 view 2
+14 shot shots/bo/ins/conf57.png
+15 end

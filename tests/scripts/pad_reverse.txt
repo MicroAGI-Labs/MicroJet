@@ -1,0 +1,32 @@
+# Reverse thrust with fingers (view 1376x1032): the autopilot lands, a finger pulls the lever to the bottom before the touchdown and keeps it there: idle in the air, full reverse on the runway; let go: it stays. Then the REVERSE button: in, out, in
+1 final LSZH 14 2.2 1
+50 shot shots/pad_rev0.png
+54.5 finger down 1 59 802
+54.7 finger move 1 59 860
+54.9 finger move 1 59 920
+55.0 shot shots/pad_rev1.png
+55.2 finger move 1 59 1020
+56 log pos/ra-ft gear/left/wow controls/tla-1 vel/gs-kt eng/1/reverser
+57 log pos/ra-ft gear/left/wow controls/tla-1 vel/gs-kt eng/1/reverser
+58 log pos/ra-ft gear/left/wow controls/tla-1 vel/gs-kt eng/1/reverser
+60 log pos/ra-ft gear/left/wow controls/tla-1 vel/gs-kt eng/1/reverser
+62 log pos/ra-ft gear/left/wow controls/tla-1 vel/gs-kt eng/1/reverser
+63 finger up 1 59 1020
+64 shot shots/pad_rev2.png
+65 log pos/ra-ft gear/left/wow controls/tla-1 vel/gs-kt eng/1/reverser
+67 expect controls/tla-1 -1.01 -0.99
+67.2 finger down 2 225 984
+67.4 finger up 2 225 984
+69 log pos/ra-ft gear/left/wow controls/tla-1 vel/gs-kt eng/1/reverser
+69.1 expect controls/tla-1 -0.01 0.01
+69.5 finger down 2 225 984
+69.7 finger up 2 225 984
+71.5 log pos/ra-ft gear/left/wow controls/tla-1 vel/gs-kt eng/1/reverser
+71.6 expect controls/tla-1 -1.01 -0.99
+72 finger down 1 59 992
+72.2 finger move 1 59 960
+72.4 finger move 1 59 940
+72.6 finger up 1 59 940
+74 log pos/ra-ft gear/left/wow controls/tla-1 vel/gs-kt eng/1/reverser
+74.5 shot shots/pad_rev3.png
+75 quit

@@ -5,8 +5,6 @@
 36 state
 37 set fail/wing-r 1
 41 state
-43 button 20 s
-44 state
 47 tap 51
 48 state
 53 state
@@ -18,8 +16,8 @@
 105 button 30 s
 106 state
 110 state
-112 tap 53
-113 button 10 s
-114 state
-118 state
-119 quit
+118 tap 53
+119 button 10 s
+120 state
+124 state
+125 quit

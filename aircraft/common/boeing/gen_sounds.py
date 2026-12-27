@@ -57,6 +57,8 @@ def boeing(j, t, F):
     G.walk(j["layers"], low); cab = lambda front, back: {"prop": "@cabin", "db": [[0, front], [1, back]]}
     if fam in ("727", "737"):                                                                          # the wheels beside the thrust levers run up in about two seconds
         j["layers"].append({"name": "trim wheels", "type": "loop", "file": W + "trim_737.wav", "in": {"mul": [{"prop": "warn/trim-clack", "lag": [.08, .10]}, cab(-24, -60)]}, "pitch": {"prop": "warn/trim-clack", "table": [[0, .75], [1, 1]], "lag": [1.2, .3]}})
+    keys = {"727": ("b/x/comm-test-1", "b/x/comm-test-2"), "737": ("b/x/comm-test-1", "b/x/comm-test-2"), "757": ("b/x/com-test-l", "b/x/com-test-c", "b/x/com-test-r"), "767": ("b/x/com-test-l", "b/x/com-test-c", "b/x/com-test-r")}.get(fam)
+    if keys: j["layers"].append({"name": "radio test", "type": "noise", "filters": [["hp", 420, .8], ["bp", 1500, .35], ["lp1", 2700]], "in": {"mul": [{"of": {"max": list(keys)}, "lag": [.01, .02]}, "sys/elec/dc", cab(-27, -60)]}})      # COMM TEST opens the squelch: the noise of an empty channel
     if fam == "787": j["layers"] = [l for l in j["layers"] if not l["name"].startswith(("starter air", "starter turbine", "bleed valves"))]                          # electric starters, no bleed air
     if fam == "727": jt8d(j, F)
     return j

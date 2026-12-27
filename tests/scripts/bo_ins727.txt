@@ -1,0 +1,32 @@
+# 727: compass systems, static ports, self tests, standby horizon   (AC=b727-200 tools/norun.sh tests/scripts/bo_ins727.txt 60)
+norender
+start air 47.0 8.0 12000 90 280
+2 expect b/ins/l/ias 270 290
+2 expect b/ins/stby/pitch -3 12
+3 set b/x/static-l 1
+4 log b/x/static-l pos/alt-press-ft pos/alt-ind-ft b/ins/l/alt b/ins/r/alt vel/ias-kt b/ins/l/ias
+4 expect b/ins/l/ias 272 292
+5 set b/x/static-l 0
+5 set b/x/ra-test-l 1
+5 set b/x/fd-test-2 1
+8 expect b/ins/l/ra 100 100
+8 expect b/ins/r/fd-on 1 1
+8 expect b/ins/r/fd-roll 15 15
+8 set b/x/ra-test-l 0
+8 set b/x/fd-test-2 0
+9 set b/x/compass-free-1 1
+9.5 set b/x/compass-set-1 20
+10 log att/hdg-mag-deg b/ins/l/hdg b/ins/r/hdg b/ins/sync-1 b/ins/compass-off-1
+10 expect b/ins/compass-off-1 19.9 20
+11 set b/sw/compass 2
+11.5 expect b/ins/sync-1 9 10
+11.5 log att/hdg-mag-deg b/ins/l/hdg b/ins/r/hdg
+12 set b/sw/compass 1
+12 set b/x/compass-free-1 0
+23 expect b/ins/compass-off-1 0 0.01
+24 set b/x/stby-cage 1
+25 expect b/ins/stby/pitch 0 0
+25 expect b/ins/stby/roll 0 0
+25 set b/x/stby-cage 0
+26 log att/pitch-deg b/ins/stby/pitch b/ins/stby/off-p
+30 end

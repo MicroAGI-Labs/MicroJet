@@ -16,7 +16,7 @@ def main_panel():
         else: p.sel(X(272),y,[(-40,'L',0),(40,'R',2)],'b/sw/fmc','FmcSel','FMC MASTER selector: L / R',d=16,ts=1.7,lr=12.4,h=11.); p.text(X(272)-19,y+5,'FMC\nMASTER',1.6,al='r'); controls[-1].update(action='set',values=[0,2])
     # ---- standby instruments: horizon, airspeed, altimeter
     x=X(-172.); R=32.; ys=(140.,221.5,303.); hs=[G.hole(x,ys[0],R)]+G.althole(x,ys[2],R); p.mod(X(-215.5),2,109,341,holes=hs,screws=3); p.text(x,97.5,'STANDBY',1.9)
-    G.horizon(p,x,ys[0],R,'Stby',ils='b/stby/ils'); k='b/stby/ils'; p.sel(x+50.5,ys[0]-24,[(-40,'OFF',0),(40,'ILS',2)],k,'StbyIls','Standby horizon: ILS deviation bars OFF / ILS',d=9.5,ts=1.35,lr=9.4,h=9.); controls[-1].update(action='toggle',values=[0,2])
+    G.horizon(p,x,ys[0],R,'Stby','b/ins/stby/pitch','b/ins/stby/roll',ils='b/stby/ils'); k='b/stby/ils'; p.sel(x+50.5,ys[0]-24,[(-40,'OFF',0),(40,'ILS',2)],k,'StbyIls','Standby horizon: ILS deviation bars OFF / ILS',d=9.5,ts=1.35,lr=9.4,h=9.); controls[-1].update(action='toggle',values=[0,2])
     nm='Knob_StbyCage'; p.knob(x+50.5,ys[0]+27,11.,'bround',nm,h=14); anim(nm,'translate',p.n,None,'controls/press/'+nm,factor=.004); ctl(nm,'b/x/stby-cage','momentary','Standby horizon: PULL TO CAGE'); p.text(x+50.5,ys[0]+16.5,'PULL TO\nCAGE',1.15)
     G.airspeed(p,x,ys[1],R,'StbyIas'); G.altimeter(p,x,ys[2],R,'StbyAlt',SALT,BD,'b/stby/baro-d','Standby altimeter setting: scroll to change it against the setting of the captain (hPa)',rng=(-60,60))
     # ---- centre: EICAS, type plate, flap limits, EIU selector

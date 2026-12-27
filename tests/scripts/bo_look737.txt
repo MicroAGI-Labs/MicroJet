@@ -1,0 +1,16 @@
+# 737: squib test lamps on the fire panel, lamp in the wheel wells at night (pictures)
+size 1920 1200
+start gate LSZH
+utc 22
+wx fair
+1 set b/x/ext-test 1
+1 set controls/integ-ped 1
+3 view 5
+5 shot shots/bo/ins/ped37.png
+5.1 set b/x/light-wheel-well 1
+6 cam orbit
+6 orbit 250 -3 20 45
+8 shot shots/bo/ins/well37.png
+8.1 set b/x/light-wheel-well 0
+10 shot shots/bo/ins/well37off.png
+11 end

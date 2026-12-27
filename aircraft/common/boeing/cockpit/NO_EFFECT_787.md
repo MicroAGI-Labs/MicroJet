@@ -1,12 +1,10 @@
 # 787-9: controls that only keep their position
 Written by `check.py` from `cockpit.json`, `INTERFACES.md` and the sources in `src/`. They move, click and show their position (they stay where they are when a new flight begins, until the reset in `src/` covers `b/...`), but nothing in the flight model, the screens or the sound reads their property. As soon as a source file reads the name, the row disappears with the next run.
 
-## Without counterpart in the simulator (66)
+## Without counterpart in the simulator (48)
 | Control | Property |
 |---|---|
-| APU GEN R | `b/x/apu-gen-2-off` |
 | APU MAINT POWER (ground test) | `b/x/apu-maint` |
-| AUTOSTART | `b/x/autostart-off` |
 | Audio panel (left) | `controls/rmp1-int-rad` |
 | Audio panel (observer) | `b/x/obs-lsk1` |
 | Audio panel (observer) | `b/x/obs-lsk2` |
@@ -46,28 +44,12 @@ Written by `check.py` from `cockpit.json`, `INTERFACES.md` and the sources in `s
 | Audio panel (observer) VOR ADF | `b/x/obs-vol-vor1` |
 | Audio panel (observer) VOR ADF | `b/x/obs-rx-vor1` |
 | Audio panel (right) | `controls/rmp2-int-rad` |
-| BALANCE | `b/x/fuel-balance` |
-| CARGO FIRE DISCH (the bottle is released by the ARM switch) | `b/x/cargo-disch` |
-| CARGO TEMP BULK | `b/x/temp-bulk` |
 | EEC MAINT POWER left (ground test) | `b/x/eec-maint-1` |
 | EEC MAINT POWER right (ground test) | `b/x/eec-maint-2` |
-| EQUIP COOLING AFT | `b/x/equip-cool-aft-ovrd` |
-| Engine fire switch L lock override (the switch can always be pulled here) | `b/x/fire-ovrd-l` |
-| Engine fire switch R lock override (the switch can always be pulled here) | `b/x/fire-ovrd-r` |
-| LOCK OVRD | `b/x/gear-lock-ovrd` |
-| Left windshield WASHER | `b/x/washer-l` |
-| MASTER BRIGHT | `b/x/master-bright` |
-| MASTER BRIGHT | `b/x/master-bright-on` |
-| Oxygen mask | `b/x/oxy-test-l` |
-| Oxygen mask | `b/x/oxy-test-r` |
 | Printer | `b/x/printer-feed` |
 | Printer | `b/x/printer-reset` |
 | Printer | `b/x/printer-cut` |
 | Printer | `b/x/printer-test` |
-| RECIRC FANS LOWER | `b/x/recirc-lwr-off` |
-| Right windshield WASHER | `b/x/washer-r` |
-| SHOULDER HEATER | `b/x/shoulder-heat-l` |
-| SHOULDER HEATER | `b/x/shoulder-heat-r` |
 | TOWING POWER | `b/x/towing-power` |
 | VENTILATION | `b/x/ventilation-off` |
 

@@ -2,6 +2,7 @@
 #include "../render/Renderer.h"
 #include "../core/PropertyBus.h"
 #include <deque>
+/*how much of the bending of the wing tip a place on the wing has (same curve as in the models)*/inline double wingBend(double y,double tipY){const double r=.095*tipY+.2,e=std::min(1.,std::max(0.,(fabs(y)-r)/(tipY+2-r)));return e*e*(6-4*e+e*e)/3;}
 struct WeatherSet;
 // Everything the aircraft leaves in the air: contrails, flap-edge and tip vortices, tyre smoke, spray from wet or snowy runways, jet heat haze. Also rain drift and wiper state for the glass.
 class Effects{ public:

@@ -39,6 +39,10 @@ The same app also runs in an iPhone layout, with the interface drawn smaller and
 ## Flying with fingers
 Thrust lever on the left, stick on the right, rudder and buttons below. The stick follows the finger directly, so it reacts faster than the keyboard of the Mac, which moves the stick step by step. The aircraft behind it is the same.
 
+**Reverse thrust** after landing: slide the lever below IDLE, or press *REVERSE*. It stays where you leave it, also when you lift the finger: first stop idle reverse, bottom end full reverse. *REVERSE* again, or the lever at IDLE, ends it. Pulled to the bottom shortly before the wheels touch, it opens at the touchdown.
+
+The signs above the lever and the stick say what the aircraft does by itself at this moment (autothrust, flare, protections). See *Landing an Airbus by hand* in the [manual](MANUAL.md).
+
 You always have the last word: a finger on the thrust lever or the stick, or the AUTO button, takes over from the co-pilot. If the aircraft gets too slow it gives full thrust by itself, as the real one does (A.FLOOR); one touch of the thrust lever, or pulling it to idle, ends that.
 
 *VIEW* goes round the views and back into the cabin, held down it returns there at once. *FLY TO* lists the airports. *MENU* goes back in time, changes between easy, realistic and co-pilot, and jumps to the landing.

@@ -110,22 +110,23 @@ def counter(p,x,y,w,h,name,prop,places,top,cont=True,gap=1.04,col=WHT,low=0.,dot
     for i,st in enumerate(places): drum(p,x+(i-(n-1)/2)*w*gap,y,w,h,f'{name}_{i}',prop,st,top=top,cont=cont and i==n-1,low=low,carry=(places[-1]/st if i<n-1 else .1),col=col,**k)
     slot(p,x,y,w*gap*n+.2,h)
 def chole(x,y,w,h,n,gap=1.04): return (x,y,w*gap*n+.6,h+.4,.4)
-def masi(p,x,y,R,name,vmo,mmo,bug='ap/target-spd-kt',marks=(),bez=3.,square=True):
+def masi(p,x,y,R,name,vmo,mmo,bug='ap/target-spd-kt',marks=(),bez=3.,square=True,src=('vel/ias-kt','vel/mach','pos/alt-press-ft'),modeb=None):
     """Mach / airspeed indicator: pointer, Mach window, airspeed window, limit pointer that follows Vmo and Mmo, command bug, white reference marks.  Holes: masiholes()"""
     vals=(60,80,100,120,140,160,180,200,250,300,350,400); A=dict(zip(vals,(24.,46.,72.,100.,126.,150.,172.,193.,238.,274.,305.,333.))); an=lambda v: float(np.interp(v,vals,[A[q] for q in vals])); tb=[[float(v),A[v]] for v in vals]; k=R/37.; kt=p.ts
     p.c.drawCircle(x,y,R+.5,p.paint(FACE)); p.e.drawCircle(x,y,R+.5,p.paint(0)); p.ticks(x,y,R*.85,R*.97,vals,an,.8); p.ticks(x,y,R*.91,R*.97,[v for v in range(60,401,10) if v not in vals and (v<=200 or v%10==0)],an,.42); p.nums(x,y,R*.70,(60,80,100,120,140,160,180,200,250,300,350,400),an,2.75*k/kt)
-    p.text(x-R*.02,y-R*.43,'MACH',1.7*k/kt,WHT); w,h=5.*k,7.4*k; counter(p,x+2.6*k,y-R*.25,w,h,name+'_M','vel/mach',(.1,.01,.001),1.,cont=False); p.text(x+2.6*k-w*1.9,y-R*.25+1.6*k,'.',5.*k/kt,WHT); p.text(x,y+R*.50,'KNOTS',1.7*k/kt,WHT); counter(p,x,y+R*.32,w,h,name+'_V','vel/ias-kt',(100,10,1),500.)
-    lim=[[float(f),an(min(vmo,cas(mmo,f)))] for f in range(0,46001,2000)]; hand(p,x,y,R*.90,name+'_Vmo','pos/alt-press-ft',z=.7,w=2.4,mat='needle_amber',hub=0,table=lim)
+    p.text(x-R*.02,y-R*.43,'MACH',1.7*k/kt,WHT); w,h=5.*k,7.4*k; counter(p,x+2.6*k,y-R*.25,w,h,name+'_M',src[1],(.1,.01,.001),1.,cont=False); p.text(x+2.6*k-w*1.9,y-R*.25+1.6*k,'.',5.*k/kt,WHT); p.text(x,y+R*.50,'KNOTS',1.7*k/kt,WHT); counter(p,x,y+R*.32,w,h,name+'_V',src[0],(100,10,1),500.)
+    lim=[[float(f),an(min(vmo,cas(mmo,f)))] for f in range(0,46001,2000)]; hand(p,x,y,R*.90,name+'_Vmo',src[2],z=.7,w=2.4,mat='needle_amber',hub=0,table=lim)
+    if modeb: hand(p,x,y,R*.90,name+'_VmoB',src[2],z=.7,w=2.4,mat='needle_amber',hub=0,table=[[float(f),an(min(modeb[1],cas(mmo,f)))] for f in range(0,46001,2000)]); anim('Needle_'+name+'_Vmo','visible',prop=modeb[0],min=-1,max=.5); anim('Needle_'+name+'_VmoB','visible',prop=modeb[0],min=.5,max=2)      # second limit, chosen by a switch
     for i,q in enumerate(marks): hand(p,x,y,R,f'{name}_Ref{i}',q,z=.8,w=1.7,hub=0,shape='bug',table=[[0,8.],[59,8.]]+tb)
-    hand(p,x,y,R*.90,name,'vel/ias-kt',z=1.3,w=2.2,table=[[0,10.]]+tb); hand(p,x,y,R,name+'_Bug',bug,z=1.9,w=2.5,mat='needle_amber',hub=0,shape='bug',table=tb); case(p,x,y,R,bez,square=square)
+    hand(p,x,y,R*.90,name,src[0],z=1.3,w=2.2,table=[[0,10.]]+tb); hand(p,x,y,R,name+'_Bug',bug,z=1.9,w=2.5,mat='needle_amber',hub=0,shape='bug',table=tb); case(p,x,y,R,bez,square=square)
 def masiholes(x,y,R): k=R/37.; w,h=5.*k,7.4*k; return [chole(x+2.6*k,y-R*.25,w,h,3),chole(x,y+R*.32,w,h,3)]
-def rmi(p,x,y,R,name,sx,bez=3.,square=True,ils=False):
+def rmi(p,x,y,R,name,sx,bez=3.,square=True,ils=False,hdg='att/hdg-mag-deg'):
     """radio magnetic indicator with distance windows: compass card, thin pointer (receiver 1), hollow pointer (receiver 2), two selectors VOR / ADF below.  Holes: rmiholes()"""
     kt=p.ts; k=R/37.; p.c.drawCircle(x,y,R+.5,p.paint(FACE)); p.e.drawCircle(x,y,R+.5,p.paint(0)); Rc=R*.90
     def draw(q,cx,cy):
         q.c.drawCircle(cx,cy,Rc,q.paint(FACE)); q.e.drawCircle(cx,cy,Rc,q.paint(0)); q.ticks(cx,cy,Rc*.86,Rc*.99,range(0,360,10),float,.6); q.ticks(cx,cy,Rc*.92,Rc*.99,range(5,360,10),float,.38)
         for v in range(0,360,30): a=np.radians(v); q.text(cx+Rc*.72*np.sin(a),cy-Rc*.72*np.cos(a),{0:'N',90:'E',180:'S',270:'W'}.get(v,str(v//10)),4.1*k,WHT,rot=v)
-    nd='Card_'+name; disc(p,x,y,Rc,.35,draw,nd,key=('rmi',round(R,1))); anim(nd,'rotate',p.n,p.P(x,y),'att/hdg-mag-deg',factor=1.)
+    nd='Card_'+name; disc(p,x,y,Rc,.35,draw,nd,key=('rmi',round(R,1))); anim(nd,'rotate',p.n,p.P(x,y),hdg,factor=1.)
     for i,sh in((2,'double'),(1,'baton')): hand(p,x,y,Rc*.86,f'{name}_{i}',f'b/rmi/n{i}-deg',z=.9+.5*(2-i),w=2.2 if i==1 else 2.5,tail=.86,hub=3.4 if i==1 else 0,shape=sh,factor=1.)
     p.put(prism([(-2.1*k,R*.985),(2.1*k,R*.985),(0,R*.88)],1.7,2.),x,y,'needle_amber')
     for i,sgn in((1,-1),(2,1)): f=f'Flag_{name}_{i}'; p.put(slab(6.6*k,3.2*k,2.05,2.25,.4,0),x+sgn*R*.40,y+R*.36,'red_plastic',f); anim(f,'visible',prop=f'b/rmi/n{i}-ok',min=-.5,max=.5)

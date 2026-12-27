@@ -2,6 +2,7 @@
 // Inner loops are incremental (sensor-based) inversions: surface increment = (wanted - measured angular acceleration) / control power, so no gain schedule per configuration is needed.
 #include "ControlLaws.h"
 namespace fdm {
+double g_elevTest = 99;      // only for tests: a recorded elevator, added to the position at the start, moves the airframe without the control laws
 bool g_aoaLaw2000 = false;   // only for the test that flies AAIB 6/2001 again: the software of that time kept the angle with the stick neutral until it was pushed
 class AirbusFbw final : public ControlLaw {
 public:
@@ -13,11 +14,11 @@ public:
         auto& s = c["surfaces"]; ail_ = s["aileron_max"]; up_ = s["elevator"][0]; dn_ = s["elevator"][1]; rud_ = s["rudder_max"]; rudLim_ = Table1(s["rudder_limit"]); spRoll_ = s["spoiler_roll_max"]; spN_ = Layout(c).spl; spA_ = s.value("spoiler_roll_from", 2); spG_ = s.value("spoiler_gust_from", 3); if (s.contains("spoiler_arm")) { const double w[7] = {1.2, 1.2, 1, 1, 0.95, 0.9, 0.75}; spGang_ = 0; for (int k = spA_; k < spN_; k++) spGang_ += (s.contains("spoiler_weight") ? (double)s["spoiler_weight"][(size_t)k] : w[std::min(k, 6)]) / spN_ * (double)s["spoiler_arm"][(size_t)k]; } lk_ = s.value("outboard_lock_kt", 250.0); laI_ = s.value("alleviation_inboard", 1.0); spOn_ = s["spoiler_roll_onset"]; spK_ = spRoll_ / (0.92 * ail_ - spOn_); spBrk_ = s["speedbrake_max"].get<std::vector<double>>(); gsp_ = std::sin((double)s["spoiler_ground"] * kRad); stabLo_ = s["stab"][0]; stabHi_ = s["stab"][1];
         auto& g = c["gains"]; Kq_ = g["q_bandwidth"]; nzT_ = g["nz_gust_time_constant"]; tNz_ = g["nz_time_constant"]; vCo_ = g["cstar_crossover_mps"]; Ka_ = g["alpha_bandwidth"]; Kp_ = g["p_bandwidth"]; Kphi_ = g["bank_hold"]; Kr_ = g["r_bandwidth"]; Kb_ = g["beta_bandwidth"]; wf_ = g["inversion_filter"]; trimK_ = g["autotrim"]; flS_ = g.value("flare_stick", 18.9); flQ_ = g.value("flare_damping", 1.25); if (g.contains("rotation_rate")) rotT_ = Table1(g["rotation_rate"]); else rotT_ = Table1(std::vector<double>{0, 2.0 / 3, 1}, std::vector<double>{0, 3.4, 3.4}); rotW_ = g.value("rotation_bandwidth", 2.2); rotDir_ = g.value("rotation_direct", false); rotG_ = g.value("rotation_gain", 1.0); rotQ_ = g.value("rotation_damping", 1.0); rotLim_ = g.value("rotation_rate_limit", 4.0); rotTail_ = g.value("tail_protection", true); tBl_ = g.value("blend_time", 2.0); spB_ = c["surfaces"].value("speedbrake_rate", 5.0); bR_ = c["surfaces"].value("sideslip_rate", 2.0);
         auto& l = c["limits"]; nzC_[0] = l["nz_clean"][0]; nzC_[1] = l["nz_clean"][1]; nzF_[0] = l["nz_flaps"][0]; nzF_[1] = l["nz_flaps"][1]; pMax_ = (double)l["roll_rate_dps"] * kRad; phN_ = (double)l["bank_hold_deg"] * kRad; phX_ = (double)l["bank_max_deg"] * kRad; thHi_ = (double)l["pitch_deg"][1] * kRad; thLo_ = (double)l["pitch_deg"][0] * kRad; vmo_ = (double)l["vmo_kt"] * kKt; mmo_ = l["mmo"]; bMax_ = Table1(s["sideslip_limit"]);
-        flareFt_ = l["flare_ft"]; flDn_ = l.value("flare_down_deg", 0.0) * kRad; thTail_ = (double)l["tailstrike_deg"] * kRad; toTrim_ = Table1(s["takeoff_trim"]);
+        flareFt_ = l["flare_ft"]; flDn_ = l.value("flare_down_deg", 0.0); thTail_ = (double)l["tailstrike_deg"] * kRad; toTrim_ = Table1(s["takeoff_trim"]);
     }
     std::unique_ptr<ControlLaw> clone() const override { return std::make_unique<AirbusFbw>(*this); }
     void reset(const State& s, const Surfaces& f) override {
-        qdF_ = pdF_ = rdF_ = gamT_ = 0; gamR_ = s.gamA; eF_ = f.elevL; rF_ = f.rudder; clF_ = 0; nzF1_ = s.nzS; nzD_ = s.nzS - clamp(cla_ * s.qbar * S_ / (s.mass * kG), 1.2, 25) * std::atan2(s.uvwA.z, std::max(s.uvwA.x, 30.0)); phiH_ = s.phi; sx_ = sy_ = 0; stab_ = f.stab; el_ = f.elevL; ground_ = s.wow; blend_ = s.wow ? 0 : 1; flare_ = false; aProt_ = false; aNeutral_ = 0; bF_ = 0; elLp_ = 0; armFlare_ = false; direct_->reset(s, f); nzCmd_ = 1; hsp_ = false; laf_ = 0; pRef_ = 0; sbF_ = bD_ = 0; sbCl_ = sbQ_ = abT_ = osT_ = sbOk_ = 0; sbIn_ = false;
+        qdF_ = pdF_ = rdF_ = gamT_ = 0; gamR_ = s.gamA; eF_ = f.elevL; rF_ = f.rudder; clF_ = 0; nzF1_ = s.nzS; nzD_ = s.nzS - clamp(cla_ * s.qbar * S_ / (s.mass * kG), 1.2, 25) * std::atan2(s.uvwA.z, std::max(s.uvwA.x, 30.0)); phiH_ = s.phi; sx_ = sy_ = 0; stab_ = f.stab; el_ = f.elevL; ground_ = s.wow; blend_ = s.wow ? 0 : 1; flare_ = land_ = false; aProt_ = false; aNeutral_ = 0; bF_ = 0; elLp_ = 0; armFlare_ = false; direct_->reset(s, f); nzCmd_ = 1; hsp_ = false; laf_ = 0; pRef_ = 0; sbF_ = bD_ = 0; sbCl_ = sbQ_ = abT_ = osT_ = sbOk_ = 0; sbIn_ = false;
     }
     void step(double dt, const LawIn& i, SurfaceCmd& c, LawInfo& f) override;
 
@@ -28,7 +29,7 @@ private:
     double S_, b_, mac_, cmE_, cmS_, flexT_, cnR_, clA_, cla_; double rotW_ = 2.2, rotG_ = 1, rotQ_ = 1, rotLim_ = 4, tBl_ = 2; bool rotDir_ = false, rotTail_ = true; Table1 rotT_, ailIn_, ailOut_, apM_, amM_, awM_, rudLim_, bMax_, toTrim_; std::vector<double> clSp_, clmax_, ap_, af_, am_, as_, aw_, spBrk_;
     double ail_, up_, dn_, rud_, spRoll_, spOn_, spK_, gsp_, stabLo_, stabHi_, Kq_, tNz_, vCo_, Ka_, Kp_, Kphi_, Kr_, Kb_, wf_, trimK_, nzC_[2], nzF_[2], pMax_, phN_, phX_, thHi_, thLo_, vmo_, mmo_, flareFt_, thTail_;
     std::vector<double> cl0_; double flLift(double conf) const { if (cl0_.size() < 6) return 0; const double x = clamp(conf, 0, 5); const size_t n = std::min<size_t>(4, (size_t)x); return lerp(cl0_[n], cl0_[n + 1], x - (double)n) - cl0_[0]; }
-    double flS_, flQ_, fl0_ = 0, flDn_ = 0, flB_ = 0, sbF_ = 0, bD_ = 0, spB_, bR_; double qdF_ = 0, pdF_ = 0, rdF_ = 0, eF_ = 0, rF_ = 0, clF_ = 0, nzF1_ = 1, phiH_ = 0, sx_ = 0, sy_ = 0, stab_ = 0, el_ = 0, blend_ = 1, bF_ = 0, elLp_ = 0, aNeutral_ = 0, thM_ = 0, nzCmd_ = 1, laf_ = 0, alF_ = 0, pRef_ = 0; double spGang_ = 0.743, nzD_ = 0, nzT_ = 1.0, gamT_ = 0, gamR_ = 0; bool ground_ = true, flare_ = false, aProt_ = false, armFlare_ = false, hsp_ = false, osb_ = false, trimMan_ = false, sbIn_ = false; double abT_ = 0, osT_ = 0, sbOk_ = 0, sbCl_ = 0, sbQ_ = 0, spMx_ = 1; std::vector<double> sbLf_, spW_; Table1 spAl_;
+    double eT0_ = 99, flS_, flQ_, fl0_ = 0, flDn_ = 0, flB_ = 0, sbF_ = 0, bD_ = 0, spB_, bR_; double qdF_ = 0, pdF_ = 0, rdF_ = 0, eF_ = 0, rF_ = 0, clF_ = 0, nzF1_ = 1, phiH_ = 0, sx_ = 0, sy_ = 0, stab_ = 0, el_ = 0, blend_ = 1, bF_ = 0, elLp_ = 0, aNeutral_ = 0, thM_ = 0, nzCmd_ = 1, laf_ = 0, alF_ = 0, pRef_ = 0; double spGang_ = 0.743, nzD_ = 0, nzT_ = 1.0, gamT_ = 0, gamR_ = 0; bool ground_ = true, flare_ = false, land_ = false, aProt_ = false, armFlare_ = false, hsp_ = false, osb_ = false, trimMan_ = false, sbIn_ = false; double abT_ = 0, osT_ = 0, sbOk_ = 0, sbCl_ = 0, sbQ_ = 0, spMx_ = 1; std::vector<double> sbLf_, spW_; Table1 spAl_;
     LawPtr direct_; int spN_ = 7, spA_ = 2, spG_ = 3; double lk_ = 250, laI_ = 1;      // spoilers per side, first one used for roll, first one used to relieve the wing; the outer ailerons are held at neutral above lk_ kt
 };
 void AirbusFbw::step(double dt, const LawIn& i, SurfaceCmd& c, LawInfo& f) {
@@ -43,9 +44,11 @@ void AirbusFbw::step(double dt, const LawIn& i, SurfaceCmd& c, LawInfo& f) {
     { const double nzM = clamp(cla_ * s.qbar * S_ / (s.mass * kG), 1.2, 25) * (std::atan2(s.uvwA.z, std::max(s.uvwA.x, 30.0)) + (sbCl_ + flLift(u.conf)) / cla_)      /* with the lift that speedbrakes take and flaps give; else their movement looks like a change of load factor */; nzD_ = ground_ ? s.nzS - nzM : lag(nzD_, s.nzS - nzM, nzT_, dt); nzF1_ = lag(nzF1_, nzM + nzD_, 0.06, dt); } bF_ = lag(bF_, s.beta, 0.12, dt); sx_ = lag(sx_, i.in.pitch, 0.09, dt); sy_ = lag(sy_, i.in.roll, 0.07, dt);
     if (i.degrade >= 2) { direct_->step(dt, i, c, f); el_ = c.elev; stab_ = c.stab; return; }
     // ---- mode logic
-    bool wow = s.wowL || s.wowR; if (wow) ground_ = true; else if (s.airTime > 0.15) ground_ = false; if (ground_) blend_ = std::max(0.0, blend_ - dt / 0.6); else blend_ = std::min(1.0, blend_ + dt / tBl_); if (ra > 100) armFlare_ = true;
+    const bool gWas = ground_; bool wow = s.wowL || s.wowR; if (wow) ground_ = true; else if (s.airTime > 0.15) ground_ = false; if (ground_) blend_ = std::max(0.0, blend_ - dt / 0.6); else blend_ = std::min(1.0, blend_ + dt / tBl_); if (ra > 100) armFlare_ = true;
     if (!flare_ && armFlare_ && !i.g.ap && !ground_ && ra < flareFt_ && s.vs < 1.0 && i.in.tla[0] < 0.9 && i.leverConf >= 2) flare_ = true; if (flare_ && (ra > flareFt_ * 2 || i.g.ap || ground_ || i.in.tla[0] > 0.9)) { flare_ = false; if (ground_) armFlare_ = false; }
-    f.law = normal ? "NORMAL" : "ALTN"; f.phase = ground_ ? "GROUND" : flare_ ? "FLARE" : "FLIGHT";
+    // landing by hand: the direct law of the flare stays through the touchdown and a bounce; the law for the take-off rotation comes only with take-off thrust (flight recorder data of G-XWBC, 9 to 17 s, see SOURCES.md)
+    if (!gWas && ground_ && !i.g.ap && i.in.tla[0] < 0.8) land_ = true; if (land_ && (i.in.tla[0] > 0.8 || i.g.ap || ra > flareFt_ * 2 || (ground_ && s.wowNose && s.gs < 30))) land_ = false;
+    f.law = normal ? "NORMAL" : "ALTN"; f.phase = ground_ ? "GROUND" : flare_ || land_ ? "FLARE" : "FLIGHT";
     // ---- pitch demand -> q_ref
     const double cph = std::cos(s.phi), cth = std::cos(s.theta), cg = s.gEff * (cth * cph * std::cos(s.alpha) + std::sin(s.theta) * std::sin(s.alpha)), sp = sgn(sx_) * (0.45 * std::fabs(sx_) + 0.55 * sx_ * sx_); double nzHi = clean ? nzC_[1] : nzF_[1], nzLo = clean ? nzC_[0] : nzF_[0];
     double phC = std::min(std::fabs(s.phi + 0.45 * s.p), phN_), base = s.gEff * std::cos(s.gamA) / std::cos(phC);
@@ -64,7 +67,12 @@ void AirbusFbw::step(double dt, const LawIn& i, SurfaceCmd& c, LawInfo& f) {
     if (i.g.ap && i.g.flare) qr = std::min(qr, 1.2 * (thTail_ - 0.8 * kRad - s.theta));                       // autoland: a firmer touchdown rather than a tail strike
     const double ft = clamp(1 + flexT_ * s.qbar / 1000, 0.4, 1), Me = q * S_ * mac_ * cmE_ * ft / s.Iyy * kRad;            // rad/s^2 per degree of elevator
     double e, qd;
-    if (blend_ < 1 && (ground_ || ra < 60)) {                                                                    // rotation / derotation law
+    if (land_ && !(ground_ && s.wowNose)) {
+        const double k = ground_ ? clamp((s.wowTime - 5) / 5, 0, 1) : 0;                                              // from 5 s after the touchdown the ground law with its full elevator travel comes in (A330 Taipei 2016: 12 degrees for full stick at first, 30 after 10 s)
+        double x = (1 - k) * (fl0_ + flB_) - lerp(flS_, std::max(flS_, up_ * (rotDir_ ? rotG_ : 1.0)), k) * sx_ + flQ_ * s.q * kDeg;
+        if (!ground_ && normal) x = std::max(x, eF_ - (Kq_ * (gV * (nzF1_ - cg) + Ka_ * (aM * kRad - s.alpha) - s.q) - qdF_) / Me);
+        el_ = clamp(clamp(x, -up_, dn_), u.elevL - 0.35 * 30, u.elevL + 0.35 * 30); e = el_;
+    } else if (blend_ < 1 && (ground_ || ra < 60)) {                                                                    // rotation / derotation law
         double qg; bool noseUp = !s.wowNose; if (ground_ && !noseUp) {
             double tgt = -(sx_ > 0 ? up_ * (rotDir_ ? rotG_ : 1.0) : dn_) * sx_ * (sx_ > 0 ? 1.0 : 0.6); if (i.g.rollout) tgt = 2; el_ = seek(el_, tgt, sx_ > 0.05 && kt > 90 ? 16 : 30, dt); e = el_; qdF_ = s.qdot; eF_ = u.elevL;
         } else {
@@ -78,15 +86,15 @@ void AirbusFbw::step(double dt, const LawIn& i, SurfaceCmd& c, LawInfo& f) {
             } el_ = clamp(el_, u.elevL - 0.35 * 30, u.elevL + 0.35 * 30); e = el_;
         }
     } else if (flare_) {                                                                                          // flare: stick to elevator almost directly, damped by the pitch rate (identified from the flight recorder data of G-XWBC, see SOURCES.md)
-        flB_ = seek(flB_, ra < 50 && normal ? flDn_ : 0, flDn_ / 4, dt);                                            // A330, A340, A380: a slight nose-down order from 50 ft, so that the pilot has to pull to flare as in other aircraft
+        flB_ = seek(flB_, ra < 50 && normal ? flDn_ : 0, flDn_ / 4, dt);                                            // A330, A340, A380: a slight nose-down order from 50 ft; small, because the recorder of the A330 (Taipei 2016) shows no more than 0.3 degrees of it
         double x = fl0_ + flB_ - flS_ * sx_ + flQ_ * s.q * kDeg; if (normal) { double lim = eF_ - (Kq_ * (gV * (nzF1_ - cg) + Ka_ * (aM * kRad - s.alpha) - s.q) - qdF_) / Me; x = std::max(x, lim); }   // not beyond the maximum angle of attack
         el_ = clamp(x, -up_, dn_); e = el_;
     } else { qd = Kq_ * (clamp(qr, -0.25, 0.25) - s.q); el_ = clamp(eF_ - (qd - qdF_) / Me, -up_, dn_); e = el_; }
-    if (!flare_) flB_ = 0, fl0_ = lag(fl0_, u.elevL + flS_ * sx_, 1.0, dt);                                                 // elevator that belongs to a centred stick
+    if (!flare_ && !land_) flB_ = 0, fl0_ = lag(fl0_, u.elevL + flS_ * sx_, 1.0, dt);                                                 // elevator that belongs to a centred stick
     // ---- autotrim (stabiliser follows the elevator), frozen in flare, protections, high load factor and on the ground
-    elLp_ = lag(elLp_, u.elevL, 0.8, dt); bool frz = ground_ || flare_ || (i.g.ap && i.g.flare) || (ra < 50 && s.airTime > 20) || s.nzS > 1.25 || s.nzS < 0.5 || blend_ < 1;
+    elLp_ = lag(elLp_, u.elevL, 0.8, dt); bool frz = ground_ || flare_ || land_ || (i.g.ap && i.g.flare) || (ra < 50 && s.airTime > 20) || s.nzS > 1.25 || s.nzS < 0.5 || blend_ < 1;
     if (!frz) { double r = clamp(-trimK_ * elLp_ * cmE_ / cmS_, -0.35, 0.35); if (aProt_) r = std::min(r, 0.0); if (hsp_) r = std::max(r, 0.0); stab_ = clamp(stab_ + r * dt, stabLo_, stabHi_); } else if (ground_ && s.gs < 30 && s.wowTime > 5 && i.in.pitchTrim != 0) { stab_ = clamp(stab_ + i.in.pitchTrim * 0.45 * dt, stabLo_, stabHi_); trimMan_ = true; } else if (ground_ && s.gs < 30 && s.wowTime > 5 && !trimMan_) stab_ = seek(stab_, toTrim_(s.cgPct), 0.4, dt);
-    if (!ground_) trimMan_ = false; c.elev = e; c.stab = stab_;
+    if (!ground_) trimMan_ = false; if (g_elevTest < 90) { if (eT0_ > 90) eT0_ = u.elevL; e = el_ = clamp(eT0_ + g_elevTest, -up_, dn_); } c.elev = e; c.stab = stab_;
     // ---- roll
     double phi = s.phi, pr; const double hold = phN_, mx = !normal ? 180 * kRad : aProt_ ? 45 * kRad : hsp_ ? 40 * kRad : phX_; double st = sgn(sy_) * (0.5 * std::fabs(sy_) + 0.5 * sy_ * sy_);
     if (i.g.ap) { pr = clamp(0.95 * (i.g.phiCmd - phi), -7 * kRad, 7 * kRad); phiH_ = phi; }

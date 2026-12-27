@@ -8,9 +8,9 @@
 #include "../../third_party/single/json.hpp"
 #include "../core/PropertyBus.h"
 struct Handling{
-  bool bo=false,cable=false,at=true;/*autothrottle fitted*/std::vector<std::string> names{"0","1","2","3","FULL"};std::vector<double> vfe;
+  bool bo=false,cable=false,at=true;/*autothrottle fitted*/double flK=1;/*Airbus: stick needed in the flare, as a multiple of what the A350 needs*/std::vector<std::string> names{"0","1","2","3","FULL"};std::vector<double> vfe;
   std::vector<int> to{1,2,3},/*take-off settings, in the order of the tables in takeoff.json*/out{1,2,3,4};/*notches used one after the other on an approach*/int gearAt=3;/*the gear is down before this notch; also the go-around setting*/int land=4;
-  void load(const nlohmann::json&f){*this=Handling{};if(!f.contains("boeing"))return;const auto&s=f.at("surfaces");const auto&p=f.at("speeds").at("boeing");bo=true;cable=f["boeing"].value("kind",std::string("cable"))=="cable";names=s.at("lever_name").get<std::vector<std::string>>();vfe=f.at("limits").at("vfe_lever_kt").get<std::vector<double>>();
+  void load(const nlohmann::json&f){*this=Handling{};if(f.contains("gains"))flK=18/f["gains"].value("flare_stick",18.0);if(!f.contains("boeing"))return;const auto&s=f.at("surfaces");const auto&p=f.at("speeds").at("boeing");bo=true;cable=f["boeing"].value("kind",std::string("cable"))=="cable";names=s.at("lever_name").get<std::vector<std::string>>();vfe=f.at("limits").at("vfe_lever_kt").get<std::vector<double>>();
     const auto t=p.at("takeoff").get<std::vector<int>>();to.assign(t.begin(),t.begin()+std::min<size_t>(3,t.size()));land=p.value("landing_default",(int)names.size()-1);out=s.value("approach_det",std::vector<int>{});if(out.empty())for(int k=1;k<=land;k++)out.push_back(k);gearAt=s.value("gear_det",out.size()>1?out[out.size()-2]:land);at=!f.contains("autoflight_data")||f["autoflight_data"].value("autothrottle",f["autoflight_data"].value("style",std::string("737"))!="727");}
   int last()const{return(int)names.size()-1;}
   int notch(const PropertyBus&b)const{return std::clamp((int)std::lround(b.get("controls/flaps")),0,last());}

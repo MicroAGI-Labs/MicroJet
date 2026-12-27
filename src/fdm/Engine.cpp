@@ -29,7 +29,7 @@ double EngineDeck::idle(const EngineAmb& a, bool flight, bool approach) const {
     double h = a.pAlt / kFt; return !flight ? idleGnd : (approach ? std::max(idleApp(h), idleFlt(h)) : idleFlt(h)) + 3 * a.antiIce;
 }
 void Engine::init(bool running, const EngineAmb& a, bool flight) {
-    out = EngineOut{}; ph_ = running ? Run : Off; failed = false; fault = Fault{}; oilQ = 22; dry_ = pop_ = 0; popAge_ = 9; rng_.seed(91); egt_ = a.T - 273.15; oilT_ = running ? 85 : a.T - 273.15; tLight_ = 0;
+    out = EngineOut{}; ph_ = running ? Run : Off; failed = false; fault = Fault{}; oilQ = 22; dry_ = pop_ = 0; popAge_ = 9; rng_.seed(91); egt_ = a.T - 273.15; oilT_ = running ? 85 : a.T - 273.15; tLight_ = wet_ = hot_ = 0;
     x_ = n1c_ = running ? d_->idle(a, flight, false) : 0; n3_ = running ? 100 * d_->n3c(x_) : 0; n2_ = n1_ = 0;
     if (running) { out.running = true; seedPower(x_, a); }
 }
@@ -55,7 +55,8 @@ void Engine::step(double dt, const EngineCmd& c, const EngineAmb& a) {
         if (!c.master || failed) ph_ = Off;
         double target = c.starter ? d_->n3Starter : wm3;
         n3_ = std::max(n3_, 0.0) + (target > n3_ ? d_->starterRate * std::max(0.12, 1 - std::pow(n3_ / (d_->n3Starter * 1.03), 3)) : -1.5) * dt;
-        if (n3_ >= d_->n3Light && fuel) { tLight_ += dt; ff = 0.055; if (tLight_ > 2.5) { ph_ = Light; tLight_ = 0; } }
+        if (fuel && !c.ignite && n3_ >= d_->n3Light) { ff = 0.055; tLight_ = 0; wet_ = std::min(25.0, wet_ + dt); }                                                                        // fuel without a spark collects in the turbine
+        else if (fuel && (n3_ >= d_->n3Light || (c.early && n3_ > 5))) { tLight_ += dt; ff = 0.055; if (tLight_ > 2.5) { hot_ = 12 * wet_ + 30 * std::max(0.0, 0.85 * d_->n3Light - n3_); wet_ = 0; ph_ = Light; tLight_ = 0; } }       // lit with too little air or too much fuel: a hot start
         if (!c.starter && n3_ < 10) ph_ = Off;
         coast(std::max(wm1, 0.10 * n3_)); n1c_ = n1_ / 100 / th; n2_ = lag(n2_, std::max(0.8 * wm3, 0.38 * n3_), 3, dt);
     } else if (ph_ == Light) {
@@ -63,11 +64,11 @@ void Engine::step(double dt, const EngineCmd& c, const EngineAmb& a) {
         if (fault.block > 0.5 && n3_ > d_->n3Light + 6) { popAge_ = 0; out.bangs++; egt_ += 60; ph_ = Off; tLight_ = 0; }                                                    // turbine nozzles still narrowed: it stalls while it speeds up
         double z = clamp((n3_ - d_->n3Light) / (d_->n3Idle - d_->n3Light), 0, 1);
         n3_ += d_->lightRate * (0.55 + 0.9 * z) * (c.starter || n3_ > 45 ? 1.0 : 0.55) * dt;
-        ff = lerp(0.075, 0.26, z); egtT = oat + lerp(520, 400, smooth(z, 0.35, 1.0)); egtTau = 4.5;
+        hot_ = lag(hot_, 0, 14, dt); if (hot_ > 100) fault.loss = std::min(0.9, fault.loss + 2e-5 * (hot_ - 100) * dt); ff = lerp(0.075, 0.26, z); egtT = oat + lerp(520, 400, smooth(z, 0.35, 1.0)) + hot_; egtTau = 4.5;
         n1_ = lag(n1_, std::max(wm1, 100 * d_->idleGnd * std::pow(z, 1.5)), 2.5, dt); n2_ = lag(n2_, lerp(0.38 * n3_, 100 * d_->n2c(d_->idleGnd), z), 2, dt);
         if (ph_ == Light && n3_ >= d_->n3Idle) { ph_ = Run; x_ = d_->idleGnd; n1c_ = std::max(0.12, n1_ / 100 / th); }
     } else if (ph_ == Off) {
-        tLight_ = 0; if (c.starter && !fault.seize && n3_ < d_->n3Starter) { n3_ += d_->starterRate * std::max(0.12, 1 - std::pow(n3_ / (d_->n3Starter * 1.03), 3)) * dt; n2_ = lag(n2_, std::max(0.8 * wm3, 0.38 * n3_), 3, dt); coast(std::max(wm1, 0.10 * n3_)); }     // dry crank: the starter turns the core, no fuel
+        tLight_ = 0; wet_ = std::max(0.0, wet_ - (c.starter ? 1 : 0.02) * dt); if (c.starter && !fault.seize && n3_ < d_->n3Starter) { n3_ += d_->starterRate * std::max(0.12, 1 - std::pow(n3_ / (d_->n3Starter * 1.03), 3)) * dt; n2_ = lag(n2_, std::max(0.8 * wm3, 0.38 * n3_), 3, dt); coast(std::max(wm1, 0.10 * n3_)); }     // dry crank: the starter turns the core, no fuel
         else { n3_ = lag(n3_, wm3, n3_ > 30 ? 9 : 16, dt); n2_ = lag(n2_, 0.8 * wm3, 14, dt); coast(wm1); }
         n1c_ = n1_ / 100 / th; x_ = 0;
     }

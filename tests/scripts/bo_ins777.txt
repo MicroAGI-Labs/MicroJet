@@ -1,0 +1,27 @@
+# 777 and 787: MASTER BRIGHT, washers, lock override of the gear lever and of the fire switches   (AC=b777-300er tools/norun.sh tests/scripts/bo_ins777.txt 60)
+norender
+start runway LSZH 16
+2 set controls/light-panel 0.5
+3 expect cockpit/integ 0.49 0.51
+3 set b/x/master-bright-on 1
+3 set b/x/master-bright 0.8
+4 expect cockpit/integ 0.79 0.81
+4 set b/x/master-bright 0.2
+5 expect cockpit/integ 0.19 0.21
+5 set b/x/master-bright-on 0
+5 set b/x/washer-l 1
+6 expect ice/washer 0.9 1
+6 set b/x/washer-l 0
+9 expect ice/washer 0.5 0.8
+9 set controls/wiper-l 2
+13 expect ice/washer 0 0
+13 set controls/gear 0
+13.2 expect controls/gear 1 1
+14 set b/x/gear-lock-ovrd 1
+14.5 set b/x/gear-lock-ovrd 0
+15 set controls/gear 0
+15.5 expect controls/gear 0 0
+16 set controls/gear 1
+17 set controls/ovhd/fire-eng-1 1
+17.2 expect controls/ovhd/fire-eng-1 0 0
+18 end

@@ -2,7 +2,7 @@
 // Both types share the cockpit; the flight model tells them apart (cfg/family). What the real aircraft shows with needles belongs to the cockpit model.
 #include "Suite.h"
 namespace av::boeing {
-namespace { struct Key { const char* n; int page; }; const Key kLower[5] = {{"b/dsp/eng", P_ENG}, {"b/dsp/stat", P_STAT}, {"b/dsp/elec", P_ELEC}, {"b/dsp/air", P_AIR}, {"b/dsp/perf", P_FCTL}}; }
+namespace { struct Key { const char* n; int page; }; const Key kLower[9] = {{"b/dsp/eng", P_ENG}, {"b/dsp/stat", P_STAT}, {"b/dsp/elec", P_ELEC}, {"b/dsp/air", P_AIR}, {"b/dsp/perf", P_FCTL}, {"b/x/eicas-conf", P_DOOR}, {"b/x/eicas-excd", P_GEAR}, {"b/x/event-man", P_FUEL}, {"b/x/event-auto", P_HYD}}; }
 class Suite757 final : public SuiteBase {
 public:
     Suite757(PropertyBus& b, const std::string& dir) : SuiteBase(b, newFmc(dir), 2) { st_.type = 757; st_.mapR = 720; }
@@ -30,17 +30,18 @@ public:
         else if (id.rfind("RAD_", 0) == 0) { const int n = id.back() - '0'; if (!(n == 1 ? batt : dc) || p_.gs("b/com/" + std::to_string(n) + "/off") > .5) return; v.begin(w, h, 768, 192); n < 4 ? radioWindow777(f, n) : radioWindow(f, n - 1); v.end(); }
         else if (id == "XPDR") { if (!dc) return; v.begin(w, h, 384, 128); xpdrWindow(f); v.end(); }
         else if (id == "OVH_FUEL") { if (!dc) return; v.begin(w, h, 512, 256); fuelWindow(f); v.end(); }
+        else if (id == "IRS") { if (!dc) return; v.begin(w, h, 768, 192); irsWindow(f); v.end(); }
         else if (id == "OVH_PRESS") { if (!dc) return; v.begin(w, h, 512, 128); ldgAltWindow(f); v.end(); }
     }
     static std::unique_ptr<DisplaySuite> make(PropertyBus& b, const std::string& d) { return std::make_unique<Suite757>(b, d); }
 private:
     static const std::vector<DisplayScreenInfo>& info() {      // pixels: more than the small tubes had, so that every letter is sharp from the seat
         static const std::vector<DisplayScreenInfo> i = {{"ADI_L", 960, 768, 60, false}, {"HSI_L", 960, 960, 30, false}, {"ADI_R", 960, 768, 60, false}, {"HSI_R", 960, 960, 30, false}, {"DU_UP", 1024, 768, 20, false}, {"DU_LO", 1024, 768, 10, false}, {"CDU_1", 960, 768, 8, false}, {"CDU_2", 960, 768, 8, false}, {"MCP", 1536, 128, 20, false}, {"SEI", 256, 384, 5, false}, {"ISFD", 512, 512, 30, false},
-            {"CLOCK_L", 256, 256, 5, false}, {"CLOCK_R", 256, 256, 5, false}, {"RAD_1", 768, 192, 6, false}, {"RAD_2", 768, 192, 6, false}, {"RAD_3", 768, 192, 6, false}, {"RAD_4", 768, 192, 6, false}, {"RAD_5", 768, 192, 6, false}, {"XPDR", 384, 128, 4, false}, {"OVH_FUEL", 512, 256, 2, false}, {"OVH_PRESS", 512, 128, 4, false}};
+            {"CLOCK_L", 256, 256, 5, false}, {"CLOCK_R", 256, 256, 5, false}, {"RAD_1", 768, 192, 6, false}, {"RAD_2", 768, 192, 6, false}, {"RAD_3", 768, 192, 6, false}, {"RAD_4", 768, 192, 6, false}, {"RAD_5", 768, 192, 6, false}, {"XPDR", 384, 128, 4, false}, {"OVH_FUEL", 512, 256, 2, false}, {"OVH_PRESS", 512, 128, 4, false}, {"IRS", 768, 192, 5, false}};
         return i;
     }
     void panels(PropertyBus& b, double dt) {
-        static const int radio[3] = {0, 2, 1}; common(b, dt, 3, radio); needles(b, dt); defaults(b, {{"b/mfd/c", 0}, {"b/hsi/l", 4}, {"b/hsi/r", 4}, {"b/tmsp/temp-c", 0}}); if (fresh_) b.set("b/mfd/c", 0), known_.clear();
+        static const int radio[3] = {0, 2, 1}; common(b, dt, 3, radio); needles(b, dt); irsKeys(b); recorder(b, dt); defaults(b, {{"b/irs/dspl", 1}, {"b/irs/bright", .85}, {"b/mfd/c", 0}, {"b/hsi/l", 4}, {"b/hsi/r", 4}, {"b/tmsp/temp-c", 0}}); if (fresh_) b.set("b/mfd/c", 0), known_.clear();
         // selector of the situation display: 0 FULL VOR, 1 EXP VOR, 2 FULL ILS, 3 EXP ILS, 4 MAP, 5 PLAN
         for (int s = 0; s < 2; s++) if (moved(b, s ? "b/hsi/r" : "b/hsi/l")) { const int k = std::clamp((int)std::lround(b.get(s ? "b/hsi/r" : "b/hsi/l")), 0, 5); b.set(s ? "controls/efis-r-mode" : "controls/efis-l-mode", k < 2 ? 1 : k < 4 ? 0 : k - 1); b.set(s ? "b/efis/r/ctr" : "b/efis/l/ctr", k == 0 || k == 2); }
         for (auto& k : kLower) if (push(b, k.n)) b.set("b/mfd/c", std::lround(b.get("b/mfd/c")) == k.page ? 0 : k.page);

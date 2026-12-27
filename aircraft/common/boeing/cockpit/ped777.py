@@ -74,7 +74,7 @@ def fire(p,x0,y0,H=69.):
         anim(nd,'translate',p.n,None,pr,factor=.026); anim(nd,'rotate',-p.n,p.P(cx,cy),{'sum':[[O(ag+'1'),-1.],[O(ag+'2'),1.]]},table=[[-1,-40.],[0,0.],[1,40.]]); ctl(nd,pr,'toggle',f'Engine fire switch {t}: pull up / push back',labels=['IN','PULLED'],values=[0,1])
         for s,b in((-1,'1'),(1,'2')): e=f'{nd}_{b}'; p.put(slab(8,15,14,33.5,3.6,1.8,cx=s*20.5),cx,cy,'lever_black',e,parent=nd); p.put(slab(4,1.2,33.45,33.7,.4,0,cx=s*20.5),cx,cy,'white_paint',e); ctl(e,O(ag+b),'toggle',f'Engine fire switch {t}: turn to the {"left" if s<0 else "right"} = extinguisher bottle {b} (after pulling)',labels=['','DISCHARGED'],values=[0,1])
     for i,y in enumerate((25,37)): p.ann(X(74),y0+y,16,9.5,f'BTL {i+1}\nDISCH','AMBER',LT(f'bottle-{i+1}'),f'Bottle{i+1}')
-    for s,t in((-1,'L'),(1,'R')): p.push(X(74+s*5),y0+53,6.4,6.4,None,f'b/x/fire-ovrd-{t.lower()}','FireOvrd'+t,f'Engine fire switch {t} lock override (the switch can always be pulled here)',face=0x3A3D40)
+    for s,t in((-1,'L'),(1,'R')): p.push(X(74+s*5),y0+53,6.4,6.4,None,f'b/x/fire-ovrd-{t.lower()}','FireOvrd'+t,f'Engine fire switch {t} lock override: frees the switch when there is no fire warning',face=0x3A3D40)
     p.text(X(74),y0+61,'OVRD',1.4)
 def radio(p,x0,y0,n,H=92.):
     """radio tuning panel"""

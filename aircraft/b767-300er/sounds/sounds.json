@@ -6622,6 +6622,57 @@
      }
     ]
    }
+  },
+  {
+   "name": "radio test",
+   "type": "noise",
+   "filters": [
+    [
+     "hp",
+     420,
+     0.8
+    ],
+    [
+     "bp",
+     1500,
+     0.35
+    ],
+    [
+     "lp1",
+     2700
+    ]
+   ],
+   "in": {
+    "mul": [
+     {
+      "of": {
+       "max": [
+        "b/x/com-test-l",
+        "b/x/com-test-c",
+        "b/x/com-test-r"
+       ]
+      },
+      "lag": [
+       0.01,
+       0.02
+      ]
+     },
+     "sys/elec/dc",
+     {
+      "prop": "@cabin",
+      "db": [
+       [
+        0,
+        -27
+       ],
+       [
+        1,
+        -60
+       ]
+      ]
+     }
+    ]
+   }
   }
  ],
  "events": [
