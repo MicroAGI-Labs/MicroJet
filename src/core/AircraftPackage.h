@@ -21,5 +21,5 @@ struct AircraftPackage {
         p.cfg.merge_patch(j); p.cfg["id"] = id; p.dirs.insert(p.dirs.begin(), d); return p;
     }
     // folder that holds a file or sub-folder of the package (most specific first); the base folder when nobody has it
-    std::string find(const std::string& rel) const { std::error_code e; for (auto& d : dirs) if (std::filesystem::exists(d + "/" + rel, e)) return d; return dirs.back(); }
+    std::string find(const std::string& rel) const { std::error_code e; for (auto& d : dirs) if (std::filesystem::exists(d + "/" + rel, e) || std::filesystem::exists(d + "/" + rel + ".lz", e)) return d; return dirs.back(); }
 };

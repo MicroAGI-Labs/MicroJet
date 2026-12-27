@@ -1,0 +1,19 @@
+# what the small scenery of a phone looks like from where one looks at it (tools/phone_world.py), and the aircraft from the packed files (tools/squeeze.py):
+#   MICROJET_TABLET=1 MICROJET_PHONE=1 [SKY_WORLD=/data/world_x] ./build/main/microjet --script tests/scripts/small.txt
+size 1824 840
+scale 0.8
+detail 1
+utc 9
+wx Fair
+start runway LSZH 16
+2 shot shots/sm_1runway.png
+2.1 look 0 -35 70
+3 shot shots/sm_2cockpit.png
+3.1 cam external
+3.2 orbit 35 6 80
+5 shot shots/sm_3plane.png
+5.1 orbit 200 22 160
+7 shot shots/sm_4plane.png
+7.1 orbit 150 35 900
+9 shot shots/sm_5airport.png
+9.1 end

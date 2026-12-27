@@ -28,13 +28,16 @@ To save space, cut the light scenery out of the whole one before step 5 (29 GB b
    ```
 
 ## On an iPhone (experimental)
-The same app also runs in an iPhone layout, with the interface drawn smaller, pages arranged for a low screen and the land simpler still. It has only been tried on a Mac, at the size of an iPhone Air, and not yet on a phone. There it used about 4.5 GB of memory, so expect to need a phone with 12 GB. With the iPhone connected instead of the iPad (about 21 GB free space on it; the same steps for trust and Developer Mode as above):
+The same app also runs in an iPhone layout, with the interface drawn smaller, pages arranged for a low screen and the land simpler still. It has only been tried on a Mac, at the size of an iPhone Air, and not yet on a phone. There it used about 4.5 GB of memory, so expect to need a phone with 12 GB. 
+
+It takes 2.3 GB on the phone. The aircraft are the same files as on the Mac, only packed (nothing is lost, the game unpacks them while it loads); runways, taxiways and stands stay sharp, and the land gets coarse quickly beyond them. Get the source and the small package, then do steps 2 to 4 above with the iPhone:
    ```bash
-   tools/light_world.py data/world data/world_phone .4
+   git clone https://github.com/MicroAGI-Labs/MicroJet.git && cd MicroJet && tools/setup.sh --small
    ```
    ```bash
    KIND=iphone tools/install_pad.sh
    ```
+With `PLANES="a350-900 b737-800"` in front of the second command only these aircraft go onto the phone (the A350 alone: 1.1 GB).
 
 ## Flying with fingers
 Thrust lever on the left, stick on the right, rudder and buttons below. The stick follows the finger directly, so it reacts faster than the keyboard of the Mac, which moves the stick step by step. The aircraft behind it is the same.
@@ -52,7 +55,7 @@ Elsewhere: tap = click, hold = press or turn, slide = look around, two fingers =
 ## How it is built
 * `src/app/Game.h` is the whole game without its window. `src/app/main.mm` is the Mac window, `src/pad/main.mm` the iPad app (UIKit). Both include Game.h.
 * `src/app/TouchPad.*`: controls for the fingers.
-* `src/render/TexCache.*`: aircraft pictures packed as ASTC (`tools/bake_textures.sh`). `src/render/PackedWorld.*`: scenery in the small format (`tools/pack_world.sh`), made lighter for iPad and iPhone by `tools/light_world.py`.
+* `src/render/TexCache.*`: aircraft pictures packed as ASTC (`tools/bake_textures.sh`). `src/render/PackedWorld.*`: scenery in the small format (`tools/pack_world.sh`), made lighter for the iPad by `tools/light_world.py`, much lighter for the iPhone by `tools/phone_world.py`. `tools/squeeze.py` packs the aircraft for the iPhone without loss (`<file>.lz`, read by `mapFile` in `src/render/Common.mm`).
 * Shaders lie in the app bundle; scenery and aircraft in the documents of the app (`tools/ship_pad.sh` collects them in `build/ship/MicroJet`, `tools/sync_pad.sh` copies only what changed).
 
 ## Working on it without an iPad

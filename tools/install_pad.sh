@@ -1,11 +1,11 @@
 #!/bin/sh
-# Puts the game on a real iPad: builds it for the device, signs it, installs it, copies the scenery and aircraft (12 to 20 GB) and starts it.
+# Puts the game on a real iPad: builds it for the device, signs it, installs it, copies the scenery and aircraft (12 to 20 GB, iPhone 2.3 GB) and starts it.
 #   tools/install_pad.sh check      only looks what is there and what is missing, changes nothing
 #   tools/install_pad.sh            everything      (later, after a change of the program only:  tools/install_pad.sh app)
 # Needs Xcode (opened once, signed in with an Apple ID), the iPad on the cable, unlocked, "Trust" tapped, Developer Mode on.
 # Signing makes entries in the user's Apple account (a development certificate, this iPad, an app id): run it only when the user has said so.
 # With a free Apple ID the app opens for 7 days, then run "app" again; the data stays on the iPad.
-# QUIET=1: does not start the game afterwards.  KIND=iphone: an iPhone instead of an iPad (the same app; it notices what it runs on).
+# QUIET=1: does not start the game afterwards.  KIND=iphone: an iPhone instead of an iPad (the same app; it notices what it runs on); PLANES="a350-900 b737-800": only these aircraft.
 # TEAM=<team id> and PAD_ID=<bundle id> override what is found.
 set -e; cd "$(dirname "$0")/.."; export KIND; W=build/ipadsign; MODE=${1:-all}; SHIP=build/ship; [ "$KIND" = iphone ] && SHIP=build/ship/phone; mkdir -p $W
 stop(){ echo "STOP: $1"; exit 1; }

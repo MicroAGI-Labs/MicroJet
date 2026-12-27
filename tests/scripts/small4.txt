@@ -1,0 +1,11 @@
+# the small scenery from high up
+size 1824 840
+scale 0.8
+detail 1
+utc 9
+wx Fair
+start air 46.35 6.75 8000 90 250
+2 cam external
+2 orbit 150 14 90
+4 shot shots/sm_4.png
+4.1 end

@@ -12,7 +12,7 @@
 #include "../../third_party/single/json.hpp"
 using json = nlohmann::json;
 // Lists that are big for a moment while loading: straight from the system and straight back, because malloc keeps such blocks (it counts as memory of the game).
-void* bigAlloc(size_t n); void bigFree(void*,size_t n); std::shared_ptr<const uint8_t> mapFile(const std::string& f,size_t* n);
+void* bigAlloc(size_t n); void bigFree(void*,size_t n); std::shared_ptr<const uint8_t> mapFile(const std::string& f,size_t* n);/*the file itself, or unpacked from <f>.lz (the small packages, tools/squeeze.py)*/ uint8_t* unpackFile(const std::string& f,size_t* n);/*<f>.lz in memory of its own (munmap), nullptr if there is none*/ size_t fileBytes(const std::string& root,const std::string& f);/*size of a picture, also of one that was left out because its packed form is there; 0: no such file*/
 template<class T> struct BigA { using value_type=T; BigA()=default; template<class U> BigA(const BigA<U>&){} T*allocate(size_t n){return (T*)bigAlloc(n*sizeof(T));} void deallocate(T*p,size_t n){bigFree(p,n*sizeof(T));} template<class U> bool operator==(const BigA<U>&)const{return true;} };
 template<class T> using BigVec=std::vector<T,BigA<T>>;
 typedef simd_double3 double3; typedef simd_double3x3 double3x3;

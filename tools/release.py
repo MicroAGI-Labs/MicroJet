@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Everything that is published.
   tools/release.py repo      copies the sources (and nothing private, licensed otherwise or large) to build/repo/MicroJet
-  tools/release.py assets    packs the download parts into build/release: core (aircraft, packed pictures), starter scenery, whole scenery; writes parts.txt (name, size, sha256)
+  tools/release.py assets    packs the download parts into build/release: core (aircraft, packed pictures), starter scenery, whole scenery, small (everything for a phone or a small Mac); writes parts.txt (name, size, sha256)
   tools/release.py assets app    packs the app that tools/setup.sh built in build/repo/MicroJet, so from exactly the published sources, with its shaders and texts"""
 import fnmatch, hashlib, os, shutil, subprocess, sys
 ROOT = os.path.abspath(os.path.dirname(__file__) + '/..'); os.chdir(ROOT)
@@ -63,6 +63,9 @@ def assets(which):
     if 'core' in which:
         shutil.rmtree(ship, ignore_errors=True); subprocess.check_call(['tools/ship_pad.sh', ship, 'data/world_start'], stdout=subprocess.DEVNULL); os.chdir(ship)
         core = [f for f in walk('aircraft')] + [f for f in walk('data/cache')]; parts(core, 'core', 3.2e9, True); os.chdir(ROOT); shutil.rmtree(ship)
+    if 'small' in which:                                                    # what tools/ship_pad.sh makes for a phone
+        shutil.rmtree(ship, ignore_errors=True); subprocess.check_call(['tools/ship_pad.sh', ship], env=dict(os.environ, KIND='iphone'), stdout=subprocess.DEVNULL); os.chdir(ship)
+        parts(list(walk('aircraft')) + list(walk('data')), 'small', 1.2e9, False); os.chdir(ROOT); shutil.rmtree(ship)
     for n, d in (('starter', 'data/world_start'), ('alps', 'data/world_pad')):
         if n in which:
             t = f'{ROOT}/build/release/w/data'; shutil.rmtree(os.path.dirname(t), ignore_errors=True); os.makedirs(t); subprocess.check_call(['cp', '-Rc', d, t + '/world']); os.chdir(os.path.dirname(t))
@@ -75,4 +78,4 @@ def assets(which):
                 while b := g.read(1 << 24): h.update(b)
             lines.append(f'{f} {os.path.getsize("build/release/" + f)} {h.hexdigest()}')
     open('build/release/parts.txt', 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))
-if __name__ == '__main__': repo() if sys.argv[1] == 'repo' else assets(sys.argv[2:] or ['app', 'core', 'starter', 'alps'])
+if __name__ == '__main__': repo() if sys.argv[1] == 'repo' else assets(sys.argv[2:] or ['app', 'core', 'starter', 'alps', 'small'])

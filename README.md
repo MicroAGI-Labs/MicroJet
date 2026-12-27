@@ -17,7 +17,13 @@ curl -fsSL https://raw.githubusercontent.com/MicroAGI-Labs/MicroJet/main/install
 
 It downloads about 11 GB into the folder `MicroJet` in your home folder and starts the game. An interrupted download continues when you run the line again. To remove the game, delete the folder.
 
-This includes Zurich and Geneva in full detail, with the Alps between them as seen from high up. For full detail everywhere, 11 airports with their surroundings, Mont Blanc and the Matterhorn, take the whole scenery (32 GB to load, about 44 GB free space):
+**Short of space?** The small version loads 2.3 GB: all 18 aircraft in the same quality and sharp runways and taxiways at every airport, with simple land everywhere else:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MicroAGI-Labs/MicroJet/main/install.sh | bash -s -- --small
+```
+
+The normal version includes Zurich and Geneva in full detail, with the Alps between them as seen from high up. For full detail everywhere, 11 airports with their surroundings, Mont Blanc and the Matterhorn, take the whole scenery (32 GB to load, about 44 GB free space):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/MicroAGI-Labs/MicroJet/main/install.sh | bash -s -- --alps
@@ -74,7 +80,7 @@ tools/install_pad.sh
 
 With a free Apple ID the app opens for seven days; then run `tools/install_pad.sh app` again. Details: [docs/IPAD.md](docs/IPAD.md).
 
-There is also an **iPhone layout** (experimental, meant for phones with 12 GB of memory such as the iPhone Air): `KIND=iphone tools/install_pad.sh`. So far it has only been tested on a Mac at the size of that phone, not on a phone itself.
+There is also an **iPhone layout** (experimental, meant for phones with 12 GB of memory such as the iPhone Air): `KIND=iphone tools/install_pad.sh`. It takes 2.3 GB on the phone with all 18 aircraft, 1.1 GB with only the A350, and it also has to be installed with a cable from a Mac with Xcode. So far it has only been tested on a Mac at the size of that phone, not on a phone itself.
 
 ## Build it yourself
 With the Command Line Tools (`xcode-select --install`), Xcode is not needed:

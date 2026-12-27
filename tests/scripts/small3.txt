@@ -1,0 +1,9 @@
+# the small scenery in a mountain valley
+size 1824 840
+scale 0.8
+detail 1
+utc 9
+wx Fair
+start air 46.22 7.40 3500 73 190
+2.5 shot shots/sm_3.png
+2.6 end

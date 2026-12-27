@@ -1,0 +1,12 @@
+# the same from the air: short and long final, a small distance from an airport, mountains, cruise
+size 1824 840
+scale 0.8
+detail 1
+utc 9
+wx Fair
+start final LSZH 14 1.5
+2 shot shots/sm_1.png
+2.1 cam external
+2.2 orbit 160 12 90
+4 shot shots/sm_2.png
+4.1 end

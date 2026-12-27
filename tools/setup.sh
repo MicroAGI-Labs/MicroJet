@@ -1,7 +1,7 @@
 #!/bin/bash
-# From a fresh clone to a running game: tools/setup.sh [--alps]
+# From a fresh clone to a running game: tools/setup.sh [--small | --alps]
 # Needs the Command Line Tools of Xcode (xcode-select --install). Puts cmake, ninja and a few Python packages into .venv, builds the flight dynamics library and the game,
-# and loads aircraft, pictures and scenery (about 9 GB, with --alps about 29 GB) into this folder.
+# and loads aircraft, pictures and scenery (about 11 GB; --small: 2.3 GB, enough for a phone; --alps: 32 GB) into this folder.
 set -euo pipefail; cd "$(dirname "$0")/.."
 xcode-select -p >/dev/null 2>&1 || { echo "Please install the Command Line Tools first:  xcode-select --install"; exit 1; }
 if [ ! -x .venv/bin/ninja ]; then
