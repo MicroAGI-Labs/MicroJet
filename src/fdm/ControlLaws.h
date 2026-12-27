@@ -5,7 +5,7 @@
 #include <memory>
 #include "State.h"
 namespace fdm {
-struct LawIn { const State& s; const Surfaces& surf; const Inputs& in; const Guidance& g; const Speeds& spd; int degrade = 0; bool hydOk = true; int leverConf = 0; double thrustAsym = 0; };
+struct LawIn { const State& s; const Surfaces& surf; const Inputs& in; const Guidance& g; const Speeds& spd; int degrade = 0; bool hydOk = true; int leverConf = 0; double thrustAsym = 0; double ailTrim = 0, rudTrim = 0; bool yd = true, trimHelp = false, stabCut = false, stabCutAp = false, tacOn = true; double stabRate = 1, ydGain = 1; };      // last ones: Boeing only (trims -1..1, yaw damper on, the second pilot trims, stabiliser trim cut out)
 class ControlLaw {
 public:
     virtual ~ControlLaw() = default;

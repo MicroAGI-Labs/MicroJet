@@ -43,7 +43,7 @@ struct Frame {
   float4 rainOff;                                   // accumulated fall/wind drift of the drops modulo 32 m (xyz), w = 1 snow
   float4 rainVel;                                   // drop velocity relative to the camera (m/s, xyz), w = intensity 0..1
   float4 glass;                                     // x = rain on the windscreen 0..1, y = airspeed m/s, z = shutter time s, w = moisture on the inside 0..1
-  float4 wipA[2], wipB[2], wipC[2], wipD[2];        // wipers (aircraft frame): pivot + swing rad | axis + phase | blade pivot + period s | D.w = seconds since switched on | E.xy = blade range along the arm
+  float4 wipA[2], wipB[2], wipC[2], wipD[2];        // wipers (aircraft frame): pivot + swing rad | axis + phase | blade pivot + period s | D.w = seconds since switched on | E.xy = blade range along the arm, z = rain repellent on that pane
   float4 wipE[2];
   float4 season;                                    // x = grass dull and brown 0..1, y = autumn leaves, z = broadleaf trees and larches bare
   float4 crack;                                     // shattered windscreen: centre (aircraft frame), w = amount

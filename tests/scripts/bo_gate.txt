@@ -1,0 +1,20 @@
+size 1920 1200
+utc 14
+wx Fair
+start gate LSZH 28 E43 LSGG
+2 view 0
+3 shot shots/bo/game/g_cap.png
+3.2 cam external
+3.3 orbit 215 9 45 45
+7 shot shots/bo/game/g_ext.png
+7.2 orbit 330 6 32 45
+9 shot shots/bo/game/g_nose.png
+9.2 orbit 90 4 34 45
+11 shot shots/bo/game/g_side.png
+11.2 view 13
+13 shot shots/bo/game/g_nosec.png
+13.2 view 14
+15 shot shots/bo/game/g_main.png
+15.2 view 15
+17 shot shots/bo/game/g_eng.png
+17.2 end

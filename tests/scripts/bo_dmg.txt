@@ -1,0 +1,14 @@
+size 1600 1000
+start air 46.35 6.75 13000 90 300
+utc 9
+wx Fair
+2 set fail/wing-r 1
+2.1 orbit 150 20 80
+3 shot shots/bo/dmg/wing1.png
+5 shot shots/bo/dmg/wing2.png
+5.5 start air 46.35 6.75 13000 90 300
+8 set fail/tail 1
+8.1 orbit 160 18 90
+9 shot shots/bo/dmg/tail1.png
+11 shot shots/bo/dmg/tail2.png
+11.2 end

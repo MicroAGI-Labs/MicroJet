@@ -23,7 +23,7 @@
  "gear": {
   "nose": {"axle_extended": [4.63, 0, -5.548], "gas_c": 19800, "gas_l": 0.661, "breakout": 30000, "damp_linear": 40000, "damp_compress": 60000, "damp_rebound": 220000, "unsprung": 900, "stroke": 0.60, "ultimate_load": 1700000, "tyre_radius": 0.525, "twin_spacing": 0.748, "tyre_k": 1200000, "slip_stiffness": 8, "wheel_inertia": 12},
   "main": {"axle_extended": [33.295, 5.30, -5.405], "gas_c": 90500, "gas_l": 0.503, "breakout": 180000, "damp_linear": 170000, "damp_compress": 130000, "damp_rebound": 420000, "unsprung": 4500, "stroke": 0.455, "ultimate_load": 5200000, "tyre_radius": 0.70, "twin_spacing": 1.735, "bogie_axle": 2.040, "bogie_trim_deg": -10, "tyre_k": 2500000, "slip_stiffness": 5, "wheel_inertia": 35},
-  "brakes": {"max_torque": 65000, "antiskid_slip": 0.0242, "heat_mass": 85, "heat_cp": 1000, "autobrake": [0, 1.7, 3.0, 10]},
+  "brakes": {"max_torque": 65000, "antiskid_slip": 0.0210, "heat_mass": 85, "heat_cp": 1000, "autobrake": [0, 1.7, 3.0, 10]},
   "steering": {"tiller_deg": 72, "pedal_deg": 6, "rate_dps": 14}, "tyre": {"long_stiffness": 14.4, "relaxation": 0.7}, "crash_sink_mps": 5.5,
   "contacts": [
    {"name": "tail", "pos": [50.5, 0, -2.44], "k": 4e6, "kind": "tail"}, {"name": "tail-fwd", "pos": [49.0, 0, -2.67], "k": 4e6, "kind": "tail"}, {"name": "tail-aft", "pos": [52.5, 0, -2.04], "k": 4e6, "kind": "tail"}, {"name": "tailcone", "pos": [65.8, 0, 1.4], "k": 3e6, "kind": "body"},

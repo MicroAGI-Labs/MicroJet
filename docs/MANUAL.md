@@ -1,6 +1,6 @@
 # MicroJet: the manual
 
-A flight simulator for Apple-silicon Macs with the Airbus A350-900 and -1000, A330-200/-300/-800/-900, A340-200/-300/-500/-600 and A380-800, set in Switzerland and the neighbouring Alps. Its renderer, flight-control laws, autopilot, cockpit displays and sound are written for this project; the equations of motion come from JSBSim.
+A flight simulator for Apple-silicon Macs with the Airbus A350-900 and -1000, A330-200/-300/-800/-900, A340-200/-300/-500/-600 and A380-800 and the Boeing 727-200, 737-800, 747-400, 757-200, 767-300ER, 777-300ER and 787-9, set in Switzerland and the neighbouring Alps. Its renderer, flight-control laws, autopilot, cockpit displays and sound are written for this project; the equations of motion come from JSBSim.
 
 ## Start
 Double-click `MicroJet.app`. It reads `data/`, `aircraft/` and `src/render/shaders/` from the folder it sits in, so keep them together. The first start takes a little longer while the shaders are compiled.
@@ -75,6 +75,18 @@ Press **Fly now**. The two rows below it change the airport and the weather (win
 * **Stalling it:** like the real A350 it does not stall while its flight computers work: with the stick held back it stops at the highest safe angle and lowers the nose by itself. To stall it, choose **Esc → Failures and damage → Control computers (direct law)**, close the throttle at 15,000 ft or higher and hold **↓**. To recover, press **↑** first, then add thrust.
 * Nothing is simplified in the air. Wind, gusts, turbulence, engine, stall, flutter and damage are the same as in every other flight. The keys only move the stick more gently (hold **Shift** for full travel).
 * The key letters **P**, **Y**, **L** and **\\** are off in this way of flying. *Realistic* brings them back.
+
+## Flying a Boeing
+727-200, 737-800, 747-400, 757-200, 767-300ER, 777-300ER and 787-9 are flown differently from the Airbuses, as in reality:
+
+* **The yoke is in the way?** *Settings → Control columns* (on the iPad *Yokes*) or **Shift + Y** hides both columns, so that the screens behind them are free. The controls work as before.
+* **The yoke moves the elevator, no computer holds the attitude.** Every change of speed, flaps or thrust wants a new trim: **Page up / Page down** (on a MacBook **fn ↑ / fn ↓**) trim the nose up and down, *TRIM ▲ ▼* on the iPad. In *Easy* flying, and with the co-pilot, the other pilot trims for you; *Settings → Trim* changes that. The 777 and 787 hold their path by themselves and ask for trim only when the speed changes.
+* **They stall.** Before that the stick shaker rattles. Lower the nose (**↑**), then add thrust. Nothing prevents a pull that is too hard either.
+* **The thrust levers move** when the autothrottle works. Putting a hand on them (**W**, **S**) takes over. The 727 has no autothrottle: on it you, or the co-pilot, set the thrust.
+* **Flaps have the numbers of the real lever**, for example 1, 5, 15, 30, and each has a speed at which the next one is due; the hints at the top name it.
+* **The autopilot** has the buttons of its type: CMD, LNAV, VNAV, LVL CHG or FLCH, V/S, LOC, APP. The panel on key **0** and on the iPad shows the same names. The 727 has neither VNAV nor an autothrottle: there you choose heading or route, and climb or descend with a fixed speed (IAS) or a fixed vertical speed. The 737 lands by itself only when both autopilots are on; the 727 never does.
+* **The 727 is flown by three.** Its flight engineer's panel (fuel, electrics, hydraulics, cabin pressure) works; the engineer keeps the three fuel tanks level without being asked. When the generator behind the essential power fails, the captain's instruments go dark and the engineer needs about four seconds to turn the selector to another one. Ailerons, elevators, rudders and spoilers have a switch for each hydraulic system; without any of them the cables still move ailerons and elevators, heavily. The APU runs on the ground only. On long cold cruises ice builds up on the fuel filters: the ICING light comes on and the engineer uses fuel heat for a minute. Without any hydraulics the pneumatic brake handle on the main panel stops the aircraft with the air of a bottle, and one press on RAIN REPELLENT keeps that windshield clear for about a minute. With both yaw dampers off it swings from side to side at height, as the real one does.
+* The head-up display is standard on the 787 and an option on the 737; in the other types the head-up view is there for the fun of it.
 
 ## Change it
 * New aircraft or variants: [docs/ADD_AIRCRAFT.md](ADD_AIRCRAFT.md)

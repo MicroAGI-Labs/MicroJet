@@ -1,5 +1,5 @@
 # Holding pattern and speed limits on the way from Geneva to Zurich, the co-pilot flies (all types, AC=<id> tools/norun.sh):
-# a limit of 220 kt in the climb and 230 kt in the descent, a hold at the present position (one lap: on its line, at a steady speed, no more than 27 degrees of bank), IMM EXIT, landing
+# a limit of 220 kt in the climb and 230 kt in the descent, a hold at the present position (one lap: on its line, at a steady speed, no more than 27 degrees of bank, on a Boeing 33), IMM EXIT, landing
 norender
 fps 60
 utc 11
@@ -14,7 +14,7 @@ start runway LSGG 22 LSZH
 520 holdhere 1
 640 log nav/hold/state nav/hold/entry vel/ias-kt spd/green-dot nav/hold/r-nm nav/hold/l-nm
 660 range nav/hold/xtk-nm -0.15 0.15 700
-660 range att/roll-deg -4 27 700
+660 range att/roll-deg -4 33 700
 660 range controls/flaps 0 0 700
 760 range vel/ias-kt 180 262 590
 1360 log nav/hold/state nav/hold/laps nav/route/active

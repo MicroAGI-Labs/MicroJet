@@ -20,12 +20,13 @@ def cas(M, p): return 340.294 * np.sqrt(5 * ((((1 + .2 * M * M) ** 3.5 - 1) * p 
 r3 = lambda v, n=4: [round(float(x), n) for x in v]
 
 class Type:
+    PODS = {"trent700": 8900, "trent7000": 9600, "cfm56": 4600, "trent500": 7300, "trent900": 8700}; FLEX = {"a33": (2.5, 7.2, 19), "a34": (2.9, 6.2, 16), "a38": (4.1, 4.6, 12)}      # engine, nacelle and pylon in kg (E); wing: lift gain, frequencies
     def __init__(self, t, tune=None):
         self.t, self.p, self.s = t, SPEC[t], Shape(t); self.D = der(t); self.m = module(); self.deck = json.load(open(os.path.join(HERE, "engines", self.p["engine"] + ".json"))); self.tune = dict(TUNE.get(t, {}), **(tune or {})); self.ne = len(self.s.engines); self.mass(); self.aero()
     # ------------------------------------------------------------------------------------------------ weights
     def mass(self):
         p, s, m = self.p, self.s, self.m; L = s.length; big = t380 = self.t.startswith("a380"); m.S, m.B, m.MAC, m.LEMAC = s.S, s.b, s.mac, s.lemac; m.XREF = m.LEMAC + .25 * m.MAC; m.ZREF = -.6 if not big else -.9
-        pod = {"trent700": 8900, "trent7000": 9600, "cfm56": 4600, "trent500": 7300, "trent900": 8700}[s.t["pod"]]; self.pod_kg = pod                          # engine, nacelle and pylon (E)
+        pod = self.PODS[s.t["pod"]]; self.pod_kg = pod                          # engine, nacelle and pylon (E)
         m.OEW = float(p["oew"]); m.OEW_CG = (round(m.LEMAC + p["cg"][0] * m.MAC, 3), 0.0, -.75 if not big else -.35); e = np.array(s.engines); xe = e[:, 0] + .45 * s.nacelle[0]; af = m.OEW - self.ne * pod; h = s.b / 2
         # radii of gyration of the A350 without its engines; the engines are added where they hang
         ix = af * (.251 * h) ** 2 + pod * (e[:, 1] ** 2).sum(); iy = m.OEW * (.36 * L / 2) ** 2; iz = .955 * (af * (.251 * h) ** 2 + iy) + pod * (e[:, 1] ** 2).sum() * .98
@@ -109,7 +110,7 @@ class Type:
         v = c["speeds"]; v.update(vmca_kt=p["vmc"][0], vmcg_kt=p["vmc"][1], vmcl_kt=p["vmc"][2], green_dot_cl=round(self.tune.get("gd", .604 * (self.tune.get("cdf", m.CD0[0]) / m.KIND[0] / (.0138 / .0440)) ** .5), 4)); q = p["mtow"] / 283000; v["v1_ratio"] = self.tune.get("v1") or [[round(a[0] * q, 1)] + a[1:] for a in A["speeds"]["v1_ratio"]]
         # rotation at take-off (Airbus Safety First, "A focus on the takeoff rotation"): direct stick-to-elevator law on the A330-200/-300 and A340-200/-300 (only the A340-300 of these keeps its tail off the ground), pitch-rate law on all later types
         if t in ("a330-200", "a330-300", "a340-200", "a340-300"): c["gains"] = dict(c["gains"], rotation_direct=True, rotation_gain=self.tune.get("rotg", .78), rotation_damping=self.tune.get("rotq", .80), rotation_rate_limit=4.0, tail_protection=t == "a340-300", blend_time=2.5)
-        self.gear(c, A); c["wing_flex"] = dict(A["wing_flex"], ref_mass_kg=round(p["mtow"] * .88, -3), lift_gain={"a33": 2.5, "a34": 2.9, "a38": 4.1}[t[:3]], offset=.45, omega1={"a33": 7.2, "a34": 6.2, "a38": 4.6}[t[:3]], omega2={"a33": 19, "a34": 16, "a38": 12}[t[:3]])
+        self.gear(c, A); c["wing_flex"] = dict(A["wing_flex"], ref_mass_kg=round(p["mtow"] * .88, -3), lift_gain=self.FLEX[t[:3]][0], offset=.45, omega1=self.FLEX[t[:3]][1], omega2=self.FLEX[t[:3]][2])
         w = p["wing_l"] * KGL / 2; c["fuel"] = dict(wing_kg=round(w, 1), centre_kg=round(max(p["centre_l"] * KGL, 1.0), 1), trim_kg=round(p["trim_l"] * KGL, 1), max_imbalance_kg=3000, trim_x=m.TANKS[3][1][0], cg_target=round(p["cg"][1] + (.07 if not big else .04), 3), cg_aft=.385 if not big else .43)
         c["fuel"].update(low_kg=3300 if t[3] != "5" and ne < 4 or t in ("a340-200", "a340-300") else 5000 if not big else 6000); c["fuel"].update(dict(trim_ground_kg=2400, trim_ground_from_kg=36500) if not big else {})                       # E, from training notes
         c["fuel"].update(self.tanks())
@@ -157,7 +158,7 @@ class Type:
     def gear(self, c, A):
         """legs so that the aircraft stands at the published heights: springs of the A350 scaled with the load, extended length from the height at maximum weight"""
         p, s, m = self.p, self.s, self.m; g, G0 = s.gear, A["gear"]; W = (p["mtow"] + 900) * G; cg = m.LEMAC + p["cg"][1] * m.MAC; f0, f1 = p["fdl"]; big = self.t.startswith("a380"); d0, d1 = (5.3, s.fus[-1, 0] - 11.5) if not big else (6.6, 50.5); fdl = lambda x: f0 + (f1 - f0) * (x - d0) / (d1 - d0); y = p["track"] / 2
-        extra = p.get("centre_gear") or p.get("body_gear"); legs = [dict(k="nose", x=g["nose"], y=0, n=1, ref=G0["nose"], wheels=2, R=p["nose_wheel"][0] / 2, twin=p["nose_wheel"][1], tk=1.2e6 if not big else 2.0e6), dict(k="main", x=g["main"], y=y, n=2, ref=G0["main"], wheels=4, R=p["tyre"] / 2, twin=p["bogie"][1], ax=p["bogie"][0], tk=p["tyre_k"])]
+        extra = p.get("centre_gear") or p.get("body_gear"); legs = [dict(k="nose", x=g["nose"], y=0, n=1, ref=G0["nose"], wheels=2, R=p["nose_wheel"][0] / 2, twin=p["nose_wheel"][1], tk=1.2e6 if not big else 2.0e6), dict(k="main", x=g["main"], y=y, n=2, ref=G0["main"], wheels=p.get("main_wheels", 4), R=p["tyre"] / 2, twin=p["bogie"][1], ax=p["bogie"][0], tk=p["tyre_k"])]
         if extra:
             sh = extra["share"]; xg = g["nose"] + extra["base"]; legs.append(dict(k="centre" if "centre_gear" in p else "body", x=xg, y=extra.get("track", 0) / 2, n=1 if "centre_gear" in p else 2, ref=G0["main"], wheels=2 * extra["axles"], R=p["tyre"] / 2 if "centre_gear" not in p or extra["axles"] > 1 else .70, twin=extra["twin"], ax=p["bogie"][0] if extra["axles"] > 1 else 0, tk=extra["tyre_k"], share=sh[1] / sh[0]))
         xm = legs[1]["x"]; r = legs[2]["share"] * legs[2]["n"] / 2 if extra else 0; xe = (xm + r * legs[2]["x"]) / (1 + r) if extra else xm; Fn = W * (xe - cg) / (xe - g["nose"]); Fm = (W - Fn) / 2 / (1 + r); F = [Fn, Fm] + ([Fm * legs[2]["share"]] if extra else [])
@@ -168,7 +169,7 @@ class Type:
             if L["k"] == "nose" and L["R"] > .55: leg["tyre_burst"] = 1.05e6 if big else 9.5e5          # burst load: 650 kN of the A350 nose tyre (E) times pressure x width x diameter
             if L.get("ax"): leg["bogie_axle"] = L["ax"]; leg["axles"] = L["wheels"] // 2
             elif L["k"] != "nose": leg.pop("bogie_axle", None); leg.pop("bogie_trim_deg", None)
-            if L.get("ax"): leg["bogie_trim_deg"] = (-8 if L["k"] == "main" else -6) if big else 9        # A330/A340: the rear wheels hang lowest, A380 (and A350): the front ones. P: only so do the lever arms of the Airbus eye-to-wheel table fit; angles E
+            if L.get("ax"): leg["bogie_trim_deg"] = p["bogie_tilt"][0 if L["k"] == "main" else 1] if "bogie_tilt" in p else (-8 if L["k"] == "main" else -6) if big else 9        # A330/A340: the rear wheels hang lowest, A380 (and A350): the front ones. P: only so do the lever arms of the Airbus eye-to-wheel table fit; angles E
             out[L["k"]] = leg; heights.append((L["k"], round(F[q] / G / 1000, 1), round(ext, 3)))
         self.legs = heights; k = Fm / ref[1]; out["brakes"] = dict(G0["brakes"], max_torque=round(G0["brakes"]["max_torque"] * k * self.tune.get("brake", 1.0), -2), heat_mass=round(85 * k), antiskid_slip=self.tune.get("slip", .0242), braked=["main"] + (["centre"] if p.get("centre_gear", {}).get("axles") == 2 else ["body"] if big else [])); out["steering"] = dict(G0["steering"], tiller_deg=72 if not big else 70)
         out["steering"]["tiller_deg"] = p.get("tiller", 72)
@@ -205,7 +206,7 @@ class Type:
         return dict(type=self.t, title=p["title"], turn=self.TURN[self.t], turn_points=[[round(yt, 2), mid(s.tte, s.tte, yt)], [round(yh, 2), mid(s.hte, s.hte, yh)]], vapp_kt=p["vapp"][0], vapp_kg=p["vapp"][1], payload_range=[list(x) for x in p["pr"]], cruise_mach=p["cruise"], tail_angle_deg=list(p["tail_angle"]), fdl_m=list(p["fdl"]), thrust_n=self.deck["static_toga_n"], n_engines=self.ne, tofl=q("tofl"), tofl15=q("tofl15"), lfl=q("lfl"))
     def write(self, root=None):
         d = os.path.join(root or AC, self.t, "fdm"); os.makedirs(os.path.join(d, "engines"), exist_ok=True); open(os.path.join(d, self.t + ".xml"), "w").write(self.m.xml().replace("tools/gen_model.py", "common/airbus/gen_fdm.py")); c = self.config(); c["family"] = 345 if self.t[:6] in ("a340-5", "a340-6") else int(self.t[1:4]); c["systems"]["ac_volt"] = 115
-        open(os.path.join(d, "fdm.json"), "w").write("{\n" + ",\n".join(f' {json.dumps(k)}: {json.dumps(v)}' for k, v in c.items()) + "\n}\n"); pub = self.published(); pub.update(tofl_factor=1.07, tofl_tol=12) if self.t in ("a340-200", "a340-300") else None; json.dump(pub, open(os.path.join(d, "published.json"), "w")); txt = open(os.path.join(HERE, "engines", self.p["engine"] + ".json")).read(); txt = re.sub(r'"toga_mach_n1c": [-.\d]+', f'"toga_mach_n1c": {self.tune.get("tmach", .055):.4f}', txt); open(os.path.join(d, "engines", self.p["engine"] + ".json"), "w").write(txt); return c
+        open(os.path.join(d, "fdm.json"), "w").write("{\n" + ",\n".join(f' {json.dumps(k)}: {json.dumps(v)}' for k, v in c.items()) + "\n}\n"); pub = self.published(); pub.update(tofl_factor=1.07, tofl_tol=12) if self.t in ("a340-200", "a340-300") else None; pub.update(tofl_light=11.5) if self.t.startswith("a380") else None; json.dump(pub, open(os.path.join(d, "published.json"), "w")); txt = open(os.path.join(HERE, "engines", self.p["engine"] + ".json")).read(); txt = re.sub(r'"toga_mach_n1c": [-.\d]+', f'"toga_mach_n1c": {self.tune.get("tmach", .055):.4f}', txt); open(os.path.join(d, "engines", self.p["engine"] + ".json"), "w").write(txt); return c
 TUNE = json.load(open(os.path.join(HERE, "tune.json"))) if os.path.exists(os.path.join(HERE, "tune.json")) else {}
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")] or list(SPEC)

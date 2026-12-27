@@ -15,8 +15,9 @@ public:
     enum Rating { TOGA, MCT, CLB };
     double rating(Rating, const EngineAmb&) const;                                    // corrected N1 limit
     double idle(const EngineAmb&, bool flight, bool approach) const;
+    Table1 eprT;                                                                      // pressure ratio on the gauge against corrected fan speed ("epr"); without one the pressure ratio of the fan
     Table1 wc, fpr, ffPj, n2c, n3c, egt, toga, mct, clb, idleFlt, idleApp, accel, decel;
-    double togaMach = 0, fanRunDown = 125;   /* %N1 s: LP rotor 800 kg m2 (E) at 2400 rpm holds 25 MJ, the fan takes 37 MW */
+    double togaMach = 0, jetHeat = 1, n1Red = 0, fanRunDown = 125;   /* %N1 s: LP rotor 800 kg m2 (E) at 2400 rpm holds 25 MJ, the fan takes 37 MW */
     double n1Ref, ffMach, cdaWm, revGross, idleGnd, flat, tempSlope, revTime, cv, etaFan, staticToga = 374500, maxRevN1c = 0.72, n1Scale = 1;            // n1Scale: N1 in per cent of the manual for 1 % of this map
     int spools = 3; std::string param = "thr"; json limits; double inletFlow = 1;                                      // what the display shows (thr, tpr, epr, n1), limits of the type certificate
     double n3Idle, n3Light, n3Starter, starterRate, lightRate;

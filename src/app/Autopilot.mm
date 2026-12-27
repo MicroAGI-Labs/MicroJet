@@ -22,8 +22,9 @@ void Sim::apSwitch(int w){auto&b=bus;yourControls();const bool wow=b.get("gear/l
   else{const bool on=b.get("ap/athr")>.5;if(!on){b.set("ap/cmd/athr",1);apT=.3;apSay=2;}else if(wow||b.get("ap/athr-active")<.5)b.set("ap/cmd/athr-disconnect",1);else{/*as with the button on the levers: they are put where the thrust is now, so that nothing jumps*/const double m=b.get("ap/lever-match");b.set("ap/cmd/athr-disconnect",1);leverTo=-1;setLevers(b,m);}}}
 void Sim::apUpdate(double dt){auto&b=bus;auto g=[&](const char*p){return b.get(p);};if(dt<=0||!ready)return;const bool wow=g("gear/left/wow")>.5||g("gear/right/wow")>.5,mine=!cp.phase;const double tla=g("controls/tla-1");
   // autothrust asked for in the air: it only works with the levers in the climb detent, so they go there (above the thrust reduction height; at take-off they stay where they are)
-  if(g("ap/cmd/athr")>.5&&g("ap/athr")<.5&&!wow&&mine&&tla>-.01){const bool high=g("pos/ra-ft")>1000||tla<.6;if(high&&std::fabs(tla-.70)>.01){leverTo=.70;if(tla<.05)setLevers(b,.05);}}
+  if(!H.bo&&g("ap/cmd/athr")>.5&&g("ap/athr")<.5&&!wow&&mine&&tla>-.01){const bool high=g("pos/ra-ft")>1000||tla<.6;if(high&&std::fabs(tla-.70)>.01){leverTo=.70;if(tla<.05)setLevers(b,.05);}}
   if(leverTo>=0){const double n=tla<leverTo?std::min(leverTo,tla+dt*.9):std::max(leverTo,tla-dt*.9);setLevers(b,n);if(n==leverTo){leverTo=-1;b.setStr("ui/click-type","lever-detent");b.set("ui/click-seq",g("ui/click-seq")+1);}}
+  if(H.bo){/*with an easy flight or a co-pilot the other pilot trims, sets the tanks and quiets the warnings; on the glass, where no trim switch lies under the thumb, trims*/const bool help=easy.on||cp.phase;b.set("ap/assist",help);b.set("fbw/trim-help",help||(c.budget.tablet&&trimHelp));}
   // keyboard-only flying: the levers follow by themselves
   const bool at=g("ap/athr")>.5;if(easy.on&&atWas&&!at&&g("ap/athr-inhibit")<.5)b.set("ap/athr-inhibit",2);atWas=at;/*switched off by hand: full thrust does not bring it back, only the pilot does*/
   /*a message from the controllers rings every 15 s until somebody answers it: with a second pilot flying or helping, that pilot does*/
@@ -36,15 +37,17 @@ void Sim::apUpdate(double dt){auto&b=bus;auto g=[&](const char*p){return b.get(p
   const int ap=(int)(g("ap/ap1")+g("ap/ap2")+.5),sm=g("ap/spd-managed")>.5;const std::string la=b.str("ap/fma/lat"),ve=b.str("ap/fma/vert"),th=b.str("ap/fma/thrust");const bool ca=g("ap/appr-armed")>.5;
   if(apFresh){apFresh=false;pAp=ap;pAt=at;pSm=sm;pCa=ca;pLa=la;pVe=ve;return;}if(!mine){pAp=ap;pAt=at;pSm=sm;pCa=ca;pLa=la;pVe=ve;apT=0;return;}
   auto kind=[](const std::string&v){return v.rfind("V/S",0)==0?std::string("V/S"):v;};
+  const std::string AT=H.bo?"Autothrottle":"Autothrust";
   if(apT>0&&(apT-=dt)<=0){
     if(apSay==0)say(ap?"The autopilot stays on":"Autopilot off: you fly",3);
     else if(apSay==1){if(!ap)say(wow?"The autopilot works after take-off":std::fabs(g("att/roll-deg"))>44?"Autopilot: level the wings first":b.str("fbw/law")=="DIRECT"?"Autopilot not available in direct law":g("fbw/high-aoa-prot")>.5?"Autopilot: lower the nose first":"Autopilot not available yet: climb above 100 ft",4);
       else say("Autopilot on: "+(la=="NAV"?std::string("flight plan"):la.rfind("LOC",0)==0?std::string("localizer"):"heading "+hdgText(b))+", "+(kind(ve)=="V/S"?fmq("%+.0f ft/min to ",g("ap/target-vs-fpm"))+altText(b):ve.rfind("ALT",0)==0?"holds the altitude":ve.rfind("G/S",0)==0?"glide slope":altText(b))+(at?", "+speedText(b):""),5);}
+    else if(H.bo)say(!at?(g("controls/at-arm")>.5?"Autothrottle armed":"Autothrottle not ready"):"Autothrottle on: "+speedText(b),4);
     else say(!at?wow?"Autothrust arms itself with take-off thrust (T)":g("fail/athr")>.5||g("sys/eng/n1-mode")>.5?"Autothrust not available":"Autothrust: engines or guidance computers not ready":g("ap/athr-active")>.5?"Autothrust on: holds "+speedText(b)+(sm?" (managed)":""):"Autothrust armed: it takes over with the levers at climb ( S )",4);
     pAp=ap;pAt=at;pSm=sm;}
   else if(apT<=0){
-    if(pAp&&!ap)say("Autopilot off: you fly",4);else if(pAt&&!at&&!wow)say("Autothrust off: you have the thrust",4);
-    else if(!wow&&pSm!=sm)say(sm?"Managed speed: "+speedText(b):"Selected speed: "+speedText(b)+(at?"":". Autothrust is off ( N )"),3);
+    if(pAp&&!ap)say("Autopilot off: you fly",4);else if(pAt&&!at&&!wow)say(AT+" off: you have the thrust",4);
+    else if(!wow&&pSm!=sm)say(sm?(H.bo?"Speed from the flight computer: ":"Managed speed: ")+speedText(b):"Selected speed: "+speedText(b)+(at?"":". "+AT+" is off ( N )"),3);
     else if(!wow&&pLa!=la&&(la=="HDG"||la=="TRACK"))say("Heading "+hdgText(b),3);else if(!wow&&pLa!=la&&la=="NAV")say("Following the flight plan",3);
     else if(!wow&&kind(pVe)!=kind(ve)&&(ve=="OP CLB"||ve=="CLB"))say("Climbing to "+altText(b),3);else if(!wow&&kind(pVe)!=kind(ve)&&(ve=="OP DES"||ve=="DES"))say("Descending to "+altText(b),3);
     else if(!wow&&kind(pVe)!=kind(ve)&&kind(ve)=="V/S")say(fmq("Vertical speed %+.0f ft/min",g("ap/target-vs-fpm")),3);

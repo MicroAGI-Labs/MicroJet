@@ -71,7 +71,7 @@ void mfd(Frame& f, int side) { mfdPage(f, side); menus(f, side, 0); }
 void mfdPage(Frame& f, int side) { int pg = (int)f.p.g(side ? "controls/mfd-r-page" : "controls/mfd-l-page"); if (pg == 0) pg = side ? 2 : 1; switch (pg) { case 1: case 10: fpln(f, side); break; case 3: fuelLoad(f, side); break; case 7: directTo(f, side); break; case 8: initPage(f, side); break; case 9: secondary(f, side); break; case 12: arrival(f, side, false); break; case 13: arrival(f, side, true); break; case 14: position(f, side); break; case 15: holdPage(f, side); break; default: perf(f, side); } }
 
 // ---------------------------------------------------------------- OIS (onboard information system)
-std::string acType(Props& p) { const std::string t = p.s("cfg/type"); const int n = (int)p.g("cfg/family", 350); return t.find(std::to_string(n)) != std::string::npos ? t : n == 350 ? "A350-941" : "A" + std::to_string(n); }     // cfg/type: set by the display suite of the other types
+std::string acType(Props& p) { const std::string t = p.s("cfg/type"); const int n = (int)p.g("cfg/family", 350); return t.find(std::to_string(n)) != std::string::npos ? t : n == 350 ? "A350-941" : (n >= 700 ? "B" : "A") + std::to_string(n); }     // cfg/type: set by the display suite of the other types
 namespace {
 
 void airportMap(Frame& f, const GroundChart& g, double zm) {      // moving map, north up: runways, taxiways, stands, own aircraft and the taxi route

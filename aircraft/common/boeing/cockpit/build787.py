@@ -1,0 +1,15 @@
+"""Builds the 787-9 flight deck: aircraft/b787-9/cockpit/{cockpit.glb,cockpit.json,textures/}.   usage: build787.py [--notex] [--tiles] [--loose]     (COCKPIT_OUT = other folder)"""
+from lay787 import *
+import deck,main787,ovh787,ped787,shell787,furn787
+from deck import m,t,V,L
+deck.begin(); main787.build(); ped787.build(); ovh787.build(); shell787.build(); furn787.build()
+OWN=lambda: dict(trim_side=t('plastic',0x8C8F91,1.,.8),trim_light=t('plastic',0xB9BBBB,1.05,.8),trim_grey=t('plastic',0x54585B,1.,.8),trim_frame=t('plastic',0x64686B,1.,.8),glareshield=t('leather',0x1B1C1E,1.15,.9),soft_black=t('plastic',0x151719,1.05,1.),
+ seat_shell=t('plastic',0x63676A,.85,.5),leather_dark=t('leather',0x222427,.95,1.),fabric=t('fabric',0x33373D,1.,1.),sheepskin=t('sheep',0x5F6164,1.,1.),carpet=t('carpet',0x34373B,1.,1.),floor_studs=t('studs',0x2C2F32,1.,1.),panel_plain=m(ck.PAN,.5),du_frame=m(0x1E2022,.42),knob_grey=m(0x9FA3A6,.45),hud_glass=m(0xBFE8D8,.02,0.,.07),hud_edge=m(0x3A4642,.15))
+E0=[float(x) for x in EYE]; EF=[E0[0],-E0[1],E0[2]]
+views=[V('Captain',E0,0,-18,66),V('First Officer',EF,0,-18,66),V('Centre',[3.20,0,1.00],0,-17,66),V('Overhead',[2.90,0,.66],0,69,62),V('Aft overhead',[3.10,0,.80],0,70,56),V('Pedestal',[2.87,0,.70],0,-73,62),V('Aft pedestal',[3.13,0,.63],0,-73,56),V('MCP',[2.77,-.06,.84],0,-16,50),V('Captain displays',[2.52,-.45,.665],0,-32,66),V('Keypad',[2.56,-.17,.60],0,-56,50),V('Side display',[2.72,-.72,.72],-50,-42,50),V('Jump seat',[3.46,.12,1.03],0,-12,62)]
+rx=('vhf1','vhf2','vhf3','int','cab','pa','hf1','hf2','sat1','sat2','ils','vor1')
+D={**{f'controls/rmp{n}-vol-{k}':.6 for n in(1,2) for k in rx},**{f'b/x/obs-vol-{k}':.6 for k in rx},**{f'controls/rmp{n}-rx-{k}':1 for n in(1,2) for k in('vhf1','vhf2','int','cab')},**{f'b/tcp/{n}/bright':.85 for n in(1,2,3)},**{f'controls/{d}-brightness-{s}':.85 for d in('pfd','nd') for s in 'lr'},**{f'b/com/{n}/sens':.5 for n in(1,2,3)},
+ 'cfg/rmp-classic':1,'controls/wxr-mode':1,'controls/wxr-bright-l':1,'controls/wxr-bright-r':1,'controls/xpdr-sys':1,'controls/tcas-mode':3,'cockpit/lamp':1,'cockpit/integ':.35,'cockpit/integ-ovhd':.35,'controls/light-panel':.35,'controls/light-ovhd':.35,'controls/light-cabin':1,'controls/light-fcu':.8,'controls/sd-brightness':.8,'controls/hud-brightness':1,
+ 'controls/ir-1':1,'controls/ir-2':1,'controls/ir-3':1,'controls/ovhd/air-flow':1,'controls/seat-belts':1,'controls/no-mobile':1,'controls/at-arm':1,'controls/fd-1':1,'controls/fd-2':1,'sys/brakes/accu-psi':3000,'controls/anti-ice-wing':.25,'controls/anti-ice-eng':.25,'controls/anti-ice-eng2':.25,
+ 'controls/efis-l-range':20,'controls/efis-r-range':40,'controls/efis-l-mode':3,'controls/efis-r-mode':3,'controls/efis-l-traf':1,'controls/efis-r-traf':1,'controls/baro-std':0,'controls/baro-inhg':0,'b/efis/l/mins-ref':1,'b/efis/r/mins-ref':1,'b/sw/fmc':1,'b/com/1/sel':0,'b/com/2/sel':1,'b/com/3/sel':2,'b/start-1':1,'b/start-2':1}
+deck.finish(OWN,'b787',views,shell787.lights(L),D,dict(captain=E0,first_officer=EF))

@@ -17,13 +17,14 @@ What comes from elsewhere, and under which terms. The code of MicroJet itself is
 | Texture compressor (build tool only) | astc-encoder | Apache 2.0 |
 | Single-header libraries in `third_party/single` | see the head of each file | MIT / public domain |
 | A350 model, cockpit, textures, flight model, displays, sounds | made for this project from published dimensions and data | sources in `aircraft/a350-900/fdm/SOURCES.md` and `aircraft/a350-900/sounds/SOURCES.md` |
+| Boeing models, cockpits, flight models, displays, sounds | made for this project from published dimensions, type certificates, airport planning documents and accident reports | every number with its source in `aircraft/common/boeing/data/<type>.md` |
 | Ground crew (people and their movements) | Microsoft Rocketbox avatar library | MIT |
 | Boarding bridges at Geneva | OpenStreetMap contributors (Overpass) | ODbL 1.0, as above |
 | Positions of vehicles and parked aircraft | read from the aerial photos above with an Ultralytics YOLO detector | the detector is AGPL 3.0; it is neither part of the game nor of this repository |
 | Spoken call-outs | made with the open speech model Kokoro-82M (hexgrad) | Apache 2.0 |
 | Radio and co-pilot voices | the system voices of macOS and iPadOS, spoken by your own device while you play; nothing of them is distributed | |
 | Fonts of the displays | drawn for this project (`src/avionics/font`) | MIT, as the code |
-| Names "Airbus", "A350", "Rolls-Royce", "Trent" | trademarks of their owners | no connection with or approval by them |
+| Names "Airbus", "A350", "Boeing", "727" to "787", "Dreamliner", "Rolls-Royce", "Trent", "GE Aerospace", "GEnx", "CFM", "Pratt & Whitney" | trademarks of their owners | no connection with or approval by them |
 
 A FlightGear A350 package (GPL) was opened as a reference for the cockpit layout and engine data. No geometry, texture, sound or code from it is used.
 

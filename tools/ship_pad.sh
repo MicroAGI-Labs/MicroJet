@@ -12,6 +12,7 @@ o=sys.argv[1];skip={'.cache','src','refs','__pycache__','previews','trace'}
 for d,ds,fs in os.walk('aircraft'):
     if d.count('/')==1 and d!='aircraft/common' and not os.path.exists(d+'/aircraft.json'): ds[:]=[];continue   # not finished
     ds[:]=[x for x in ds if x not in skip]
+    if d=='aircraft/common/boeing': ds[:]=[x for x in ds if x not in ('data','derivs','ground','damage','engines','cockpit')]   # numbers and programs, only for the generators
     q=[os.path.join(d,f) for f in fs if not f.endswith(('.py','.npz','.pyc','.md','.log')) and not f.startswith('.')]
     if q: os.makedirs(o+'/'+d,exist_ok=True); subprocess.check_call(['cp','-c']+q+[o+'/'+d])
 P

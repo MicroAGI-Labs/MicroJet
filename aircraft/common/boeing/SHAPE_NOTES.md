@@ -1,0 +1,33 @@
+# Outer shapes of the Boeing types: what is measured, what is assumed
+Numbers: `shape.py` (class `Shape`, same names as the Airbus one), body lines: `lines.json` made by `read_lines.py`. Source: Boeing's CAD three-views (`trace/`), printed dimensions of the airport manuals (`refs/boeing/acap`).
+Frame: x aft of the nose tip, y right, z up from the middle between crown and keel of the constant section (747: of the part behind the upper deck).
+
+## Measured in the drawings (about 1 cm, plan view 2 to 3 cm)
+* Body: crown, keel, half breadth over x; section of the constant part (double lobe of 727/737/757/767/787, circle of the 777, two circles of the 747).
+* Wing: leading and trailing edge, body fillet, tips; hinge lines and ends of flaps, ailerons, slats, Krueger flaps, spoilers; height over the span from the front view; places of the flap tracks.
+* Tailplanes and fins with elevators, rudders, tabs, dorsal fillets; 727: tailplane height on the fin, three engines, S-duct openings. * Engines: axis, lip, nozzles, diameter. Gear: axles, tyres (with the printed wheelbase and track).
+* 737-800: the detailed drawing (without winglets) for everything; the winglet from the drawing `737-800W`. That one is simpler and has the inner wing up to 0.4 m further aft, so only its winglet is used.
+* Reference chord: length and place from the "percent MAC" scale of the gear load charts (chapter 7.4) and the printed wheelbase. 727: from the drawing (no readable chart), 21.60 m.
+
+## Assumed
+* Relative thickness of wings and tails (`tc`): from published averages and the front views; no drawing shows it. Twist and camber are not in this file.
+* 787-9 spoilers (not drawn: 7 per side, equal pieces), 777 and 787 flaperon hinge, 747 divisions of the 13 Krueger flaps (equal pieces inside each group), kind of spoiler (flight/ground).
+* 747-400 and 767 engine: the drawing shows the PW4000, the lip is put at the printed CF6 place; 757: the printed RB211 place, length and the common nozzle estimated.
+* Tyre widths from the size printed in the manual. Ground line of 727, 757, 777, 787 from the drawn wheels.
+
+## Checks (`python shape.py`)
+Whole wing area with the chord held constant through the body against Boeing's reference area: 737 +3.7 %, 777 +1.9 %, 787 +2.4 %, 747 +4.2 %, 767 +1.5 %, 757 -1.1 %, 727 -1.5 % (Boeing's reference areas count the inner glove only in part). Mean chord of the outer trapezoid: 777 7.08 (7.07), 747 8.32 (8.32), 767 6.04 (6.03), 757 5.09 (5.07), 727 4.63 (4.59), 787 6.51 (6.27), 737 3.69 (3.96).
+Use `s.S`, `s.mac`, `s.lemac` as reference values, the edges for the lattice. The 747 reference chord starts 1.0 m ahead of the trapezoid's: that is what the chart says.
+Tailplanes to the centre line: 32.4 (32.8), 101.7 (101.3), 77.1 (77.3), 137.5 (136.6), 50.7 (50.4), 35.1 (34.9); the 767 book value 59.9 is the part outside the body (64.4). Fins above the body within 4 %, except 787 (47 against 40) and 727 (the traced area includes the inlet of the middle engine). The comparison values of the tails come from reference books and were not looked up again.
+* 737 wheel well: the side view shows its outline (x 18.727 to 20.208, so 1.48 m across, slot of the leg 19.149 to 19.649, hinge at x 19.40). The tyre is 1.13 m, a rubber ring fills the rest. Used in `model/types_/b737_800.py` (`WELL`, `GSLOT`).
+
+## Exterior models (`model/`)
+* One type: `cd model; AC_TYPE=<type> nice -n 15 ../../../../.venv/bin/python build.py --quality 1.15 [--textures]`, then `check.py <type>` (compares with the drawing, writes `shots/bo/ext/chk_*.png`), `softview.py` for pictures without the graphics chip. Everything that differs between the types is in `model/types_/<type>.py`; the leg lengths there only in `FDM` (copied from `fdm.json`: change both together).
+* Node names beyond the Airbus set: `MainGearBogie`, `MainGearDoorLeg` / `MainGearDoor` / `MainGearHingedDoor` / `MainGearStrutDoor`, `NoseGearDoorFwd` / `NoseGearDoorAft`, `MainStay{Fwd,Aft}{Upper,Lower}`, `MainLock*`, `MainPitchTrim{A,B}`, `Body*` (747 body gear), `FlapFwd*`, `FlapAft*`, `SpAct*`, `RudderLwr`, `RudderTab`, `RudderTabLwr`, `ElevatorOutbd`, `TRDoor<k>_<engine>` (727); all with L / R at the end. Fin, StabL and StabR hang on the body as separate nodes on every type (the 727 loses them one after the other).
+* Bogie in the air (`bogie_trim_deg`, + = toes up, from photos): 747 wing gear +53, body gear +7; 757 +10; 767 -16; 777 +13; 787 +10.
+* Corrections against `shape.py`: `TIP_Y` (767: the plan view gives 51 mm too much span), `FIN_FIX` (747, 767, 727: foot and top of the fin). The drawn ground line of the 777 is 6 cm below its drawn main tyres.
+* Not measured (E): door shapes and depth of all wheel bays, hinge and bay of the 747 body gear, folded position of the legs except the 737, brace joints, flap tracks inside the fairings, deflection of the inner vanes, breadth of the last metre of the 757 body, cowl lines of the RB211 (the drawing shows the PW2037) and of the CF6 (767 and 747 drawings show the PW4000), rear fairing of the 767, 727 inside of the S-duct, stairs outline and tail skid.
+* Folded and half folded gear against ceiling, walls and doors of the bay: all types checked (27 December). Left over: 747 tyre 6 mm in the seal for a moment, 33 mm in a door actuator and 7 mm at a door fitting; 767 leg 27 mm in its ceiling (hidden); 737 tyre 3 to 5 cm through the rubber ring (it bends there on the real aircraft too), torque link up to 5 cm at the slot edge for a moment; 787 front brace 6 to 10 cm at the corner of the bay at half travel (hidden). Bearing blocks in the wing follow the upper skin (`under` in `truck.py`).
+* 727 main gear: the side view shows leg and door leaving the wing at x 23.28 to 23.55 and leaning aft, a rigid drag strut from the front end of the axle (through the wing surface at x 22.6) and no folding side brace; so the hinge is at (23.25, 2.95, -1.15) (M), hinge line, bays and doors (E). Tailplane: -2 to +12 degrees from `fdm.json` (+ = its leading edge down, nose-up trim; Boeing's range is not published, E), closed on the bullet at both ends.
+* 727 wing from below: deepest point of the root -1.69 against -1.73 (front view) and -1.75 (side view); behind the leg, x 23 to 25, the drawn lower line of the side view is 8 to 17 cm lower than wing and flaps of the model (inner flap track or fillet, not modelled).
+* 727 not measured (E): inside of the S-duct, outline of the belly stairs, reverser doors, flap tracks, APU outlet, breadth of the bays. `CHART_X` puts the joint of the two texture rows between the overwing exits, `PAINT_TEX` makes the triangles under the straight paint lines finer (`lean.py`).

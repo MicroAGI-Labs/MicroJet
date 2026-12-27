@@ -2,7 +2,7 @@
 The same game as on the Mac: same physics, same aircraft files, same cockpit logic. Only the picture outside the aircraft is simplified: airports and runways keep every detail, the land gets coarser the further away the next airport is, small houses disappear 3 km from airports, and no cars drive on the roads. Tested on a 13-inch iPad Pro (M5) with iPadOS 27.2. Other iPads with an M-series chip and iPadOS 18 or newer should work, but nobody has tried them yet.
 
 ## Put it on your iPad
-You need a Mac with Apple silicon, Xcode from the App Store in a version that knows your iPadOS, an Apple ID (a free one is enough), a USB cable, and about 45 GB free on the Mac and 12 to 20 GB on the iPad.
+You need a Mac with Apple silicon, Xcode from the App Store in a version that knows your iPadOS, an Apple ID (a free one is enough), a USB cable, and about 50 GB free on the Mac and 17 to 25 GB on the iPad.
 
 1. Get the source and the scenery. Add `--alps` for the whole scenery:
    ```bash

@@ -1,16 +1,17 @@
 #include "Engine.h"
 namespace fdm {
 EngineDeck::EngineDeck(const json& j)
-    : wc(j["fan_flow_kgps"]), fpr(j["fan_pr"]), ffPj(j["ff_vs_jet_power"]), n2c(j["n2c"]), n3c(j["n3c"]), egt(j["egt_ratio"]), toga(j["toga_n1c"]), mct(j["mct_n1c"]), clb(j["clb_n1c"]),
+    : eprT(j.contains("epr") ? j["epr"] : j["fan_pr"]), wc(j["fan_flow_kgps"]), fpr(j["fan_pr"]), ffPj(j["ff_vs_jet_power"]), n2c(j["n2c"]), n3c(j["n3c"]), egt(j["egt_ratio"]), toga(j["toga_n1c"]), mct(j["mct_n1c"]), clb(j["clb_n1c"]),
       idleFlt(j["idle_flight_n1c"]), idleApp(j["idle_approach_n1c"]), accel(j["accel"]), decel(j["decel"]) {
-    n1Ref = j["n1_ref_rpm"]; ffMach = j["ff_mach"]; cdaWm = j["windmill_cda"]; revGross = j["reverse_gross"]; idleGnd = j["idle_ground_n1c"]; maxRevN1c = j.value("max_reverse_n1c", 0.72); flat = j["flat_rating_isa_dev"]; togaMach = j.value("toga_mach_n1c", 0.0); tempSlope = j["temp_slope"];
+    n1Ref = j["n1_ref_rpm"]; ffMach = j["ff_mach"]; cdaWm = j["windmill_cda"]; revGross = j["reverse_gross"]; idleGnd = j["idle_ground_n1c"]; maxRevN1c = j.value("max_reverse_n1c", 0.72); flat = j["flat_rating_isa_dev"]; togaMach = j.value("toga_mach_n1c", 0.0); jetHeat = j.value("jet_heat", 1.0);      // jet_heat: temperature of the jet against that of air which was only compressed: 1 for high bypass ratios (nearly all of the jet is cold), 1.65 for the JT8D: such an engine keeps its thrust much better at speed and height
+    tempSlope = j["temp_slope"];
     revTime = j["reverser_time"]; cv = j["cv"]; etaFan = j["eta_fan"]; staticToga = j["static_toga_n"]; auto& s = j["start"]; n3Idle = s["n3_idle"]; n3Light = s["n3_light"]; n3Starter = s["n3_starter"];
-    starterRate = s["starter_rate"]; lightRate = s["light_rate"]; n1Scale = j.value("n1_scale", 1.0); spools = j.value("spools", 3); param = j.value("thrust_parameter", std::string("thr")); limits = j.value("limits", json::object());
+    starterRate = s["starter_rate"]; lightRate = s["light_rate"]; n1Scale = j.value("n1_scale", 1.0); spools = j.value("spools", 3); param = j.value("thrust_parameter", std::string("thr")); limits = j.value("limits", json::object()); n1Red = limits.value("n1", 0.0);
 }
 EngineDeck::Perf EngineDeck::perf(double n, const EngineAmb& a) const {
     double m2 = a.mach * a.mach, Tt = a.T * (1 + 0.2 * m2), pt = a.p * std::pow(1 + 0.2 * m2, 3.5) * 0.995, th = std::sqrt(Tt / 288.15), dl = pt / 101325;
     double W = wc(n) * dl / th, fp = fpr(n), tau = 1 + (std::pow(fp, 0.2857) - 1) / etaFan, pr = std::max(1.0, pt * fp / a.p);
-    double Vj = std::sqrt(2 * 1005 * Tt * tau * std::max(0.0, 1 - std::pow(pr, -0.2857))) * cv, c = dl * th;
+    double Vj = std::sqrt(2 * 1005 * Tt * tau * jetHeat * std::max(0.0, 1 - std::pow(pr, -0.2857))) * cv, c = dl * th;
     double Pj = std::max(0.0, 0.5 * W * (Vj * Vj - a.tas * a.tas)) / (c * 1e6);
     return {W * (Vj - a.tas), W * Vj, W, Vj, c * ffPj(Pj) * (1 - ffMach * a.mach), c};
 }
@@ -22,7 +23,7 @@ double EngineDeck::n1cForThrust(double F, const EngineAmb& a) const {
 double EngineDeck::rating(Rating r, const EngineAmb& a) const {
     double h = a.pAlt / kFt, n = r == TOGA ? toga(h) : r == MCT ? mct(h) : clb(h);
     if (r == TOGA) n += togaMach * clamp(a.mach, 0, 0.3);                                       // the take-off rating lets the fan run a little faster as speed builds up
-    return n - tempSlope * std::max(0.0, a.isaDev - flat) - a.antiIce;
+    n -= tempSlope * std::max(0.0, a.isaDev - flat) + a.antiIce; return n1Red > 0 ? std::min(n, (n1Red - 0.8) / (100 * n1Scale * std::sqrt(a.T * (1 + 0.2 * a.mach * a.mach) / 288.15))) : n;      // the engine computer keeps the fan just below its red line (hot days at height)
 }
 double EngineDeck::idle(const EngineAmb& a, bool flight, bool approach) const {
     double h = a.pAlt / kFt; return !flight ? idleGnd : (approach ? std::max(idleApp(h), idleFlt(h)) : idleFlt(h)) + 3 * a.antiIce;
@@ -100,9 +101,9 @@ void Engine::step(double dt, const EngineCmd& c, const EngineAmb& a) {
     out.maxThrust = d_->netThrust(d_->rating(EngineDeck::TOGA, a), a); out.idleThrust = d_->netThrust(d_->idle(a, c.flightIdle, c.approachIdle), a);
     double ref = std::max(out.maxThrust, 1.0);
     out.thr = ph_ == Run ? clamp(100 * (pf.gross - pf.W * a.tas) / ref, 0, 110) : 0;
-    out.epr = ph_ == Run ? d_->fpr(n1c_) : 1; out.oilP = clamp(out.n3 * 0.95 - 8 + (90 - oilT_) * 0.12, 0, 130); if (out.n3 < 8) out.oilP = 0; out.oilP *= smooth(oilQ, 0.8, 4.5);
+    out.epr = ph_ == Run ? d_->fpr(n1c_) : 1; out.eprInd = ph_ == Run ? d_->eprT(n1c_) : 1; out.oilP = clamp(out.n3 * 0.95 - 8 + (90 - oilT_) * 0.12, 0, 130); if (out.n3 < 8) out.oilP = 0; out.oilP *= smooth(oilQ, 0.8, 4.5);
     out.oilT = oilT_; out.oilQ = std::max(0.0, oilQ - 3.0 * clamp(out.n3 / 60, 0, 1)); out.vib = 0.1 + 0.5 * smooth(out.n1, 20, 95) + 0.25 * std::exp(-std::pow((out.n1 - 62) / 6, 2)); out.vib += (fault.vib + fault.ice) * std::pow(out.n1 / 95, 1.6) + (popAge_ < 0.5 ? 2.5 : 0); if (out.n1 < 2) out.vib = 0; out.seized = fault.seize;
-    out.running = ph_ == Run; out.starting = ph_ == Crank || ph_ == Light;
+    out.running = ph_ == Run; out.starting = ph_ == Light || (ph_ == Crank && c.starter);      // only windmilling is not a start: the crew must see that the engine failed
     out.fanAngle = std::fmod(out.fanAngle + n1_ / 100 * d_->n1Scale * d_->n1Ref * 6.0 * dt, 360.0); out.used += out.ff * dt;
 }
 }  // namespace fdm

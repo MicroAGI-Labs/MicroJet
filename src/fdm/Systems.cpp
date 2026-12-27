@@ -2,10 +2,10 @@
 #include "Icing.h"
 #include <algorithm>
 namespace fdm {
-namespace { const char* const kAi[kEng] = {"controls/anti-ice-eng", "controls/anti-ice-eng2", "controls/anti-ice-eng3", "controls/anti-ice-eng4"}, * const kBld[kEng] = {"controls/ovhd/bleed-1-off", "controls/ovhd/bleed-2-off", "controls/ovhd/bleed-3-off", "controls/ovhd/bleed-4-off"}, * const kHn[kHyd] = {"G", "Y", "B"}, * const kHl[kHyd] = {"g", "y", "b"}, * const kHf[kHyd] = {"GREEN HYD", "YELLOW HYD", "BLUE HYD"}; }
+namespace { const char* const kAi[kEng] = {"controls/anti-ice-eng", "controls/anti-ice-eng2", "controls/anti-ice-eng3", "controls/anti-ice-eng4"}, * const kBld[kEng] = {"controls/ovhd/bleed-1-off", "controls/ovhd/bleed-2-off", "controls/ovhd/bleed-3-off", "controls/ovhd/bleed-4-off"}, * const kHn[kHyd] = {"G", "Y", "B", "4"}, * const kHl[kHyd] = {"g", "y", "b", "4"}, * const kHf[kHyd] = {"GREEN HYD", "YELLOW HYD", "BLUE HYD", "HYD 4"}; }
 Systems::Systems(const json& c) : lay_(c) {
     auto& f = c["fuel"]; cap[0] = cap[1] = f["wing_kg"]; cap[2] = f["centre_kg"]; cap[3] = f.value("trim_kg", 0.0); net.load(f, lay_); if (net.on()) net.sums(nullptr, cap); cgAim_ = f.value("cg_target", 0.40); trimGnd_ = f.value("trim_ground_kg", 0.0); trimFrom_ = f.value("trim_ground_from_kg", 1e9); lowFuel_ = f.value("low_kg", 3300.0); imb_ = f["max_imbalance_kg"];
-    calls_ = c["systems"]["ra_callouts"].get<std::vector<double>>(); bankCall_ = c["systems"].value("bank_callout", false); cabSched_ = Table1(c["systems"]["cabin_alt"]); maxDiff_ = c["systems"]["max_diff_psi"]; apuRate_ = 100.0 / (double)c["systems"]["apu_start_s"]; volume_ = c["systems"].value("cabin_volume_m3", 830.0); packFlow_ = c["systems"].value("pack_flow_kgps", 2.0);
+    calls_ = c["systems"]["ra_callouts"].get<std::vector<double>>(); bankCall_ = c["systems"].value("bank_callout", false); cabSched_ = Table1(c["systems"]["cabin_alt"]); maxDiff_ = c["systems"]["max_diff_psi"]; apuRate_ = 100.0 / (double)c["systems"]["apu_start_s"]; boeingLoad(c); volume_ = c["systems"].value("cabin_volume_m3", 830.0); packFlow_ = c["systems"].value("pack_flow_kgps", 2.0);
 }
 // speed limit without the protections: "310 KT/.82"
 static std::string altMax(const nlohmann::json& l, bool dir) { std::string v = l.value(dir ? "direct_max" : "altn_max", l.value("altn_max", std::string("310/.82"))); if (const auto p = v.find('/'); p != std::string::npos) v.insert(p, " KT"); return v; }
@@ -14,16 +14,16 @@ void Systems::reset(double kg, bool run, const State& s, PropertyBus& b) {
     setFuel(kg); fuel0_ = kg; evacT_ = 0; out = SystemsOut{}; for (auto& n : rstT_) for (auto& t : n) t = 0; bool gnd = s.wow; fieldElev_ = s.groundElev; cabin_ = gnd ? s.pAlt / kFt : std::max(0.0, cabSched_(s.pAlt / kFt)); cabinRate_ = 0; q_.clear(); active_.clear(); sayT_ = 0;
     phase = gnd ? (run ? 2 : 1) : 6; v1_ = vr_ = retard_ = false; v2500_ = !gnd && s.ra / kFt < 2500; lastRa_ = s.ra / kFt; lastRaCall_ = lastRa_; prevRed_ = prevAmb_ = 0; mw_ = mc_ = false; for (auto& w : warned_) w = false; for (auto& r : rep_) r = 0; for (auto& r : raSay_) r = 0; low_ = ga_ = m2W_ = gsHard_ = false; tcfT_ = mtc_ = mtcA_ = gsSay_ = m2T_ = closure_ = 0; raOld_ = s.ra / kFt; altMx_ = s.alt / kFt;
     out.apuN = run ? 0 : 100; out.apuAvail = !run; out.apuEgt = run ? 15 : 420;
-    for (int h = 0; h < lay_.nh; h++) out.hyd.psi(h) = run ? lay_.hydP : 0; out.acPower = true; slow_ = 1; rat = leaked = 0; emer = unreliable = frls = holeP_ = paxMask_ = false; adrSel = 0; cleared_.clear(); canc_.clear(); pc_ = isaPressure(cabin_ * kFt); unrT_ = mask_ = hyp_ = leakT_ = 0; crewO2_ = 1850; rng_.seed(5); for (double& x : pCov_) x = 0;
+    for (int h = 0; h < lay_.nh; h++) out.hyd.psi(h) = run && !(lay_.boeing && lay_.elec[h] == 3) /* a stand-by system is at rest */ ? lay_.hydP : 0; out.acPower = true; slow_ = 1; rat = leaked = 0; emer = unreliable = frls = holeP_ = paxMask_ = false; adrSel = 0; cleared_.clear(); canc_.clear(); pc_ = isaPressure(cabin_ * kFt); unrT_ = mask_ = hyp_ = leakT_ = 0; crewO2_ = 1850; rng_.seed(5); for (double& x : pCov_) x = 0;
     b.set("controls/apu-master", run ? 0 : 1); b.set("controls/apu-bleed", 1); b.set("controls/apu-auto", 1); overheadReset(run, s, b);
     if (!run && b.get("sim/cold-dark") > 0.5) { b.set("controls/apu-master", 0); b.set("controls/apu-auto", 0); out.apuN = 0; out.apuAvail = false; out.apuEgt = s.T - 273.15; apuGo_ = false; apuFlap_ = 0; }     // cold and dark: the crew starts from the batteries
-    b.set("warn/ack", 0); b.set("sys/doors/pax", 0); b.setStr("callout/last", ""); 
+    b.set("warn/ack", 0); b.set("sys/doors/pax", 0); b.setStr("callout/last", ""); boeingReset(run, b);
 }
 void Systems::say(const std::string& t, bool urgent) { if (urgent) q_.push_front(t); else if (q_.size() < 6) q_.push_back(t); }
 void Systems::step(double dt, const SysIn& i, PropertyBus& b, EngineCmd* ec) {
     const State& s = i.s; const EngineOut* e = i.eng;
     auto off = [&](const char* n) { return b.get(n) > 0.5; };
-    apuStep(dt, i, b); electrics(dt, i, b); bleedAir(dt, i, b, ec); hydraulics(dt, i, b); fuelStep(dt, i, b, ec); const double diff = cabinAir(dt, i, b); computers(dt, i, b);
+    if (lay_.boeing) boeingPanel(dt, i, b); apuStep(dt, i, b); electrics(dt, i, b); bleedAir(dt, i, b, ec); hydraulics(dt, i, b); fuelStep(dt, i, b, ec); const double diff = cabinAir(dt, i, b); computers(dt, i, b);
     // oxygen: passenger masks drop at 14 000 ft; the crew has its masks on a few seconds after the warning unless the supply is off. Without oxygen the time of useful consciousness runs out
     if (cabin_ > 14000 || off("controls/ovhd/mask-man-on")) paxMask_ = true; mask_ = cabin_ > 9550 && !s.wow ? mask_ + dt : std::max(0.0, mask_ - 5 * dt); const bool oxy = mask_ > 6 && !off("controls/ovhd/crew-oxy-off") && crewO2_ > 20; if (oxy) crewO2_ -= ((off("controls/oxy-n100-l") ? 0.5 : 0.12) + (off("controls/oxy-n100-r") ? 0.5 : 0.12)) * dt;     // two masks: half an hour at 100 %, about two hours diluted (E)
    
@@ -32,7 +32,7 @@ void Systems::step(double dt, const SysIn& i, PropertyBus& b, EngineCmd* ec) {
     // EVAC CAPT & PURS: when the cockpit does nothing, the purser starts the evacuation of a burning aircraft that has come to a stop
     { double fire = i.f.tankFire; for (double x : i.f.fire) fire = std::max(fire, x); const bool stop = s.wow && s.gs < 0.3 && (fire > 0.5 || i.f.hull > 0.5) && phase >= 9; evacT_ = stop ? evacT_ + dt : 0; if (evacT_ > 40 && !off("controls/ovhd/evac-capt") && !off("controls/ovhd/evac-capt-only") && !off("controls/ovhd/evac")) b.set("controls/ovhd/evac", 1); }
     // ---- flight phase (FWC-like)
-    double kt = s.cas / kKt; bool toPwr = i.in.tlaMax() > 0.80; int p0 = phase; bool anyRun = anyE(e);
+    double kt = s.cas / kKt; bool toPwr = i.in.tlaMax() > (lay_.boeing ? std::min(0.8, 0.85 * b.get("eng/lever-to")) : 0.80); int p0 = phase; bool anyRun = anyE(e);
     switch (phase) {
         case 1: if (anyRun) phase = 2; break;
         case 2: if (toPwr) phase = 3; else if (!anyRun) phase = 1; if (!s.wow && s.ra > 3) phase = 5; break;
@@ -47,9 +47,9 @@ void Systems::step(double dt, const SysIn& i, PropertyBus& b, EngineCmd* ec) {
     }
     if (phase != p0) { phaseT_ = 0; if (phase == 3) v1_ = vr_ = false; if (phase == 6) retard_ = false; } else phaseT_ += dt;
     if (s.wow) fieldElev_ = s.groundElev;
-    gpws(dt, i, b); ropsStep(dt, i, b);
+    gpws(dt, i, b); if (!lay_.boeing) ropsStep(dt, i, b);
     slow_ += dt; if (slow_ < 0.1) return; double sdt = slow_; slow_ = 0;
-    warnings(sdt, i, b);
+    if (lay_.boeing) boeingWarnings(sdt, i, b); else warnings(sdt, i, b);
     publishOverhead(diff, i, b);
 }
 // Three air data units. Ice or insects in a pitot tube trap the ram pressure: the unit then shows a speed that wanders with altitude. One odd unit is voted out; when two are wrong together nobody knows which speed is right.
@@ -91,7 +91,7 @@ void Systems::warnings(double dt, const SysIn& i, PropertyBus& b) {
     bay_ = !gnd && i.gear.leg[1].ext < 0.02 && bt > 550 ? bay_ + dt : b.get("dmg/wheel-fire-l") + b.get("dmg/wheel-fire-r") > 0.1 ? bay_ + dt : 0; if (bay_ > 3 || off("controls/ovhd/mlg-test")) { auto& a = red("WHEEL MLG BAY FIRE"); if (!off("controls/ovhd/mlg-test")) { todo(a, kt < 250, "MAX SPEED.........250 KT"); todo(a, i.in.gear > 0.5, "L/G....................DN"); } }
     if (f.det[kApu]) { auto& a = red("APU FIRE"); todo(a, off("controls/ovhd/fire-apu"), "APU FIRE P/B........PUSH"); todo(a, !f.bottle[kApu][0], "AGENT..............DISCH"); todo(a, b.get("controls/apu-master") < 0.5, "APU MASTER SW........OFF"); }
     if (!gnd && cabin_ > 9550) { auto& a = red("CAB PR EXCESS CAB ALT"); todo(a, mask_ > 6, "CREW OXY MASKS........ON"); todo(a, alt < 10500 || s.vs < -8, "DESCENT.........INITIATE"); todo(a, alt < 10500 || i.in.speedbrake > 0.5, "SPD BRK.............FULL"); todo(a, cabin_ < 14000 || paxMask_, "MASK MAN ON.........PUSH"); if (alt > 10500) a.act.push_back("MAX FL...........100/MEA"); }
-    const bool hBad = hydBad(); if (hBad && run && !gnd) { static const int ho[kHyd] = {0, 2, 1}; std::string w; for (int h : ho) if (h < lay_.nh && out.hyd.psi(h) < lay_.hydLow) w += (w.empty() ? "" : "+") + std::string(kHn[h]); auto& a = red("HYD " + w + " SYS LO PR"); todo(a, kt < 325, "MAX SPEED.........320 KT"); if (out.hyd.psi(lay_.gearH) < lay_.hydLow) a.act.push_back("L/G..........GRVTY ONLY"); }
+    const bool hBad = hydBad(); if (hBad && run && !gnd) { static const int ho[kHyd] = {0, 2, 1, 3}; std::string w; for (int h : ho) if (h < lay_.nh && out.hyd.psi(h) < lay_.hydLow) w += (w.empty() ? "" : "+") + std::string(kHn[h]); auto& a = red("HYD " + w + " SYS LO PR"); todo(a, kt < 325, "MAX SPEED.........320 KT"); if (out.hyd.psi(lay_.gearH) < lay_.hydLow) a.act.push_back("L/G..........GRVTY ONLY"); }
     if (!out.acPower && !gnd) { auto& a = red("ELEC EMER CONFIG"); if (lay_.ratHyd) { todo(a, emer || rat > 0, "RAT................MAN ON"); if (emer) todo(a, off("controls/ovhd/land-recovery"), "LAND RECOVERY..........ON"); } else todo(a, rat > 0, "EMER ELEC PWR......MAN ON"); if (!emer && rat >= 1) a.act.push_back("SPEED.............> 140 KT"); }
     if (!gnd && i.gear.leg[1].ext > 0.02 && kt > (double)lim["vle_kt"] + 4) red("L/G OVERSPEED").act.push_back("MAX SPEED.........250 KT");
     const int apW = (int)b.get("ap/off-warn"), atW = (int)b.get("ap/athr-off-warn"); const double apT = b.get("ap/off-time"), atT = b.get("ap/athr-off-time"); if (apW > 1) red("AUTO FLT AP OFF"); if (atW > 1) { auto& a = amb("AUTO FLT A/THR OFF"); a.act.push_back("THR LEVERS..........MOVE"); }
@@ -193,8 +193,9 @@ void Systems::gpws(double dt, const SysIn& i, PropertyBus& b) {
     const bool m2B = ldgFlap || (gsDot > -2 && gsDot < 2 && b.get("nav/ils/gs-valid") > 0.5 && locDot < 2) || (phase == 5 && s.airTime < 60) || (tad && rwNm < 10 && b.get("nav/gpws/rwy-ft") < 3500); const double cl = closure_; double hi, in;
     if (m2B) { hi = cl < 2900 ? 90 + 1.013 * (cl - 2120) : 880 - 0.088 * (cl - 2900); in = cl < 3020 ? 100 + 1.089 * (cl - 2360) : 819 - 0.0875 * (cl - 3020); if (ra < 90) hi = in = 0; }
     else { hi = cl < 3450 ? 0.614 * (cl - 1618) : cl < 4050 ? 1125 + 0.2817 * (cl - 3450) : cl < 6000 ? 1294 + 0.1636 * (cl - 4050) : 1613 - 0.018 * (cl - 6000); const double fast = cl < 4050 ? hi : cl < 6000 ? 1294 + 0.208 * (cl - 4050) : cl < 7400 ? 1700 + 0.136 * (cl - 6000) : 1890 + 0.054 * (cl - 7400); hi = lerp(hi, fast, clamp((kt - 220) / 90, 0, 1)); if (tad) hi = std::min(hi, 950.0); in = hi; }
-    const bool calm = tad && ldg && rwNm < 6 && std::fabs(gsDot) < 1 && locDot < 1 && b.get("nav/ils/gs-valid") > 0.5;   // envelope modulation: hills under a normal approach (Zurich 14, Bern 14) are known to the data base and give no warning on the beam
-    m2T_ = !gnd && !offG && !calm && ra > 30 && ra < hi ? m2T_ + dt : 0; bool terr = m2T_ > 1.6 && ra < in && !(m2B && ldg); if (terr) m2W_ = true; if (cl < 50 || gnd || ldg) m2W_ = false; const bool terrC = m2T_ > 0.3 || (m2W_ && !terr);   /* after PULL UP: TERRAIN until the ground no longer comes closer */
+    const bool calm = tad && rwNm < 6 && std::fabs(gsDot) < 1 && locDot < 1 && b.get("nav/ils/gs-valid") > 0.5;   // envelope modulation: hills under a normal approach (Zurich 14, Bern 14) are known to the data base and give no warning on the beam
+    const double lo2 = ldgFlap ? 200 + 400 * clamp((sr - 400) / 600, 0, 1) : 30;   // with landing flaps not below 200 ft, 600 ft from 1000 ft/min down (US patent 4 792 799): the ground before a runway may rise
+    m2T_ = !gnd && !offG && !calm && ra > lo2 && ra < hi ? m2T_ + dt : 0; bool terr = m2T_ > 1.6 && ra < in && !(m2B && ldg); if (terr) m2W_ = true; if (cl < 50 || gnd || ldg) m2W_ = false; const bool terrC = m2T_ > 0.3 || (m2W_ && !terr);   /* after PULL UP: TERRAIN until the ground no longer comes closer */
     // look ahead: the flight path of the next minute against the terrain data base (the simulator puts the time to the ground here)
     const double tAh = gnd || !tad ? 0 : b.get("nav/terrain-ahead-s"); tadC_ = tAh > 0 && tAh <= 60 ? tadC_ + dt : 0; tadW_ = tAh > 0 && tAh <= 30 ? tadW_ + dt : 0; const bool tadC = tadC_ > 0.8, tadW = tadW_ > 0.8; terr |= tadW;
     // modes 3 and 4c, after take-off or a go-around from below 245 ft, until 1500 ft or gear and flaps are set for landing: height lost, and never lower than three quarters of the height already gained (average of 15 s)
@@ -202,7 +203,7 @@ void Systems::gpws(double dt, const SysIn& i, PropertyBus& b) {
     altMx_ = up ? std::max(altMx_, altFt) : altFt; mtcA_ = up ? lag(mtcA_, ra, 15, dt) : 0; mtc_ = up ? std::max(mtc_, 0.75 * mtcA_) : 0; bool dont = up && !offG && ra > 30 && ra < 1500 && fpm < 0 && altMx_ - altFt > std::max(10.0, (ra - 77) / 9.78);
     // mode 4: gear or flaps not set; without the terrain data base higher at speed, up to 1000 ft at 250 kt
     const double lim4 = tad ? 500 : clamp(500 + (kt - 190) * 500 / 60, 500, 1000), lim4b = tad ? 245 : clamp(245 + (kt - 159) * 755 / 91, 245, 1000); const bool ap4 = !gnd && app && !up && !offG && ra > 30;
-    const bool tg = ap4 && !gearDn && kt < 190 && ra < 500 && fpm < 0, tf = ap4 && gearDn && !ldgFlap && !offF && kt < 159 && ra < 245 && fpm < 0, tt = (ap4 && fpm < 100 && ((!gearDn && kt >= 190 && ra < lim4) || (gearDn && !ldgFlap && !offF && kt >= 159 && ra < lim4b))) || (up && !offG && !ldg && ra > 30 && s.airTime > 10 && ra < std::min(mtc_, lim4));
+    const bool tg = ap4 && !gearDn && b.get("b/gpws-gear-off") < 0.5 && kt < 190 && ra < 500 && fpm < 0, tf = ap4 && gearDn && !ldgFlap && !offF && kt < 159 && ra < 245 && fpm < 0, tt = (ap4 && fpm < 100 && ((!gearDn && kt >= 190 && ra < lim4) || (gearDn && !ldgFlap && !offF && kt >= 159 && ra < lim4b))) || (up && !offG && !ldg && ra > 30 && s.airTime > 10 && ra < std::min(mtc_, lim4));
     // terrain clearance floor and runway field clearance floor (pages 26 to 28), in any configuration: height wanted over the ground and over the runway by the distance to the runway, which starts 1/4 and 1/2 NM before its end
     const double d1 = rwNm - 0.25, d2 = rwNm - 0.5, tcf = d1 < 4 ? 100 * d1 : d1 < 12 ? 400 : d1 < 15 ? 400 + 100 * (d1 - 12) : 700, rfcf = d2 > 0 && rwNm < 5 ? std::min(300.0, 200 * d2) : -1e9; const bool low1 = tad && !gnd && app && !up && fpm < 100 && ra > 10 && b.has("nav/gpws/rwy-nm") && (ra < tcf || b.get("nav/gpws/rwy-ft") < rfcf); tcfT_ = low1 ? tcfT_ + dt : 0; const bool tcfOn = tcfT_ > 0.8;
     const bool bk = bankCall_ && !gnd && !aess && (ra > 5 && (bank > (ra < 150 ? 10 + ra * 0.2 : ra < 1500 ? 40 : 45) + 3));
@@ -219,19 +220,24 @@ void Systems::gpws(double dt, const SysIn& i, PropertyBus& b) {
     // mode 5, below the glide slope: from 1.3 dots at half volume and again for every fifth more, from 2 dots below 300 ft aloud every 3 seconds; both limits wider below 150 ft
     { const double wide = ra < 150 ? 0.0125 * (150 - ra) : 0, top = clamp(500 - fpm, 500, 1000); const bool m5 = !gnd && app && !up && gearDn && !offG && !offS && b.get("nav/ils/gs-valid") > 0.5 && ra > 30 && ra < top && (ra < 500 || locDot < 2) && gsDot > 1.3 + wide, hard = m5 && ra < 300 && gsDot > 2 + wide;
       gsT_ = std::max(0.0, gsT_ - dt); if (!m5) { if (gsT_ <= 0) gsSay_ = 0; } else if (gsT_ <= 0 && (hard || gsSay_ <= 0 || gsDot > 1.2 * gsSay_)) { say("GLIDESLOPE"); if (hard) say("GLIDESLOPE"); gsSay_ = gsDot; gsT_ = hard ? 3 : 1; } gsHard_ = hard; b.set("warn/glideslope", m5); }
-    rep(6, b.get("ap/low-energy") > 0.5, "SPEED SPEED SPEED", 5);
+    rep(6, !lay_.boeing && b.get("ap/low-energy") > 0.5, "SPEED SPEED SPEED", 5);
     b.set("warn/pull-up", pull || terr); b.set("warn/terrain", (terrC || tadC) && !(pull || terr)); b.set("warn/sink-rate", sink); b.set("warn/bank-angle", bk);
-    if (const double pw = i.cfg["limits"].value("pitch_warn_deg", 9.0), pp = (s.theta + s.q * 1.0) * kDeg; (gnd || (app && ra < 50 && i.in.tlaMax() < 0.9)) && s.wowTime + s.airTime > 3 && pp > pw && s.gs > 30 && phase >= 6 && !warned_[3] && pitT_ <= 0) { say("PITCH PITCH", true); warned_[3] = true; pitT_ = 4; }   /* ready again only when the nose is down and no longer on its way up; before, one pull from a low pitch said it at every step */
+    if (const double pw = i.cfg["limits"].value("pitch_warn_deg", 9.0), pp = (s.theta + s.q * 1.0) * kDeg; !lay_.boeing && (gnd || (app && ra < 50 && i.in.tlaMax() < 0.9)) && s.wowTime + s.airTime > 3 && pp > pw && s.gs > 30 && phase >= 6 && !warned_[3] && pitT_ <= 0) { say("PITCH PITCH", true); warned_[3] = true; pitT_ = 4; }   /* ready again only when the nose is down and no longer on its way up; before, one pull from a low pitch said it at every step */
         else if (s.theta * kDeg < 7 && pp < pw - 2) warned_[3] = false; pitT_ = std::max(0.0, pitT_ - dt);
     // take-off calls
     if (phase == 3 || phase == 4) { if (!v1_ && s.cas >= i.spd.v1 && i.spd.v1 > 0 && kt > 60) { v1_ = true; say("V1"); } if (!vr_ && s.cas >= i.spd.vr && i.spd.vr > 0 && kt > 60) { vr_ = true; say("ROTATE"); } }
     // AUTO LAND warning light: autopilot lost, or the aircraft leaves the beam, below 200 ft in LAND
-    { const bool land = !gnd && ra < 200 && !b.str("ap/fma/land").empty(); if (!land) alW_ = false, alAp_ = false; else { alAp_ |= i.apOn; const double ld = std::fabs(b.get("nav/ils/loc-dev")), gd = std::fabs(b.get("nav/ils/gs-dev")); if ((alAp_ && !i.apOn) || (alAp_ && ((ld > 0.125 && ra > 15) || (gd > 0.5 && ra > 100)))) alW_ = true; } b.set("warn/autoland", alW_ && std::fmod(s.t, 0.6) < 0.36); }
+    { const bool land = !lay_.boeing && !gnd && ra < 200 && !b.str("ap/fma/land").empty(); if (!land) alW_ = false, alAp_ = false; else { alAp_ |= i.apOn; const double ld = std::fabs(b.get("nav/ils/loc-dev")), gd = std::fabs(b.get("nav/ils/gs-dev")); if ((alAp_ && !i.apOn) || (alAp_ && ((ld > 0.125 && ra > 15) || (gd > 0.5 && ra > 100)))) alW_ = true; } b.set("warn/autoland", alW_ && std::fmod(s.t, 0.6) < 0.36); }
     // radio-altitude calls on the way down
     if (!gnd && !fws && !pull && !terr && s.airTime > 8 && s.vs < 0.3) for (double c : calls_) if (lastRa_ > c && ra <= c && c < lastRaCall_ - 0.1) { lastRaCall_ = c; if ((retard_ && i.in.tlaMax() > 0.02) || std::find(q_.begin(), q_.end(), "RETARD") != q_.end()) break; /* RETARD comes first */ std::string t = std::to_string((int)c); if (c <= 50 && !q_.empty()) q_.clear(); say(t); }
     if (ra > lastRaCall_ + 60 + 0.25 * lastRaCall_) lastRaCall_ = 1e9;
+    {   // minimums set by the crew: HUNDRED ABOVE and MINIMUM (Airbus), APPROACHING MINIMUMS and MINIMUMS (Boeing)
+        const double mr = b.get("fms/radio-min-ft"), mb = b.get("fms/baro-min-ft"), h = gnd || ra > 2500 ? 1e9 : mr > 0 ? ra - mr : mb > 0 ? b.get("pos/alt-ind-ft") - mb : 1e9, up = lay_.boeing ? 80 : 100;
+        if (minH_ < 5e8 && h < 5e8 && !fws && !pull && !terr && s.airTime > 8 && s.vs < 0.3) { if (minH_ > up && h <= up) say(lay_.boeing ? "APPROACHING MINIMUMS" : "HUNDRED ABOVE"); if (minH_ > 0 && h <= 0) say(lay_.boeing ? "MINIMUMS" : "MINIMUM"); }
+        minH_ = h;
+    }
     // 20 ft, or 10 ft in an automatic landing: always once, and again until the levers are at idle or, with thrust still on, two seconds after touchdown
-    if (!gnd && ra > 60) retard_ = false; if (!fws && ((!gnd && app) || (gnd && phase == 8 && s.wowTime < 2 && i.in.tlaMax() > 0.02 && i.in.tlaMax() < 0.8)) && s.vs < 0.5 && ra < (i.landMode ? 10 : 20) && ra > -5 && (i.in.tlaMax() > 0.02 || !retard_) && rep_[7] <= 0) { say("RETARD"); rep_[7] = retard_ ? 1.05 : 1.6; retard_ = true; }
+    if (!gnd && ra > 60) retard_ = false; if (!fws && !lay_.boeing && ((!gnd && app) || (gnd && phase == 8 && s.wowTime < 2 && i.in.tlaMax() > 0.02 && i.in.tlaMax() < 0.8)) && s.vs < 0.5 && ra < (i.landMode ? 10 : 20) && ra > -5 && (i.in.tlaMax() > 0.02 || !retard_) && rep_[7] <= 0) { say("RETARD"); rep_[7] = retard_ ? 1.05 : 1.6; retard_ = true; }
     lastRa_ = ra;
     if (b.get("callout/request-now") > 0.5) { b.set("callout/request-now", 0); say(b.str("callout/request")); }   // calls from outside this module (TCAS)
     sayT_ -= dt; if (!q_.empty() && sayT_ <= 0) { std::string t = q_.front(); q_.pop_front(); b.setStr("callout/last", t); b.set("callout/soft", t == "GLIDESLOPE" && !gsHard_); b.set("callout/seq", ++seq_); sayT_ = t.size() <= 3 ? 0.55 : 0.35 + 0.07 * (double)t.size(); }

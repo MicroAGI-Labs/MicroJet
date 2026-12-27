@@ -1,0 +1,15 @@
+size 1920 1200
+start final LSZH 14 7
+utc 11
+wx fair
+6 view 0
+8 shot shots/bo/game/cap.png
+9 view 2
+11 shot shots/bo/game/centre.png
+12 cam orbit
+12 orbit 215 8 48 45
+14 shot shots/bo/game/ext_q.png
+15 orbit 330 4 48 45
+17 shot shots/bo/game/ext_f.png
+18 orbit 270 2 50 45
+20 shot shots/bo/game/ext_s.png

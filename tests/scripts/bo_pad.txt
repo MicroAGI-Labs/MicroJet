@@ -1,0 +1,29 @@
+# a Boeing on the tablet: final approach in the easy way and with the co-pilot, all views, settings page (SKY_ALL_AIRCRAFT=1 MICROJET_AIRCRAFT=<id> tools/padtest.sh tests/scripts/bo_pad.txt 160)
+3 button Fly now
+18 state
+18.5 shot shots/bo/pad/gnd.png
+20 final LSZH 14 8
+32 state
+32.2 log controls/flaps controls/gear controls/tla-1 pos/ra-ft vel/ias-kt fbw/trim-help sim/copilot
+32.5 shot shots/bo/pad/final.png
+34 view 1
+36 shot shots/bo/pad/ahead.png
+37 view 2
+39 shot shots/bo/pad/hud.png
+40 view 0
+41 tap 53
+41.5 shot shots/bo/pad/pause.png
+42 button Settings
+43 shot shots/bo/pad/set.png
+44 button Trim: done for you
+45 shot shots/bo/pad/set2.png
+46 button Flying: easy
+47 shot shots/bo/pad/set3.png
+48 button Done
+49 button Resume
+52 log fbw/trim-help controls/pitch-trim vel/ias-kt
+52.5 shot shots/bo/pad/hand.png
+54 tap 29
+56 shot shots/bo/pad/auto.png
+57 fps
+58 quit

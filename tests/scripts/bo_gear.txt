@@ -1,0 +1,17 @@
+size 1600 1000
+start final LSZH 14 9
+utc 11
+wx fair
+2 set controls/gear 0
+3 cam orbit
+3 orbit 235 -22 26 45
+16 set controls/gear 1
+21 shot shots/bo/game/g1.png
+23.5 shot shots/bo/game/g2.png
+26 shot shots/bo/game/g3.png
+40 shot shots/bo/game/g4.png
+41 orbit 180 -35 24 45
+43 shot shots/bo/game/g5.png
+44 orbit 300 -18 26 45
+46 shot shots/bo/game/g6.png
+46.5 quit

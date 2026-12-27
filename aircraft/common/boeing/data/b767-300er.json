@@ -1,0 +1,2574 @@
+{
+ "_about": "767-300ER with CF6-80C2B6F. Values: v, q (P published, D derived, E estimate), src = key in sources. Units kg m kt ft deg psi litres kN. Frame x aft of the nose tip, y right, z up (above ground).",
+ "sources": {
+  "acap": "Boeing 767 Airplane Characteristics for Airport Planning D6-58328 Rev K, Dec 2024, refs/boeing/acap/767_REV_K.pdf (pdf pages: 25 weights, 29 dimensions, 33 clearances, 61 payload-range, 82-83 take-off CF6-80C2B6, 108-109 landing, 116 turning, 119 pilot's eye, 194 gear)",
+  "caa767": "UK CAA type certificate data sheet UK.TC.A.00086 issue 01, 24 Nov 2023, refs/boeing/src/caa_767/uk_tc_a_00086.pdf pp15-17",
+  "cf6": "UK CAA type certificate data sheet UK.TC.E.00120 issue 01, 28 Aug 2024 (CF6-80 series), refs/boeing/src/caa_cf6/uk_cf6_80.pdf pp9-14",
+  "icao": "ICAO engine emissions databank, aircraft/common/airbus/engines_icao.csv, CF6-80C2B6F (2GE048)",
+  "dhls": "AAIB Bulletin 767-316F G-DHLS (AAIB-30853), refs/boeing/src/aaib_g_dhls/Boeing_767-316F_G-DHLS_07-26.pdf pp2-5",
+  "ea990": "NTSB AAB-02/01 EgyptAir 990 (767-366ER, PW4060), refs/boeing/src/ntsb_ea990/AAB0201.pdf pp15-49",
+  "atlas": "NTSB AAR-20/02 Atlas Air 3591 (767-375BCF, CF6-80C2B6F), refs/boeing/src/ntsb_atlas3591/AAR2002.pdf pp19-43",
+  "oobk": "AAIB Bulletin 5/2012 (767-324 G-OOBK heavy landing, Bristol 3 Oct 2010), refs/boeing/src/aaib_g_oobk/G-OOBK.pdf pp3-9",
+  "aa383": "NTSB AAR-18/01 American 383 (767-323ER, CF6-80C2B6, Chicago 28 Oct 2016), refs/boeing/src/ntsb_aa383/AAR1801.pdf",
+  "vkni": "AAIB Bulletin 7/2007 (767-383 G-VKNI, PW4060, pitch-up after landing 28 Sep 2006), refs/boeing/src/aaib_g_vkni/G-VKNI.pdf pp3-6",
+  "leo": "Smartcockpit briefing on the 20,000 ft flap limit, refs/boeing/src/leonardo_flap20/flap20000.pdf p1",
+  "study": "Airline 757/767 study guide found on the web (pdfcoffee.com/757-767-study-guide-pdf-free.html), a training note, read through a page summary",
+  "fsb": "FAA FSB report B-767 rev 12 draft, refs/boeing/src/faa_fsb_767/B767_Rev_12_Draft.pdf p12",
+  "tm220176": "NASA/TM-2019-220176, refs/boeing/src/nasa_20190004927/tm2019-220176.pdf printed pp25-29 = pdf pp33-37",
+  "bas": "Boeing, Airport reference code and approach speeds for Boeing airplanes, rev A Aug 2026, refs/boeing/src/boeing_approach_speeds/arcandapproachspeeds.pdf p5",
+  "decks": "757/767 pilot study cards on brainscape.com read through a page summary (packs 20089318, 18277011, 7362974, 15893759, 20705524, 8345450); airline training notes, not official",
+  "tcbc": "AAIB Bulletin 10/2014 (757-236 G-TCBC, same flight deck), refs/boeing/src/aaib_g_tcbc/G-TCBC.pdf pp14-17"
+ },
+ "identity": {
+  "title": {
+   "v": "Boeing 767-300ER",
+   "q": "P",
+   "src": "caa767"
+  },
+  "tc_name": {
+   "v": "767-300 (ER version)",
+   "q": "P",
+   "src": "caa767"
+  },
+  "engine": {
+   "v": "CF6-80C2B6F",
+   "q": "P",
+   "src": "caa767"
+  },
+  "winglets": {
+   "v": false,
+   "q": "P",
+   "src": "acap",
+   "note": "blended winglets are a later retrofit"
+  }
+ },
+ "weights": {
+  "max_ramp": {
+   "v": 187333,
+   "q": "P",
+   "src": "caa767+acap"
+  },
+  "mtow": {
+   "v": 186880,
+   "q": "P",
+   "src": "caa767+acap"
+  },
+  "mtow_options": {
+   "v": [
+    172365,
+    175540,
+    181436,
+    184612
+   ],
+   "q": "P",
+   "src": "acap"
+  },
+  "mlw": {
+   "v": 145149,
+   "q": "P",
+   "src": "caa767+acap",
+   "note": "option 136,077 kg"
+  },
+  "mzfw": {
+   "v": 133809,
+   "q": "P",
+   "src": "caa767+acap",
+   "note": "130,634 kg before the last increase"
+  },
+  "oew": {
+   "v": 90010,
+   "q": "P",
+   "src": "acap"
+  },
+  "max_payload": {
+   "v": 43798,
+   "q": "P",
+   "src": "acap"
+  },
+  "pax_typical": {
+   "v": {
+    "first": 24,
+    "economy": 237,
+    "exit_limit": 290
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "fuel_total": {
+   "v": {
+    "litres": 91379,
+    "kg": 73377
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "24,140 US gal"
+  }
+ },
+ "geometry": {
+  "length": {
+   "v": 54.94,
+   "q": "P",
+   "src": "acap"
+  },
+  "span": {
+   "v": 47.57,
+   "q": "P",
+   "src": "acap"
+  },
+  "height": {
+   "v": 16.03,
+   "q": "P",
+   "src": "acap",
+   "note": "fin top 15.39-16.03 m"
+  },
+  "wingtip_leading_x": {
+   "v": 32.87,
+   "q": "P",
+   "src": "acap"
+  },
+  "tip_chord": {
+   "v": 2.29,
+   "q": "P",
+   "src": "acap"
+  },
+  "wing_area": {
+   "v": 283.3,
+   "q": "E",
+   "note": "3,050 ft2 reference area, general knowledge"
+  },
+  "mac": {
+   "v": 6.03,
+   "q": "E",
+   "note": "237.5 in, general knowledge; no data sheet with it seen"
+  },
+  "wing_sweep_c4": {
+   "v": 31.5,
+   "q": "E",
+   "note": "general knowledge"
+  },
+  "nose_gear_x": {
+   "v": 4.55,
+   "q": "P",
+   "src": "acap"
+  },
+  "wheelbase": {
+   "v": 22.76,
+   "q": "P",
+   "src": "acap"
+  },
+  "track": {
+   "v": 9.3,
+   "q": "P",
+   "src": "acap"
+  },
+  "tyre_main": {
+   "v": {
+    "size": "H46x18.0-20 32PR",
+    "psi": 200,
+    "diameter": 1.168,
+    "width": 0.457
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "tyre_nose": {
+   "v": {
+    "size": "H37x14.0-15 24PR",
+    "psi": 172,
+    "apart": 0.64,
+    "diameter": 0.94,
+    "width": 0.356
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "bogie": {
+   "v": {
+    "axle_spacing": 1.42,
+    "twin_spacing": 1.14,
+    "wheels": 4,
+    "count": 2
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "fuselage_width": {
+   "v": 5.03,
+   "q": "P",
+   "src": "acap"
+  },
+  "fuselage_height": {
+   "v": 5.41,
+   "q": "P",
+   "src": "acap"
+  },
+  "tailplane_span": {
+   "v": 18.62,
+   "q": "P",
+   "src": "acap"
+  },
+  "engine_xyz": {
+   "v": {
+    "inlet_x": 18.54,
+    "y": 7.92,
+    "nacelle_width": 2.79
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "clearances_min_max": {
+   "v": {
+    "crown": [
+     7.19,
+     7.49
+    ],
+    "belly": [
+     1.78,
+     2.08
+    ],
+    "door1_sill": [
+     4.14,
+     4.5
+    ],
+    "door2_sill": [
+     4.16,
+     4.47
+    ],
+    "fwd_cargo_sill": [
+     2.29,
+     2.57
+    ],
+    "overwing_exit": [
+     4.6,
+     4.77
+    ],
+    "aft_cargo_sill": [
+     2.18,
+     2.51
+    ],
+    "bulk_sill": [
+     2.21,
+     2.59
+    ],
+    "aft_door_sill": [
+     3.99,
+     4.39
+    ],
+    "fin_top": [
+     15.39,
+     16.03
+    ],
+    "engine": [
+     0.56,
+     1.12
+    ],
+    "wing_tip": [
+     4.9,
+     5.46
+    ],
+    "tailcone": [
+     3.71,
+     4.29
+    ]
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "tail_strike_deg": {
+   "v": {
+    "tailskid_struts_compressed": 7.9,
+    "tailskid_struts_extended": 9.6
+   },
+   "q": "P",
+   "src": "vkni",
+   "note": "p5"
+  },
+  "cg_limits_pct": {
+   "v": {
+    "aft_at_132t": 33.3
+   },
+   "q": "P",
+   "src": "vkni"
+  },
+  "takeoff_trim_units": {
+   "v": [
+    {
+     "mass": 129.9,
+     "cg": 26.0,
+     "units": 2.0
+    },
+    {
+     "mass": 132.2,
+     "cg": 30.5,
+     "units": 1.3
+    }
+   ],
+   "q": "P",
+   "src": "vkni",
+   "note": "p3"
+  },
+  "turning": {
+   "v": {
+    "nose_angle_max": 65,
+    "r1": 5.2,
+    "r2": 16.1,
+    "nose": 25.6,
+    "wing_tip": 35.5,
+    "tail_r5": 29.3,
+    "r6": 33.1
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "metres at 65 deg"
+  },
+  "pilot_eye": {
+   "v": {
+    "x": 2.26,
+    "y": 0.53,
+    "z": 5.54,
+    "up_deg": 34,
+    "down_deg": 21,
+    "ground_seen_from_nose_m": 12.14
+   },
+   "q": "P",
+   "src": "acap"
+  }
+ },
+ "limits": {
+  "vmo": {
+   "v": 360,
+   "q": "E",
+   "note": "general type knowledge, no source at hand (one card gives 338 kt, which is M0.86 at FL290)"
+  },
+  "mmo": {
+   "v": 0.86,
+   "q": "P",
+   "src": "ea990"
+  },
+  "max_operating_alt": {
+   "v": 43100,
+   "q": "P",
+   "src": "caa767"
+  },
+  "tyre_speed": {
+   "v": 204,
+   "q": "P",
+   "src": "caa767",
+   "note": "235 mph; the airport planning chart uses 225 mph"
+  },
+  "vfe": {
+   "v": {
+    "1": 250,
+    "5": 230,
+    "15": 210,
+    "20": 210,
+    "25": 180,
+    "30": 170
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "two card sets agree on this row for the 300ER; second row for lighter models 230/210/190/190/180/170"
+  },
+  "max_flap_alt": {
+   "v": 20000,
+   "q": "E",
+   "src": "leo+study"
+  },
+  "turbulence_speed": {
+   "v": {
+    "kt": 290,
+    "mach": 0.78
+   },
+   "q": "E",
+   "src": "study"
+  },
+  "tailwind": {
+   "v": 15,
+   "q": "E",
+   "src": "decks",
+   "note": "10 kt in the other guide"
+  },
+  "crosswind": {
+   "v": {
+    "takeoff_dry": 30,
+    "landing_dry": 30,
+    "wet_takeoff": 25,
+    "medium_landing": 25,
+    "demonstrated_guide": 40,
+    "autoland": 25
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "one operator; the other guide says 40 kt"
+  },
+  "runway_slope": {
+   "v": 2,
+   "q": "E",
+   "src": "study"
+  },
+  "max_takeoff_landing_alt": {
+   "v": [
+    8400,
+    9500
+   ],
+   "q": "E",
+   "src": "decks"
+  },
+  "vlo_vle": {
+   "v": {
+    "kt": 270,
+    "mach": 0.82
+   },
+   "q": "E",
+   "note": "same as the published 757 value; not confirmed for the 767"
+  },
+  "load_factor": {
+   "v": {
+    "flaps_up": [
+     -1.0,
+     2.5
+    ],
+    "flaps_down": [
+     0,
+     2.0
+    ]
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "autopilot": {
+   "v": {
+    "min_engage_ft": [
+     200,
+     1000
+    ],
+    "coupled_no_autoland_ft": 50
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "differs by airline"
+  }
+ },
+ "flaps": {
+  "detents": {
+   "v": [
+    0,
+    1,
+    5,
+    15,
+    20,
+    25,
+    30
+   ],
+   "q": "P",
+   "src": "atlas+acap"
+  },
+  "takeoff_flaps": {
+   "v": [
+    5,
+    15,
+    20
+   ],
+   "q": "P",
+   "src": "acap"
+  },
+  "landing_flaps": {
+   "v": [
+    25,
+    30
+   ],
+   "q": "P",
+   "src": "fsb"
+  },
+  "slats": {
+   "v": {
+    "0": "in",
+    "1": "mid (flaps stay in)",
+    "5": "mid",
+    "15": "mid",
+    "20": "mid",
+    "25": "full",
+    "30": "full"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "aileron_droop": {
+   "v": {
+    "with_flaps": [
+     5,
+     15,
+     20
+    ],
+    "removed_at": [
+     25,
+     30
+    ],
+    "deg": null
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "inboard ailerons; one card says the droop goes at 25/30; angle not found"
+  },
+  "load_relief": {
+   "v": "flaps 25 or 30 go back to 20 above the limit speed and out again when slower",
+   "q": "E",
+   "src": "decks"
+  },
+  "gates": {
+   "v": [
+    1,
+    20
+   ],
+   "q": "E",
+   "src": "decks"
+  },
+  "alternate": {
+   "v": "electric motors, no asymmetry or load relief protection, limit 20 for landing at some airlines",
+   "q": "E",
+   "src": "decks"
+  },
+  "flap_deg": {
+   "v": null,
+   "q": "E",
+   "note": "surface angles of the double-slotted inboard and single-slotted outboard flaps not found"
+  }
+ },
+ "surfaces": {
+  "elevator": {
+   "v": {
+    "up": 28.5,
+    "down": 20.5,
+    "panels_per_side": 2,
+    "actuators_outboard_panel": 3
+   },
+   "q": "P",
+   "src": "ea990",
+   "note": "measured on the ground, p18; one actuator each on left, centre, right hydraulics; inboard panel driven by the outboard one"
+  },
+  "elevator_split": {
+   "v": {
+    "column_force_split_lbf": 70,
+    "single_pca_blowdown_deg": 6,
+    "at_kt": 280
+   },
+   "q": "P",
+   "src": "atlas+ea990",
+   "note": "captain drives left, first officer right; override links"
+  },
+  "wheel_travel": {
+   "v": 65,
+   "q": "P",
+   "src": "dhls"
+  },
+  "aileron": {
+   "v": {
+    "inboard": "always active, droops with flaps",
+    "outboard": "locked out above a set speed",
+    "actuators_per_surface": 2,
+    "central_actuators": 3,
+    "breakout_bus_lbf": 26
+   },
+   "q": "P",
+   "src": "dhls"
+  },
+  "outboard_lockout": {
+   "v": {
+    "kt": 275,
+    "mach": 0.58
+   },
+   "q": "E",
+   "note": "forum statement; one operator card confirms only the function (AIL LOCK lamp)"
+  },
+  "speedbrake": {
+   "v": "does not retract by itself in a go-around",
+   "q": "P",
+   "src": "atlas"
+  },
+  "stabiliser": {
+   "v": {
+    "units_seen_cruise": 3.2,
+    "autopilot_trims_when_elevator_offset": true
+   },
+   "q": "P",
+   "src": "ea990",
+   "note": "M0.79 FL330"
+  },
+  "spoilers": {
+   "v": {
+    "per_side": 6,
+    "flight": 6,
+    "ground": 6
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "all twelve panels extend in flight and on the ground"
+  },
+  "stabiliser_hydraulics": {
+   "v": [
+    "left",
+    "centre"
+   ],
+   "q": "E",
+   "src": "decks",
+   "note": "third way: pitch enhancement, right system motor drives a pump in the left system, a quarter of the rate"
+  },
+  "stabiliser_rate": {
+   "v": {
+    "electric": "two modules",
+    "automatic": "half rate"
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "deg/s not found"
+  },
+  "stabiliser_range": {
+   "v": null,
+   "q": "E",
+   "note": "range in degrees and green band in units not found; seen in service: 1.3 to 3.2 units"
+  },
+  "yaw_dampers": {
+   "v": {
+    "left_damper": "centre system",
+    "right_damper": "left system"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "rudder_ratio": {
+   "v": "left system, reduces pedal and trim travel with speed",
+   "q": "E",
+   "src": "decks"
+  },
+  "speedbrake_auto": {
+   "v": {
+    "extend": "armed, bogies untilted, both levers idle; or reverse idle",
+    "retract": "either lever advanced"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "steering": {
+   "v": {
+    "tiller": 65,
+    "pedals": 7
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "elevator_feel": {
+   "v": "left and centre systems, springs if both are lost",
+   "q": "E",
+   "src": "decks"
+  }
+ },
+ "control": {
+  "type": {
+   "v": "cables, hydraulic actuators, no fly-by-wire",
+   "q": "P",
+   "src": "ea990"
+  },
+  "stick_nudger": {
+   "v": true,
+   "q": "P",
+   "src": "ea990",
+   "note": "p17"
+  },
+  "override_autopilot_lbf": {
+   "v": 25,
+   "q": "P",
+   "src": "atlas",
+   "note": "column"
+  }
+ },
+ "speeds": {
+  "vref": {
+   "30": {
+    "v": [
+     [
+      119.5,
+      131
+     ],
+     [
+      121.8,
+      132
+     ],
+     [
+      123.0,
+      133
+     ],
+     [
+      145.15,
+      145
+     ]
+    ],
+    "q": "P",
+    "src": "vkni+oobk+bas",
+    "note": "[t, kt]; last value is Boeing's approach speed at maximum landing weight"
+   },
+   "25": {
+    "v": [
+     [
+      145.15,
+      149
+     ]
+    ],
+    "q": "E",
+    "note": "about 4 kt more than flaps 30, no source"
+   }
+  },
+  "vref_fit": {
+   "v": {
+    "30": {
+     "90": 114,
+     "100": 120,
+     "110": 126,
+     "120": 132,
+     "130": 137,
+     "145.15": 145
+    }
+   },
+   "q": "D",
+   "src": "bas",
+   "note": "145*sqrt(m/145.15): gives 132.8 at 121.8 t (132) and 133.5 at 123 t (133)"
+  },
+  "takeoff": {
+   "v": [
+    {
+     "mass": 129.9,
+     "vr": 139,
+     "v2": 145
+    },
+    {
+     "mass": "AA383",
+     "v1": 134
+    }
+   ],
+   "q": "P",
+   "src": "vkni+aa383",
+   "note": "flap setting on the pages named"
+  },
+  "flap_manoeuvring": {
+   "v": {
+    "up": "Vref30+80",
+    "1": "Vref30+60",
+    "5": "Vref30+40",
+    "15": "Vref30+20",
+    "20": "Vref30+20",
+    "25": "Vref25",
+    "30": "Vref30"
+   },
+   "q": "E",
+   "src": "decks+study"
+  },
+  "climb": {
+   "v": {
+    "below_10000": 250,
+    "econ": [
+     290,
+     320
+    ],
+    "mach": [
+     0.78,
+     0.8
+    ],
+    "best_rate": "flaps up speed+50 until M0.78",
+    "holding_min": "Vref30+100"
+   },
+   "q": "E",
+   "src": "decks+study"
+  }
+ },
+ "performance": {
+  "takeoff": {
+   "v": [
+    [
+     136.1,
+     1223,
+     "5-20 best",
+     "SL ISA"
+    ],
+    [
+     145.1,
+     1411,
+     "5-20 best",
+     "SL ISA"
+    ],
+    [
+     154.2,
+     1630,
+     "5-20 best",
+     "SL ISA"
+    ],
+    [
+     163.3,
+     1883,
+     "5-20 best",
+     "SL ISA"
+    ],
+    [
+     172.4,
+     2168,
+     "5-20 best",
+     "SL ISA"
+    ],
+    [
+     181.4,
+     2585,
+     "5-20 best",
+     "SL ISA"
+    ],
+    [
+     186.4,
+     2744,
+     "5-20 best",
+     "SL ISA"
+    ],
+    [
+     136.1,
+     1273,
+     "5-20 best",
+     "SL ISA+15 C"
+    ],
+    [
+     145.1,
+     1470,
+     "5-20 best",
+     "SL ISA+15 C"
+    ],
+    [
+     154.2,
+     1695,
+     "5-20 best",
+     "SL ISA+15 C"
+    ],
+    [
+     163.3,
+     1951,
+     "5-20 best",
+     "SL ISA+15 C"
+    ],
+    [
+     172.4,
+     2247,
+     "5-20 best",
+     "SL ISA+15 C"
+    ],
+    [
+     181.4,
+     2649,
+     "5-20 best",
+     "SL ISA+15 C"
+    ],
+    [
+     186.4,
+     2864,
+     "5-20 best",
+     "SL ISA+15 C"
+    ],
+    [
+     136.1,
+     1339,
+     "5-20 best",
+     "2000 ft ISA"
+    ],
+    [
+     163.3,
+     2089,
+     "5-20 best",
+     "2000 ft ISA"
+    ],
+    [
+     181.4,
+     2955,
+     "5-20 best",
+     "2000 ft ISA"
+    ],
+    [
+     186.4,
+     3275,
+     "5-20 best",
+     "2000 ft ISA"
+    ]
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "chart sections flaps 20, 15, 5 from light to heavy"
+  },
+  "landing": {
+   "v": [
+    [
+     95.3,
+     1232,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     108.9,
+     1366,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     117.9,
+     1454,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     127.0,
+     1543,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     136.1,
+     1632,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     144.7,
+     1712,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     95.3,
+     1176,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     108.9,
+     1306,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     117.9,
+     1398,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     127.0,
+     1488,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     136.1,
+     1577,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     144.7,
+     1661,
+     30,
+     "FAR dry SL"
+    ]
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "factored; wet x1.15"
+  },
+  "payload_range": {
+   "v": [
+    {
+     "payload_plus_oew_t": 130.6,
+     "nm": 4100
+    },
+    {
+     "payload_plus_oew_t": 113.0,
+     "nm": 6100
+    },
+    {
+     "payload_plus_oew_t": 110.7,
+     "nm": 6400
+    },
+    {
+     "payload_plus_oew_t": 90.7,
+     "nm": 7400
+    }
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "M0.80 FL350/390, about 50 nm"
+  },
+  "cruise_mach": {
+   "v": 0.8,
+   "q": "P",
+   "src": "acap"
+  },
+  "go_around": {
+   "v": {
+    "min_climb_fpm": 2000,
+    "pitch_first": 4
+   },
+   "q": "P",
+   "src": "atlas"
+  },
+  "approach": {
+   "v": {
+    "mass": 123.0,
+    "flaps": 30,
+    "kt": 139,
+    "pitch": 2.5,
+    "fpm": 680,
+    "touchdown_pitch": 3.5
+   },
+   "q": "P",
+   "src": "oobk"
+  },
+  "touchdown_pitch_training": {
+   "v": {
+    "vref": 5.5,
+    "vref_minus_5": 6.9
+   },
+   "q": "P",
+   "src": "vkni",
+   "note": "Boeing training manual values quoted p5, about 122 t flaps 30"
+  },
+  "rotation_column_deg": {
+   "v": [
+    5,
+    6
+   ],
+   "q": "P",
+   "src": "vkni",
+   "note": "column needed at maximum thrust with correct trim, p5"
+  },
+  "auto_spoiler_delay_s": {
+   "v": 1.25,
+   "q": "P",
+   "src": "vkni",
+   "note": "some panels open later"
+  },
+  "engine_out_n1": {
+   "v": {
+    "level": 83,
+    "final": 73
+   },
+   "q": "E",
+   "src": "study",
+   "note": "approximate"
+  },
+  "takeoff_accel_g": {
+   "v": 0.23,
+   "q": "P",
+   "src": "aa383"
+  },
+  "pitch_n1_tables": {
+   "v": null,
+   "q": "E",
+   "note": "no public table found; point data in performance.approach and checks"
+  },
+  "engine_out": {
+   "v": {
+    "downwind_n1": 83,
+    "final_n1": 73,
+    "rudder_trim": {
+     "climb": 15,
+     "level": 10,
+     "final": 5
+    }
+   },
+   "q": "E",
+   "src": "study"
+  }
+ },
+ "engines": {
+  "takeoff_kN": {
+   "v": 267.027,
+   "q": "P",
+   "src": "cf6",
+   "note": "60,030 lbf"
+  },
+  "max_continuous_kN": {
+   "v": 249.857,
+   "q": "P",
+   "src": "cf6"
+  },
+  "takeoff_minutes": {
+   "v": 5,
+   "q": "P",
+   "src": "cf6"
+  },
+  "n1_100_rpm": {
+   "v": 3280,
+   "q": "D",
+   "src": "cf6",
+   "note": "3854 rpm is 117.5 %"
+  },
+  "n2_100_rpm": {
+   "v": 9827,
+   "q": "D",
+   "src": "cf6",
+   "note": "11,055 rpm is 112.5 %"
+  },
+  "n1_red": {
+   "v": 117.5,
+   "q": "P",
+   "src": "cf6"
+  },
+  "n2_red": {
+   "v": 112.5,
+   "q": "P",
+   "src": "cf6"
+  },
+  "egt": {
+   "v": {
+    "takeoff": 960,
+    "continuous": 925,
+    "start_transient": 870,
+    "start_ground": 750
+   },
+   "q": "P",
+   "src": "cf6"
+  },
+  "oil": {
+   "v": {
+    "temp_cont": 160,
+    "temp_15min": 175,
+    "press_min_psid": 9.5,
+    "press_normal": [
+     26,
+     120
+    ]
+   },
+   "q": "P",
+   "src": "cf6"
+  },
+  "bpr": {
+   "v": 5.1,
+   "q": "P",
+   "src": "icao"
+  },
+  "opr": {
+   "v": 31.72,
+   "q": "P",
+   "src": "icao"
+  },
+  "fuel_flow_kg_s": {
+   "v": {
+    "takeoff": 2.594,
+    "climb": 2.104,
+    "approach": 0.682,
+    "idle": 0.203
+   },
+   "q": "P",
+   "src": "icao"
+  },
+  "thrust_lever": {
+   "v": {
+    "max_rate_autothrottle": 10.5,
+    "descent_deg": [
+     32,
+     33
+    ],
+    "goaround_deg": [
+     80,
+     82
+    ],
+    "s_to_goaround": 6
+   },
+   "q": "P",
+   "src": "atlas"
+  },
+  "icing_n1": {
+   "v": {
+    "min_above_10000": 45,
+    "below": 40
+   },
+   "q": "E",
+   "src": "study"
+  },
+  "start": {
+   "v": {
+    "min_n2": 15,
+    "egt_rise_s": 25,
+    "n1_turns_s_after_n2": 30,
+    "starter_minutes": 5,
+    "starter_cooldown_s_per_min": 30
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "n1_idle": {
+   "v": [
+    22,
+    26
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "fan_diameter_m": {
+   "v": 2.36,
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "derates": {
+   "v": {
+    "TO-1": 10,
+    "TO-2": 20,
+    "CLB-1": 10,
+    "CLB-2": 20,
+    "max": 25
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "percent"
+  },
+  "reverser": {
+   "v": "air driven; amber REV moving, green REV open",
+   "q": "E",
+   "src": "decks"
+  },
+  "runup_icing": {
+   "v": {
+    "n1": 60,
+    "s": 30,
+    "every_min": 30,
+    "below_c": 3
+   },
+   "q": "E",
+   "src": "decks+study"
+  }
+ },
+ "fuel": {
+  "usable_litres": {
+   "v": 91379,
+   "q": "P",
+   "src": "acap"
+  },
+  "imbalance_dispatch_kg": {
+   "v": 680,
+   "q": "E",
+   "src": "study",
+   "note": "1,500 lb"
+  },
+  "centre_with_partial_mains_kg": {
+   "v": 9980,
+   "q": "E",
+   "src": "study",
+   "note": "22,000 lb"
+  },
+  "order": {
+   "v": "centre first by override pumps, then mains",
+   "q": "E",
+   "note": "as on the 757"
+  },
+  "tanks_litres": {
+   "v": {
+    "left": 22710,
+    "right": 22710,
+    "centre": 45420
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "6,000 / 6,000 / 12,000 US gal; the published total is 91,379 L"
+  },
+  "pumps": {
+   "v": {
+    "per_tank": 2,
+    "centre": "higher pressure, stop when dry",
+    "apu": "left forward pump or direct current pump"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "low_kg": {
+   "v": 1000,
+   "q": "E",
+   "src": "decks",
+   "note": "2,200 lb in a main tank"
+  },
+  "config_kg": {
+   "v": {
+    "imbalance": 900,
+    "centre_left_with_pumps_off": 544
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "imbalance_limit_kg": {
+   "v": {
+    "mains_under_21800": 1134,
+    "over": 680
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "jettison_kg_min": {
+   "v": 1180,
+   "q": "E",
+   "src": "decks",
+   "note": "2,600 lb/min, centre tank only"
+  }
+ },
+ "systems": {
+  "apu": {
+   "v": "Honeywell GTCP331-200",
+   "q": "P",
+   "src": "caa767"
+  },
+  "hydraulics": {
+   "v": {
+    "names": [
+     "left",
+     "centre",
+     "right"
+    ],
+    "elevator": "one actuator per system"
+   },
+   "q": "P",
+   "src": "ea990"
+  },
+  "autobrake": {
+   "v": {
+    "settings": [
+     "OFF",
+     "DISARM",
+     "1",
+     "2",
+     "3",
+     "4",
+     "MAX AUTO"
+    ],
+    "rto_seen_s_after_idle": 1,
+    "spoilers_after_brakes_s": 2
+   },
+   "q": "P",
+   "src": "oobk+aa383",
+   "note": "RTO works above 80-85 kt on the cards; spoilers follow the brakes in the American 383 rejected take-off; settings on the selector from G-OOBK"
+  },
+  "fire": {
+   "v": {
+    "panel": "aft pedestal",
+    "engine_handles": 2,
+    "bottles": 2,
+    "lights": [
+     "ENG BTL 1 DISCH",
+     "ENG BTL 2 DISCH",
+     "CARGO FIRE FWD",
+     "CARGO FIRE AFT",
+     "ARMED",
+     "BTL DISCH",
+     "APU BTL DISCH"
+    ]
+   },
+   "q": "P",
+   "src": "aa383",
+   "note": "photo p45"
+  },
+  "hydraulic_users": {
+   "v": {
+    "left": [
+     "flight controls",
+     "stabiliser module",
+     "rudder ratio",
+     "right yaw damper",
+     "elevator feel"
+    ],
+    "centre": [
+     "flight controls",
+     "slats and flaps",
+     "gear",
+     "nose steering",
+     "alternate and reserve brakes",
+     "stabiliser module",
+     "left yaw damper",
+     "tail skid",
+     "hydraulic generator"
+    ],
+    "right": [
+     "flight controls",
+     "normal brakes and autobrake",
+     "pitch enhancement motor"
+    ]
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "hydraulic_pumps": {
+   "v": {
+    "left": [
+     "engine",
+     "electric demand"
+    ],
+    "centre": [
+     "electric 1",
+     "electric 2",
+     "air demand",
+     "ram air turbine (flight controls only, above 130 kt)"
+    ],
+    "right": [
+     "engine",
+     "electric demand"
+    ],
+    "psi": 3000
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "3,000 psi is general type knowledge"
+  },
+  "electrics": {
+   "v": {
+    "generators_kva": 90,
+    "idg": 2,
+    "apu_generator": 1,
+    "hydraulic_generator": "ETOPS, starts when both main buses are off",
+    "standby_min": 30,
+    "autoland": "three separate sources: left, right, battery/centre"
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "90 kVA is general type knowledge"
+  },
+  "pressurisation": {
+   "v": {
+    "max_diff_psi": 9.1,
+    "takeoff_landing_diff_psi": 0.125,
+    "rate_up_fpm": 500,
+    "rate_down_fpm": 300,
+    "cabin_warning_ft": 10000,
+    "off_ft": 8500,
+    "outflow_closes_ft": 11000,
+    "masks_ft": 14000
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "packs": {
+   "v": {
+    "packs": 2,
+    "recirculation_fans": 2
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "anti_ice": {
+   "v": "three outer slats on each wing and the engine inlets; wing not on the ground",
+   "q": "E",
+   "src": "decks"
+  },
+  "fire_logic": {
+   "v": {
+    "wheel_well": "single loop",
+    "cargo_metering_min": 180,
+    "handle": [
+     "bell off",
+     "both bottles armed",
+     "fuel valves",
+     "bleed valve",
+     "generator off",
+     "hydraulic supply off"
+    ]
+   },
+   "q": "E",
+   "src": "decks"
+  }
+ },
+ "autoflight": {
+  "autopilots": {
+   "v": [
+    "L",
+    "C",
+    "R"
+   ],
+   "q": "E",
+   "src": "decks",
+   "note": "three flight control computers; one for normal flight, all three for autoland"
+  },
+  "fma_order": {
+   "v": [
+    "autothrottle",
+    "pitch",
+    "roll",
+    "autopilot status"
+   ],
+   "q": "P",
+   "src": "atlas",
+   "note": "EADI, green, new mode boxed"
+  },
+  "fma_examples": {
+   "v": [
+    "GA",
+    "THR HLD",
+    "SPD",
+    "HDG SEL",
+    "CMD",
+    "FD"
+   ],
+   "q": "P",
+   "src": "atlas"
+  },
+  "go_around": {
+   "v": "thrust for at least 2,000 fpm, holds speed and ground track",
+   "q": "P",
+   "src": "atlas"
+  },
+  "disconnect": {
+   "v": {
+    "light": "A/P DISC red, A/T DISC amber",
+    "eicas": [
+     "AUTOPILOT DISC",
+     "AUTOTHROT DISC"
+    ]
+   },
+   "q": "P",
+   "src": "tcbc",
+   "note": "p14"
+  },
+  "autoland_limits": {
+   "v": {
+    "head": 25,
+    "cross": 25,
+    "tail": 10,
+    "flaps": [
+     25,
+     30
+    ],
+    "max_ground_speed": 165
+   },
+   "q": "E",
+   "src": "study"
+  },
+  "min_engage_ft": {
+   "v": 200,
+   "q": "E",
+   "src": "study"
+  },
+  "mcp": {
+   "v": [
+    "F/D switch left",
+    "A/T ARM switch",
+    "N1 button",
+    "SPD button",
+    "IAS/MACH window with SEL and knob",
+    "L NAV",
+    "V NAV",
+    "FL CH",
+    "HDG window",
+    "HDG SEL knob with bank limit AUTO 5 10 15 20 25",
+    "HDG HOLD",
+    "VERT SPD window and thumbwheel",
+    "V/S button",
+    "ALT window and knob",
+    "ALT HOLD",
+    "B CRS",
+    "LOC",
+    "APP",
+    "A/P ENGAGE CMD L C R",
+    "DISENGAGE bar",
+    "F/D switch right"
+   ],
+   "q": "E",
+   "src": "tcbc",
+   "note": "left half as on the AAIB photo p14; right half general type knowledge"
+  },
+  "thrust_mode_panel": {
+   "v": {
+    "buttons": [
+     "TO/GA",
+     "CLB",
+     "CON",
+     "CRZ",
+     "1",
+     "2",
+     "TEMP SEL knob"
+    ],
+    "place": "centre panel left of the upper EICAS screen or below it"
+   },
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "ats_modes": {
+   "v": [
+    "N1",
+    "SPD",
+    "THR HOLD",
+    "IDLE",
+    "FLCH",
+    "GA"
+   ],
+   "q": "E",
+   "src": "decks"
+  },
+  "pitch_modes": {
+   "v": [
+    "TO",
+    "GA",
+    "VNAV SPD",
+    "VNAV PTH",
+    "V/S",
+    "SPD",
+    "ALT CAP",
+    "ALT HOLD",
+    "G/S",
+    "FLARE"
+   ],
+   "q": "E",
+   "src": "decks"
+  },
+  "roll_modes": {
+   "v": [
+    "TO",
+    "GA",
+    "LNAV",
+    "HDG SEL",
+    "HDG HOLD",
+    "LOC",
+    "B CRS",
+    "ROLLOUT",
+    "ATT"
+   ],
+   "q": "E",
+   "src": "decks"
+  },
+  "status": {
+   "v": [
+    "FD",
+    "CMD"
+   ],
+   "q": "E",
+   "src": "decks"
+  },
+  "autoland_status": {
+   "v": {
+    "place": "annunciator on each forward panel",
+    "words": [
+     "LAND 3",
+     "LAND 2",
+     "NO LAND 3",
+     "NO AUTOLAND"
+    ],
+    "from_ft": 1500
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "armed_active_colours": {
+   "v": {
+    "armed": "white",
+    "active": "green",
+    "new_mode_box_s": 10
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "takeoff_director": {
+   "v": {
+    "pitch": 8,
+    "speed": "V2+15 or lift-off speed+15, at most V2+25",
+    "roll": "ground track"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "go_around_logic": {
+   "v": {
+    "armed": "flaps out of up or glideslope captured",
+    "speed": "higher of window and present, at most +25",
+    "min_fpm": 2000,
+    "new_modes_above_ft": 400
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "capture": {
+   "v": {
+    "loc_max_angle": 120,
+    "gs_max_angle": 80,
+    "flch_time_s": 125
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "after_engage_in_to_ga": {
+   "v": "V/S and HDG HOLD",
+   "q": "E",
+   "src": "decks"
+  },
+  "speed_protection": {
+   "v": "none in V/S; autothrottle lever override does not switch it off",
+   "q": "E",
+   "src": "decks"
+  },
+  "land2_trim_below_ft": {
+   "v": 100,
+   "q": "E",
+   "src": "decks",
+   "note": "nose-up trim bias in autoland"
+  }
+ },
+ "warnings": {
+  "eicas": {
+   "AUTOPILOT DISC": {
+    "v": "warning",
+    "q": "P",
+    "src": "atlas"
+   },
+   "AUTOTHROT DISC": {
+    "v": "caution",
+    "q": "P",
+    "src": "atlas"
+   },
+   "ENG FIRE R": {
+    "v": "warning",
+    "q": "P",
+    "src": "aa383"
+   },
+   "L ENGINE FIRE": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "R ENGINE FIRE": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "APU FIRE": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "FWD CARGO FIRE": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "AFT CARGO FIRE": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "WHEEL WELL FIRE": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "CABIN ALTITUDE": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "OVERSPEED": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "CONFIG": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "PARKING BRAKE": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "FLAPS": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "SPOILERS": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "STABILIZER": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "GEAR NOT DOWN": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "ALTITUDE ALERT": {
+    "v": "caution",
+    "q": "E",
+    "src": "decks"
+   },
+   "L ENG SHUTDOWN": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "R ENG SHUTDOWN": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L ENG OVHT": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "R ENG OVHT": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "AUTOPILOT": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "BRAKE SOURCE": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "GEAR DISAGREE": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "GEAR DOORS": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L HYD SYS PRESS": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "C HYD SYS PRESS": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "R HYD SYS PRESS": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L AC BUS OFF": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "R AC BUS OFF": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "STANDBY BUS OFF": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "UNSCHD STAB TRIM": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "SPEED BRAKES": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L ENG OIL PRESS": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "R ENG OIL PRESS": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "CABIN AUTO INOP": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "FWD EQPT COOLING": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "NO AUTOLAND": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L YAW DAMPER": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "R YAW DAMPER": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "RUDDER RATIO": {
+    "v": "advisory",
+    "q": "E",
+    "src": "decks"
+   },
+   "SPOILERS (fault)": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "STAB TRIM": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "ANTISKID": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "AUTOBRAKES": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "AUTO SPEEDBRAKE": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L ENG EEC INOP": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L HYD PRIM PUMP": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L HYD ELEC PUMP": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "C HYD 1 PUMP": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L HYD QTY": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L HYD OVHT": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L GEN OFF": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L GEN DRIVE": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L UTIL BUS OFF": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L FWD FUEL PUMP": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L AFT FUEL PUMP": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "C L FUEL PUMP": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "FUEL X-FEED": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L FUEL SPAR VAL": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L PACK OFF": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L PACK TEMP": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "TRIM AIR": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L ENG BLEED OFF": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L ENG BLEED VAL": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "BLEED ISLN VAL": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "WING ANTI-ICE": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L ENG ANTI-ICE": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "WINDOW HEAT": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "CAPT PITOT": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L AOA PROBE": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L IRS FAULT": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L IRS ON DC": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "MAIN BAT DISCH": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "APU BAT DISCH": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L ENG LOW IDLE": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L REV ISLN VAL": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "L FWD ENT DOOR": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "FWD CARGO DOOR": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "GND PROX SYS": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "CREW OXYGEN": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: exact wording and level to be confirmed"
+   },
+   "AILERON LOCKOUT": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand"
+   },
+   "C HYD DEM PUMP": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand"
+   }
+  },
+  "caution_beeper": {
+   "v": "four tones within 1 s for every new caution",
+   "q": "P",
+   "src": "atlas"
+  },
+  "pitch_limit": {
+   "v": "shaker pitch shown on the EADI with flaps out",
+   "q": "P",
+   "src": "atlas"
+  },
+  "takeoff_config": {
+   "v": {
+    "causes": [
+     "flaps not at a take-off setting",
+     "stabiliser outside green band",
+     "speedbrake lever not DN",
+     "parking brake set"
+    ],
+    "stays_s_after_thrust_back": 10,
+    "sound": "siren",
+    "light": "CONFIG"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "landing_config": {
+   "v": {
+    "gear_not_down": [
+     "lever idle below 800 ft radio height",
+     "landing flaps"
+    ],
+    "sound": "siren"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "altitude_alert": {
+   "v": {
+    "approach_ft": 900,
+    "deviation_ft": 300,
+    "light": "ALT ALERT",
+    "sound": "beeper on deviation",
+    "off": "gear down and locked or glideslope captured"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "inhibits": {
+   "v": {
+    "caution": "80 kt to 400 ft or 20 s",
+    "fire_bell_and_master_warning": "nose strut extended to 400 ft or 20 s"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "sounds": {
+   "v": {
+    "fire": "bell",
+    "config, cabin altitude, autopilot disconnect, overspeed": "siren (overspeed: clacker on some)",
+    "caution": "four quick beeps",
+    "voice": "GPWS, TCAS"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "low_airspeed": {
+   "v": "none at first; amber on the speed tape where a tape is fitted",
+   "q": "P",
+   "src": "tm220176",
+   "note": "table 6 p25: round instruments have no low speed warning before the shaker"
+  },
+  "stall": {
+   "v": "stick shaker",
+   "q": "P",
+   "src": "tm220176",
+   "note": "table 8"
+  },
+  "bank_angle": {
+   "v": "voice BANK ANGLE as an option from 1987",
+   "q": "P",
+   "src": "tm220176",
+   "note": "table 9"
+  },
+  "lights_forward": {
+   "v": [
+    "FIRE",
+    "CABIN ALT",
+    "CONFIG",
+    "OVSPD",
+    "A/P DISC",
+    "A/T DISC",
+    "AUTOPILOT",
+    "ALT ALERT",
+    "FMC",
+    "ENG OIL PRESS L R",
+    "SPEED BRAKES",
+    "AUTO BRAKES",
+    "BRAKE SOURCE",
+    "BRAKE TEMP",
+    "WHL WELL FIRE",
+    "GND PROX",
+    "PULL UP",
+    "WINDSHEAR"
+   ],
+   "q": "E",
+   "src": "decks",
+   "note": "warning column right of the first screens"
+  },
+  "lights_overhead": {
+   "v": [
+    "RUDDER RATIO",
+    "SPOILERS",
+    "AUTO SPDBRK",
+    "ANTISKID",
+    "STAB TRIM",
+    "UNSCHED STAB TRIM",
+    "AIL LOCK",
+    "ENTRY DOORS",
+    "EMER DOORS",
+    "CARGO DOORS",
+    "ACCESS DOORS",
+    "PITOT heat lamps",
+    "AOA",
+    "TAT"
+   ],
+   "q": "E",
+   "src": "decks"
+  },
+  "speedbrakes_light": {
+   "v": "lever past ARM between 800 and 15 ft or with landing flaps",
+   "q": "E",
+   "src": "decks"
+  }
+ },
+ "cockpit": {
+  "eye": {
+   "v": [
+    2.26,
+    0.53,
+    5.54
+   ],
+   "q": "P",
+   "src": "acap"
+  },
+  "cutoff_down": {
+   "v": 21,
+   "q": "P",
+   "src": "acap"
+  },
+  "layout_photo": {
+   "v": "forward panel figure 3 p26, aft pedestal photo p45 of the American report",
+   "q": "P",
+   "src": "atlas+aa383"
+  },
+  "screens": {
+   "v": {
+    "count": 6,
+    "names": [
+     "EADI left (upper)",
+     "EHSI left (lower)",
+     "EICAS upper",
+     "EICAS lower",
+     "EADI right",
+     "EHSI right"
+    ],
+    "cdu": 2
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "two screens with aircraft computers for EICAS; two control display units on the pedestal head; round standby and air data instruments"
+  },
+  "forward_panel_photo": {
+   "v": "figure 3 pdf p26 (767-300, round instruments left and right of the screens, standby horizon left of EICAS, engine screens centre)",
+   "q": "P",
+   "src": "atlas"
+  },
+  "forward_panel_side": {
+   "v": [
+    "Mach/airspeed indicator (left of the EADI)",
+    "EADI",
+    "radio altitude and speed scale inside the EADI",
+    "altimeter (right of the EADI)",
+    "radio distance magnetic indicator (left of the EHSI)",
+    "EHSI",
+    "vertical speed indicator with TCAS (right of the EHSI)",
+    "clock (outer edge)",
+    "marker lamps, autoland status annunciator above",
+    "instrument source selectors: FD, NAV, EFI, IRS, AIR DATA"
+   ],
+   "q": "E",
+   "src": "atlas+tcbc",
+   "note": "position read from the 767 picture and general type knowledge"
+  },
+  "forward_panel_centre": {
+   "v": [
+    "warning lamp column",
+    "standby engine indicator",
+    "standby horizon with ILS",
+    "standby airspeed",
+    "standby altimeter",
+    "EICAS upper: N1, EGT and messages left",
+    "EICAS lower: N2, fuel flow, oil press, temp, qty, vibration; status page",
+    "autobrake selector (RTO OFF DISARM 1 2 3 4 MAX AUTO)",
+    "gear lever UP OFF DN with green NOSE LEFT RIGHT, amber GEAR and DOORS lamps, ALTN GEAR EXTEND switch, tail skid lamp",
+    "flap gauge with limit speeds, LEADING EDGE and TRAILING EDGE lamps, ALTN FLAPS selector, LE and TE ALTN buttons",
+    "GND PROX override buttons (flaps, configuration gear)",
+    "reserve brakes switch, brake pressure gauge"
+   ],
+   "q": "E",
+   "src": "tcbc",
+   "note": "flap group from AAIB photo p15, the rest general type knowledge"
+  },
+  "glareshield": {
+   "v": [
+    "warning and caution lamps with reset both sides",
+    "EFI control panels are on the pedestal",
+    "MCP in the middle",
+    "EICAS display panel (ENGINE, STATUS, EVENT RECORD, COMPUTER L AUTO R, THRUST REF SET, CANCEL, RECALL) below on the centre panel"
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "overhead_left_column": {
+   "v": [
+    "IRS mode panel L C R (OFF ALIGN NAV ATT) with display unit",
+    "YAW DAMPER L R with INOP",
+    "electronic engine control L R",
+    "hydraulic panel L C R: SYS PRESS, QTY/RSVR, OVHT, primary and demand pump switches",
+    "HF radio, evacuation, voice recorder on the aft part"
+   ],
+   "q": "E",
+   "src": "decks",
+   "note": "panel names from the guide (columns scanned top to bottom, first IRS, yaw damper, EEC, hydraulics)"
+  },
+  "overhead_second_column": {
+   "v": [
+    "battery and STANDBY POWER (OFF AUTO BAT) with DISCH and OFF lamps",
+    "electrical: APU GEN, BUS TIE L R, UTILITY BUS L R, EXT PWR (AVAIL/ON), GEN CONTROL L R, DRIVE DISC L R",
+    "APU selector (OFF ON START) with RUN and FAULT",
+    "glareshield, circuit breaker, dome lights",
+    "landing lights L NOSE R, runway turnoff L R, taxi"
+   ],
+   "q": "E",
+   "src": "decks",
+   "note": "position general type knowledge"
+  },
+  "overhead_centre_column": {
+   "v": [
+    "annunciator panel (doors, flight controls, probes)",
+    "emergency lights, passenger oxygen, RAM AIR TURBINE",
+    "engine start: L R selectors GND AUTO OFF CONT FLT, ignition 1 BOTH 2",
+    "fuel jettison panel (ER)",
+    "fuel panel as on AAIB figure 6 p17: L and R pumps AFT and FWD, crossfeed VALVE, FUEL CONFIG, centre pumps L R",
+    "anti-ice: wing, engines L R, wipers, window heat"
+   ],
+   "q": "E",
+   "src": "tcbc",
+   "note": "fuel panel is a published drawing, rest cards and type knowledge"
+  },
+  "overhead_right_column": {
+   "v": [
+    "cargo heat, window heat 4 switches with INOP",
+    "passenger signs",
+    "cabin altitude control: AUTO 1, AUTO 2, MAN, landing altitude, rate, valve position, AUTO INOP",
+    "equipment cooling",
+    "temperature: flight deck, forward, mid, aft; trim air",
+    "packs L R (OFF AUTO N C W), recirculation fans L R",
+    "bleed: ISOLATION, APU, engines L R with OVHT, HIGH STAGE, DUCT LEAK",
+    "position, beacon, strobe, wing, logo lights"
+   ],
+   "q": "E",
+   "src": "decks",
+   "note": "position general type knowledge"
+  },
+  "pedestal": {
+   "v": [
+    "two CDUs at the front",
+    "EFI control panels L R",
+    "speedbrake lever DN ARMED UP",
+    "thrust levers with reversers, G/A and A/T disconnect switches",
+    "flap lever UP 1 5 15 20 25 30 (gates at 1 and 20)",
+    "stabiliser trim: green band scales both sides, alternate trim switches, STAB TRIM CUT OUT two switches",
+    "parking brake",
+    "FUEL CONTROL L R (RUN CUTOFF)",
+    "engine, APU and cargo fire panels aft",
+    "radio panels, audio panels, transponder",
+    "aileron and rudder trim"
+   ],
+   "q": "E",
+   "src": "aa383",
+   "note": "fire panel position from the American 383 photo pdf p45 (767); the rest general type knowledge"
+  },
+  "colours": {
+   "v": {
+    "panels": "brown",
+    "lettering": "white",
+    "lamps": "amber, white, green, red"
+   },
+   "q": "E",
+   "src": "tcbc",
+   "note": "as on the photos p14-15"
+  },
+  "fuel_panel": {
+   "v": {
+    "left": [
+     "AFT ON/PRESS",
+     "FWD ON/PRESS"
+    ],
+    "right": [
+     "AFT ON/PRESS",
+     "FWD ON/PRESS"
+    ],
+    "middle": [
+     "crossfeed bar/VALVE",
+     "FUEL CONFIG"
+    ],
+    "bottom": [
+     "centre LEFT ON/PRESS",
+     "centre RIGHT ON/PRESS"
+    ]
+   },
+   "q": "P",
+   "src": "tcbc",
+   "note": "figure 6 p17 (757)"
+  }
+ },
+ "checks": {
+  "ea990_pushover": {
+   "v": {
+    "fl": 330,
+    "kias": 280,
+    "mach": 0.79,
+    "elevator_from_to": [
+     0.5,
+     -3.4
+    ],
+    "nz_from_to": [
+     0.97,
+     0.15
+    ],
+    "s": 1,
+    "stab_units": 3.2,
+    "elevator_-5.5": -0.2,
+    "later_nz": 2.4,
+    "peak_mach": 0.99,
+    "peak_alt": 22200
+   },
+   "q": "P",
+   "src": "ea990",
+   "note": "figure 4 pp43-46, FDR plots pp32-39; elevator sign as in the report"
+  },
+  "atlas3591": {
+   "v": {
+    "mass": 113180,
+    "kt": 234,
+    "fpm": -2770,
+    "flaps": 1,
+    "speedbrakes": "out",
+    "pitch": -1.1,
+    "ga_pitch": 4,
+    "long_g": 0.27
+   },
+   "q": "P",
+   "src": "atlas",
+   "note": "pp19, 35-37"
+  },
+  "oobk_landing": {
+   "v": {
+    "mass": 123000,
+    "flaps": 30,
+    "vref": 133,
+    "approach": 139,
+    "flare_ft": 35,
+    "touchdown_kt": 141,
+    "nz": 2.05,
+    "nose_drop_deg_s": 3
+   },
+   "q": "P",
+   "src": "oobk",
+   "note": "figure 2 p9 full plot"
+  },
+  "vkni_landing": {
+   "v": {
+    "mass": 121839,
+    "flaps": 30,
+    "vref": 132,
+    "touchdown_kt": 126,
+    "pitch": 6.4
+   },
+   "q": "P",
+   "src": "vkni",
+   "note": "p4 plot, p5"
+  },
+  "aa383_rto": {
+   "v": {
+    "v1": 134,
+    "fail_kt": 128,
+    "peak_kt": 135,
+    "accel_g": 0.23
+   },
+   "q": "P",
+   "src": "aa383"
+  },
+  "g_dhls_wheel": {
+   "v": "wheel force against angle, figure 2 p3",
+   "q": "P",
+   "src": "dhls"
+  },
+  "approach_speed_mlw": {
+   "v": {
+    "mass": 145150,
+    "kt": 145
+   },
+   "q": "P",
+   "src": "bas"
+  }
+ },
+ "stall": {
+  "vs_flaps30": {
+   "v": {
+    "145.15": 111.5,
+    "121.8": 102
+   },
+   "q": "D",
+   "src": "bas",
+   "note": "Vref30/1.3 (certified before the 1.23 rule)"
+  },
+  "vs_table": {
+   "v": null,
+   "q": "E",
+   "note": "no flight manual stall speed table found"
+  },
+  "warning": {
+   "v": "stick shaker, stick nudger",
+   "q": "P",
+   "src": "ea990",
+   "note": "p17"
+  },
+  "dynamics": {
+   "v": null,
+   "q": "E",
+   "note": "no published derivatives of the 767; nearest public model: NASA CR-159249 (Boeing study aircraft of 767 size), refs/boeing/src/nasa_19820024504/x.pdf"
+  }
+ }
+}

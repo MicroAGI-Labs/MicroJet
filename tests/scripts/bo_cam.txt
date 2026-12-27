@@ -1,0 +1,16 @@
+size 1920 1200
+utc 14
+wx Fair
+start gate LSZH 28 E43 LSGG
+2 view 21
+4 shot shots/bo/game/c_left.png
+4.2 view 22
+6 shot shots/bo/game/c_right.png
+6.2 view 23
+8 shot shots/bo/game/c_nose.png
+8.2 view 8
+8.4 set b/dsp/lwr 1
+8.8 set b/dsp/cam 1
+9.4 log b/dsp/cam controls/efis-l-taxi
+14 shot shots/bo/game/c_page.png
+14.2 end

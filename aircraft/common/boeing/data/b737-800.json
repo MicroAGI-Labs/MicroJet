@@ -1,0 +1,4441 @@
+{
+ "format": "value = {v, q: P published / D derived / E estimate or single training note, src, page (PDF page), note}; units kg m kt ft deg psi litre kN",
+ "sources": {
+  "acap": {
+   "title": "Boeing 737 Airplane Characteristics for Airport Planning, D6-58325-7 Rev C, Oct 2025",
+   "file": "refs/boeing/acap/737NG_REV_C.pdf"
+  },
+  "tc_uk": {
+   "title": "UK CAA type certificate data sheet UK.TC.A.00004 issue 3 (737)",
+   "file": "refs/boeing/src/caa_uk_737/caa_uk_737.pdf"
+  },
+  "tc_eng": {
+   "title": "UK CAA engine data sheet UK.TC.E.00104 (CFM56-7B)",
+   "file": "refs/boeing/src/caa_cfm56_7b/caa_cfm56_7b.pdf"
+  },
+  "icao": {
+   "title": "ICAO aircraft engine emissions databank",
+   "file": "aircraft/common/airbus/engines_icao.csv"
+  },
+  "mak": {
+   "title": "Interstate Aviation Committee (MAK) final report 737-8KN A6-FDN, Rostov-on-Don, 19 March 2016",
+   "file": "refs/boeing/src/mak_a6-fdn/mak_a6-fdn.pdf"
+  },
+  "aaib": {
+   "title": "AAIB Aircraft Accident Report 2/2018, 737-86J C-FWGH, Belfast, 21 July 2017",
+   "file": "refs/boeing/src/aaib_c-fwgh/aaib_c-fwgh.pdf"
+  },
+  "aa331": {
+   "title": "Jamaica CAA final report 737-823 N977AN (AA331), Kingston, 22 December 2009",
+   "url": "https://jcaa.gov.jm/wp-content/uploads/2024/06/2009-Dec-22-AA331-FINAL-REPORT.pdf",
+   "file": "refs/boeing/src/jcaa_aa331/jcaa_aa331.pdf"
+  },
+  "axh": {
+   "title": "AAIB India final report 737-800 VT-AXH (IX1344), Kozhikode, 7 August 2020",
+   "url": "https://aaib.gov.in/Reports/2020/accident/Final%20Report%20AXH.pdf",
+   "file": "refs/boeing/src/aaib_in_vt-axh/aaib_in_vt-axh.pdf"
+  },
+  "b737": {
+   "title": "The Boeing 737 Technical Site (Chris Brady), training notes, quotes flight manual limits; treated as estimate",
+   "url": "http://www.b737.org.uk/"
+  },
+  "jzhl": {
+   "title": "AAIB Bulletin 11/2022, 737-800 G-JZHL, take-off with 70 % N1, Kuusamo, 1 Dec 2021",
+   "url": "https://assets.publishing.service.gov.uk/media/633d3bcfe90e07440ca13208/Boeing_737-800_G-JZHL_11-22.pdf",
+   "file": "refs/boeing/src/aaib_g-jzhl/aaib_g-jzhl.pdf"
+  },
+  "dekker": {
+   "title": "Human factors report on TK1951 (737-800 TC-JGE, Amsterdam, 25 Feb 2009) for the Dutch Safety Board, S. Dekker",
+   "url": "https://onderzoeksraad.nl/wp-content/uploads/2023/11/human_factors_report_s_dekker.pdf",
+   "file": "refs/boeing/src/ovv_dekker/ovv_dekker.pdf"
+  },
+  "scafs": {
+   "title": "Smartcockpit 737 systems review, Automatic Flight (training note, Classics and NG)",
+   "url": "https://www.flaps2approach.com/s/737-Automatic-Flight-Systems-Summary.pdf",
+   "file": "refs/boeing/src/f2a_afs/f2a_afs.pdf"
+  },
+  "quiz": {
+   "title": "Smartcockpit Boeing 737NG quizzes (warning systems, automatic flight, engines, flight controls, flight instruments), training questions with explanations",
+   "url": "https://www.smartcockpit.com/wp_quiz/boeing-737ng-warning-systems/",
+   "file": "read online 26 Dec 2026"
+  },
+  "panels": {
+   "title": "AviationHunt, Boeing 737 MAX cockpit panels (names of the panels P1 to P9)",
+   "url": "https://aviationhunt.com/?p=6918",
+   "file": "read online 26 Dec 2026"
+  }
+ },
+ "identity": {
+  "title": {
+   "v": "Boeing 737-800",
+   "q": "P",
+   "src": "acap",
+   "page": "25"
+  },
+  "tc_name": {
+   "v": "737-800",
+   "q": "P",
+   "src": "tc_uk",
+   "page": "7"
+  },
+  "engine": {
+   "v": "CFM International CFM56-7B26, two",
+   "q": "P",
+   "src": "tc_eng",
+   "page": "13"
+  },
+  "winglets": {
+   "v": "blended winglets (737-800W in the airport document)",
+   "q": "P",
+   "src": "acap",
+   "page": "35"
+  },
+  "first_flight": {
+   "v": "1997-07-31",
+   "q": "E",
+   "src": "b737"
+  },
+  "certified_configuration_note": {
+   "v": "VT-AXH was a Short Field Performance Type I aircraft",
+   "q": "P",
+   "src": "axh",
+   "page": "38",
+   "note": "its reference speeds and landing distances may therefore differ from the basic aircraft (own remark)"
+  }
+ },
+ "weights": {
+  "max_ramp": {
+   "v": 79242,
+   "q": "P",
+   "src": "acap",
+   "page": "25",
+   "note": "highest option; others 70,760 and 78,471"
+  },
+  "mtow": {
+   "v": 79015,
+   "q": "P",
+   "src": "acap",
+   "page": "25",
+   "note": "highest option; others 70,533 and 78,244"
+  },
+  "mlw": {
+   "v": 66360,
+   "q": "P",
+   "src": "acap",
+   "page": "25",
+   "note": "others 65,317"
+  },
+  "mzfw": {
+   "v": 62731,
+   "q": "P",
+   "src": "acap",
+   "page": "25",
+   "note": "others 61,688"
+  },
+  "oew": {
+   "v": 41412,
+   "q": "P",
+   "src": "acap",
+   "page": "25",
+   "note": "typical"
+  },
+  "max_payload": {
+   "v": 21318,
+   "q": "P",
+   "src": "acap",
+   "page": "25",
+   "note": "20,275 at the lower options"
+  },
+  "fuel_total": {
+   "v": 20897,
+   "q": "P",
+   "src": "acap",
+   "page": "25",
+   "note": "26,024 litres at 0.803 kg/l"
+  },
+  "pax_typical": {
+   "v": {
+    "two_class": 160,
+    "all_economy": 184
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "25"
+  },
+  "cargo_volume_m3": {
+   "v": 45.1,
+   "q": "P",
+   "src": "acap",
+   "page": "25"
+  }
+ },
+ "geometry": {
+  "length": {
+   "v": 39.47,
+   "q": "P",
+   "src": "acap",
+   "page": "35"
+  },
+  "wheelbase": {
+   "v": 15.6,
+   "q": "P",
+   "src": "aaib",
+   "page": "22"
+  },
+  "track": {
+   "v": 5.72,
+   "q": "P",
+   "src": "aaib",
+   "page": "22"
+  },
+  "ground_clearance_m": {
+   "v": {
+    "order": [
+     "at OEW",
+     "at MTW"
+    ],
+    "top_of_fuselage": [
+     5.56,
+     5.41
+    ],
+    "door_1": [
+     2.74,
+     2.59
+    ],
+    "fwd_cargo": [
+     1.45,
+     1.3
+    ],
+    "engine": [
+     0.64,
+     0.48
+    ],
+    "wingtip_winglet": [
+     6.76,
+     6.5
+    ],
+    "aft_cargo": [
+     1.8,
+     1.65
+    ],
+    "door_2": [
+     3.12,
+     2.97
+    ],
+    "stabiliser_tip": [
+     5.64,
+     5.49
+    ],
+    "fin_top": [
+     12.62,
+     12.37
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "39-40"
+  },
+  "turn_radii_m": {
+   "v": {
+    "columns": [
+     "steering_deg",
+     "inner_gear",
+     "outer_gear",
+     "nose_gear",
+     "wing_tip",
+     "nose",
+     "tail"
+    ],
+    "rows": [
+     [
+      30,
+      23.6,
+      30.7,
+      31.6,
+      45.4,
+      33.6,
+      39.6
+     ],
+     [
+      35,
+      18.9,
+      25.9,
+      27.6,
+      40.7,
+      29.8,
+      35.5
+     ],
+     [
+      40,
+      15.2,
+      22.2,
+      24.7,
+      37.1,
+      27.2,
+      32.5
+     ],
+     [
+      45,
+      12.1,
+      19.2,
+      22.4,
+      34.1,
+      25.2,
+      30.2
+     ],
+     [
+      50,
+      9.6,
+      16.7,
+      20.7,
+      31.6,
+      23.7,
+      28.3
+     ],
+     [
+      55,
+      7.4,
+      14.5,
+      19.4,
+      29.5,
+      22.6,
+      26.8
+     ],
+     [
+      60,
+      5.5,
+      12.6,
+      18.4,
+      27.6,
+      21.7,
+      25.5
+     ]
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "120 (printed 4-7)",
+   "note": "wing tip at 35 degrees is misprinted 4.07 in the document"
+  },
+  "cg_limits_pct": {
+   "v": [
+    10,
+    31
+   ],
+   "q": "P",
+   "src": "mak",
+   "page": "106"
+  },
+  "span": {
+   "v": 35.79,
+   "q": "P",
+   "src": "acap",
+   "page": "35",
+   "note": "with winglets; 34.32 without"
+  },
+  "height": {
+   "v": 12.55,
+   "q": "P",
+   "src": "acap",
+   "page": "35"
+  },
+  "wing_area": {
+   "v": 124.58,
+   "q": "E",
+   "src": "b737"
+  },
+  "mac": {
+   "v": 3.958,
+   "q": "D",
+   "src": "acap",
+   "page": "208",
+   "note": "slope of the percent-MAC scale of the gear loading chart (0 % = 86.97 % on main gear, 40 % = 97.11 %) times the 15.60 m wheelbase; b737.org.uk also gives 3.96"
+  },
+  "lemac_x": {
+   "v": 17.66,
+   "q": "D",
+   "src": "acap",
+   "page": "208",
+   "note": "0 % MAC is 86.97 % of weight on the main gear; nose gear 4.09 m, wheelbase 15.60 m; reading error about 0.05 m"
+  },
+  "nose_gear_x": {
+   "v": 4.09,
+   "q": "P",
+   "src": "acap",
+   "page": "35"
+  },
+  "main_gear_x": {
+   "v": 19.69,
+   "q": "D",
+   "src": "acap",
+   "page": "35",
+   "note": "4.09 + 15.60"
+  },
+  "fuselage_length": {
+   "v": 38.02,
+   "q": "P",
+   "src": "acap",
+   "page": "35"
+  },
+  "fuselage_width": {
+   "v": 3.76,
+   "q": "P",
+   "src": "acap",
+   "page": "35"
+  },
+  "fuselage_height": {
+   "v": 4.01,
+   "q": "E",
+   "src": "b737"
+  },
+  "tailplane_span": {
+   "v": 14.35,
+   "q": "P",
+   "src": "acap",
+   "page": "35"
+  },
+  "wing_sweep_c4": {
+   "v": 25.02,
+   "q": "E",
+   "src": "b737"
+  },
+  "wing_dihedral": {
+   "v": 6,
+   "q": "E",
+   "src": "b737"
+  },
+  "root_chord": {
+   "v": 7.88,
+   "q": "E",
+   "src": "b737"
+  },
+  "tip_chord": {
+   "v": 1.25,
+   "q": "E",
+   "src": "b737"
+  },
+  "aspect_ratio": {
+   "v": 9.45,
+   "q": "E",
+   "src": "b737"
+  },
+  "fin_area": {
+   "v": 26.44,
+   "q": "E",
+   "src": "b737"
+  },
+  "rudder_area": {
+   "v": 5.22,
+   "q": "E",
+   "src": "b737"
+  },
+  "tailplane_area": {
+   "v": 32.78,
+   "q": "E",
+   "src": "b737"
+  },
+  "elevator_area": {
+   "v": 6.55,
+   "q": "E",
+   "src": "b737"
+  },
+  "engine_xyz": {
+   "v": {
+    "inlet_x": 13.36,
+    "y": 4.83,
+    "inlet_z_above_ground": null
+   },
+   "q": "D",
+   "src": "acap",
+   "page": "35",
+   "note": "inlet lip x and centre line y as printed; nacelle bottom 0.48-0.64 m above ground"
+  },
+  "winglet_tip_trailing_x": {
+   "v": 26.01,
+   "q": "P",
+   "src": "acap",
+   "page": "35"
+  },
+  "tyre_main": {
+   "v": {
+    "size": "H44.5x16.5-21 28PR",
+    "psi": 204,
+    "weight_kg": 79242
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "200",
+   "note": "optional 168-179 psi tyres on lighter versions"
+  },
+  "tyre_nose": {
+   "v": {
+    "size": "27x7.75-15 12PR",
+    "psi": 185
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "200"
+  },
+  "main_gear_type": {
+   "v": "two-wheel (twin) main legs, twin nose wheel",
+   "q": "P",
+   "src": "acap",
+   "page": "200"
+  },
+  "gear_loads_kg_at_79242": {
+   "v": {
+    "nose_static_fwd_cg": 6849,
+    "nose_steady_braking": 11279,
+    "main_leg_max_static_aft_cg": 37060,
+    "main_leg_braking_steady": 12282,
+    "main_leg_braking_mu_0_8": 29658
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "202"
+  },
+  "cg_envelope_pct_mac": {
+   "v": {
+    "low_weight": [
+     6,
+     36
+    ],
+    "at_70760_kg_fwd": 8.7,
+    "near_mtow": [
+     12,
+     31
+    ]
+   },
+   "q": "D",
+   "src": "acap",
+   "page": "208",
+   "note": "blue envelope of the gear loading chart converted with the percent-MAC scale of the same chart"
+  },
+  "air_data_probes": {
+   "v": {
+    "pitot_static_x": 1.57,
+    "aoa_vane_x": 1.57,
+    "tat_x": 3.5
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "56"
+  },
+  "tail_strike_deg": {
+   "v": {
+    "struts_extended": 11.0,
+    "struts_compressed": 9.2,
+    "liftoff_attitude_flaps_5": 8.2,
+    "min_clearance_m_flaps_5": 0.51
+   },
+   "q": "E",
+   "note": "11.0, 8.2 and 0.51 m: search summary of the ATSB report on 737-86Q VH-VOF, which quotes the Boeing training manual (page not opened); 9.2 general knowledge"
+  }
+ },
+ "limits": {
+  "vmo": {
+   "v": 340,
+   "q": "E",
+   "src": "b737"
+  },
+  "mmo": {
+   "v": 0.82,
+   "q": "E",
+   "src": "b737"
+  },
+  "vd": {
+   "v": null,
+   "q": "E",
+   "note": "not found"
+  },
+  "md": {
+   "v": null,
+   "q": "E",
+   "note": "not found"
+  },
+  "vfe": {
+   "v": {
+    "1": 250,
+    "2": 250,
+    "5": 250,
+    "10": 210,
+    "15": 200,
+    "25": 190,
+    "30": 175,
+    "40": 162
+   },
+   "q": "E",
+   "note": "15 (200 kt) and 30 (175 kt) are PUBLISHED: MAK report pages 119 and 152; the others are the usual placard values from training notes and forums"
+  },
+  "vfe_published": {
+   "v": {
+    "15": 200,
+    "30": 175
+   },
+   "q": "P",
+   "src": "mak",
+   "page": "119, 152"
+  },
+  "flap_load_relief_trigger_kt": {
+   "v": {
+    "30": 176
+   },
+   "q": "P",
+   "src": "mak",
+   "page": "119",
+   "note": "FCOM D6-27370-8KN page 9.20.19; from flaps 40: 163 (forum, estimate)"
+  },
+  "vlo_ext": {
+   "v": {
+    "kt": 270,
+    "mach": 0.82
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "vlo_ret": {
+   "v": {
+    "kt": 235
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "vle": {
+   "v": {
+    "kt": 320,
+    "mach": 0.82
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "turbulence_speed": {
+   "v": {
+    "kt": 280,
+    "mach": 0.76
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "max_operating_alt": {
+   "v": 41000,
+   "q": "E",
+   "src": "b737"
+  },
+  "max_flap_alt": {
+   "v": 20000,
+   "q": "E",
+   "src": "b737"
+  },
+  "max_takeoff_landing_alt": {
+   "v": 8400,
+   "q": "E",
+   "src": "b737",
+   "note": "12,000 as option"
+  },
+  "crosswind_takeoff_landing_demonstrated": {
+   "v": {
+    "with_winglets": 33,
+    "without": 36
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "tailwind": {
+   "v": {
+    "basic": 10,
+    "option": 15
+   },
+   "q": "P",
+   "src": "aa331",
+   "page": "26, 117",
+   "note": "15 kt was the limit of American Airlines under a special approval, 10 kt otherwise"
+  },
+  "runway_slope_pct": {
+   "v": 2,
+   "q": "E",
+   "src": "b737"
+  },
+  "load_factor": {
+   "v": {
+    "flaps_up": [
+     -1.0,
+     2.5
+    ],
+    "flaps_down": [
+     0,
+     2.0
+    ]
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "tyre_speed_kt": {
+   "v": 195,
+   "q": "P",
+   "src": "acap",
+   "page": "96",
+   "note": "225 mph (362 km/h) line on the take-off chart"
+  },
+  "cabin_diff_psi": {
+   "v": {
+    "relief": 9.1,
+    "takeoff_landing_max": 0.125,
+    "negative": -1.0
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "speedbrake": {
+   "v": "not beyond FLIGHT DETENT in flight, not below 1,000 ft radio height",
+   "q": "E",
+   "src": "b737"
+  },
+  "autopilot": {
+   "v": {
+    "min_height_after_takeoff_ft": 400,
+    "single_channel_min_ft": 50
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "autoland_wind": {
+   "v": {
+    "head": 25,
+    "cross": 25,
+    "tail": "0-15",
+    "glide_slope_deg": [
+     2.5,
+     3.25
+    ],
+    "flaps": [
+     30,
+     40
+    ]
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "alternate_flap_duty": {
+   "v": "0 to 15: 5 min off, 15 to 40: 25 min off after one cycle",
+   "q": "E",
+   "src": "b737"
+  },
+  "fuel_temp_c": {
+   "v": [
+    -45,
+    49
+   ],
+   "q": "E",
+   "src": "b737",
+   "note": "minimum also freezing point + 3; another page of the same site says -43"
+  },
+  "fuel_imbalance_kg": {
+   "v": 453,
+   "q": "E",
+   "src": "b737"
+  },
+  "wing_tanks_full_if_centre_above_kg": {
+   "v": 453,
+   "q": "E",
+   "src": "b737"
+  },
+  "hyd_pump_min_fuel_kg": {
+   "v": 760,
+   "q": "E",
+   "src": "b737",
+   "note": "in the tank of the same side for ground use of the electric pump"
+  },
+  "one_pack_max_alt": {
+   "v": 25000,
+   "q": "E",
+   "src": "b737"
+  },
+  "apu": {
+   "v": {
+    "bleed_and_elec_ft": 10000,
+    "bleed_ft": 17000,
+    "elec_ft": 41000,
+    "egt_max_c": 760,
+    "egt_cont_c": 710
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "taxi_wind_kt": {
+   "v": 65,
+   "q": "E",
+   "src": "b737"
+  },
+  "airstair_wind_kt": {
+   "v": 40,
+   "q": "E",
+   "src": "b737"
+  }
+ },
+ "flaps": {
+  "detents": {
+   "v": [
+    "UP",
+    1,
+    2,
+    5,
+    10,
+    15,
+    25,
+    30,
+    40
+   ],
+   "q": "P",
+   "src": [
+    "mak",
+    "aa331",
+    "dekker"
+   ],
+   "page": "119, 152 / 206 / 23-30",
+   "note": "2 does not occur in the reports; whole list as on b737.org.uk"
+  },
+  "flap_deg": {
+   "v": {
+    "UP": 0,
+    "1": 1,
+    "2": 2,
+    "5": 5,
+    "10": 10,
+    "15": 15,
+    "25": 25,
+    "30": 30,
+    "40": 40
+   },
+   "q": "E",
+   "note": "needle of the flap gauge; the true surface angles of the double-slotted flaps are not published in the sources found"
+  },
+  "slat_position": {
+   "v": {
+    "UP": "retracted",
+    "1": "mid extend",
+    "2": "mid extend",
+    "5": "mid extend",
+    "10": "full extend",
+    "15": "full extend",
+    "25": "full extend",
+    "30": "full extend",
+    "40": "full extend"
+   },
+   "q": "E",
+   "src": "b737",
+   "note": "on short-field aircraft the slats stay at mid extend up to flaps 25"
+  },
+  "krueger_position": {
+   "v": "4 Krueger flaps inboard of the engines (2 per wing) go to full extend with any flap setting not UP",
+   "q": "E",
+   "src": "b737"
+  },
+  "devices": {
+   "v": {
+    "slats_per_wing": 4,
+    "krueger_per_wing": 2,
+    "trailing_edge": "double slotted, inboard and outboard panel per wing"
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "takeoff_flaps": {
+   "v": [
+    1,
+    5,
+    10,
+    15,
+    25
+   ],
+   "q": "E",
+   "note": "5 confirmed by both AAIB take-off reports; list is general knowledge"
+  },
+  "landing_flaps": {
+   "v": [
+    15,
+    30,
+    40
+   ],
+   "q": "P",
+   "src": "aa331",
+   "page": "206",
+   "note": "15 for one engine out"
+  },
+  "travel_time_s": {
+   "v": {
+    "30_to_15": 6.5,
+    "15_to_10_load_relief": 3
+   },
+   "q": "D",
+   "src": "mak",
+   "page": "91, 146",
+   "note": "handle moved to 15 at 42047 s, surfaces at 15 at about 42053 s on Fig. 46; same on Fig. 63"
+  },
+  "autoslat": {
+   "v": "flaps 1, 2 or 5: slats go from mid to full extend by themselves when near stall and return afterwards; power from system B, with the PTU driven by A when B is low; short-field aircraft: flaps 1 to 25",
+   "q": "E",
+   "src": "b737"
+  },
+  "load_relief": {
+   "v": "from 30 back to 25 at 176 kt, from 15 back to 10 above 200 kt on this short-field aircraft; handle does not move; light T.E. FLAP LOAD RELIEF; flaps go out again when the speed falls",
+   "q": "P",
+   "src": "mak",
+   "page": "119, 146, 152",
+   "note": "basic aircraft: only 40 to 30 and 30 to 25"
+  },
+  "asymmetry": {
+   "v": "FSEU compares left and right position and stops the flaps by closing the bypass valve; skew shows as needle split of 15 degrees; no protection with alternate flaps",
+   "q": "E",
+   "src": "b737"
+  },
+  "alternate": {
+   "v": "ALTERNATE FLAPS master switch OFF/ARM (guarded) and position switch UP/OFF/DOWN: electric motor for the trailing edge, standby hydraulics for the leading edge (extension only, full extend)",
+   "q": "E",
+   "src": "b737"
+  }
+ },
+ "surfaces": {
+  "aileron": {
+   "v": {
+    "max_deg": 20,
+    "wheel_deg_for_full": 82
+   },
+   "q": "E",
+   "src": "b737",
+   "note": "value of the Classic in AAIB 2/97"
+  },
+  "elevator": {
+   "v": {
+    "te_down_seen_deg": 13.0,
+    "te_up_seen_deg": 5.8,
+    "note": "largest values in the recorded flight, not the stops"
+   },
+   "q": "D",
+   "src": "mak",
+   "page": "146",
+   "note": "peaks of Fig. 63"
+  },
+  "elevator_blowdown": {
+   "v": "elevator is limited by actuator force: at about 340 kt a full pull gives only about 5 degrees",
+   "q": "P",
+   "src": "mak",
+   "page": "93-94"
+  },
+  "rudder": {
+   "v": null,
+   "q": "E",
+   "note": "travel not found; pressure to the main rudder actuator is reduced above about 135 kt (general knowledge)"
+  },
+  "stabiliser": {
+   "v": {
+    "units_formula": "units = 4 - degrees (degrees positive = nose down)",
+    "examples": [
+     [
+      6.67,
+      -2.67
+     ],
+     [
+      1.51,
+      2.49
+     ]
+    ]
+   },
+   "q": "P",
+   "src": "mak",
+   "page": "91, 146",
+   "note": "Fig. 46 gives units, Fig. 63 degrees of the same flight"
+  },
+  "stabiliser_rate_units_per_s": {
+   "v": {
+    "electric_flaps_down": 0.42
+   },
+   "q": "D",
+   "src": "mak",
+   "page": "91, 146",
+   "note": "6.67 to 1.51 units during 12.2 s of continuous switch use with flaps 10; report page 159 says flaps-up rate is about half: 0.2"
+  },
+  "stabiliser_range_units": {
+   "v": [
+    0,
+    17
+   ],
+   "q": "E",
+   "note": "scale of the indicator; green band about 2.9 to 5.2 units (varies with airframe); electric trim limits 0.05-14.5 flaps down, 3.95-14.5 flaps up: training notes"
+  },
+  "stabiliser_control": {
+   "v": "one electric motor for pilots' switches and autopilot, two speeds (fast with flaps out), two switches per wheel that must be pressed together, two cutout switches STAB TRIM MAIN ELECT and AUTOPILOT, column cutout beyond about 4 degrees opposite, OVERRIDE switch, wheels turn and can be held or cranked by hand",
+   "q": "P",
+   "src": "mak",
+   "page": "100-102"
+  },
+  "spoilers_per_wing": {
+   "v": {
+    "total": 6,
+    "ground": 2,
+    "flight": 4
+   },
+   "q": "P",
+   "src": "axh",
+   "page": "39",
+   "note": "outermost and innermost are ground spoilers"
+  },
+  "spoiler_deg": {
+   "v": {
+    "flight_detent": {
+     "2_3_10_11": 19.5,
+     "4_5_8_9": 24.5
+    },
+    "up": {
+     "2_3_10_11": 33,
+     "4_5_8_9": 38
+    },
+    "ground": {
+     "1_12": 60,
+     "6_7": 52
+    }
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "speedbrake_lever": {
+   "v": {
+    "DOWN": 0,
+    "ARMED": 4,
+    "start_of_travel": [
+     5,
+     8
+    ],
+    "FLIGHT DETENT": 35.5,
+    "UP": 48
+   },
+   "q": "E",
+   "src": "b737",
+   "note": "lever degrees"
+  },
+  "speedbrake_auto": {
+   "v": "armed, levers idle, radio height below 10 ft and two wheels spun up (or right gear compressed): lever drives to UP; also when reverse is selected; goes down and disarms when a thrust lever is advanced",
+   "q": "E",
+   "src": "b737"
+  },
+  "yaw_damper_deg": {
+   "v": {
+    "flaps_up": 2,
+    "flaps_down": 3
+   },
+   "q": "E",
+   "src": "b737",
+   "note": "system B; standby yaw damper through the standby rudder actuator"
+  },
+  "column": {
+   "v": {
+    "breakout_between_columns_lb": 66,
+    "full_pull_force_lb_at_340kt": 125,
+    "position_seen_deg": [
+     -14.7,
+     13.4
+    ],
+    "trim_cutout_deg": 4
+   },
+   "q": "P",
+   "src": "mak",
+   "page": "93-95, 101, 146"
+  },
+  "feel": {
+   "v": "feel and centring unit: force depends on column angle, stabiliser position and airspeed; surface loads are not felt",
+   "q": "P",
+   "src": "mak",
+   "page": "95"
+  },
+  "feel_shift": {
+   "v": "elevator feel shift module doubles the column force near the stall (850 psi from system A), inhibited with autopilot engaged",
+   "q": "E",
+   "src": "b737"
+  }
+ },
+ "control": {
+  "type": {
+   "v": "cables and hydraulic actuators; manual reversion of ailerons and elevators, rudder with standby actuator",
+   "q": "E",
+   "src": "b737"
+  },
+  "speed_trim": {
+   "v": "STS: with autopilot off, low speed, high thrust, light weight, aft CG the stabiliser is trimmed so that speed returns to the trimmed speed (nose up when speed rises, nose down when it falls); works 10 s after take-off, 5 s after releasing the switches, flaps not up normally, N1 above 60 %",
+   "q": "E",
+   "src": "b737",
+   "note": "numbers are general knowledge"
+  },
+  "speed_trim_seen": {
+   "v": "automatic trim pulses of 1-2 s in the go-around at 160-200 kt",
+   "q": "P",
+   "src": "mak",
+   "page": "91"
+  },
+  "mach_trim": {
+   "v": "elevator offset through the feel unit above M 0.615, FCC A or B",
+   "q": "E",
+   "src": "b737"
+  },
+  "stall_id": {
+   "v": "near stall: speed trim nose down, feel shift, yaw damper limited, autoslat, stick shaker; no pusher",
+   "q": "E",
+   "src": "b737"
+  },
+  "stick_shaker": {
+   "v": "two stall management computers (SMYD 1 and 2), each from its own vane, flap position, thrust and anti-ice state; either shaker moves both columns; armed in the air",
+   "q": "E",
+   "src": "b737"
+  },
+  "stab_out_of_trim": {
+   "v": "amber light when the autopilot does not trim properly",
+   "q": "E",
+   "src": "scafs",
+   "page": "23"
+  }
+ },
+ "stall": {
+  "vref_based_1g_stall_kt": {
+   "v": {
+    "flaps_30": [
+     [
+      54,
+      108.1
+     ],
+     [
+      58.5,
+      113.8
+     ],
+     [
+      63,
+      117.1
+     ]
+    ]
+   },
+   "q": "D",
+   "src": [
+    "mak",
+    "axh"
+   ],
+   "page": "111, 139, 188",
+   "note": "Vref divided by 1.23 (Vref is at least 1.23 times the 1-g stall speed)"
+  },
+  "clmax_1g": {
+   "v": {
+    "flaps_30": 2.19
+   },
+   "q": "D",
+   "src": "mak",
+   "page": "111",
+   "note": "from 140 kt at 58.5 t, wing area 124.58 m2, sea level"
+  },
+  "tk1951": {
+   "v": {
+    "target_kt": 144,
+    "flaps": 40,
+    "kt_at_500ft": 110,
+    "shaker": "just over 400 ft (page 32), about 450 ft (page 114)",
+    "after_shaker": "safety pilot calls 100 knots"
+   },
+   "q": "P",
+   "src": "dekker",
+   "page": "30-32, 114",
+   "note": "speed at the exact moment of the shaker is not printed; the main Dutch report has it (not obtained)"
+  }
+ },
+ "speeds": {
+  "vref": {
+   "v": {
+    "30": [
+     [
+      54,
+      133
+     ],
+     [
+      58.5,
+      140
+     ],
+     [
+      63,
+      144
+     ],
+     [
+      65.3,
+      143
+     ]
+    ]
+   },
+   "q": "P",
+   "src": [
+    "mak",
+    "axh",
+    "aa331"
+   ],
+   "page": "139, 111, 188, 39",
+   "note": "point 65.3 t / 143 kt of American Airlines is lower than the trend of the MAK points: see .md; 63 t is a short-field aircraft"
+  },
+  "vref_table_estimate": {
+   "v": {
+    "40": [
+     [
+      40,
+      109
+     ],
+     [
+      45,
+      115
+     ],
+     [
+      50,
+      122
+     ],
+     [
+      55,
+      128
+     ],
+     [
+      60,
+      134
+     ],
+     [
+      65,
+      139
+     ],
+     [
+      70,
+      144
+     ]
+    ],
+    "30": [
+     [
+      40,
+      115
+     ],
+     [
+      45,
+      122
+     ],
+     [
+      50,
+      128
+     ],
+     [
+      55,
+      135
+     ],
+     [
+      60,
+      141
+     ],
+     [
+      65,
+      147
+     ],
+     [
+      70,
+      153
+     ]
+    ],
+    "15": [
+     [
+      40,
+      123
+     ],
+     [
+      45,
+      131
+     ],
+     [
+      50,
+      138
+     ],
+     [
+      55,
+      145
+     ],
+     [
+      60,
+      151
+     ],
+     [
+      65,
+      157
+     ],
+     [
+      70,
+      163
+     ]
+    ]
+   },
+   "q": "E",
+   "note": "square-root-of-weight curve through the two MAK points (30); 40 and 15 placed with the usual differences of 5-8 and 10 kt"
+  },
+  "wind_additive": {
+   "v": "half the steady headwind component plus the gust over the steady wind, at most 20 kt",
+   "q": "P",
+   "src": "mak",
+   "page": "111",
+   "note": "minimum of 5 kt: general knowledge"
+  },
+  "takeoff_published": {
+   "v": [
+    {
+     "t": 71.6,
+     "flaps": 5,
+     "n1": 92.6,
+     "oat": 15,
+     "assumed": 48,
+     "v1": 143,
+     "vr": 146,
+     "v2": 150
+    },
+    {
+     "t": 71.9,
+     "flaps": 5,
+     "n1": 92.7,
+     "oat": 16,
+     "assumed": 48,
+     "v1": 144,
+     "vr": 146,
+     "v2": 150
+    },
+    {
+     "t": 52.1,
+     "flaps": 5,
+     "n1": 89.0,
+     "oat": -8,
+     "runway": "3 mm dry snow",
+     "v1": 93,
+     "vr": 122,
+     "v2": 131
+    }
+   ],
+   "q": "P",
+   "src": [
+    "aaib",
+    "jzhl"
+   ],
+   "page": "33 / 2-4"
+  },
+  "v2_rule_of_thumb": {
+   "v": "V2 flaps 5 about weight in t + 80 (60 t: 140 kt)",
+   "q": "E",
+   "src": "b737"
+  },
+  "flap_manoeuvring": {
+   "v": {
+    "UP": "Vref40+70",
+    "1": "Vref40+50",
+    "5": "Vref40+30",
+    "10": "Vref40+30",
+    "15": "Vref40+20",
+    "25": "Vref40+10",
+    "30": "Vref30",
+    "40": "Vref40"
+   },
+   "q": "E",
+   "note": "forum quotes of the training manual"
+  },
+  "tk1951_target_speeds": {
+   "v": {
+    "flaps_1": 195,
+    "flaps_5": 170,
+    "flaps_15": 160,
+    "flaps_40": 144
+   },
+   "q": "P",
+   "src": "dekker",
+   "page": "23-29",
+   "note": "set in the MCP by a normal crew; 144 = Vref + 5"
+  },
+  "climb": {
+   "v": {
+    "below_10000": 250,
+    "above": "280/0.78"
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "best_angle": {
+   "v": "V2 + 80",
+   "q": "E",
+   "src": "b737"
+  },
+  "best_rate": {
+   "v": "V2 + 120",
+   "q": "E",
+   "src": "b737",
+   "note": "rule of thumb of the Classic"
+  },
+  "long_range_cruise_mach": {
+   "v": 0.785,
+   "q": "E",
+   "src": "b737"
+  },
+  "vmca": {
+   "v": null,
+   "q": "E",
+   "note": "not found"
+  },
+  "vmcg": {
+   "v": null,
+   "q": "E",
+   "note": "not found for the NG; Classics 106-115 kt at ISA (b737.org.uk)"
+  }
+ },
+ "performance": {
+  "takeoff_field_length": {
+   "v": [
+    [
+     49.9,
+     1009,
+     "best",
+     "SL ISA"
+    ],
+    [
+     54.4,
+     1152,
+     "best",
+     "SL ISA"
+    ],
+    [
+     59.0,
+     1317,
+     "best",
+     "SL ISA"
+    ],
+    [
+     63.5,
+     1494,
+     "best",
+     "SL ISA"
+    ],
+    [
+     68.0,
+     1689,
+     "best",
+     "SL ISA"
+    ],
+    [
+     72.6,
+     1896,
+     "best",
+     "SL ISA"
+    ],
+    [
+     77.1,
+     2188,
+     "best",
+     "SL ISA"
+    ],
+    [
+     78.7,
+     2356,
+     "best",
+     "SL ISA"
+    ],
+    [
+     49.9,
+     1094,
+     "best",
+     "2000 ft ISA"
+    ],
+    [
+     54.4,
+     1256,
+     "best",
+     "2000 ft ISA"
+    ],
+    [
+     59.0,
+     1439,
+     "best",
+     "2000 ft ISA"
+    ],
+    [
+     63.5,
+     1643,
+     "best",
+     "2000 ft ISA"
+    ],
+    [
+     68.0,
+     1859,
+     "best",
+     "2000 ft ISA"
+    ],
+    [
+     72.6,
+     2161,
+     "best",
+     "2000 ft ISA"
+    ],
+    [
+     77.1,
+     2509,
+     "best",
+     "2000 ft ISA"
+    ],
+    [
+     78.7,
+     2615,
+     "best",
+     "2000 ft ISA"
+    ],
+    [
+     49.9,
+     1201,
+     "best",
+     "4000 ft ISA"
+    ],
+    [
+     54.4,
+     1387,
+     "best",
+     "4000 ft ISA"
+    ],
+    [
+     59.0,
+     1597,
+     "best",
+     "4000 ft ISA"
+    ],
+    [
+     63.5,
+     1832,
+     "best",
+     "4000 ft ISA"
+    ],
+    [
+     68.0,
+     2149,
+     "best",
+     "4000 ft ISA"
+    ],
+    [
+     72.6,
+     2518,
+     "best",
+     "4000 ft ISA"
+    ],
+    [
+     77.1,
+     3027,
+     "best",
+     "4000 ft ISA"
+    ],
+    [
+     78.7,
+     3392,
+     "best",
+     "4000 ft ISA"
+    ],
+    [
+     49.9,
+     1058,
+     "best",
+     "SL ISA+15"
+    ],
+    [
+     54.4,
+     1207,
+     "best",
+     "SL ISA+15"
+    ],
+    [
+     59.0,
+     1384,
+     "best",
+     "SL ISA+15"
+    ],
+    [
+     63.5,
+     1570,
+     "best",
+     "SL ISA+15"
+    ],
+    [
+     68.0,
+     1774,
+     "best",
+     "SL ISA+15"
+    ],
+    [
+     72.6,
+     1996,
+     "best",
+     "SL ISA+15"
+    ],
+    [
+     77.1,
+     2347,
+     "best",
+     "SL ISA+15"
+    ],
+    [
+     78.7,
+     2481,
+     "best",
+     "SL ISA+15"
+    ],
+    [
+     49.9,
+     1143,
+     "best",
+     "SL ISA+25"
+    ],
+    [
+     54.4,
+     1317,
+     "best",
+     "SL ISA+25"
+    ],
+    [
+     59.0,
+     1515,
+     "best",
+     "SL ISA+25"
+    ],
+    [
+     63.5,
+     1731,
+     "best",
+     "SL ISA+25"
+    ],
+    [
+     68.0,
+     1969,
+     "best",
+     "SL ISA+25"
+    ],
+    [
+     72.6,
+     2365,
+     "best",
+     "SL ISA+25"
+    ],
+    [
+     77.1,
+     2688,
+     "best",
+     "SL ISA+25"
+    ],
+    [
+     78.7,
+     2950,
+     "best",
+     "SL ISA+25"
+    ],
+    [
+     49.9,
+     1250,
+     "best",
+     "SL ISA+35"
+    ],
+    [
+     54.4,
+     1451,
+     "best",
+     "SL ISA+35"
+    ],
+    [
+     59.0,
+     1679,
+     "best",
+     "SL ISA+35"
+    ],
+    [
+     63.5,
+     1987,
+     "best",
+     "SL ISA+35"
+    ],
+    [
+     68.0,
+     2374,
+     "best",
+     "SL ISA+35"
+    ],
+    [
+     72.6,
+     2890,
+     "best",
+     "SL ISA+35"
+    ]
+   ],
+   "q": "P",
+   "src": "acap",
+   "page": "96-99",
+   "note": "[t, m, flaps, condition]; read from the charts by pixel analysis, error about 15 m; 26,000 lb engines, without winglets, packs off, dry, no wind; rows of 1,000 lb steps from 110,000 to 173,500 lb"
+  },
+  "landing_field_length": {
+   "v": {
+    "flaps": 30,
+    "dry": [
+     [
+      41.3,
+      1174
+     ],
+     [
+      49.9,
+      1353
+     ],
+     [
+      54.4,
+      1460
+     ],
+     [
+      59.0,
+      1576
+     ],
+     [
+      66.4,
+      1771
+     ]
+    ],
+    "wet": [
+     [
+      41.3,
+      1347
+     ],
+     [
+      49.9,
+      1554
+     ],
+     [
+      54.4,
+      1676
+     ],
+     [
+      59.0,
+      1814
+     ],
+     [
+      66.4,
+      2036
+     ]
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "111",
+   "note": "[t, m] certified field length (factored), sea level, ISA, read from chart, error about 20 m"
+  },
+  "landing_distance_unfactored_flaps30_ft": {
+   "v": {
+    "reference": "58,967 kg (130,000 lb), sea level, ISA, Vref30, two reversers at detent, 1,000 ft air distance, 737-800W with 7B24",
+    "columns": [
+     "base",
+     "per +10000 lb",
+     "per -10000 lb",
+     "per 1000 ft",
+     "per 10 kt head",
+     "per 10 kt tail",
+     "1 % down",
+     "1 % up",
+     "+10 C",
+     "-10 C",
+     "+10 kt Vref",
+     "one rev",
+     "no rev"
+    ],
+    "dry": {
+     "MAX MANUAL": [
+      2920,
+      180,
+      -150,
+      60,
+      -105,
+      370,
+      35,
+      -30,
+      60,
+      -60,
+      215,
+      55,
+      120
+     ],
+     "MAX AUTO": [
+      3720,
+      190,
+      -185,
+      80,
+      -135,
+      460,
+      15,
+      -15,
+      85,
+      -85,
+      320,
+      0,
+      0
+     ],
+     "AUTOBRAKE 3": [
+      5220,
+      320,
+      -310,
+      135,
+      -230,
+      775,
+      20,
+      -20,
+      140,
+      -140,
+      545,
+      0,
+      0
+     ],
+     "AUTOBRAKE 2": [
+      6670,
+      450,
+      -445,
+      195,
+      -315,
+      1070,
+      95,
+      -115,
+      185,
+      -185,
+      565,
+      210,
+      210
+     ],
+     "AUTOBRAKE 1": [
+      7320,
+      525,
+      -520,
+      235,
+      -365,
+      1255,
+      195,
+      -220,
+      210,
+      -210,
+      525,
+      635,
+      915
+     ]
+    },
+    "good": {
+     "MAX MANUAL": [
+      4040,
+      235,
+      -230,
+      105,
+      -180,
+      635,
+      95,
+      -85,
+      95,
+      -100,
+      305,
+      215,
+      485
+     ],
+     "MAX AUTO": [
+      4450,
+      245,
+      -240,
+      105,
+      -185,
+      655,
+      95,
+      -80,
+      100,
+      -100,
+      320,
+      230,
+      520
+     ],
+     "AUTOBRAKE 3": [
+      5230,
+      320,
+      -315,
+      135,
+      -230,
+      790,
+      35,
+      -25,
+      140,
+      -140,
+      545,
+      10,
+      45
+     ],
+     "AUTOBRAKE 2": [
+      6670,
+      450,
+      -445,
+      195,
+      -315,
+      1070,
+      95,
+      -115,
+      185,
+      -185,
+      565,
+      210,
+      210
+     ]
+    },
+    "medium": {
+     "MAX MANUAL": [
+      5480,
+      365,
+      -350,
+      160,
+      -290,
+      1050,
+      245,
+      -195,
+      145,
+      -145,
+      395,
+      575,
+      1400
+     ],
+     "MAX AUTO": [
+      5730,
+      365,
+      -355,
+      165,
+      -290,
+      1055,
+      245,
+      -195,
+      145,
+      -145,
+      400,
+      585,
+      1420
+     ],
+     "AUTOBRAKE 3": [
+      5850,
+      375,
+      -360,
+      165,
+      -300,
+      1080,
+      190,
+      -130,
+      155,
+      -155,
+      545,
+      425,
+      1260
+     ],
+     "AUTOBRAKE 2": [
+      6830,
+      465,
+      -460,
+      200,
+      -340,
+      1210,
+      180,
+      -175,
+      190,
+      -190,
+      565,
+      335,
+      705
+     ]
+    },
+    "poor": {
+     "MAX MANUAL": [
+      7080,
+      515,
+      -490,
+      230,
+      -430,
+      1655,
+      585,
+      -385,
+      190,
+      -195,
+      465,
+      1220,
+      3270
+     ],
+     "MAX AUTO": [
+      7370,
+      515,
+      -490,
+      230,
+      -430,
+      1660,
+      585,
+      -385,
+      190,
+      -195,
+      465,
+      1220,
+      3275
+     ],
+     "AUTOBRAKE 3": [
+      7370,
+      515,
+      -490,
+      230,
+      -435,
+      1660,
+      585,
+      -370,
+      190,
+      -195,
+      495,
+      1225,
+      3280
+     ],
+     "AUTOBRAKE 2": [
+      7620,
+      545,
+      -520,
+      240,
+      -450,
+      1710,
+      535,
+      -350,
+      205,
+      -210,
+      565,
+      1010,
+      2890
+     ]
+    }
+   },
+   "q": "P",
+   "src": "aa331",
+   "page": "214",
+   "note": "Boeing FCOM D6-27370-823-AAL page PI.12.2 printed in the report; best braking and deceleration check"
+  },
+  "required_landing_length_ft_sea_level_dry": {
+   "v": {
+    "weights_1000lb": [
+     100,
+     110,
+     120,
+     130,
+     140,
+     144,
+     150,
+     160,
+     170,
+     174.2
+    ],
+    "flaps_15": [
+     4334,
+     4698,
+     5112,
+     5528,
+     5946,
+     6105,
+     6343,
+     6724,
+     7219,
+     7455
+    ],
+    "flaps_30": [
+     4122,
+     4431,
+     4787,
+     5175,
+     5566,
+     5714,
+     5937,
+     6293,
+     6647,
+     6795
+    ],
+    "flaps_40": [
+     3876,
+     4173,
+     4469,
+     4835,
+     5208,
+     5348,
+     5559,
+     5892,
+     6222,
+     6361
+    ]
+   },
+   "q": "P",
+   "src": "aa331",
+   "page": "206",
+   "note": "factored, American Airlines"
+  },
+  "payload_range": {
+   "v": {
+    "points_nm_vs_oew_plus_payload_kg": [
+     [
+      2020,
+      62732
+     ],
+     [
+      2850,
+      58060
+     ],
+     [
+      3700,
+      41400
+     ]
+    ],
+    "takeoff_weight_kg": 79016,
+    "fuel_kg": 20894
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "65",
+   "note": "max zero-fuel corner, fuel-tank corner and empty end; long-range cruise, without winglets; read from chart, error about 40 nm"
+  },
+  "acceleration_kt_per_s": {
+   "v": {
+    "g_jzhl_70pct_n1_at_80kt_52t": 2.25,
+    "fleet_median": 4.1,
+    "fleet_minimum": 3.0,
+    "flights": 73669
+   },
+   "q": "P",
+   "src": "jzhl",
+   "page": "4, 18"
+  },
+  "thrust_vs_n1_static_total_lbf": {
+   "v": {
+    "70": 22800,
+    "89": 42800,
+    "condition": "868 ft, -8 C, both engines, start of roll"
+   },
+   "q": "P",
+   "src": "jzhl",
+   "page": "7"
+  },
+  "rto_from_93kt_52t_m": {
+   "v": 555,
+   "q": "P",
+   "src": "jzhl",
+   "page": "7",
+   "note": "maximum braking, good to medium runway"
+  },
+  "approach_n1": {
+   "v": {
+    "flaps_30_gear_down_54t": [
+     65,
+     70
+    ]
+   },
+   "q": "P",
+   "src": "mak",
+   "page": "144",
+   "note": "strong headwind and turbulence"
+  },
+  "pitch_n1_rules": {
+   "v": {
+    "level_250kt": [
+     65,
+     4
+    ],
+    "level_210": [
+     60,
+     6
+    ],
+    "flaps_1_190": [
+     60,
+     6
+    ],
+    "flaps_5_180": [
+     62,
+     7
+    ],
+    "gear_flaps_15_level_150": [
+     70,
+     8
+    ],
+    "flaps_15_gs": [
+     52,
+     4.5
+    ],
+    "flaps_30_gs": [
+     55,
+     2.5
+    ],
+    "flaps_40_gs": [
+     62,
+     1
+    ]
+   },
+   "q": "E",
+   "src": "b737",
+   "note": "[N1, pitch] of a Classic at 47.5 t; only the pattern is useful"
+  },
+  "cruise_n1_rule": {
+   "v": "N1 = 2 x flight level/10 + 10 (FL350: 80)",
+   "q": "E",
+   "src": "b737",
+   "note": "Classic"
+  },
+  "cruise_fuel_flow_kg_h": {
+   "v": 2187,
+   "q": "E",
+   "src": "b737",
+   "note": "both engines, long-range cruise, table of technical data"
+  },
+  "service_ceiling_ft": {
+   "v": 41000,
+   "q": "E",
+   "src": "b737"
+  },
+  "takeoff_n1": {
+   "v": {
+    "assumed_47C": 92.9,
+    "assumed_48C": 92.7
+   },
+   "q": "P",
+   "src": "aaib",
+   "page": "33",
+   "note": "71.9 t, flaps 5, +15/+16 C, 999 hPa"
+  },
+  "goaround_n1": {
+   "v": [
+    101,
+    102
+   ],
+   "q": "P",
+   "src": "mak",
+   "page": "114, 148"
+  },
+  "flare": {
+   "v": {
+    "start_ft": 20,
+    "pitch_increase_deg": [
+     2,
+     3
+    ],
+    "time_s": [
+     4,
+     8
+    ],
+    "distance_past_threshold_ft": [
+     1000,
+     2000
+    ]
+   },
+   "q": "P",
+   "src": "aa331",
+   "page": "135"
+  }
+ },
+ "engines": {
+  "count": {
+   "v": 2,
+   "q": "P",
+   "src": "tc_eng",
+   "page": "13"
+  },
+  "max_takeoff_kn": {
+   "v": 116.99,
+   "q": "P",
+   "src": "tc_eng",
+   "page": "13"
+  },
+  "max_continuous_kn": {
+   "v": 115.21,
+   "q": "P",
+   "src": "tc_eng",
+   "page": "13"
+  },
+  "bypass_ratio": {
+   "v": 5.1,
+   "q": "P",
+   "src": "icao"
+  },
+  "pressure_ratio": {
+   "v": 27.61,
+   "q": "P",
+   "src": "icao"
+  },
+  "fuel_flow_kg_s_per_engine": {
+   "v": {
+    "takeoff": 1.221,
+    "climb": 0.999,
+    "approach": 0.338,
+    "idle": 0.113
+   },
+   "q": "P",
+   "src": "icao",
+   "note": "8CM051; -7B26/3 (8CM065): 1.213 .986 .331 .108"
+  },
+  "cruise_thrust_n": {
+   "v": 24376,
+   "q": "E",
+   "src": "icao",
+   "note": "M 0.80, 35,000 ft: cruise column of the project's engine file; not part of the ICAO databank, origin unknown"
+  },
+  "n1_max": {
+   "v": {
+    "rpm": 5382,
+    "pct": 104
+   },
+   "q": "P",
+   "src": "tc_eng",
+   "page": "19"
+  },
+  "n2_max": {
+   "v": {
+    "rpm": 15183,
+    "pct": 105
+   },
+   "q": "P",
+   "src": "tc_eng",
+   "page": "19"
+  },
+  "n1_100_rpm": {
+   "v": 5175,
+   "q": "D",
+   "src": "tc_eng",
+   "page": "19",
+   "note": "5382 / 1.04"
+  },
+  "n2_100_rpm": {
+   "v": 14460,
+   "q": "D",
+   "src": "tc_eng",
+   "page": "19",
+   "note": "15183 / 1.05"
+  },
+  "egt_c": {
+   "v": {
+    "start": 725,
+    "takeoff": 950,
+    "continuous": 925
+   },
+   "q": "P",
+   "src": "tc_eng",
+   "page": "19"
+  },
+  "oil": {
+   "v": {
+    "max_continuous_c": 140,
+    "transient_45min_c": 155,
+    "min_start_c": -40,
+    "min_pressure_kpa": 90
+   },
+   "q": "P",
+   "src": "tc_eng",
+   "page": "19",
+   "note": "cockpit: red line 13 psi, amber to 26 psi (b737.org.uk)"
+  },
+  "dry_weight_kg": {
+   "v": 2386,
+   "q": "P",
+   "src": "tc_eng",
+   "page": "13"
+  },
+  "size_m": {
+   "v": [
+    2.508,
+    2.118,
+    1.829
+   ],
+   "q": "P",
+   "src": "tc_eng",
+   "page": "13"
+  },
+  "stages": {
+   "v": "1 fan, 3 low, 9 high compressor; 1 high, 4 low turbine",
+   "q": "P",
+   "src": "tc_eng",
+   "page": "13"
+  },
+  "fan": {
+   "v": {
+    "diameter_in": 61,
+    "blades": 24
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "idle": {
+   "v": {
+    "n1_ground": [
+     20,
+     22
+    ]
+   },
+   "q": "D",
+   "src": "jzhl",
+   "page": "5",
+   "note": "read from the FDR plot before power was set, -8 C, 868 ft; flight idle about 30, approach idle about 32-35, N2 ground idle about 59-61 are general knowledge"
+  },
+  "spool_up": {
+   "v": {
+    "70_to_101_s": 3,
+    "30_to_70_s": 4
+   },
+   "q": "D",
+   "src": [
+    "mak",
+    "jzhl"
+   ],
+   "page": "91 / 5",
+   "note": "read from the FDR plots with full lever movement (MAK) and slow lever movement (G-JZHL)"
+  },
+  "thrust_lever_angle": {
+   "v": {
+    "forward_idle": 38,
+    "70pct_n1": 58,
+    "89pct_n1": 71,
+    "go_around": 78,
+    "full_forward": 84,
+    "max_reverse": 6
+   },
+   "q": "D",
+   "src": [
+    "jzhl",
+    "mak",
+    "axh"
+   ],
+   "page": "5 / 91, 146-148 / 82",
+   "note": "resolver degrees; first three read from the FDR plot, error about 1 degree"
+  },
+  "rpm_acceleration_limit": {
+   "v": "EEC limits; approach idle with flaps 15 or more, gear down or anti-ice, until 5 s after touchdown",
+   "q": "E",
+   "src": "b737"
+  },
+  "start": {
+   "v": {
+    "fuel_on_n2_min": 25,
+    "starter_cutout_n2": 56,
+    "starter_limit": "2 min on, 10 s off",
+    "abort": [
+     "no N1 before fuel",
+     "no oil pressure at idle",
+     "no EGT within 10 s",
+     "slow N1/N2",
+     "EGT towards 725"
+    ],
+    "min_duct_psi": null
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "ignition": {
+   "v": "ENGINE START switches GRD, OFF, CONT, FLT; IGN select IGN L, BOTH, IGN R",
+   "q": "E",
+   "src": "b737"
+  },
+  "eec": {
+   "v": "two channels; EEC switches ON/ALTN (guarded) on aft overhead; soft and hard alternate mode",
+   "q": "E",
+   "src": "b737"
+  },
+  "reverser": {
+   "v": "cascade type, two sliding sleeves, hydraulic (A left, B right, standby slow); REV amber 10-90 %, green above 90 % deployed",
+   "q": "P",
+   "src": "axh",
+   "page": "41"
+  },
+  "derates": {
+   "v": [
+    "TO",
+    "TO-1 (24K)",
+    "TO-2 (22K)",
+    "assumed temperature",
+    "CLB",
+    "CLB-1",
+    "CLB-2"
+   ],
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  },
+  "takeoff_time_limit_min": {
+   "v": [
+    5,
+    10
+   ],
+   "q": "E",
+   "src": "b737"
+  }
+ },
+ "fuel": {
+  "usable_l": {
+   "v": 26024,
+   "q": "P",
+   "src": "acap",
+   "page": "25"
+  },
+  "density": {
+   "v": 0.803,
+   "q": "D",
+   "src": "acap",
+   "page": "25",
+   "note": "20,897 kg / 26,024 l"
+  },
+  "tanks_l": {
+   "v": {
+    "main_1": 4876,
+    "main_2": 4876,
+    "centre": 16272
+   },
+   "q": "E",
+   "note": "3,915 kg each and 13,066 kg; general knowledge, sum agrees with the published total"
+  },
+  "order": {
+   "v": "centre first because its pumps have higher pressure, then main tanks to their engines; crossfeed valve CROSSFEED",
+   "q": "E",
+   "src": "b737"
+  },
+  "pumps": {
+   "v": [
+    "FUEL PUMPS 1 AFT",
+    "1 FWD",
+    "2 FWD",
+    "2 AFT",
+    "CTR L",
+    "CTR R"
+   ],
+   "q": "E",
+   "src": "b737",
+   "note": "two AC pumps per tank; centre pumps switch off by themselves at low output"
+  },
+  "scavenge": {
+   "v": "jet pump moves centre rest into main tank 1 when tank 1 is about half full, at least 100 kg/h",
+   "q": "E",
+   "src": "b737"
+  },
+  "apu_feed": {
+   "v": "from tank 1; about 160 kg/h with pack and electrics",
+   "q": "E",
+   "src": "b737"
+  },
+  "alerts": {
+   "v": {
+    "LOW": "main tank under 907 or 453 kg",
+    "IMBAL": "difference over 453 kg",
+    "CONFIG": "centre over 726 kg with centre pumps off and an engine running"
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "jettison": {
+   "v": "none",
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  },
+  "temp_sensor": {
+   "v": "main tank 1",
+   "q": "E",
+   "src": "b737"
+  }
+ },
+ "systems": {
+  "hydraulics": {
+   "v": {
+    "pressure_psi": 3000,
+    "min": 2800,
+    "max": 3500,
+    "edp_gpm": 37,
+    "emdp_gpm": 6,
+    "standby_gpm": 3,
+    "A": [
+     "ailerons",
+     "rudder",
+     "elevator and feel",
+     "flight spoilers inboard",
+     "ground spoilers",
+     "alternate brakes",
+     "reverser 1",
+     "nose wheel steering",
+     "landing gear",
+     "PTU",
+     "autopilot A"
+    ],
+    "B": [
+     "ailerons",
+     "rudder",
+     "elevator and feel",
+     "flight spoilers outboard",
+     "leading edge",
+     "trailing edge flaps",
+     "normal brakes",
+     "reverser 2",
+     "alternate steering",
+     "gear transfer unit",
+     "yaw damper",
+     "autoslats",
+     "autopilot B"
+    ],
+    "standby": [
+     "rudder",
+     "leading edge extension only",
+     "both reversers slow",
+     "standby yaw damper"
+    ],
+    "reservoir_l": {
+     "A": 21.6,
+     "B": 31.1
+    },
+    "refill_pct": 76,
+    "accumulator_precharge_psi": 1000,
+    "landing_gear_transfer": "system B raises the gear when engine 1 N2 is under 50 %"
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "electrics": {
+   "v": {
+    "generators": "2 IDG 90 kVA, APU 90 kVA (66 at 41,000 ft)",
+    "ac": [
+     "TRANSFER BUS 1",
+     "TRANSFER BUS 2",
+     "MAIN BUS 1",
+     "MAIN BUS 2",
+     "GALLEY A-D",
+     "AC STANDBY"
+    ],
+    "dc": [
+     "DC BUS 1",
+     "DC BUS 2",
+     "DC STANDBY",
+     "BATTERY BUS",
+     "HOT BATTERY BUS",
+     "SWITCHED HOT BATTERY BUS"
+    ],
+    "tr": 3,
+    "tr_amps": 75,
+    "tr_volts": [
+     24,
+     30
+    ],
+    "battery_volts": [
+     22,
+     30
+    ],
+    "battery_minutes": 60,
+    "rule": "sources are never paralleled; the last one switched on takes the bus",
+    "ispd": "own battery 150 min"
+   },
+   "q": "E",
+   "src": "b737",
+   "note": "generator ratings are general knowledge"
+  },
+  "pneumatics": {
+   "v": {
+    "bleed": "5th stage, 9th stage at low power",
+    "min_duct_psi": 18,
+    "isolation_valve": [
+     "CLOSE",
+     "AUTO",
+     "OPEN"
+    ],
+    "auto_opens": "when a bleed or pack switch is OFF",
+    "packs": [
+     "OFF",
+     "AUTO",
+     "HIGH"
+    ],
+    "recirculation_fans": 2,
+    "zones": [
+     "CONT CAB",
+     "FWD CAB",
+     "AFT CAB"
+    ]
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "pressurisation": {
+   "v": {
+    "max_diff_psi": {
+     "to_fl280": 7.45,
+     "to_fl370": 7.8,
+     "above": 8.35
+    },
+    "relief_psi": 8.95,
+    "modes": [
+     "AUTO",
+     "ALTN",
+     "MAN"
+    ],
+    "auto_fail": [
+     "cabin above 15,800 ft",
+     "rate over 2,000 ft/min",
+     "diff over 8.75",
+     "loss of DC"
+    ],
+    "horn_ft": 10000,
+    "masks_ft": 14000,
+    "lights": [
+     "AUTO FAIL",
+     "OFF SCHED DESCENT",
+     "ALTN",
+     "MANUAL"
+    ],
+    "windows": [
+     "FLT ALT",
+     "LAND ALT"
+    ]
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "anti_ice": {
+   "v": {
+    "wing": "three inboard slats of each wing, bleed from main duct, on ground cut off at take-off thrust, switch trips off at lift-off",
+    "engine": "cowl lip, 5th/9th stage",
+    "window": [
+     "L SIDE",
+     "L FWD",
+     "R FWD",
+     "R SIDE"
+    ],
+    "probe": [
+     "A: CAPT PITOT, L ELEV PITOT, L ALPHA VANE, TEMP PROBE",
+     "B: F/O PITOT, R ELEV PITOT, R ALPHA VANE, AUX PITOT"
+    ]
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "fire": {
+   "v": {
+    "engine_loops": 2,
+    "engine_bottles": 2,
+    "apu_bottles": 1,
+    "handle_actions": [
+     "fuel shut",
+     "generator off",
+     "hydraulic supply shut",
+     "bleed shut",
+     "reverser isolated",
+     "squibs armed"
+    ],
+    "wheel_well": "detection only",
+    "cargo_min": [
+     75,
+     195
+    ]
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "brakes": {
+   "v": {
+    "autobrake": {
+     "1": [
+      1250,
+      4.0
+     ],
+     "2": [
+      1500,
+      5.0
+     ],
+     "3": [
+      2000,
+      7.2
+     ],
+     "MAX": [
+      3000,
+      "12 below, 14 above 80 kt"
+     ],
+     "RTO": "full pressure above 90 kt with levers idle"
+    },
+    "units": "[psi, ft/s2]",
+    "ramp": "750 psi in 1.75 s, target 1.25 s later (MAX 1.0 s)",
+    "disarm": "pedals above about 800 psi, lever down, thrust advanced",
+    "normal": "system B",
+    "alternate": "system A below 1,500 psi, no autobrake",
+    "accumulator_applications": 6,
+    "fuse_plugs_c": 177
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "brakes_seen": {
+   "v": {
+    "autobrake_3_decel_g": 0.22,
+    "autobrake_3_pressure_psi": 500,
+    "max_pressure_psi": 3000
+   },
+   "q": "P",
+   "src": "aa331",
+   "page": "79",
+   "note": "wet runway"
+  },
+  "steering": {
+   "v": {
+    "tiller_deg": 78,
+    "pedals_deg": 7
+   },
+   "q": "E",
+   "note": "airport document has turning radii to 75 degrees or more; numbers are general knowledge"
+  },
+  "gear_time_s": {
+   "v": {
+    "up": 7,
+    "down": 12
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  },
+  "alternate_gear": {
+   "v": "three pull handles under a floor hatch behind the first officer's seat side; free fall",
+   "q": "E",
+   "src": "b737"
+  },
+  "oxygen": {
+   "v": null,
+   "q": "E",
+   "note": "not collected"
+  }
+ },
+ "autoflight": {
+  "system": {
+   "v": "Digital flight control system: 2 flight control computers (A and B), mode control panel (MCP), autothrottle computer (from about 2003 inside the FCC), 2 FMC as option",
+   "q": "E",
+   "src": "b737"
+  },
+  "mcp_layout_left_to_right": {
+   "v": [
+    {
+     "name": "COURSE (captain)",
+     "type": "knob+window",
+     "range": [
+      0,
+      359
+     ]
+    },
+    {
+     "name": "F/D (captain)",
+     "type": "switch",
+     "pos": [
+      "OFF",
+      "ON"
+     ],
+     "light": "MA"
+    },
+    {
+     "name": "A/T ARM",
+     "type": "magnetic switch",
+     "pos": [
+      "OFF",
+      "ARM"
+     ],
+     "light": "green when armed"
+    },
+    {
+     "name": "N1",
+     "type": "button"
+    },
+    {
+     "name": "SPEED",
+     "type": "button"
+    },
+    {
+     "name": "C/O",
+     "type": "button",
+     "action": "IAS/MACH window changes between knots and Mach"
+    },
+    {
+     "name": "IAS/MACH",
+     "type": "knob+window",
+     "range": [
+      "100-340 kt",
+      "0.60-0.82"
+     ],
+     "flags": [
+      "A flashing: underspeed limit",
+      "8 flashing: overspeed limit"
+     ]
+    },
+    {
+     "name": "SPD INTV",
+     "type": "button"
+    },
+    {
+     "name": "VNAV",
+     "type": "button"
+    },
+    {
+     "name": "LVL CHG",
+     "type": "button"
+    },
+    {
+     "name": "HEADING",
+     "type": "knob+window with bank angle selector as outer ring",
+     "bank": [
+      10,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "HDG SEL",
+     "type": "button"
+    },
+    {
+     "name": "LNAV",
+     "type": "button"
+    },
+    {
+     "name": "VOR LOC",
+     "type": "button"
+    },
+    {
+     "name": "APP",
+     "type": "button"
+    },
+    {
+     "name": "ALTITUDE",
+     "type": "knob+window",
+     "range": [
+      0,
+      50000
+     ],
+     "step": 100
+    },
+    {
+     "name": "ALT INTV",
+     "type": "button"
+    },
+    {
+     "name": "ALT HLD",
+     "type": "button"
+    },
+    {
+     "name": "VERT SPEED",
+     "type": "window+thumb wheel",
+     "range": [
+      -7900,
+      6000
+     ],
+     "step": "50 below 1000, 100 above"
+    },
+    {
+     "name": "V/S",
+     "type": "button"
+    },
+    {
+     "name": "CMD A",
+     "type": "button"
+    },
+    {
+     "name": "CMD B",
+     "type": "button"
+    },
+    {
+     "name": "CWS A",
+     "type": "button"
+    },
+    {
+     "name": "CWS B",
+     "type": "button"
+    },
+    {
+     "name": "DISENGAGE",
+     "type": "bar, pull down",
+     "shows": "yellow band when down"
+    },
+    {
+     "name": "F/D (first officer)",
+     "type": "switch",
+     "pos": [
+      "OFF",
+      "ON"
+     ],
+     "light": "MA"
+    },
+    {
+     "name": "COURSE (first officer)",
+     "type": "knob+window"
+    }
+   ],
+   "q": "E",
+   "src": [
+    "b737",
+    "scafs"
+   ],
+   "note": "button names confirmed by both sources; ranges and order from general knowledge; mode buttons are square with a green light bar when the mode can be cancelled by pressing"
+  },
+  "fma_autothrottle": {
+   "v": [
+    "N1",
+    "GA",
+    "RETARD",
+    "FMC SPD",
+    "MCP SPD",
+    "THR HLD",
+    "ARM"
+   ],
+   "q": "P",
+   "src": "dekker",
+   "page": "51",
+   "note": "quoted from FCOM 2 chapter 4: N1 = selected limit or full go-around, GA = reduced go-around, RETARD then ARM, THR HLD and ARM = servos off, minimum speed protection in ARM; left column of the annunciator, engaged modes green, ARM white (colours from the training note)"
+  },
+  "fma_roll": {
+   "v": {
+    "engaged": [
+     "HDG SEL",
+     "VOR/LOC",
+     "LNAV",
+     "ROLLOUT",
+     "FAC",
+     "B/CRS"
+    ],
+    "armed_white": [
+     "LNAV",
+     "VOR/LOC",
+     "ROLLOUT",
+     "FAC",
+     "B/CRS"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "scafs",
+    "b737"
+   ],
+   "note": "middle column; blank in go-around"
+  },
+  "fma_pitch": {
+   "v": {
+    "engaged": [
+     "TO/GA",
+     "VNAV SPD",
+     "VNAV PTH",
+     "VNAV ALT",
+     "V/S",
+     "MCP SPD",
+     "ALT ACQ",
+     "ALT HOLD",
+     "G/S",
+     "G/P",
+     "FLARE"
+    ],
+    "armed_white": [
+     "VNAV",
+     "G/S",
+     "V/S",
+     "FLARE",
+     "G/P"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "scafs",
+    "quiz"
+   ],
+   "note": "right column"
+  },
+  "fma_status": {
+   "v": [
+    "CMD",
+    "FD",
+    "1 CH",
+    "SINGLE CH",
+    "CWS P",
+    "CWS R",
+    "LAND 3",
+    "LAND 2",
+    "NO AUTOLAND"
+   ],
+   "q": "E",
+   "src": [
+    "scafs",
+    "quiz"
+   ],
+   "note": "above the attitude display; CWS and SINGLE CH amber or yellow; LAND 2/3 only with fail-operational option"
+  },
+  "fma_box": {
+   "v": "green rectangle around a new mode for 10 s",
+   "q": "E",
+   "src": "quiz"
+  },
+  "fma_seen_tk1951": {
+   "v": {
+    "autothrottle": "RETARD while the autopilot flew V/S and the approach; expected MCP SPD",
+    "reason": "left radio height -8 ft, flaps more than 12.5 degrees and not in ALT HOLD give the flare RETARD below 27 ft; no minimum speed protection then"
+   },
+   "q": "P",
+   "src": "dekker",
+   "page": "8-9, 28, 37, 51"
+  },
+  "thrust_mode_display": {
+   "v": [
+    "TO",
+    "R-TO",
+    "TO 1",
+    "R-TO 1",
+    "TO 2",
+    "R-TO 2",
+    "CLB",
+    "R-CLB",
+    "CLB 1",
+    "CLB 2",
+    "CRZ",
+    "G/A",
+    "CON",
+    "---"
+   ],
+   "q": "E",
+   "src": "scafs",
+   "note": "green, above the N1 dials; A/T LIM white when the FMC gives no N1 limit"
+  },
+  "autothrottle": {
+   "v": {
+    "takeoff": "TO/GA switch: N1 mode to the FMC limit, THR HLD at 84 kt, ARM about 800 ft above the runway",
+    "after_takeoff": "no automatic reduction before 2 min 30 s in LVL CHG or V/S unless N1 is pushed",
+    "climb": "N1 with LVL CHG or VNAV SPD",
+    "descent": "RETARD to idle, then ARM",
+    "level_and_approach": "MCP SPD or FMC SPD",
+    "flare": "RETARD at about 27 ft radio height, disengages 2 s after touchdown",
+    "go_around": "armed below 2,000 ft or with G/S captured: first press reduced thrust for 1,000 to 2,000 ft/min, second press full N1",
+    "rates": "lever rate up to about 8 deg/s",
+    "manual_override": "levers can be moved by hand against the clutch; stays free in THR HLD and ARM",
+    "split": "disengages if levers separate by more than 10 degrees in dual approach after FLARE armed",
+    "min_speed": "does not hold below about 1.3 Vs (alpha floor)",
+    "caution": "A/T light flashes amber at +10/-5 kt from the command speed with flaps not up"
+   },
+   "q": "E",
+   "src": [
+    "scafs",
+    "quiz"
+   ]
+  },
+  "autopilot": {
+   "v": {
+    "engage_min_ft_after_takeoff": 400,
+    "bank": "8 deg below 400 ft, then selector 10-30",
+    "loc_capture": "not later than half a dot",
+    "gs_capture": "two fifths of a dot",
+    "single_channel": "1 CH; second one must be selected before 800 ft",
+    "dual": "second channel engages below 1,500 ft with FLARE armed and LOC and G/S captured",
+    "flare_not_armed": "both off at about 350 ft",
+    "stabiliser": "nose up trim added at about 400 ft and again at 50 ft",
+    "flare_start_ft": 50,
+    "go_around": "dual only below 2,000 ft with FLARE armed; 15 deg nose up, then command speed for the flaps; holds track",
+    "cws": "wheel force changes attitude, wings level if released below 6 deg, holds bank up to 30 deg, pitch up to 10 deg",
+    "alt_acq": "begins at a distance that depends on vertical speed",
+    "radio_altimeter_lost": "off 2 s after LOC and GS capture"
+   },
+   "q": "E",
+   "src": [
+    "scafs",
+    "quiz",
+    "b737"
+   ]
+  },
+  "flight_director": {
+   "v": {
+    "bars": "split cross-pointer (or single cue as option)",
+    "takeoff": "10 deg nose down until 60 kt, then 15 deg nose up, after lift-off V2+20; engine failure V2 to V2+20",
+    "roll_takeoff": "wings level, HDG SEL or LNAV when armed",
+    "go_around": "15 deg nose up, single engine 13 deg, ground track held",
+    "bars_out_of_view": "below about 50 ft in single channel approach"
+   },
+   "q": "E",
+   "src": [
+    "scafs",
+    "quiz"
+   ]
+  },
+  "lnav": {
+   "v": {
+    "arming_on_ground": "route active, first leg within 5 deg of the runway, on 50 ft above ground",
+    "capture": "within 3 nm any heading, else intercept course up to 90 deg"
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "vnav": {
+   "v": {
+    "speed_target": "FMC, magenta; SPD INTV opens the window",
+    "level_off": "VNAV ALT when the MCP altitude is reached before the FMC altitude",
+    "alt_intv": "deletes next altitude constraint or raises cruise altitude"
+   },
+   "q": "E",
+   "src": [
+    "quiz",
+    "b737"
+   ]
+  },
+  "reversions": {
+   "v": "speed limits: flap placard or Vmo/Mmo above, 1.3 Vs below; V/S changes to LVL CHG when speed falls 5 kt under the minimum",
+   "q": "E",
+   "src": "scafs"
+  },
+  "disconnect": {
+   "v": {
+    "autopilot": "wheel button, second press stops light and tone; light A/P red flashing + wailer",
+    "autothrottle": "button on the outside of either thrust lever, second press stops light; light A/T red flashing, no sound",
+    "other": "trim switch, STAB TRIM cutout, loss of A or B hydraulic pressure, column force in approach after capture, DISENGAGE bar"
+   },
+   "q": "E",
+   "src": [
+    "scafs",
+    "quiz"
+   ]
+  },
+  "altitude_alert": {
+   "v": {
+    "approach_ft": 900,
+    "stop_ft": 300,
+    "deviation_ft": 300,
+    "signal": "box around the selected altitude, bold white; amber flashing box and tone when leaving",
+    "inhibited": "flaps 25 or more, or G/S captured"
+   },
+   "q": "E",
+   "src": [
+    "quiz",
+    "scafs"
+   ],
+   "note": "older units: 750 and 200 ft"
+  },
+  "autoland": {
+   "v": {
+    "flaps": [
+     30,
+     40
+    ],
+    "decrab": false,
+    "rollout": "only with fail-operational option (CAT IIIB)",
+    "autoland_light": "A/P light steady red below 800 ft: stabiliser out of trim; red AUTOLAND light armed below 500 ft (option)"
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "yaw_damper": {
+   "v": "separate YAW DAMPER switch on the overhead",
+   "q": "E",
+   "src": "b737"
+  },
+  "autobrake": {
+   "v": "see systems.brakes",
+   "q": "E",
+   "src": "b737"
+  },
+  "annunciators_over_nd": {
+   "v": [
+    "A/P P/RST",
+    "A/T P/RST",
+    "FMC P/RST"
+   ],
+   "q": "P",
+   "src": "dekker",
+   "page": "71",
+   "note": "A/T flashes amber for an airspeed error"
+  }
+ },
+ "warnings": {
+  "colours": {
+   "v": {
+    "red": "warning",
+    "amber": "caution",
+    "blue": "advisory: valve position; dim = normal, bright = in transit or disagree",
+    "green": "satisfactory or on"
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "master_caution_system": {
+   "v": {
+    "lights": "red FIRE WARN (push: bell cutout) and amber MASTER CAUTION (push to reset) on each side of the glareshield",
+    "left_annunciators": [
+     [
+      "FLT CONT",
+      "ELEC"
+     ],
+     [
+      "IRS",
+      "APU"
+     ],
+     [
+      "FUEL",
+      "OVHT/DET"
+     ]
+    ],
+    "right_annunciators": [
+     [
+      "ANTI-ICE",
+      "ENG"
+     ],
+     [
+      "HYD",
+      "OVERHEAD"
+     ],
+     [
+      "DOORS",
+      "AIR COND"
+     ]
+    ],
+    "recall": "pressing either annunciator shows all systems with a stored fault; single faults of twin systems appear only on recall"
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ],
+   "note": "pairs are [left, right] from top to bottom; order like the overhead panel; layout from general knowledge"
+  },
+  "overhead_word_meaning": {
+   "v": {
+    "OVERHEAD": [
+     "ELT",
+     "EQUIP COOLING",
+     "EMER EXIT LIGHTS",
+     "FLT RECORDER",
+     "PASS OXY",
+     "PSEU",
+     "SERVICE INTERPHONE"
+    ],
+    "FLT CONT": [
+     "LOW QUANTITY",
+     "LOW PRESSURE (standby, flight control)",
+     "FEEL DIFF PRESS",
+     "SPEED TRIM FAIL",
+     "MACH TRIM FAIL",
+     "AUTO SLAT FAIL",
+     "YAW DAMPER",
+     "STBY RUD ON"
+    ],
+    "ENG": [
+     "REVERSER",
+     "EEC ALTN",
+     "ENGINE CONTROL"
+    ],
+    "AIR COND": [
+     "DUAL BLEED",
+     "PACK",
+     "WING-BODY OVERHEAT",
+     "BLEED TRIP OFF",
+     "AUTO FAIL",
+     "OFF SCHED DESCENT",
+     "ZONE TEMP"
+    ],
+    "HYD": [
+     "OVERHEAT",
+     "LOW PRESSURE"
+    ],
+    "ANTI-ICE": [
+     "window OVERHEAT",
+     "PITOT/ALPHA/ELEV PITOT",
+     "COWL ANTI-ICE",
+     "COWL VALVE OPEN"
+    ],
+    "FUEL": [
+     "LOW PRESSURE",
+     "FILTER BYPASS",
+     "CONFIG",
+     "LOW"
+    ],
+    "ELEC": [
+     "BAT DISCHARGE",
+     "TR UNIT",
+     "ELEC",
+     "DRIVE",
+     "STANDBY PWR OFF",
+     "TRANSFER BUS OFF",
+     "SOURCE OFF"
+    ],
+    "APU": [
+     "LOW OIL PRESSURE",
+     "FAULT",
+     "OVERSPEED"
+    ],
+    "IRS": [
+     "FAULT",
+     "ON DC",
+     "DC FAIL",
+     "GPS"
+    ],
+    "OVHT/DET": [
+     "ENG 1 OVERHEAT",
+     "ENG 2 OVERHEAT",
+     "APU DET INOP"
+    ],
+    "DOORS": [
+     "FWD/AFT ENTRY",
+     "FWD/AFT SERVICE",
+     "FWD/AFT CARGO",
+     "EQUIP",
+     "L/R OVERWING",
+     "AIRSTAIR"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ],
+   "note": "partly general knowledge"
+  },
+  "takeoff_config": {
+   "v": {
+    "sound": "intermittent horn",
+    "light": "red TAKEOFF CONFIG on both main panels (older aircraft: horn only)",
+    "when": "on ground with either or both thrust levers advanced",
+    "causes": [
+     "trailing edge flaps not 1 to 25",
+     "leading edge devices wrong or asymmetric or uncommanded",
+     "speedbrake lever not DOWN",
+     "spoiler raised by its actuator",
+     "parking brake set",
+     "stabiliser outside the green band"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "cabin_altitude": {
+   "v": {
+    "sound": "same intermittent horn above 10,000 ft cabin altitude",
+    "light": "red CABIN ALTITUDE",
+    "cutout": "ALT HORN CUTOUT on the overhead"
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "landing_gear_horn": {
+   "v": {
+    "sound": "steady horn",
+    "flaps_up_to_10": "below 800 ft radio height, lever under about 20 deg (34 deg with one engine stopped); cutout button works above 200 ft",
+    "flaps_15_to_25": "lever under about 20 deg, no cutout",
+    "above_25": "always, no cutout",
+    "cutout": "HORN CUTOUT on the pedestal behind the flap lever"
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "gear_horn_seen_tk1951": {
+   "v": "horn sounded for about a minute and a half and again for half a minute from 8,000 ft down, with the left radio altimeter faulty",
+   "q": "P",
+   "src": "dekker",
+   "page": "18-20, 28"
+  },
+  "overspeed": {
+   "v": "clacker at Vmo/Mmo, no way to silence it",
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "stall": {
+   "v": "stick shaker, both columns; PLI and red-black bar on the PFD",
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "fire": {
+   "v": "bell and two red FIRE WARN lights; red light in the fire switch; wheel well light",
+   "q": "E",
+   "src": "b737"
+  },
+  "speed_tape": {
+   "v": {
+    "max": "red and black bar: lowest of Vmo/Mmo, gear or flap placard",
+    "max_manoeuvre": "amber bar flaps up: 1.3 g to buffet",
+    "min_manoeuvre": "top of amber bar: full manoeuvre 40 deg bank (1.3 g)",
+    "shaker": "top of lower red and black bar",
+    "trend": "green arrow, speed in 10 s",
+    "IAS DISAGREE": "5 kt for 5 s, amber",
+    "ALT DISAGREE": "200 ft for 5 s, amber"
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "gpws": {
+   "v": [
+    "WINDSHEAR WINDSHEAR WINDSHEAR",
+    "PULL UP",
+    "TERRAIN TERRAIN PULL UP",
+    "OBSTACLE OBSTACLE PULL UP",
+    "WINDSHEAR AHEAD",
+    "GO AROUND, WINDSHEAR AHEAD",
+    "TERRAIN",
+    "CAUTION TERRAIN",
+    "CAUTION OBSTACLE",
+    "TOO LOW TERRAIN",
+    "TOO LOW GEAR",
+    "TOO LOW FLAPS",
+    "SINK RATE",
+    "DON'T SINK",
+    "GLIDESLOPE",
+    "MONITOR RADAR DISPLAY",
+    "BANK ANGLE BANK ANGLE"
+   ],
+   "q": "E",
+   "src": "b737",
+   "note": "in order of priority; look-ahead caution 40-60 s, warning 20-30 s from impact"
+  },
+  "gpws_seen_mak": {
+   "v": "PULL UP warning in the final dive",
+   "q": "P",
+   "src": "mak",
+   "page": "96, 155-156"
+  },
+  "callouts": {
+   "v": {
+    "heights": [
+     2500,
+     1000,
+     500,
+     400,
+     300,
+     200,
+     100,
+     50,
+     40,
+     30,
+     20,
+     10
+    ],
+    "minimums": "APPROACHING MINIMUMS 80 ft above, MINIMUMS",
+    "v1": "V1 (option)",
+    "bank": "35, 40, 45 deg",
+    "plus_hundred": 100
+   },
+   "q": "E",
+   "src": "b737",
+   "note": "airline option which heights are spoken"
+  },
+  "tcas": {
+   "v": {
+    "ta": "TRAFFIC, TRAFFIC; amber circle; about 40 s",
+    "ra": "red square; about 25 s; red zones on attitude display",
+    "voices": [
+     "CLIMB CLIMB",
+     "DESCEND DESCEND",
+     "MONITOR VERTICAL SPEED",
+     "ADJUST VERTICAL SPEED ADJUST",
+     "LEVEL OFF LEVEL OFF",
+     "CLIMB CROSSING CLIMB",
+     "INCREASE CLIMB",
+     "INCREASE DESCENT",
+     "CLIMB CLIMB NOW",
+     "DESCEND DESCEND NOW",
+     "CLEAR OF CONFLICT"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "predictive_windshear": {
+   "v": "below 2,300 ft radio height, new warnings only below 1,200 ft; symbol red and black with amber radials",
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "flap_overspeed_alert": {
+   "v": "no separate alert; red-black bar and load relief",
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  }
+ },
+ "cockpit": {
+  "crew": {
+   "v": 2,
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  },
+  "overhead_aft": {
+   "v": [
+    {
+     "col": 1,
+     "title": "aft overhead, left",
+     "panels": [
+      {
+       "IRS display unit": [
+        "DSPL SEL: TEST, TK/GS, PPOS, WIND, HDG/STS",
+        "SYS DSPL: L, R",
+        "keypad with ENT, CLR",
+        "brightness ring"
+       ]
+      },
+      {
+       "LE DEVICES annunciator": [
+        "FLAPS 1-4: TRANSIT amber, EXT green",
+        "SLATS 1-8: TRANSIT amber, EXT green, FULL EXT green",
+        "TEST button"
+       ]
+      },
+      {
+       "IRS mode selector unit": [
+        "L, R knobs: OFF, ALIGN, NAV, ATT",
+        "lights L/R: ALIGN white, ON DC amber, FAULT amber, DC FAIL amber",
+        "GPS amber"
+       ]
+      },
+      {
+       "PSEU": [
+        "PSEU amber"
+       ]
+      }
+     ]
+    },
+    {
+     "col": 2,
+     "title": "aft overhead, middle",
+     "panels": [
+      {
+       "observer audio control panel": []
+      },
+      {
+       "SERVICE INTERPHONE": [
+        "OFF, ON"
+       ]
+      },
+      {
+       "DOME WHITE": [
+        "DIM, OFF, BRIGHT"
+       ]
+      },
+      {
+       "ENGINE": [
+        "REVERSER 1, 2 amber",
+        "ENGINE CONTROL 1, 2 amber",
+        "EEC 1, 2 guarded buttons: ON white, ALTN amber"
+       ]
+      },
+      {
+       "OXYGEN": [
+        "CREW OXYGEN gauge 0-2000 psi",
+        "PASS OXYGEN guarded: NORMAL, ON",
+        "PASS OXY ON amber"
+       ]
+      },
+      {
+       "landing gear lights": [
+        "LEFT GEAR, NOSE GEAR, RIGHT GEAR green"
+       ]
+      }
+     ]
+    },
+    {
+     "col": 3,
+     "title": "aft overhead, right",
+     "panels": [
+      {
+       "ELT": [
+        "ARM, ON, light amber"
+       ]
+      },
+      {
+       "FLIGHT RECORDER": [
+        "TEST/NORMAL guarded",
+        "OFF amber"
+       ]
+      },
+      {
+       "MACH AIRSPEED WARNING TEST": [
+        "NO. 1, NO. 2 buttons"
+       ]
+      },
+      {
+       "STALL WARNING TEST": [
+        "NO. 1, NO. 2 buttons"
+       ]
+      }
+     ]
+    }
+   ],
+   "q": "E",
+   "src": [
+    "b737",
+    "panels"
+   ],
+   "note": "panel names from the two sources; positions from general knowledge, check with photos"
+  },
+  "overhead_forward": {
+   "v": [
+    {
+     "col": 1,
+     "title": "forward overhead, column 1",
+     "panels": [
+      {
+       "FLT CONTROL": [
+        "FLT CONTROL A, B guarded: STBY RUD, OFF, A ON / B ON",
+        "LOW PRESSURE A, B amber",
+        "SPOILER A, B guarded: ON, OFF",
+        "YAW DAMPER: OFF, ON; light amber",
+        "ALTERNATE FLAPS master guarded: OFF, ARM; position: UP, OFF, DOWN (sprung)",
+        "lights: STANDBY HYD LOW QUANTITY, LOW PRESSURE, STBY RUD ON, FEEL DIFF PRESS, SPEED TRIM FAIL, MACH TRIM FAIL, AUTO SLAT FAIL (all amber)"
+       ]
+      },
+      {
+       "INSTRUMENT SWITCHING": [
+        "VHF NAV: BOTH ON 1, NORMAL, BOTH ON 2",
+        "IRS: BOTH ON L, NORMAL, BOTH ON R",
+        "FMC: BOTH ON L, NORMAL, BOTH ON R"
+       ]
+      },
+      {
+       "DISPLAYS": [
+        "SOURCE: ALL ON 1, AUTO, ALL ON 2",
+        "CONTROL PANEL: BOTH ON 1, NORMAL, BOTH ON 2"
+       ]
+      },
+      {
+       "FUEL": [
+        "ENG VALVE CLOSED 1, 2 blue",
+        "SPAR VALVE CLOSED 1, 2 blue",
+        "FILTER BYPASS 1, 2 amber",
+        "CROSSFEED knob; VALVE OPEN blue",
+        "CTR L, R pumps: OFF, ON; LOW PRESSURE amber",
+        "FUEL PUMPS 1 AFT, FWD, 2 FWD, AFT: OFF, ON; LOW PRESSURE amber",
+        "FUEL TEMP gauge -50 to +50"
+       ]
+      }
+     ]
+    },
+    {
+     "col": 2,
+     "title": "forward overhead, column 2",
+     "panels": [
+      {
+       "electrical meters": [
+        "DC selector: STBY PWR, BAT BUS, BAT, TR1, TR2, TR3, TEST",
+        "AC selector: STBY PWR, GRD PWR, GEN1, APU GEN, GEN2, INV, TEST",
+        "display DC AMPS, CPS FREQ, DC VOLTS, AC AMPS, AC VOLTS",
+        "BAT: OFF, ON (guarded)",
+        "CAB/UTIL, IFE/PASS SEAT: OFF, ON",
+        "MAINT button",
+        "BAT DISCHARGE, TR UNIT, ELEC amber"
+       ]
+      },
+      {
+       "generator drive and standby power": [
+        "DRIVE 1, 2 amber; DISCONNECT 1, 2 guarded",
+        "STANDBY POWER guarded: BAT, OFF, AUTO; STANDBY PWR OFF amber"
+       ]
+      },
+      {
+       "GRD POWER, bus switching": [
+        "GRD POWER AVAILABLE blue; GRD PWR: OFF, ON (sprung)",
+        "TRANSFER BUS OFF, SOURCE OFF amber 1, 2; GEN OFF BUS blue 1, 2, APU",
+        "BUS TRANS guarded: OFF, AUTO",
+        "GEN 1, GEN 2, APU GEN left and right: OFF, ON (sprung)"
+       ]
+      },
+      {
+       "APU": [
+        "EGT gauge 0-1000 C",
+        "MAINT blue, LOW OIL PRESSURE amber, FAULT amber, OVERSPEED amber"
+       ]
+      },
+      {
+       "windscreen wiper L": [
+        "PARK, INT, LOW, HIGH"
+       ]
+      }
+     ]
+    },
+    {
+     "col": 3,
+     "title": "forward overhead, column 3 (centre)",
+     "panels": [
+      {
+       "EQUIP COOLING": [
+        "SUPPLY: NORM, ALTN; OFF amber",
+        "EXHAUST: NORM, ALTN; OFF amber"
+       ]
+      },
+      {
+       "EMER EXIT LIGHTS": [
+        "OFF, ARMED, ON guarded; NOT ARMED amber"
+       ]
+      },
+      {
+       "CABIN SIGNS": [
+        "NO SMOKING or CHIME: OFF, AUTO, ON",
+        "FASTEN BELTS: OFF, AUTO, ON",
+        "ATTEND, GRD CALL buttons; CALL blue"
+       ]
+      },
+      {
+       "windscreen wiper R": [
+        "PARK, INT, LOW, HIGH"
+       ]
+      }
+     ]
+    },
+    {
+     "col": 4,
+     "title": "forward overhead, column 4",
+     "panels": [
+      {
+       "WINDOW HEAT": [
+        "L SIDE, L FWD, R FWD, R SIDE: OFF, ON; ON green, OVERHEAT amber",
+        "test: OVHT, PWR TEST"
+       ]
+      },
+      {
+       "PROBE HEAT": [
+        "A, B: AUTO (or OFF), ON",
+        "amber lights: CAPT PITOT, L ELEV PITOT, L ALPHA VANE, TEMP PROBE; F/O PITOT, R ELEV PITOT, R ALPHA VANE, AUX PITOT",
+        "TAT TEST button"
+       ]
+      },
+      {
+       "WING ANTI-ICE": [
+        "OFF, ON; L, R VALVE OPEN blue"
+       ]
+      },
+      {
+       "ENG ANTI-ICE": [
+        "1, 2: OFF, ON; COWL ANTI-ICE amber, COWL VALVE OPEN blue"
+       ]
+      },
+      {
+       "HYD PUMPS": [
+        "ENG 1, ELEC 2, ELEC 1, ENG 2: OFF, ON (order as printed from left)",
+        "LOW PRESSURE amber x4",
+        "OVERHEAT amber x2 (electric pumps)"
+       ]
+      },
+      {
+       "DOORS": [
+        "FWD ENTRY, FWD SERVICE, FWD CARGO, EQUIP, AFT CARGO, AFT ENTRY, AFT SERVICE, LEFT/RIGHT FWD/AFT OVERWING amber",
+        "option AIRSTAIR"
+       ]
+      },
+      {
+       "VOICE RECORDER": [
+        "AUTO, ON; TEST, ERASE buttons"
+       ]
+      }
+     ]
+    },
+    {
+     "col": 5,
+     "title": "forward overhead, column 5",
+     "panels": [
+      {
+       "temperature control": [
+        "AIR TEMP selector: SUPPLY DUCT, PASS CAB, PACK R/L, zones",
+        "TRIM AIR: OFF, ON",
+        "ZONE TEMP amber x3",
+        "CONT CAB, FWD CAB, AFT CAB: C - AUTO - W, OFF"
+       ]
+      },
+      {
+       "bleed and packs": [
+        "DUCT PRESSURE double gauge 0-80 psi",
+        "RECIRC FAN L, R: OFF, AUTO",
+        "RAM DOOR FULL OPEN blue L, R",
+        "L PACK, R PACK: OFF, AUTO, HIGH",
+        "ISOLATION VALVE: CLOSE, AUTO, OPEN",
+        "PACK, WING-BODY OVERHEAT, BLEED TRIP OFF amber L, R",
+        "DUAL BLEED amber",
+        "OVHT TEST, TRIP RESET buttons",
+        "BLEED 1, APU, 2: OFF, ON"
+       ]
+      },
+      {
+       "cabin altitude": [
+        "CABIN ALT / DIFF PRESS double gauge 0-50,000 ft, 0-10 psi",
+        "CABIN CLIMB gauge 0-4,000 ft/min",
+        "ALT HORN CUTOUT button"
+       ]
+      },
+      {
+       "pressurisation": [
+        "AUTO FAIL amber, OFF SCHED DESCENT amber, ALTN green, MANUAL green",
+        "FLT ALT, LAND ALT windows with knobs",
+        "mode: AUTO, ALTN, MAN",
+        "outflow valve gauge and switch: CLOSE, OPEN"
+       ]
+      }
+     ]
+    },
+    {
+     "col": "bottom",
+     "title": "lower edge from left to right",
+     "panels": [
+      {
+       "exterior lights left": [
+        "LANDING lights RETRACTABLE L, R: RETRACT, EXTEND, ON",
+        "FIXED L, R: OFF, ON",
+        "RUNWAY TURNOFF L, R: OFF, ON",
+        "TAXI: OFF, ON"
+       ]
+      },
+      {
+       "APU switch": [
+        "OFF, ON, START"
+       ]
+      },
+      {
+       "ENGINE START": [
+        "1, 2: GRD, OFF, CONT, FLT",
+        "IGN select: IGN L, BOTH, IGN R"
+       ]
+      },
+      {
+       "exterior lights right": [
+        "LOGO: OFF, ON",
+        "POSITION: STROBE & STEADY, OFF, STEADY",
+        "ANTI COLLISION: OFF, ON",
+        "WING: OFF, ON",
+        "WHEEL WELL: OFF, ON"
+       ]
+      },
+      {
+       "lighting": [
+        "CIRCUIT BREAKER, PANEL knobs"
+       ]
+      }
+     ]
+    }
+   ],
+   "q": "E",
+   "src": [
+    "b737",
+    "panels"
+   ],
+   "note": "names of lights largely from b737.org.uk; column order and switch positions from general knowledge, check with photos"
+  },
+  "glareshield": {
+   "v": [
+    "FIRE WARN + MASTER CAUTION and annunciators (captain)",
+    "EFIS control panel (captain)",
+    "MCP",
+    "EFIS control panel (first officer)",
+    "annunciators and MASTER CAUTION + FIRE WARN (first officer)",
+    "MIC and CLOCK switches at the ends"
+   ],
+   "q": "E",
+   "src": "panels"
+  },
+  "efis_control_panel": {
+   "v": {
+    "MINS": "outer RADIO/BARO, middle value, press RST",
+    "FPV": "button",
+    "MTRS": "button",
+    "BARO": "outer IN/HPA, middle value, press STD",
+    "VOR1/ADF1": [
+     "VOR 1",
+     "OFF",
+     "ADF 1"
+    ],
+    "VOR2/ADF2": [
+     "VOR 2",
+     "OFF",
+     "ADF 2"
+    ],
+    "mode": [
+     "APP",
+     "VOR",
+     "MAP",
+     "PLN"
+    ],
+    "mode_press": "CTR",
+    "range_nm": [
+     5,
+     10,
+     20,
+     40,
+     80,
+     160,
+     320,
+     640
+    ],
+    "range_press": "TFC",
+    "map_buttons": [
+     "WXR",
+     "STA",
+     "WPT",
+     "ARPT",
+     "DATA",
+     "POS",
+     "TERR"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "forward_panel": {
+   "v": {
+    "captain_left_to_right": [
+     "clock (chronograph with CHR, date/time, ET, SET)",
+     "PFD",
+     "ND",
+     "annunciators: A/P P/RST, A/T P/RST, FMC P/RST with TEST 1/2",
+     "BELOW G/S P-INHIBIT amber",
+     "STAB OUT OF TRIM amber",
+     "SPEED BRAKE ARMED green, SPEED BRAKE DO NOT ARM amber",
+     "MAIN PANEL DUs, LOWER DU selectors",
+     "LIGHTS TEST/BRT/DIM",
+     "TAKEOFF CONFIG, CABIN ALTITUDE red"
+    ],
+    "centre": [
+     "upper display unit (engines)",
+     "integrated standby flight display (ISFD) or 3 round standby instruments",
+     "RMI (option)",
+     "AUTO BRAKE: RTO, OFF, 1, 2, 3, MAX; AUTO BRAKE DISARM amber; ANTISKID INOP amber",
+     "N1 SET, SPD REF, FUEL FLOW: RESET/RATE/USED",
+     "MFD ENG, SYS buttons",
+     "LANDING GEAR lever: UP, OFF, DN with lock override; 3 red over 3 green lights",
+     "TE flap gauge 0-1-2-5-10-15-25-30-40 with two needles; LE FLAPS TRANSIT amber, LE FLAPS EXT green",
+     "T.E. FLAP LOAD RELIEF"
+    ],
+    "first_officer": [
+     "same displays mirrored",
+     "SPEEDBRAKES EXTENDED amber",
+     "GPWS: INOP amber, FLAP INHIBIT, GEAR INHIBIT, TERR INHIBIT guarded, SYS TEST",
+     "brake pressure gauge 0-4,000 psi",
+     "NOSE WHEEL STEERING guarded: ALT, NORM (captain side)"
+    ],
+    "below_forward": [
+     "lower display unit",
+     "CDU left and right",
+     "brightness knobs"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "panels",
+    "quiz"
+   ],
+   "note": "flap positions of the gauge and gear lever OFF position as used up to about 2005 and later; check with photos"
+  },
+  "pedestal": {
+   "v": {
+    "control_stand": [
+     "SPEED BRAKE lever: DOWN, ARMED, FLIGHT DETENT, UP",
+     "stabiliser trim wheels with folding handles and indicator 0-17 with green band, T.O. scale",
+     "forward thrust levers with TO/GA buttons and A/T disengage buttons",
+     "reverse thrust levers",
+     "FLAP lever: UP, 1, 2, 5, 10, 15, 25, 30, 40, gates at 1 and 15",
+     "engine start levers 1, 2: IDLE, CUTOFF (red light inside)",
+     "PARKING BRAKE lever and red light",
+     "STAB TRIM: MAIN ELECT, AUTO PILOT cutout: NORMAL, CUTOUT",
+     "HORN CUTOUT"
+    ],
+    "aft_electronics_top_to_bottom": [
+     "OVERHEAT/FIRE PROTECTION: OVHT DET 1, 2 NORMAL A B; TEST FAULT/INOP, OVHT/FIRE; ENG 1 OVERHEAT, ENG 2 OVERHEAT, WHEEL WELL, FAULT, APU DET INOP, APU BOTTLE DISCHARGE, L/R BOTTLE DISCHARGE; fire switches 1, APU, 2; EXT TEST 1, 2; BELL CUTOUT",
+     "CARGO FIRE: DET SELECT FWD, AFT; ARM FWD, AFT; DISCH; DETECTOR FAULT; EXTINGUISHER TEST",
+     "radio tuning panels VHF 1, 2, 3, HF",
+     "NAV 1, NAV 2 control panels",
+     "audio control panels",
+     "weather radar panel",
+     "ATC/TCAS transponder panel",
+     "ADF",
+     "AILERON and RUDDER TRIM, STAB TRIM OVERRIDE (guarded)",
+     "FLT DK DOOR: UNLKD, AUTO, DENY; LOCK FAIL, AUTO UNLK",
+     "FLOOD and PANEL lights",
+     "SELCAL"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "panels"
+   ],
+   "note": "order varies per airline"
+  },
+  "cdu_keys": {
+   "v": {
+    "line_select": "6 left, 6 right",
+    "function": [
+     "INIT REF",
+     "RTE",
+     "CLB",
+     "CRZ",
+     "DES",
+     "MENU",
+     "LEGS",
+     "DEP ARR",
+     "HOLD",
+     "PROG",
+     "EXEC",
+     "N1 LIMIT",
+     "FIX",
+     "PREV PAGE",
+     "NEXT PAGE"
+    ],
+    "entry": [
+     "A-Z",
+     "SP",
+     "DEL",
+     "/",
+     "0-9",
+     ".",
+     "+/-",
+     "CLR"
+    ],
+    "lights": [
+     "CALL",
+     "FAIL",
+     "MSG",
+     "OFST"
+    ],
+    "screen": "14 lines, 24 characters"
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  },
+  "cdu_pages": {
+   "v": [
+    "IDENT",
+    "POS INIT",
+    "PERF INIT",
+    "TAKEOFF REF",
+    "APPROACH REF",
+    "RTE",
+    "RTE LEGS",
+    "RTE DATA",
+    "DEPARTURES",
+    "ARRIVALS",
+    "CLB",
+    "CRZ",
+    "DES",
+    "N1 LIMIT",
+    "HOLD",
+    "PROGRESS 1-4",
+    "FIX INFO",
+    "NAV DATA",
+    "MESSAGE RECALL"
+   ],
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  },
+  "pfd": {
+   "v": {
+    "speed_tape": [
+     "trend arrow",
+     "red-black max",
+     "amber manoeuvre bars",
+     "V1, VR, V2+15, REF bugs",
+     "flap manoeuvre marks UP 1 5 10 15 25",
+     "NO VSPD, SPD LIM flags",
+     "Mach under the tape above 0.40"
+    ],
+    "attitude": [
+     "pitch limit (amber)",
+     "slip block",
+     "flight director",
+     "radio height below 2,500 ft",
+     "ILS scales",
+     "LOC and marker lights"
+    ],
+    "altitude": [
+     "selected altitude",
+     "minimums pointer",
+     "landing altitude hatch",
+     "baro setting"
+    ],
+    "others": [
+     "vertical speed scale to 6,000",
+     "heading arc",
+     "FMA three columns over the attitude"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "nd": {
+   "v": {
+    "modes": [
+     "APP",
+     "VOR",
+     "MAP",
+     "PLN",
+     "each also centred except PLN"
+    ],
+    "items": [
+     "ground speed, true airspeed",
+     "wind, shown above 6 kt",
+     "heading or track up",
+     "TO waypoint, time, distance",
+     "range circles",
+     "traffic",
+     "weather",
+     "terrain",
+     "green altitude range arc",
+     "trend vector 30/60/90 s",
+     "vertical deviation scale +-400 ft"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "engine_display": {
+   "v": {
+    "upper": [
+     "TAT",
+     "thrust mode",
+     "N1 dials with red line 104 %, target marker and reference in green",
+     "REV over N1",
+     "EGT dials",
+     "FF/FU",
+     "N2 on the upper or lower unit (option)",
+     "START VALVE OPEN, OIL FILTER BYPASS, LOW OIL PRESSURE (amber)",
+     "fuel quantity 1, CTR, 2 and total",
+     "ENG FAIL"
+    ],
+    "lower": [
+     "N2",
+     "FF",
+     "OIL PRESS",
+     "OIL TEMP",
+     "OIL QTY",
+     "VIB"
+    ],
+    "systems_page": [
+     "HYD PRESS A, B",
+     "HYD QTY % A, B",
+     "BRAKE TEMP",
+     "flight control positions (option)"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "quiz"
+   ]
+  },
+  "standby": {
+   "v": "ISFD with own battery, magnetic compass, RMI",
+   "q": "E",
+   "src": "b737"
+  },
+  "seat_geometry": {
+   "v": {
+    "eye_x": 2.49,
+    "eye_y": 0.51,
+    "eye_z_above_ground": 3.74,
+    "down_view_deg": 15,
+    "up_view_main_window_deg": 18,
+    "eyebrow_deg": [
+     40,
+     81
+    ],
+    "side_view_deg": 133,
+    "ground_hidden_ahead_of_nose_m": 11.46
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "125",
+   "note": "printed 4-12"
+  },
+  "tiller": {
+   "v": "left side, option right side",
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  }
+ },
+ "sounds": {
+  "fire": {
+   "v": "bell",
+   "q": "E",
+   "src": "b737"
+  },
+  "takeoff_config_and_cabin_altitude": {
+   "v": "intermittent horn",
+   "q": "E",
+   "src": "b737"
+  },
+  "gear": {
+   "v": "steady horn",
+   "q": "E",
+   "src": "b737"
+  },
+  "overspeed": {
+   "v": "clacker",
+   "q": "E",
+   "src": "b737"
+  },
+  "autopilot_disconnect": {
+   "v": "wailer (rising and falling siren tone)",
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  },
+  "altitude_alert": {
+   "v": "short tone",
+   "q": "E",
+   "src": "quiz"
+  },
+  "selcal_and_cabin_call": {
+   "v": "hi-lo chime; cabin call single high chime",
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  },
+  "stall": {
+   "v": "stick shaker rattle",
+   "q": "E",
+   "src": "b737"
+  },
+  "trim_wheel": {
+   "v": "trim wheels turn in the cockpit with a clearly audible clatter",
+   "q": "P",
+   "src": "mak",
+   "page": "100-102"
+  },
+  "speedbrake": {
+   "v": "lever motor audible after touchdown",
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  },
+  "flap_lever_gate": {
+   "v": null,
+   "q": "E",
+   "note": "none"
+  },
+  "hydraulic_ptu": {
+   "v": "no PTU barking as on Airbus",
+   "q": "E",
+   "note": "general knowledge of the type, no source found: check against a photo or manual"
+  }
+ },
+ "checks": {
+  "g_jzhl_takeoff": {
+   "v": {
+    "what": "take-off with 70 % N1, thrust levers moved to 89 % N1 at 250 ft above ground",
+    "mass_kg": 52100,
+    "flaps": 5,
+    "oat_c": -8,
+    "elevation_ft": 868,
+    "runway": "3 mm dry snow",
+    "distance_m": {
+     "80kt": 540,
+     "V1_93": 820,
+     "airborne": 1930
+    },
+    "accel_80kt_kt_s": 2.25,
+    "time_v1_s": 32,
+    "liftoff_after_vr_s": 6,
+    "initial_climb_fpm": 600,
+    "after_n1_89": {
+     "fpm": 3000,
+     "pitch": 15
+    },
+    "thrust_lbf": {
+     "70": 22800,
+     "89": 42800
+    }
+   },
+   "q": "P",
+   "src": "jzhl",
+   "page": "2-7",
+   "note": "distances: distance from the point of the engine run-up, 2,330 m before the runway end, minus the distances to go given in the text"
+  },
+  "c_fwgh_takeoff": {
+   "v": {
+    "mass_kg": 71900,
+    "flaps": 5,
+    "oat_c": 16,
+    "qnh": 999,
+    "n1": 81.5,
+    "rotation_m": 2148,
+    "liftoff_m": 2501,
+    "screen_35ft_m": 2924,
+    "engine_out_gear_down_gradient_pct": -1.8,
+    "rto_from_v1_m": 2654
+   },
+   "q": "P",
+   "src": "aaib",
+   "page": "33, 41-42"
+  },
+  "mak_a6_fdn_goaround": {
+   "v": {
+    "what": "last 90 s: go-around from about 4 km, flaps 30 to 15 (load relief 10), N1 101 %, gear up, thrust reduced to 83 %, then stabiliser from 6.67 to 1.51 units in 12 s",
+    "mass_kg": 54000,
+    "curves": [
+     "pressure height",
+     "load factor",
+     "IAS",
+     "pitch",
+     "AOA",
+     "stabiliser",
+     "elevator",
+     "column",
+     "N1",
+     "flaps"
+    ]
+   },
+   "q": "P",
+   "src": "mak",
+   "page": "91, 144-148",
+   "note": "the best single source for go-around pitch-up and trim force"
+  },
+  "tk1951_stall": {
+   "v": {
+    "what": "idle deceleration, autopilot holds the glide slope and trims nose up until about 500 ft",
+    "flaps": 40,
+    "times": {
+     "09:25:48": "shaker, just over 400 ft",
+     "09:25:51": "autothrottle off, full thrust",
+     "09:25:53": "autopilot off",
+     "09:25:57": "shaker stops, back two seconds later",
+     "09:26:02": "impact, pitch 22 up, 10 left"
+    }
+   },
+   "q": "P",
+   "src": "dekker",
+   "page": "30-32, 114"
+  },
+  "aa331_landing_table": {
+   "v": {
+    "use": "performance.landing_distance_unfactored_flaps30_ft"
+   },
+   "q": "P",
+   "src": "aa331",
+   "page": "214"
+  },
+  "vt_axh_rollout": {
+   "v": {
+    "touchdown_kias": 150,
+    "touchdown_gs": 165,
+    "sink_fps": 12.1,
+    "mass_kg": 63000,
+    "average_decel_g": 0.22,
+    "reverser_decel_g": 0.05,
+    "tyre_mu": [
+     0.07,
+     0.14
+    ]
+   },
+   "q": "P",
+   "src": "axh",
+   "page": "29, 81-83, 189"
+  },
+  "acap_tofl": {
+   "v": {
+    "use": "performance.takeoff_field_length"
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "96-99"
+  }
+ }
+}

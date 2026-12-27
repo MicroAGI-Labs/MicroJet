@@ -1,0 +1,16 @@
+size 1920 1200
+start final LSZH 14 5
+utc 20.5
+wx Fair
+6 view 0
+8 shot shots/bo/game/n_cap.png
+9 view 2
+11 shot shots/bo/game/n_centre.png
+11.1 view 3
+13 shot shots/bo/game/n_ovh.png
+13.1 cam external
+13.2 orbit 320 4 40 45
+15 shot shots/bo/game/n_ext.png
+15.2 view 17
+17 shot shots/bo/game/n_wing.png
+17.2 end

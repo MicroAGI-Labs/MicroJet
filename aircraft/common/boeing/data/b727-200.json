@@ -1,0 +1,5195 @@
+{
+ "sources": {
+  "acap": {
+   "title": "Boeing 727 Airplane Characteristics for Airport Planning, D6-58324",
+   "file": "refs/boeing/acap/727.pdf",
+   "note": "scan; page = page of the PDF"
+  },
+  "nasa_noise": {
+   "title": "NASA CR-114678 (R. L. Allison, Boeing): two-segment noise abatement approach, 727-200 with JT8D-9",
+   "file": "refs/boeing/src/nasa_19740009636/nasa_19740009636.pdf"
+  },
+  "nasa_ual": {
+   "title": "NASA CR-137594: two-segment approach evaluation, United Air Lines 727-222 simulator and aircraft",
+   "file": "refs/boeing/src/nasa_19750010123/nasa_19750010123.pdf"
+  },
+  "gyfa": {
+   "title": "AAIB Bulletin 6/2003, 727-2H3 C-GYFA: stick shaker with speedbrakes out",
+   "file": "refs/boeing/src/aaib_c-gyfa/aaib_c-gyfa.pdf"
+  },
+  "nw6231": {
+   "title": "NTSB-AAR-75-13, 727-251 N274US, Northwest 6231, Thiells, 1 December 1974",
+   "file": "refs/boeing/src/ntsb_aar7513/ntsb_aar7513.pdf"
+  },
+  "twa841": {
+   "title": "NTSB-AAR-81-8, 727-31 N840TW, TWA 841, near Saginaw, 4 April 1979",
+   "file": "refs/boeing/src/ntsb_aar8108/ntsb_aar8108.pdf"
+  },
+  "pa759": {
+   "title": "NTSB-AAR-83-02, 727-235 N4737, Pan American 759, New Orleans, 9 July 1982",
+   "file": "refs/boeing/src/ntsb_aar8302/ntsb_aar8302.pdf"
+  },
+  "ea66": {
+   "title": "NTSB-AAR-76-8, 727-225 N8845E, Eastern 66, New York JFK, 24 June 1975",
+   "file": "refs/boeing/src/ntsb_aar7608/ntsb_aar7608.pdf"
+  },
+  "dl1141": {
+   "title": "NTSB/AAR-89/04, 727-232 N473DA, Delta 1141, Dallas-Fort Worth, 31 August 1988",
+   "file": "refs/boeing/src/ntsb_aar8904/ntsb_aar8904.pdf"
+  },
+  "fx1478": {
+   "title": "NTSB/AAR-04/02, 727-232 N497FE, FedEx 1478, Tallahassee, 26 July 2002",
+   "file": "refs/boeing/src/ntsb_aar0402/ntsb_aar0402.pdf"
+  },
+  "fsat": {
+   "title": "FAA FSAT 01-04: autopilots on Boeing 727 aircraft (Sperry SP-50, SP-150), 13 June 2001",
+   "file": "refs/boeing/src/faa_fsat0104/faa_fsat0104.pdf"
+  },
+  "mmel": {
+   "title": "FAA Master Minimum Equipment List B-727, revision 49, 6 June 2012",
+   "url": "https://www.pilotosretiradoslan.cl/wp-content/uploads/2020/10/B-727-100-MMEL-2012.html"
+  },
+  "icao": {
+   "title": "ICAO aircraft engine emissions databank",
+   "file": "aircraft/common/airbus/engines_icao.csv"
+  },
+  "sys": {
+   "title": "Boeing-727.com system descriptions (training notes by a flight engineer, 78 pages); treated as estimate",
+   "file": "refs/boeing/src/lan_727_systems/lan_727_systems.pdf"
+  },
+  "guide": {
+   "title": "Guide to a simulator model of the 727-100 (C. Lefebvre, 2018): used only for names, order and scales of panels and for the placards shown; treated as estimate",
+   "file": "refs/boeing/src/chucks_727/chucks_727.pdf"
+  },
+  "jen": {
+   "title": "Jenkinson, Simpkin, Rhodes: Civil Jet Aircraft Design, data set A table 2 (Butterworth-Heinemann); treated as estimate",
+   "url": "https://booksite.elsevier.com/9780340741528/appendices/data-a/table-2/table.htm"
+  },
+  "b737": {
+   "title": "The Boeing 737 Technical Site (Chris Brady): JT8D limits of the 737-200, pages on 727/737-200 commonality; treated as estimate",
+   "url": "http://www.b737.org.uk/"
+  }
+ },
+ "identity": {
+  "title": {
+   "v": "Boeing 727-200 Advanced",
+   "q": "P",
+   "src": "acap",
+   "page": "10"
+  },
+  "engine": {
+   "v": "three Pratt & Whitney JT8D; data here for JT8D-15 (69 kN), option -17 (71 kN)",
+   "q": "P",
+   "src": "acap",
+   "page": "10"
+  },
+  "engines_offered_lbf": {
+   "v": {
+    "JT8D-7": 14000,
+    "JT8D-9": 14500,
+    "JT8D-11": 15000,
+    "JT8D-15": 15500,
+    "JT8D-17": 16000,
+    "JT8D-17R": {
+     "normal": 16400,
+     "automatic_reserve": 17400
+    }
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "10"
+  },
+  "options_of_advanced": {
+   "v": [
+    "nose wheel brakes",
+    "automatic spoilers",
+    "Mark III anti-skid",
+    "autobrake",
+    "GPWS",
+    "load limiter for flaps 40",
+    "automatic reserve thrust (-17R)"
+   ],
+   "q": "P",
+   "src": "acap",
+   "page": "10-11"
+  },
+  "crew": {
+   "v": 3,
+   "q": "E",
+   "note": "captain, first officer, flight engineer"
+  },
+  "first_flight": {
+   "v": {
+    "727-200": "1967-07-27",
+    "advanced": "1972-03-03"
+   },
+   "q": "E"
+  }
+ },
+ "weights": {
+  "max_ramp": {
+   "v": 95300,
+   "q": "P",
+   "src": "acap",
+   "page": "17",
+   "note": "highest option; other options 84400, 86700, 88760, 89800"
+  },
+  "mtow": {
+   "v": 95100,
+   "q": "P",
+   "src": "acap",
+   "page": "17",
+   "note": "highest option; basic 83900, options 86500 and 89400"
+  },
+  "mlw": {
+   "v": 73100,
+   "q": "P",
+   "src": "acap",
+   "page": "17",
+   "note": "flaps 30; basic 70100. Flaps 40: 64700, with load limiter 71700 (page 59)"
+  },
+  "mlw_flaps_40": {
+   "v": {
+    "basic": 64700,
+    "with_load_limiter": 71700
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "59"
+  },
+  "mzfw": {
+   "v": 65400,
+   "q": "P",
+   "src": "acap",
+   "page": "17",
+   "note": "highest option; basic 62700, others 63600"
+  },
+  "oew": {
+   "v": 45720,
+   "q": "P",
+   "src": "acap",
+   "page": "17",
+   "note": "highest option; basic 44310"
+  },
+  "max_payload": {
+   "v": 19660,
+   "q": "P",
+   "src": "acap",
+   "page": "17",
+   "note": "highest option"
+  },
+  "weight_table": {
+   "v": {
+    "columns": [
+     "basic",
+     "option 1",
+     "option 2",
+     "option 3"
+    ],
+    "ramp": [
+     84400,
+     86700,
+     89800,
+     95300
+    ],
+    "mtow": [
+     83900,
+     86500,
+     89400,
+     95100
+    ],
+    "mzfw": [
+     62700,
+     63600,
+     63600,
+     65400
+    ],
+    "oew": [
+     44310,
+     44390,
+     44510,
+     45720
+    ],
+    "payload": [
+     18340,
+     19170,
+     19050,
+     19660
+    ],
+    "fuel_basic_l": [
+     30620,
+     30620,
+     30510,
+     30680
+    ],
+    "fuel_optional_l": [
+     40000,
+     40000,
+     39900,
+     40060
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "17",
+   "note": "fuel columns: three values printed, first two columns share one"
+  },
+  "fuel_total": {
+   "v": {
+    "basic": 24600,
+    "with_auxiliary_tanks": 32200
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "17"
+  },
+  "pax_typical": {
+   "v": {
+    "mixed": 134,
+    "tourist": 155,
+    "maximum": 189
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "17",
+   "note": "mixed 20 first, 114 tourist"
+  },
+  "cargo_volume_m3": {
+   "v": 43,
+   "q": "P",
+   "src": "acap",
+   "page": "17"
+  }
+ },
+ "geometry": {
+  "length": {
+   "v": 46.68,
+   "q": "P",
+   "src": "acap",
+   "page": "19"
+  },
+  "span": {
+   "v": 32.92,
+   "q": "P",
+   "src": "acap",
+   "page": "19"
+  },
+  "height": {
+   "v": {
+    "min": 9.61,
+    "max": 10.65
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "20",
+   "note": "tail height over the ground, depends on weight and CG; about 10.4 usual"
+  },
+  "wing_area": {
+   "v": 144.9,
+   "q": "P",
+   "src": "dl1141",
+   "page": "47-48",
+   "note": "1,560 sq ft: reference area of the flight-test coefficients in the report"
+  },
+  "wing_area_gross": {
+   "v": 157.9,
+   "q": "E",
+   "src": "jen",
+   "note": "1,700 sq ft, area with the parts inside the fuselage; use 144.9 with the coefficients of this file"
+  },
+  "mac": {
+   "v": 4.58,
+   "q": "D",
+   "src": "acap",
+   "page": "114",
+   "note": "from the two printed CG scales: 0 % MAC = 88.23 % on the main gear, 40 % = 97.72 %, wheelbase 19.28 m; usual figure 180.9 in = 4.595 m"
+  },
+  "lemac_x": {
+   "v": 21.61,
+   "q": "D",
+   "src": "acap",
+   "page": "114",
+   "note": "from the same scales; nose gear at 4.60 m"
+  },
+  "nose_gear_x": {
+   "v": 4.6,
+   "q": "P",
+   "src": "acap",
+   "page": "19"
+  },
+  "main_gear_x": {
+   "v": 23.88,
+   "q": "D",
+   "src": "acap",
+   "page": "19",
+   "note": "nose gear 4.60 + wheelbase 19.28"
+  },
+  "wheelbase": {
+   "v": 19.28,
+   "q": "P",
+   "src": "acap",
+   "page": "19"
+  },
+  "track": {
+   "v": 5.72,
+   "q": "P",
+   "src": "acap",
+   "page": "19"
+  },
+  "fuselage_length": {
+   "v": 41.5,
+   "q": "P",
+   "src": "acap",
+   "page": "19"
+  },
+  "fuselage_width": {
+   "v": 3.76,
+   "q": "P",
+   "src": "acap",
+   "page": "19"
+  },
+  "fuselage_height": {
+   "v": {
+    "forward": 4.01,
+    "aft": 4.27
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "19"
+  },
+  "tailplane_span": {
+   "v": 10.9,
+   "q": "P",
+   "src": "acap",
+   "page": "19"
+  },
+  "tailplane_area": {
+   "v": 34.93,
+   "q": "E",
+   "src": "jen",
+   "note": "376 sq ft"
+  },
+  "fin_area": {
+   "v": 33.07,
+   "q": "E",
+   "src": "jen",
+   "note": "356 sq ft"
+  },
+  "fin": {
+   "v": {
+    "aspect_ratio": 0.64,
+    "taper": 0.78,
+    "sweep_deg": 53
+   },
+   "q": "E",
+   "src": "jen"
+  },
+  "tailplane": {
+   "v": {
+    "aspect_ratio": 3.4,
+    "taper": 0.38,
+    "sweep_deg": 36,
+    "dihedral_deg": null,
+    "tail_arm_m": 20.1
+   },
+   "q": "E",
+   "src": "jen"
+  },
+  "wing_sweep_c4": {
+   "v": 32,
+   "q": "D",
+   "src": [
+    "acap",
+    "jen"
+   ],
+   "page": "19",
+   "note": "measured in the plan drawing: leading edge 35 degrees, quarter chord 32 degrees (about 1 degree accuracy); the book table has 32 as well; other books say 28"
+  },
+  "wing_dihedral": {
+   "v": 3,
+   "q": "E"
+  },
+  "taper": {
+   "v": 0.309,
+   "q": "E",
+   "src": "jen"
+  },
+  "thickness_ratio": {
+   "v": 0.11,
+   "q": "E",
+   "src": "jen"
+  },
+  "engine_xyz": {
+   "v": {
+    "side_engine_y": 2.82,
+    "centre_engine_y": 0
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "19",
+   "note": "heights and lengths not printed: measure in the drawing"
+  },
+  "centre_engine": {
+   "v": "engine 2 sits in the tail cone; air through an S-shaped duct from the inlet at the foot of the fin",
+   "q": "E"
+  },
+  "doors_x_sill_size_m": {
+   "v": {
+    "forward_entry_left": [
+     5.03,
+     0.86,
+     1.83
+    ],
+    "forward_galley_right": [
+     6.78,
+     0.84,
+     1.65
+    ],
+    "forward_cargo_right": [
+     11.68,
+     1.37,
+     1.07
+    ],
+    "aft_cargo_right": [
+     27.2,
+     1.37,
+     1.12
+    ],
+    "aft_galley": [
+     29.6,
+     0.76,
+     1.52
+    ],
+    "optional_bulk_cargo": [
+     31.2,
+     1.22,
+     0.81
+    ],
+    "columns": [
+     "x from nose",
+     "width",
+     "height"
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "32"
+  },
+  "ventral_stairs": {
+   "v": {
+    "hinge_x": 33.97,
+    "cabin_door_m": [
+     0.81,
+     1.93
+    ],
+    "floor_above_ground": 3.18,
+    "hinge_above_ground": 2.12,
+    "radius_m": 3.16,
+    "rail_clear_width": 0.71,
+    "snubber_spacing": 0.91,
+    "height_change_m": [
+     -0.46,
+     0.11
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "33",
+   "note": "printed page 27, dated 1969: heights are the usual ones, they move by the given change"
+  },
+  "ground_clearance_m": {
+   "v": {
+    "order": [
+     "min",
+     "max"
+    ],
+    "forward_entry_sill": [
+     2.45,
+     3.07
+    ],
+    "forward_belly": [
+     1.0,
+     1.43
+    ],
+    "forward_galley_sill": [
+     2.48,
+     3.08
+    ],
+    "forward_cargo_sill": [
+     1.28,
+     1.68
+    ],
+    "mid_belly": [
+     0.95,
+     1.44
+    ],
+    "aft_cargo_sill": [
+     1.17,
+     1.65
+    ],
+    "aft_galley_sill": [
+     2.74,
+     3.31
+    ],
+    "optional_cargo_sill": [
+     1.2,
+     1.84
+    ],
+    "wing_tip": [
+     1.44,
+     3.49
+    ],
+    "tail": [
+     9.61,
+     10.65
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "20"
+  },
+  "turn_radii_m": {
+   "v": {
+    "columns": [
+     "steering_deg",
+     "inner_gear",
+     "outer_gear",
+     "nose_gear",
+     "wing_tip",
+     "nose",
+     "tail"
+    ],
+    "rows": [
+     [
+      30,
+      30.5,
+      36.3,
+      38.4,
+      50.3,
+      41.1,
+      44.8
+     ],
+     [
+      35,
+      24.7,
+      30.5,
+      33.5,
+      44.5,
+      36.6,
+      39.9
+     ],
+     [
+      40,
+      20.1,
+      25.9,
+      30.2,
+      39.9,
+      33.2,
+      36.3
+     ],
+     [
+      45,
+      16.5,
+      22.3,
+      27.4,
+      36.3,
+      30.8,
+      33.5
+     ],
+     [
+      50,
+      13.4,
+      19.2,
+      25.3,
+      33.2,
+      29.0,
+      31.4
+     ],
+     [
+      55,
+      10.7,
+      16.5,
+      23.5,
+      30.5,
+      27.4,
+      29.6
+     ],
+     [
+      60,
+      8.2,
+      14.0,
+      22.3,
+      28.3,
+      26.2,
+      28.0
+     ],
+     [
+      65,
+      6.1,
+      11.9,
+      21.3,
+      26.2,
+      25.6,
+      26.8
+     ],
+     [
+      70,
+      4.3,
+      10.1,
+      20.4,
+      24.4,
+      24.7,
+      25.9
+     ],
+     [
+      75,
+      2.4,
+      8.2,
+      20.1,
+      22.6,
+      24.4,
+      25.0
+     ],
+     [
+      78,
+      1.2,
+      7.0,
+      19.8,
+      21.6,
+      24.2,
+      24.4
+     ]
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "64"
+  },
+  "max_steering_deg": {
+   "v": 78,
+   "q": "P",
+   "src": "acap",
+   "page": "64"
+  },
+  "tyre_main": {
+   "v": {
+    "size": "50x21 30PR",
+    "psi_by_ramp_weight": [
+     [
+      81400,
+      148
+     ],
+     [
+      84000,
+      148
+     ],
+     [
+      86600,
+      154
+     ],
+     [
+      88700,
+      167
+     ],
+     [
+      92500,
+      167
+     ],
+     [
+      95200,
+      173
+     ]
+    ],
+    "alternative": {
+     "size": "49x17",
+     "psi": 169,
+     "weight_kg": 79800
+    }
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "111"
+  },
+  "tyre_nose": {
+   "v": {
+    "size": "32x11.5 type VIII",
+    "psi": 100
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "111"
+  },
+  "twin_spacing_m": {
+   "v": {
+    "main": 0.86,
+    "nose": 0.61
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "111"
+  },
+  "gear_loads_kg": {
+   "v": {
+    "at_ramp_kg": [
+     84000,
+     86600,
+     88700,
+     89700,
+     95200
+    ],
+    "nose_static_fwd_cg": [
+     8200,
+     8400,
+     8600,
+     8300,
+     9000
+    ],
+    "nose_braking": [
+     11800,
+     12100,
+     12300,
+     12300,
+     13100
+    ],
+    "main_leg_max": [
+     40300,
+     41300,
+     42100,
+     42100,
+     44300
+    ],
+    "main_leg_braking_steady": [
+     13000,
+     13500,
+     13800,
+     13900,
+     14800
+    ],
+    "main_leg_braking_mu_0.8": [
+     32300,
+     33100,
+     33700,
+     33700,
+     35400
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "112"
+  },
+  "cg_envelope_pct_mac": {
+   "v": {
+    "light": [
+     9,
+     40
+    ],
+    "to_77100_kg_on_main_gear": [
+     8.5,
+     37
+    ],
+    "at_95200": [
+     10.5,
+     24
+    ]
+   },
+   "q": "D",
+   "src": "acap",
+   "page": "114",
+   "note": "read from the diagram, about 1 % accuracy"
+  },
+  "cg_seen": {
+   "v": {
+    "pa759_takeoff": 20.4,
+    "dl1141_takeoff": 22.5
+   },
+   "q": "P",
+   "src": [
+    "pa759",
+    "dl1141"
+   ],
+   "page": "10; 44"
+  }
+ },
+ "limits": {
+  "vmo": {
+   "v": 390,
+   "q": "E",
+   "src": "jen",
+   "note": "kt; the aircraft has two overspeed schedules, mode A and mode B, chosen by zero fuel weight (MODE switch at the captain's side); the lower one is usually given as 350 kt. No published page found"
+  },
+  "mmo": {
+   "v": 0.9,
+   "q": "E",
+   "src": "jen"
+  },
+  "dive_seen": {
+   "v": {
+    "mach": 0.96,
+    "kt": 470,
+    "event": "TWA 841, airframe survived"
+   },
+   "q": "P",
+   "src": "twa841",
+   "page": "23"
+  },
+  "vfe": {
+   "v": {
+    "2": 245,
+    "5": 230,
+    "15": 215,
+    "20": 205,
+    "25": 195,
+    "30": 185,
+    "40": 175
+   },
+   "q": "E",
+   "src": [
+    "guide",
+    "nasa_noise"
+   ],
+   "page": "20",
+   "note": "placard as in the guide; 30 and 40 are confirmed by Boeing, see vfe_published"
+  },
+  "vfe_published": {
+   "v": {
+    "30": 185,
+    "40": 175
+   },
+   "q": "P",
+   "src": "nasa_noise",
+   "page": "20-21"
+  },
+  "leading_edge": {
+   "v": {
+    "extended_max_kt": 240,
+    "extended_max_ft": 25000,
+    "extend_or_retract_kt": 230
+   },
+   "q": "P",
+   "src": "twa841",
+   "page": "18",
+   "note": "TWA flight handbook, 727-31"
+  },
+  "vlo_ext": {
+   "v": {
+    "kt": 270,
+    "mach": 0.83
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "20"
+  },
+  "vlo_ret": {
+   "v": {
+    "kt": 200
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "20"
+  },
+  "vle": {
+   "v": {
+    "kt": 320,
+    "mach": 0.83
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "20"
+  },
+  "alternate_flaps_max_kt": {
+   "v": 245,
+   "q": "E",
+   "src": "sys",
+   "page": "34"
+  },
+  "window_heat_off_below_10000_kt": {
+   "v": 250,
+   "q": "E",
+   "src": "sys",
+   "page": "77"
+  },
+  "speedbrakes": {
+   "v": "not together with extended flaps (horn sounds); one operator: not below 200 kt",
+   "q": "P",
+   "src": "gyfa",
+   "page": "2-3"
+  },
+  "max_operating_alt": {
+   "v": 42000,
+   "q": "E"
+  },
+  "max_flap_alt": {
+   "v": 25000,
+   "q": "P",
+   "src": "twa841",
+   "page": "18",
+   "note": "for the leading edge devices"
+  },
+  "load_factor": {
+   "v": {
+    "flaps_up": [
+     -1.0,
+     2.5
+    ],
+    "flaps_down": [
+     0,
+     2.0
+    ]
+   },
+   "q": "E"
+  },
+  "cabin_diff_psi": {
+   "v": {
+    "normal": 8.6,
+    "relief": 9.6,
+    "takeoff_landing_max": 0.125
+   },
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "70-74; 54",
+   "note": "warning label over the pressurisation panel gives .125 psi"
+  },
+  "tailwind_crosswind_kt": {
+   "v": {
+    "tailwind": 10,
+    "crosswind_demonstrated": 29
+   },
+   "q": "E"
+  },
+  "yaw_damper_fail": {
+   "v": "one or both yaw dampers off: speed and altitude limits of the flight manual apply; values not found",
+   "q": "E",
+   "src": "sys",
+   "page": "33"
+  },
+  "tail_skid_deg": {
+   "v": 10,
+   "q": "P",
+   "src": "dl1141",
+   "page": "44, 47",
+   "note": "about 10 degrees of body angle; page 47 shows the angle against gear height"
+  }
+ },
+ "flaps": {
+  "detents": {
+   "v": [
+    "UP",
+    2,
+    5,
+    15,
+    20,
+    25,
+    30,
+    40
+   ],
+   "q": "P",
+   "src": "nasa_noise",
+   "page": "20-21",
+   "note": "30 and 40 there; full list in system descriptions page 34 and in the runway charts (5 to 25) of the airport document"
+  },
+  "gates": {
+   "v": [
+    2,
+    25
+   ],
+   "q": "E",
+   "src": "sys",
+   "page": "34"
+  },
+  "flap_deg": {
+   "v": {
+    "UP": 0,
+    "2": 2,
+    "5": 5,
+    "15": 15,
+    "20": 20,
+    "25": 25,
+    "30": 30,
+    "40": 40
+   },
+   "q": "E"
+  },
+  "takeoff_flaps": {
+   "v": [
+    5,
+    15,
+    20,
+    25
+   ],
+   "q": "P",
+   "src": "acap",
+   "page": "51-53"
+  },
+  "landing_flaps": {
+   "v": [
+    30,
+    40
+   ],
+   "q": "P",
+   "src": "acap",
+   "page": "59"
+  },
+  "trailing_edge": {
+   "v": "triple-slotted Fowler flaps, inboard and outboard pair, each pair with its own hydraulic motor and torque tube (system A), electric motors for alternate operation",
+   "q": "E",
+   "src": "sys",
+   "page": "34"
+  },
+  "leading_edge": {
+   "v": {
+    "slats": 8,
+    "krueger_flaps": 6,
+    "numbering": "slats 1-4 left and 5-8 right outboard, flaps 1-3 left and 4-6 right inboard"
+   },
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "34; 61",
+   "note": "NTSB AAR-81-8 page 18 has the same slat numbers"
+  },
+  "sequence": {
+   "v": {
+    "2": "slats 2, 3, 6, 7",
+    "5": "all slats and leading edge flaps",
+    "retraction": "reverse",
+    "trigger": "position of the outboard trailing edge flaps",
+    "travel_s": 6
+   },
+   "q": "P",
+   "src": "twa841",
+   "page": "18"
+  },
+  "alternate_leading_edge": {
+   "v": "extends only; all devices, up to 40 s, in random order; standby hydraulics",
+   "q": "P",
+   "src": "twa841",
+   "page": "18"
+  },
+  "lights": {
+   "v": {
+    "pilots_panel": "amber: in transit or not agreeing; green: extended as needed; off: up",
+    "flight_engineer_side": "one amber and one green light per device"
+   },
+   "q": "P",
+   "src": "twa841",
+   "page": "18"
+  },
+  "asymmetry": {
+   "v": "needle split of about a quarter inch between left and right pointer stops the flap pair; none in alternate operation",
+   "q": "E",
+   "src": "sys",
+   "page": "34"
+  },
+  "load_limiter": {
+   "v": "option for flaps 40: allows 71,700 kg landing weight",
+   "q": "P",
+   "src": "acap",
+   "page": "59"
+  },
+  "load_relief_value": {
+   "v": null,
+   "q": "E",
+   "note": "speed at which the flaps go from 40 to 30 not found; the MMEL lists a flap load relief system"
+  },
+  "travel_time_s": {
+   "v": null,
+   "q": "E",
+   "note": "not published; about 20-30 s from up to 30 is an impression only"
+  }
+ },
+ "surfaces": {
+  "ailerons": {
+   "v": "inboard and outboard pair; the outboard ailerons are locked with flaps up and come free as the flaps extend; both power units use systems A and B; with no hydraulics control tabs move the ailerons",
+   "q": "E",
+   "src": [
+    "sys",
+    "dl1141"
+   ],
+   "page": "28-30; 45",
+   "note": "lock-out with flaps up also in the NTSB report page 45"
+  },
+  "aileron_deg": {
+   "v": {
+    "inboard": 20,
+    "outboard": 20
+   },
+   "q": "E"
+  },
+  "spoilers_per_wing": {
+   "v": {
+    "total": 7,
+    "ground": 2,
+    "flight": 5,
+    "system_B": "3 inboard flight spoilers",
+    "system_A": "2 outboard flight spoilers and ground spoilers"
+   },
+   "q": "E",
+   "src": "sys",
+   "page": "28-30"
+  },
+  "spoiler_deg": {
+   "v": {
+    "roll_max": 25,
+    "speedbrake_max": 45
+   },
+   "q": "E",
+   "src": "sys",
+   "page": "29-30",
+   "note": "blow down at high speed"
+  },
+  "speedbrake_lever": {
+   "v": "forward detent, ARM (with auto spoilers), aft: more",
+   "q": "E",
+   "src": "sys",
+   "page": "30"
+  },
+  "speedbrake_auto": {
+   "v": "armed: extends with wheel spin-up above 60 kt and compressed strut; unarmed: with reverse 1 or 2 above 60 kt; back when throttle 1 or 3 goes forward; lights ARMED and DO NOT ARM",
+   "q": "E",
+   "src": "sys",
+   "page": "30"
+  },
+  "elevator": {
+   "v": {
+    "up_deg": null,
+    "down_deg": null,
+    "power": "left and right elevator, each with systems A and B",
+    "manual": "tabs, about half of the normal travel"
+   },
+   "q": "E",
+   "src": "sys",
+   "page": "31"
+  },
+  "rudder": {
+   "v": "two rudders, upper by system B, lower by system A or the standby system; each with an anti-balance tab; full pressure on the lower rudder only with flaps out (rudder load limiter); no manual reversion",
+   "q": "E",
+   "src": "sys",
+   "page": "33"
+  },
+  "rudder_deg": {
+   "v": {
+    "yaw_damper_max": 5,
+    "pedal_max": null
+   },
+   "q": "E",
+   "src": "sys",
+   "page": "77"
+  },
+  "stabiliser": {
+   "v": {
+    "motors": "fast: wheel switches; slow: cruise trim switches on the control stand and autopilot",
+    "cranks": true,
+    "cutouts": [
+     "MAIN ELECTRIC",
+     "AUTOPILOT / CRUISE"
+    ],
+    "brake": "engages when the column is moved against the trim direction; release knob on the pedestal",
+    "elevator_neutral_shift": "near the nose-up end the elevator neutral moves a few degrees up",
+    "light": "STAB TRIM light while a motor runs, not with autopilot"
+   },
+   "q": "E",
+   "src": "sys",
+   "page": "32"
+  },
+  "stabiliser_range_units": {
+   "v": null,
+   "q": "E",
+   "note": "scale on the control stand and range not published; trim examples: 5.15 units nose up at 23.6 % MAC (simulator guide page 89), green band for 10 to 40 % MAC"
+  },
+  "stabiliser_seen": {
+   "v": {
+    "units_nose_up": 1.2,
+    "case": "pull forces at 250 kt, 5,000 ft"
+   },
+   "q": "P",
+   "src": "nw6231",
+   "page": "14"
+  },
+  "yaw_damper": {
+   "v": "two independent ones, each with rate gyro; 5 degrees at most; pedals do not move; at least one must be on for the autopilot",
+   "q": "E",
+   "src": "sys",
+   "page": "33, 77"
+  }
+ },
+ "control": {
+  "type": {
+   "v": "cables to hydraulic power units; ailerons and elevators can be flown by hand through tabs, rudders not",
+   "q": "E",
+   "src": "sys",
+   "page": "28-33"
+  },
+  "feel": {
+   "v": "elevator feel computer fed with system A and B pressure, its own pitot tubes on the fin and the stabiliser position; ELEVATOR FEEL DIFF PRESS light when the two halves disagree",
+   "q": "E",
+   "src": "sys",
+   "page": "32"
+  },
+  "feel_force": {
+   "v": {
+    "pull_lb_for_2.5g": [
+     45,
+     50
+    ],
+    "case": "5,000 ft, 250 kt, trim 1.2 units nose up",
+    "pull_lb_if_feel_senses_no_airspeed": 30
+   },
+   "q": "P",
+   "src": "nw6231",
+   "page": "14",
+   "note": "below 30 lb when the feel system sees zero airspeed"
+  },
+  "pitot_systems": {
+   "v": "captain, first officer and flight recorder pitot systems are separate; two more independent pitot-static systems feed the elevator control (feel); heaters by switches",
+   "q": "P",
+   "src": "nw6231",
+   "page": "6, 15"
+  },
+  "stick_shaker_arming": {
+   "v": "armed when the left main gear strut is fully extended",
+   "q": "P",
+   "src": "dl1141",
+   "page": "39"
+  },
+  "stick_force_gradient": {
+   "v": "flaps up near stall: stick force hardly changes with speed; wing may drop; outboard ailerons locked",
+   "q": "P",
+   "src": "dl1141",
+   "page": "45"
+  }
+ },
+ "stall": {
+  "stall_kt": {
+   "v": {
+    "weight_kg": 71524,
+    "flaps_0": 154,
+    "flaps_2": 147,
+    "flaps_5": 127,
+    "flaps_15": 120
+   },
+   "q": "P",
+   "src": "dl1141",
+   "page": "45"
+  },
+  "clmax": {
+   "v": {
+    "0": 1.259,
+    "2": 1.382,
+    "5": 1.851,
+    "15": 2.073
+   },
+   "q": "D",
+   "src": "dl1141",
+   "page": "45",
+   "note": "stall speeds above with S 144.9 m2, sea level density; includes the vertical part of take-off thrust. Agrees with the printed curves (page 47-48) within 1.5 %"
+  },
+  "shaker_body_aoa_deg": {
+   "v": {
+    "flaps_0_2": 11,
+    "flaps_5_15": 14
+   },
+   "q": "P",
+   "src": "dl1141",
+   "page": "39",
+   "note": "wing angle = body angle + 2"
+  },
+  "stall_aoa_deg": {
+   "v": {
+    "flaps_0_2": 14,
+    "flaps_5_15": [
+     17,
+     18
+    ]
+   },
+   "q": "P",
+   "src": "dl1141",
+   "page": "45"
+  },
+  "lift_curves": {
+   "v": {
+    "what": "n*W/(q*S) with take-off thrust, S 1,560 sq ft, CG 22.5 %, in ground effect with the wheels at 20 ft, body angle",
+    "at_6_deg": {
+     "15": 1.058,
+     "5": 0.857,
+     "2": 0.797,
+     "0": 0.75
+    },
+    "at_shaker": {
+     "15": [
+      14,
+      1.924
+     ],
+     "5": [
+      14,
+      1.686
+     ],
+     "2": [
+      11,
+      1.247
+     ],
+     "0": [
+      11,
+      1.15
+     ]
+    },
+    "at_buffet": {
+     "15": [
+      15.2,
+      2.01
+     ],
+     "5": [
+      15.2,
+      1.76
+     ],
+     "2": [
+      12.6,
+      1.343
+     ],
+     "0": [
+      11.7,
+      1.19
+     ]
+    },
+    "at_maximum": {
+     "15": [
+      16.6,
+      2.06
+     ],
+     "5": [
+      17.3,
+      1.842
+     ],
+     "2": [
+      13.9,
+      1.373
+     ],
+     "0": [
+      13.9,
+      1.245
+     ]
+    }
+   },
+   "q": "P",
+   "src": "dl1141",
+   "page": "48",
+   "note": "read from the diagram; check: gives 120.4 kt (flaps 15) and 154.9 kt (flaps 0)"
+  },
+  "lift_curves_on_runway": {
+   "v": {
+    "what": "same, wheels on the runway, struts extended (EPR 1.95/1.98/1.95)",
+    "at_6_deg": {
+     "15": 1.176,
+     "5": 0.955,
+     "2": 0.897,
+     "0": 0.855
+    },
+    "at_10_deg": {
+     "15": 1.61,
+     "5": 1.41,
+     "2": 1.29,
+     "0": 1.19
+    },
+    "tail_skid_contact_deg": 10,
+    "maximum_wheels_2.5_ft": {
+     "2": [
+      13.9,
+      1.39
+     ],
+     "0": [
+      13.9,
+      1.285
+     ]
+    }
+   },
+   "q": "P",
+   "src": "dl1141",
+   "page": "47",
+   "note": "read from the diagram; against the 20 ft curves the ground adds about 11 % lift at 6 degrees"
+  },
+  "clean_high_altitude": {
+   "v": {
+    "shaker_deg": 13,
+    "buffet_deg": [
+     16,
+     18
+    ],
+    "max_lift_deg": 22,
+    "tested_to_deg": 25,
+    "height_loss_ft_with_thrust": 2000
+   },
+   "q": "P",
+   "src": "nw6231",
+   "page": "17",
+   "note": "wing angle of attack: shaker 13 degrees = 11 degrees of body angle in the Delta report; the 22 degrees at maximum lift do not fit the Delta curves (16 degrees wing angle)"
+  },
+  "pitch_up": {
+   "v": "nose tends to drop at the stall; above that a range where the aircraft pitches up by itself and needs push force; about 37 degrees can be reached with full pull; pull force gets less after buffet but does not reverse at once",
+   "q": "P",
+   "src": "nw6231",
+   "page": "17"
+  },
+  "speedbrakes": {
+   "v": {
+    "mass_kg": 53070,
+    "shaker_kt_flaps_up_or_2": 153,
+    "margin_to_stall_kt": 18,
+    "clean_manoeuvre_kt": 190
+   },
+   "q": "P",
+   "src": "gyfa",
+   "page": "2-3",
+   "note": "speedbrakes out, 1 g"
+  },
+  "warning_margin": {
+   "v": "certification rule: warning at least 7 % above the stall speed",
+   "q": "P",
+   "src": "nw6231",
+   "page": "16"
+  },
+  "pusher_or_nudger": {
+   "v": "US aircraft: none, stick shaker only. Aircraft registered in the United Kingdom need a stick pusher that a pull of about 80 lb overcomes",
+   "q": "P",
+   "src": "nw6231",
+   "page": "17"
+  },
+  "pa759_speeds": {
+   "v": {
+    "weight_kg": 77627,
+    "flaps": 15,
+    "stall_kt": 122,
+    "shaker_kt": 138
+   },
+   "q": "P",
+   "src": "pa759",
+   "page": "38"
+  },
+  "clmax_landing": {
+   "v": {
+    "30": 2.72,
+    "40": 2.88
+   },
+   "q": "D",
+   "src": "nasa_noise",
+   "page": "20-21",
+   "note": "Vref/1.3 with S 144.9 m2, idle to approach thrust"
+  }
+ },
+ "speeds": {
+  "vref": {
+   "v": {
+    "30": [
+     [
+      49900,
+      111.9
+     ],
+     [
+      70100,
+      134.9
+     ]
+    ],
+    "40": [
+     [
+      49900,
+      107.8
+     ],
+     [
+      64600,
+      125.9
+     ]
+    ]
+   },
+   "q": "P",
+   "src": "nasa_noise",
+   "page": "20-21",
+   "note": "knots equivalent, 1.3 Vs"
+  },
+  "vref_seen": {
+   "v": {
+    "fx1478": {
+     "mass_kg": 72121,
+     "flaps": 30,
+     "kt": 137
+    },
+    "ea66": {
+     "mass_kg": 63976,
+     "flaps": 30,
+     "kt": 130
+    }
+   },
+   "q": "P",
+   "src": [
+    "fx1478",
+    "ea66"
+   ],
+   "page": "14, 30; 10"
+  },
+  "vref_card": {
+   "v": {
+    "lb_x1000": [
+     165,
+     160,
+     155,
+     150,
+     145,
+     140,
+     135,
+     130,
+     125,
+     120,
+     115,
+     110,
+     105,
+     100
+    ],
+    "flaps_30": [
+     139,
+     137,
+     135,
+     133,
+     129,
+     127,
+     125,
+     122,
+     119,
+     117,
+     114,
+     111,
+     109,
+     106
+    ],
+    "flaps_40": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     124,
+     121,
+     118,
+     116,
+     113,
+     110,
+     107,
+     105,
+     102
+    ]
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "11",
+   "note": "speed card on the captain's panel; agrees with NASA within 1 kt"
+  },
+  "manoeuvring": {
+   "v": {
+    "flaps": [
+     0,
+     2,
+     5,
+     15,
+     25
+    ],
+    "below_max_landing_weight": [
+     200,
+     190,
+     160,
+     150,
+     140
+    ],
+    "above": [
+     210,
+     200,
+     170,
+     160,
+     150
+    ]
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "11",
+   "note": "FedEx 1478 report page 14: bugs at 147, 152, 162, 192, 202 kt at 72 t fit these values plus 2"
+  },
+  "bank_after_takeoff": {
+   "v": "more than 15 degrees of bank only at V2 + 10 or faster",
+   "q": "E",
+   "src": "guide",
+   "page": "11"
+  },
+  "takeoff_published": {
+   "v": [
+    {
+     "mass_kg": 77627,
+     "flaps": 15,
+     "oat_c": 33,
+     "v1": 138,
+     "vr": 138,
+     "v2": 151,
+     "src_case": "pa759"
+    },
+    {
+     "mass_kg": 71524,
+     "flaps": 15,
+     "oat_c": 23,
+     "v1": 131,
+     "vr": 131,
+     "v2": 145,
+     "src_case": "dl1141"
+    }
+   ],
+   "q": "P",
+   "src": [
+    "pa759",
+    "dl1141"
+   ],
+   "page": "7, 10; 44"
+  },
+  "approach_fedex": {
+   "v": {
+    "epr": [
+     1.3,
+     1.45
+    ],
+    "fuel_flow_lb_h_per_engine": [
+     3000,
+     3500
+    ],
+    "tolerance_kt": 5
+   },
+   "q": "P",
+   "src": "fx1478",
+   "page": "22, 56",
+   "note": "stable visual approach, from the FedEx flight manual"
+  },
+  "cruise_low_margin": {
+   "v": {
+    "altitude_ft": 39000,
+    "mass_kg": 58967,
+    "mach": 0.8,
+    "kias": 245,
+    "g_to_buffet": 1.37,
+    "kt_above_low_buffet": 70,
+    "kt_below_high_buffet": 36
+   },
+   "q": "P",
+   "src": "twa841",
+   "page": "23"
+  },
+  "mach_ias_check": {
+   "v": {
+    "kias": 350,
+    "ft": 25000,
+    "mach": 0.82
+   },
+   "q": "P",
+   "src": "twa841",
+   "page": "22"
+  },
+  "long_range_cruise": {
+   "v": {
+    "kt_tas": 467,
+    "altitude_ft": 33000,
+    "fuel_kg_h": 4309
+   },
+   "q": "E",
+   "src": "jen",
+   "note": "columns of the table are shifted in places: check"
+  },
+  "vmca": {
+   "v": null,
+   "q": "E",
+   "note": "not found"
+  },
+  "vmcg": {
+   "v": null,
+   "q": "E",
+   "note": "not found"
+  }
+ },
+ "performance": {
+  "takeoff_field_length": {
+   "v": {
+    "columns": [
+     "mass_kg",
+     "runway_m"
+    ],
+    "engine": "JT8D-15, zero wind, packs on, automatic bleed shutoff",
+    "SL_ISA": {
+     "25": [
+      [
+       61820,
+       1219
+      ],
+      [
+       68040,
+       1478
+      ],
+      [
+       72570,
+       1692
+      ],
+      [
+       77110,
+       1911
+      ],
+      [
+       81650,
+       2134
+      ],
+      [
+       83910,
+       2262
+      ]
+     ],
+     "20": [
+      [
+       84460,
+       2393
+      ],
+      [
+       86180,
+       2499
+      ],
+      [
+       89680,
+       2719
+      ]
+     ],
+     "15": [
+      [
+       90260,
+       2896
+      ],
+      [
+       94940,
+       3225
+      ]
+     ]
+    },
+    "2000ft_ISA": {
+     "25": [
+      [
+       58970,
+       1228
+      ],
+      [
+       63500,
+       1426
+      ],
+      [
+       68040,
+       1631
+      ],
+      [
+       72570,
+       1859
+      ],
+      [
+       77110,
+       2103
+      ],
+      [
+       80830,
+       2310
+      ]
+     ],
+     "20": [
+      [
+       81330,
+       2438
+      ],
+      [
+       86180,
+       2765
+      ]
+     ],
+     "15": [
+      [
+       86910,
+       2972
+      ],
+      [
+       91220,
+       3277
+      ]
+     ],
+     "5": [
+      [
+       93260,
+       4023
+      ]
+     ]
+    },
+    "4000ft_ISA": {
+     "25": [
+      [
+       58970,
+       1393
+      ],
+      [
+       63500,
+       1615
+      ],
+      [
+       68040,
+       1859
+      ],
+      [
+       72570,
+       2112
+      ],
+      [
+       75660,
+       2301
+      ]
+     ],
+     "20": [
+      [
+       76200,
+       2429
+      ],
+      [
+       80880,
+       2765
+      ]
+     ],
+     "15": [
+      [
+       81510,
+       2941
+      ],
+      [
+       85730,
+       3283
+      ]
+     ],
+     "5": [
+      [
+       87540,
+       3993
+      ]
+     ]
+    }
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "51",
+   "note": "read from the chart, about 1.5 %"
+  },
+  "takeoff_field_length_isa_plus_13_9": {
+   "v": {
+    "SL": {
+     "25": [
+      [
+       60330,
+       1219
+      ],
+      [
+       63500,
+       1350
+      ],
+      [
+       68040,
+       1548
+      ],
+      [
+       72570,
+       1753
+      ],
+      [
+       77110,
+       1981
+      ],
+      [
+       81650,
+       2240
+      ],
+      [
+       83910,
+       2371
+      ]
+     ],
+     "20": [
+      [
+       84500,
+       2509
+      ],
+      [
+       89450,
+       2835
+      ]
+     ],
+     "15": [
+      [
+       90130,
+       3027
+      ],
+      [
+       94800,
+       3362
+      ]
+     ]
+    }
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "52",
+   "note": "JT8D-15 keeps full thrust up to this temperature (29 C)"
+  },
+  "takeoff_field_length_jt8d_17": {
+   "v": {
+    "SL_ISA": {
+     "25": [
+      [
+       62820,
+       1219
+      ],
+      [
+       68040,
+       1433
+      ],
+      [
+       72570,
+       1625
+      ],
+      [
+       77110,
+       1838
+      ],
+      [
+       81650,
+       2067
+      ],
+      [
+       86770,
+       2347
+      ]
+     ],
+     "20": [
+      [
+       87320,
+       2463
+      ],
+      [
+       92900,
+       2810
+      ]
+     ],
+     "15": [
+      [
+       93440,
+       2993
+      ],
+      [
+       95030,
+       3100
+      ]
+     ]
+    }
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "53"
+  },
+  "landing_field_length": {
+   "v": {
+    "columns": [
+     "mass_kg",
+     "dry_m",
+     "wet_m"
+    ],
+    "condition": "sea level, nose brakes, Mark III anti-skid, manual spoilers",
+    "40": [
+     [
+      49900,
+      1042,
+      1173
+     ],
+     [
+      54430,
+      1106,
+      1265
+     ],
+     [
+      58970,
+      1180,
+      1362
+     ],
+     [
+      63500,
+      1250,
+      1463
+     ],
+     [
+      68040,
+      1329,
+      1561
+     ],
+     [
+      71670,
+      1408,
+      1637
+     ]
+    ],
+    "30": [
+     [
+      49900,
+      1113,
+      1301
+     ],
+     [
+      54430,
+      1183,
+      1393
+     ],
+     [
+      58970,
+      1250,
+      1487
+     ],
+     [
+      63500,
+      1320,
+      1585
+     ],
+     [
+      68040,
+      1393,
+      1692
+     ],
+     [
+      73030,
+      1509,
+      1807
+     ]
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "59"
+  },
+  "payload_range": {
+   "v": {
+    "engine": "JT8D-15, OEW 46,410 kg, long range cruise 31,000/35,000 ft, domestic reserves",
+    "columns": [
+     "nm",
+     "payload_kg"
+    ],
+    "ramp_88680_kg": [
+     [
+      1720,
+      17600
+     ],
+     [
+      2040,
+      14970
+     ]
+    ],
+    "ramp_86640_kg": [
+     [
+      1600,
+      17240
+     ],
+     [
+      2120,
+      13150
+     ]
+    ],
+    "fuel_33876_l": [
+     [
+      2240,
+      9980
+     ],
+     [
+      2700,
+      0
+     ]
+    ],
+    "fuel_30624_l": [
+     [
+      2390,
+      0
+     ]
+    ],
+    "payload_134_pax_kg": 12470
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "40",
+   "note": "read from the chart"
+  },
+  "approach_epr": {
+   "v": {
+    "what": "EPR of each engine for a steady path at Vref, gear down, sea level ISA, JT8D-9",
+    "flight_path_deg": [
+     0,
+     -1,
+     -2,
+     -3,
+     -4,
+     -5,
+     -6,
+     -7
+    ],
+    "flaps_30_70t": [
+     1.523,
+     1.45,
+     1.38,
+     1.307,
+     1.24,
+     1.17,
+     1.1,
+     1.04
+    ],
+    "flaps_30_49_9t": {
+     "0": 1.351,
+     "-3": 1.207,
+     "-6": 1.07
+    },
+    "flaps_40_64_6t": {
+     "0": 1.606,
+     "-1": 1.54,
+     "-2": 1.47,
+     "-3": 1.405,
+     "-6": 1.21
+    },
+    "flaps_40_49_9t": {
+     "0": 1.44,
+     "-3": 1.295,
+     "-6": 1.15
+    },
+    "flaps_30_70t_vref_plus_20": {
+     "0": 1.578,
+     "-3": 1.355
+    }
+   },
+   "q": "P",
+   "src": "nasa_noise",
+   "page": "20-21"
+  },
+  "drag": {
+   "v": {
+    "flaps_30_gear_down": {
+     "cl": 1.61,
+     "d_over_l": 0.142,
+     "cd": 0.228
+    },
+    "flaps_40_gear_down": {
+     "d_over_l": 0.174
+    }
+   },
+   "q": "D",
+   "src": "nasa_noise",
+   "page": "14, 20-21",
+   "note": "thrust from the EPR above and the installed thrust chart, level flight at Vref; both weights give the same value"
+  },
+  "liftoff_times": {
+   "v": {
+    "dl1141_flaps_15": {
+     "mass_kg": 71524,
+     "rotation_s": 34,
+     "liftoff_kt": 144,
+     "liftoff_body_deg": 8.6,
+     "liftoff_m": 1588,
+     "liftoff_s": 37,
+     "climb_fpm": 2500,
+     "climb_angle_deg_as_printed": 9.6
+    },
+    "pa759": {
+     "mass_kg": 77627,
+     "brake_release_to_liftoff_s": 43
+    }
+   },
+   "q": "P",
+   "src": [
+    "dl1141",
+    "pa759"
+   ],
+   "page": "44-45; 61"
+  },
+  "clean_takeoff_accident": {
+   "v": {
+    "mass_kg": 71524,
+    "liftoff_kt": 158,
+    "liftoff_m": 1834,
+    "liftoff_s": 40.7
+   },
+   "q": "P",
+   "src": "dl1141",
+   "page": "44",
+   "note": "flaps up by mistake"
+  },
+  "climb_at_shaker_fpm": {
+   "v": 1300,
+   "q": "P",
+   "src": "pa759",
+   "page": "49",
+   "note": "standard day, at shaker speed; the report gives it for this type without weight"
+  },
+  "cruise_aoa_deg": {
+   "v": 4,
+   "q": "P",
+   "src": "twa841",
+   "page": "23",
+   "note": "M 0.80, 39,000 ft, 59 t"
+  },
+  "service_ceiling_ft": {
+   "v": 42000,
+   "q": "E"
+  }
+ },
+ "engines": {
+  "count": {
+   "v": 3,
+   "q": "P",
+   "src": "acap",
+   "page": "10"
+  },
+  "max_takeoff_kn": {
+   "v": 68.94,
+   "q": "P",
+   "src": "icao",
+   "note": "JT8D-15; JT8D-17 71.17, JT8D-17R 77.42"
+  },
+  "bypass_ratio": {
+   "v": {
+    "JT8D-15": 1.03,
+    "JT8D-17": 1.02
+   },
+   "q": "P",
+   "src": "icao"
+  },
+  "pressure_ratio": {
+   "v": {
+    "JT8D-15": 16.81,
+    "JT8D-17": 17.01
+   },
+   "q": "P",
+   "src": "icao"
+  },
+  "fuel_flow_kg_s_per_engine": {
+   "v": {
+    "JT8D-15": {
+     "takeoff": 1.178,
+     "climb": 0.945,
+     "approach": 0.3402,
+     "idle": 0.1477
+    },
+    "JT8D-15A": {
+     "takeoff": 1.115,
+     "climb": 0.8955,
+     "approach": 0.312,
+     "idle": 0.1372
+    },
+    "JT8D-17": {
+     "takeoff": 1.245,
+     "climb": 0.997,
+     "approach": 0.354,
+     "idle": 0.1474
+    }
+   },
+   "q": "P",
+   "src": "icao"
+  },
+  "cruise_thrust_n": {
+   "v": {
+    "JT8D-15": 21885,
+    "JT8D-17": 22863,
+    "condition": "M 0.80, 30,000 ft",
+    "sfc_g_per_n_s": 0.0229
+   },
+   "q": "E",
+   "src": "icao",
+   "note": "cruise columns of the project's engine file; they are not part of the ICAO databank, origin unknown. 0.0229 g/(N s) = 0.81 lb/(lbf h)"
+  },
+  "thrust_vs_epr": {
+   "v": {
+    "what": "installed corrected net thrust per engine in lbf, JT8D-9, columns Mach 0.3, 0.2, 0.1, 0",
+    "1.2": [
+     3010,
+     3160,
+     3410,
+     3850
+    ],
+    "1.3": [
+     4280,
+     4510,
+     4850,
+     5380
+    ],
+    "1.4": [
+     5530,
+     5790,
+     6240,
+     6720
+    ],
+    "1.5": [
+     6730,
+     7020,
+     7550,
+     null
+    ],
+    "1.6": [
+     7900,
+     8220,
+     8820,
+     null
+    ],
+    "1.7": [
+     9050,
+     9390,
+     10030,
+     null
+    ],
+    "1.8": [
+     10100,
+     10540,
+     11180,
+     null
+    ],
+    "1.9": [
+     11330,
+     11660,
+     12310,
+     null
+    ],
+    "1.98": [
+     12170,
+     12510,
+     13160,
+     null
+    ]
+   },
+   "q": "P",
+   "src": "nasa_noise",
+   "page": "14"
+  },
+  "idle_thrust_lbf": {
+   "v": {
+    "mach": [
+     0,
+     0.1,
+     0.2,
+     0.3
+    ],
+    "lbf": [
+     840,
+     580,
+     350,
+     120
+    ]
+   },
+   "q": "P",
+   "src": "nasa_noise",
+   "page": "14"
+  },
+  "takeoff_epr": {
+   "v": {
+    "JT8D-9": {
+     "packs_off": 2.0,
+     "packs_on": 1.96,
+     "max_continuous": [
+      1.8,
+      1.87
+     ],
+     "condition": "sea level ISA in flight"
+    },
+    "pa759": {
+     "packs_on": [
+      1.9,
+      1.92,
+      1.9
+     ],
+     "packs_off": 1.92,
+     "oat_c": 33,
+     "order": "engines 1, 2, 3"
+    },
+    "dl1141": {
+     "JT8D-15": [
+      1.95,
+      1.98,
+      1.95
+     ],
+     "oat_c": 23
+    }
+   },
+   "q": "P",
+   "src": [
+    "nasa_noise",
+    "pa759",
+    "dl1141"
+   ],
+   "page": "14; 7; 47",
+   "note": "engine 2 has its own, higher or equal value because of the S duct"
+  },
+  "epr_vs_lever_deg": {
+   "v": {
+    "idle": 0,
+    "1.05": 10,
+    "1.2": 14,
+    "1.4": 25,
+    "1.6": 35,
+    "1.8": 45,
+    "2.0": 53,
+    "2.18": 58.5,
+    "fuel_control_stop": 63,
+    "handle_stop": 67
+   },
+   "q": "P",
+   "src": "nasa_noise",
+   "page": "14"
+  },
+  "idle_epr": {
+   "v": 1.035,
+   "q": "P",
+   "src": "nasa_noise",
+   "page": "20-21"
+  },
+  "n1_55_pct_epr": {
+   "v": [
+    1.14,
+    1.15
+   ],
+   "q": "P",
+   "src": "nasa_noise",
+   "page": "20-21",
+   "note": "dashed line 55 % N1; the report uses it as least power with inlet anti-ice"
+  },
+  "surge_bleeds": {
+   "v": "switch at 10 to 14 degrees of lever angle",
+   "q": "P",
+   "src": "nasa_noise",
+   "page": "14"
+  },
+  "epr_1_15_thrust_lbf": {
+   "v": {
+    "lbf_per_engine": 2400,
+    "kt": 135
+   },
+   "q": "P",
+   "src": "nasa_ual",
+   "page": "157"
+  },
+  "n1_max_pct": {
+   "v": {
+    "JT8D-17A": 102.4
+   },
+   "q": "E",
+   "src": "b737",
+   "note": "737-200 limits; the value for -15 not found"
+  },
+  "n2_max_pct": {
+   "v": {
+    "JT8D-17A": 100
+   },
+   "q": "E",
+   "src": "b737"
+  },
+  "egt_c": {
+   "v": {
+    "JT8D-17A": {
+     "takeoff": 650,
+     "continuous": 610,
+     "start": 575
+    }
+   },
+   "q": "E",
+   "src": "b737",
+   "note": "-15 is usually given 620/580; not confirmed"
+  },
+  "oil": {
+   "v": {
+    "min_psi": 40,
+    "low_pressure_light_psi": 35,
+    "max_continuous_c": 130,
+    "max_15min_c": 165
+   },
+   "q": "E",
+   "src": [
+    "b737",
+    "guide"
+   ],
+   "page": "-; 18"
+  },
+  "stages": {
+   "v": "2 fan, 4 low, 7 high compressor; 1 high, 3 low turbine; 9 can burners",
+   "q": "E"
+  },
+  "fan_diameter_m": {
+   "v": 1.03,
+   "q": "E"
+  },
+  "dry_weight_kg": {
+   "v": 1549,
+   "q": "E"
+  },
+  "spool_up": {
+   "v": {
+    "idle_to_takeoff_s": 7,
+    "approach_epr_to_takeoff_s": 4
+   },
+   "q": "E",
+   "note": "slow from flight idle, reason for the 1.30-1.45 EPR stable approach"
+  },
+  "start": {
+   "v": {
+    "fuel_on_n2_pct": [
+     15,
+     20
+    ],
+    "starter_cutout_n2_pct": [
+     35,
+     40
+    ],
+    "starter_switch": "ENGINE START GROUND/OFF/FLIGHT, start lever to IDLE gives fuel and ignition",
+    "order": [
+     2,
+     3,
+     1
+    ]
+   },
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "61-69; 101-103"
+  },
+  "reverser": {
+   "v": "internal clamshell doors and cascades, pneumatic, on all three engines; amber REVERSER OPERATING light above each EPR gauge",
+   "q": "E",
+   "src": "guide",
+   "page": "17, 33"
+  },
+  "reserve_thrust": {
+   "v": "JT8D-17R: 16,400 lbf normal, 17,400 with automatic reserve when an engine fails",
+   "q": "P",
+   "src": "acap",
+   "page": "10"
+  }
+ },
+ "fuel": {
+  "usable_l": {
+   "v": {
+    "basic": 30620,
+    "with_auxiliary_tanks": 40000
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "17"
+  },
+  "tanks_l": {
+   "v": {
+    "tank_1_left_wing": 6810,
+    "tank_2_centre_and_inner_wing": 17000,
+    "tank_3_right_wing": 6810
+   },
+   "q": "E",
+   "note": "shares: check with total 30,620; body tanks (auxiliary) feed tank 2 area"
+  },
+  "tanks": {
+   "v": "tank 1 left wing, tank 2 centre section (integral part and bladder cells), tank 3 right wing",
+   "q": "E",
+   "src": "guide",
+   "page": "50"
+  },
+  "pumps": {
+   "v": {
+    "tank_1": [
+     "AFT",
+     "FWD"
+    ],
+    "tank_2": [
+     "L FWD",
+     "R FWD",
+     "L AFT",
+     "R AFT"
+    ],
+    "tank_3": [
+     "FWD",
+     "AFT"
+    ],
+    "type": "115 V AC boost pumps"
+   },
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "36-38; 50-51"
+  },
+  "crossfeed": {
+   "v": "three crossfeed valves, one per engine, to a common manifold: rotary selectors",
+   "q": "E",
+   "src": "guide",
+   "page": "51"
+  },
+  "procedure": {
+   "v": "take-off: each engine from its own tank, crossfeeds closed; then tank 2 feeds all engines until the tanks are equal; then tank to engine",
+   "q": "E"
+  },
+  "heat": {
+   "v": "fuel heat by bleed air, ENG 1, 2, 3 switches, ICING amber and VALVE IN TRANSIT blue lights; about 1 min every 30 min; not at take-off, landing or go-around",
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "36-38; 48"
+  },
+  "dump": {
+   "v": "dump valves in tanks 1, 2 (two), 3 and one nozzle at each wing tip; panel behind the flight engineer",
+   "q": "E",
+   "src": "guide",
+   "page": "59"
+  },
+  "density": {
+   "v": 0.803,
+   "q": "D",
+   "src": "acap",
+   "page": "17",
+   "note": "24,600 kg / 30,620 l"
+  },
+  "dripsticks": {
+   "v": "yes",
+   "q": "E",
+   "src": "sys",
+   "page": "38"
+  }
+ },
+ "systems": {
+  "hydraulics": {
+   "v": {
+    "A": {
+     "pumps": "two engine-driven pumps on engines 1 and 2, 22 gpm each, 2,800-3,100 psi",
+     "users": [
+      "trailing edge flaps",
+      "leading edge devices",
+      "outboard flight spoilers",
+      "ground spoilers",
+      "landing gear",
+      "nose wheel steering and brakes",
+      "ailerons",
+      "elevators",
+      "lower rudder",
+      "main brakes through the interconnect"
+     ]
+    },
+    "B": {
+     "pumps": "two electric pumps",
+     "users": [
+      "inboard flight spoilers",
+      "upper rudder",
+      "ailerons",
+      "elevators",
+      "main wheel brakes",
+      "aft stairs"
+     ],
+     "note": "pump cooling needs at least 590 kg fuel in tank 1"
+    },
+    "standby": {
+     "pump": "one electric pump, about 3,000 psi",
+     "users": [
+      "lower rudder",
+      "motor-pump for alternate leading edge extension"
+     ]
+    },
+    "ground_interconnect": "B to A on the ground"
+   },
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "38-42; 49"
+  },
+  "hydraulic_reservoirs_l": {
+   "v": {
+    "A": 20.4,
+    "B": 11.7,
+    "standby": 2.5
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "85"
+  },
+  "low_pressure_light_psi": {
+   "v": 1200,
+   "q": "E",
+   "src": "guide",
+   "page": "19",
+   "note": "tolerance 250"
+  },
+  "electrics": {
+   "v": {
+    "generators": "three engine-driven through constant speed drives, 115 V 400 Hz, 36 kW (54 kW for 5 min); APU generator 165 A, ground only",
+    "ac": [
+     "AC BUS 1",
+     "AC BUS 2",
+     "AC BUS 3",
+     "ESSENTIAL AC",
+     "STANDBY AC",
+     "AC TRANSFER"
+    ],
+    "dc": [
+     "DC BUS 1",
+     "DC BUS 2",
+     "ESSENTIAL DC",
+     "STANDBY DC",
+     "BATTERY"
+    ],
+    "tr": [
+     "TR 1",
+     "TR 2",
+     "ESSENTIAL TR"
+    ],
+    "battery": "24 V nickel-cadmium",
+    "parallel": "generators run in parallel over the bus ties; synchronising lights",
+    "csd_oil_c": [
+     40,
+     160
+    ],
+    "csd_rise_c": [
+     0,
+     20,
+     30
+    ],
+    "essential_selector": [
+     "STANDBY",
+     "APU",
+     "GEN 1",
+     "GEN 2",
+     "GEN 3",
+     "EXT PWR"
+    ],
+    "frequency_hz": [
+     391,
+     409
+    ],
+    "voltage": [
+     110,
+     120
+    ]
+   },
+   "q": "E",
+   "src": "sys",
+   "page": "12-22"
+  },
+  "pneumatics": {
+   "v": {
+    "bleed": "engines 1 and 3: 8th and 13th stage; engine 2: 8th stage; APU; precooler and pressure control",
+    "packs": 2,
+    "auto_pack_trip": "both packs go off when an engine fails at take-off, armed with flaps out",
+    "valves": "wing isolation valves left and right between the engine 1, 2 and 3 parts"
+   },
+   "q": "E",
+   "src": [
+    "sys",
+    "mmel"
+   ],
+   "page": "57-61"
+  },
+  "pressurisation": {
+   "v": {
+    "modes": [
+     "AUTO",
+     "STANDBY",
+     "MANUAL AC",
+     "MANUAL DC",
+     "CHECK"
+    ],
+    "set": [
+     "FLT ALT",
+     "LAND ALT",
+     "CAB ALT (standby)",
+     "cabin rate"
+    ],
+    "rate_fpm": [
+     500,
+     -350
+    ],
+    "max_diff_psi": [
+     8.5,
+     8.65
+    ],
+    "relief_psi": 9.6,
+    "horn_ft": 10000,
+    "auto_fail_cabin_ft": 14000,
+    "lights": [
+     "AUTO FAIL amber",
+     "OFF SCHEDULE DESCENT amber",
+     "STANDBY green",
+     "MANUAL green"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "70-74; 54"
+  },
+  "anti_ice": {
+   "v": {
+    "wing": "bleed air, two valves; ground test position",
+    "engines": "inlets and cowls, valve position lights with selector",
+    "tail": "option on early aircraft",
+    "windows": "electric: L1, R1, L2, R2",
+    "probes": "two switches, OFF lights for each probe"
+   },
+   "q": "E",
+   "src": [
+    "guide",
+    "mmel"
+   ],
+   "page": "41-46"
+  },
+  "fire": {
+   "v": {
+    "handles": 3,
+    "bottles": 2,
+    "bottle_psi": 575,
+    "transfer": "one switch",
+    "apu_bottle_psi": 350,
+    "wheel_well": "red light on the glareshield",
+    "bell_cutout": true
+   },
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "25-27; 25"
+  },
+  "apu": {
+   "v": {
+    "location": "in the wheel well, exhaust over the right wing root, ground only",
+    "egt_max_c": 760,
+    "egt_cont_c": 710
+   },
+   "q": "E",
+   "src": "sys",
+   "page": "11"
+  },
+  "brakes": {
+   "v": {
+    "main": "system B, or A over the brake interconnect; accumulator 1,000 psi precharge",
+    "nose": "nose wheel brakes (option), system A",
+    "pneumatic": "bottle, lever PNEUMATIC BRAKE at the top of the captain's inner panel, no anti-skid",
+    "antiskid_lights": [
+     "OUTBD INOP",
+     "INBD INOP"
+    ],
+    "autobrake": [
+     "RTO",
+     "DISARM",
+     "MIN",
+     "MED",
+     "MAX"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "51-54; 15, 40"
+  },
+  "steering": {
+   "v": {
+    "tiller_deg": [
+     78,
+     95
+    ],
+    "pedals_deg": 8
+   },
+   "q": "E",
+   "src": "sys",
+   "page": "51-54",
+   "note": "airport document page 64: 78 degrees at most for turning"
+  },
+  "gear": {
+   "v": {
+    "system": "A",
+    "manual": "three cranks under a door in the floor of the cockpit, about a quarter turn unlock, more to lower",
+    "tail_skid": "extends with the gear, own light",
+    "time_s": {
+     "up": 8,
+     "down": 10
+    }
+   },
+   "q": "E",
+   "src": "sys",
+   "page": "51-54",
+   "note": "times are an estimate"
+  },
+  "oxygen": {
+   "v": {
+    "max_fill_psi": 1850,
+    "volume_m3": 8.1
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "85"
+  },
+  "aft_stairs": {
+   "v": "lowered by lever at the stairs and from an outside handle, system B; light in the door annunciator; vane locks them in flight",
+   "q": "E",
+   "src": "guide",
+   "page": "49"
+  },
+  "water_l": {
+   "v": 151,
+   "q": "P",
+   "src": "acap",
+   "page": "85",
+   "note": "40 US gal"
+  }
+ },
+ "autoflight": {
+  "system": {
+   "v": "Sperry SP-50, later SP-150 autopilot",
+   "q": "P",
+   "src": [
+    "fsat",
+    "twa841"
+   ],
+   "page": "1-2; 16-17"
+  },
+  "sp150_difference": {
+   "v": "altitude hold with altitude rate feedback and higher gain than the SP-50 MB-3",
+   "q": "P",
+   "src": "twa841",
+   "page": "17"
+  },
+  "approach_desensitising": {
+   "v": {
+    "starts_ft_radio": 1500,
+    "time_s": 150,
+    "after_service_bulletin_s": 105,
+    "made_for_flaps": 40
+   },
+   "q": "P",
+   "src": "fsat",
+   "page": "2-3",
+   "note": "time-based; at flaps 30 speeds the gain is too high near the ground (pitch swings)"
+  },
+  "panel_left_to_right": {
+   "v": [
+    {
+     "name": "PITCH SELECTOR",
+     "type": "rotary",
+     "pos": [
+      "MACH HOLD",
+      "IAS HOLD",
+      "PITCH HOLD",
+      "VERT SPEED"
+     ]
+    },
+    {
+     "name": "VERT SPEED",
+     "type": "thumb wheel",
+     "marks": [
+      "DESCEND",
+      "CLIMB"
+     ]
+    },
+    {
+     "name": "TURN",
+     "type": "knob, spring detent in the middle"
+    },
+    {
+     "name": "HDG SEL",
+     "type": "push button",
+     "light": "ENG"
+    },
+    {
+     "name": "ALT HOLD / ALT SEL",
+     "type": "push button",
+     "light": [
+      "ARM",
+      "ENG"
+     ]
+    },
+    {
+     "name": "ENGAGED / DISENGAGED",
+     "type": "solenoid lever",
+     "note": "SP-50: single lever as shown; training notes describe separate AILERON and ELEVATOR switches, aileron first"
+    },
+    {
+     "name": "NAV SELECTOR",
+     "type": "rotary",
+     "pos": [
+      "AUX NAV",
+      "NAV LOC",
+      "TURN KNOB",
+      "AUTO G/S",
+      "MAN G/S"
+     ]
+    }
+   ],
+   "q": "E",
+   "src": [
+    "guide",
+    "sys"
+   ],
+   "page": "34, 133; 11"
+  },
+  "modes": {
+   "v": {
+    "roll": [
+     "TURN KNOB",
+     "HDG SEL",
+     "NAV LOC (VOR or localizer)",
+     "AUX NAV (INS)"
+    ],
+    "pitch": [
+     "PITCH HOLD",
+     "IAS HOLD",
+     "MACH HOLD",
+     "VERT SPEED",
+     "ALT HOLD",
+     "ALT SEL",
+     "GLIDE SLOPE"
+    ],
+    "autoland": false
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "133-135"
+  },
+  "interlocks": {
+   "v": "at least one yaw damper on, turn and pitch controller in detent, vertical gyro good; then aileron channel, then elevator channel; cruise trim cutout normal",
+   "q": "E",
+   "src": "sys",
+   "page": "11"
+  },
+  "disconnect": {
+   "v": "wheel button; loss of gyro or power; both yaw dampers off; main electric trim drops the pitch channel; red AUTOPILOT DISENGAGE light on each pilot panel",
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "12; 13"
+  },
+  "returns_to_turn_knob": {
+   "v": "changing NAV source, moving the controller out of detent, retuning ILS on approach",
+   "q": "E",
+   "src": "sys",
+   "page": "12"
+  },
+  "flight_director": {
+   "v": {
+    "mode_selector": [
+     "GA",
+     "OFF",
+     "HDG",
+     "NAV/LOC",
+     "APPR AUTO",
+     "APPR MAN"
+    ],
+    "altitude_hold": "switch ON/OFF",
+    "pitch_command": "knob",
+    "where": "left half of the glareshield; second one on the right side as option"
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "25"
+  },
+  "approach_progress_display": {
+   "v": {
+    "columns": [
+     "F/D",
+     "A/P"
+    ],
+    "lights": [
+     "GO AROUND",
+     "ALT SELECT",
+     "ALT",
+     "HDG",
+     "VOR/LOC",
+     "GLIDE SLOPE",
+     "FLARE"
+    ],
+    "amber": "armed",
+    "green": "captured"
+   },
+   "q": "E",
+   "src": [
+    "guide",
+    "mmel"
+   ],
+   "page": "15"
+  },
+  "autothrottle": {
+   "v": "option only (mentioned in the MMEL); the usual aircraft has none, speed command bugs by hand",
+   "q": "E",
+   "src": "mmel"
+  },
+  "altitude_alert": {
+   "v": {
+    "light": "ALT",
+    "selector": "ALTITUDE SELECT window with thousands/hundreds switch"
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "15"
+  },
+  "autobrake": {
+   "v": "option: RTO, DISARM, MIN, MED, MAX on the overhead panel",
+   "q": "E",
+   "src": [
+    "mmel",
+    "guide"
+   ],
+   "page": "40"
+  }
+ },
+ "warnings": {
+  "takeoff_horn": {
+   "v": {
+    "trigger": "switch in the throttle 3 clutch pack",
+    "lever_deg": {
+     "first_design": [
+      11.5,
+      13.5
+     ],
+     "modified": [
+      18.5,
+      20.5
+     ]
+    },
+    "checks": [
+     "stabiliser outside the take-off range",
+     "outboard flaps less than 5",
+     "slat 4 or 5 not extended",
+     "speedbrake handle not down"
+    ],
+    "later": "some aircraft use EPR instead of the lever"
+   },
+   "q": "P",
+   "src": "dl1141",
+   "page": "17, 40, 42, 46",
+   "note": "training notes say throttle 1 or 3; sound: intermittent horn"
+  },
+  "stall": {
+   "v": "stick shaker on the control columns, from angle of attack and inboard flap position, only when airborne",
+   "q": "P",
+   "src": "dl1141",
+   "page": "17, 39"
+  },
+  "overspeed": {
+   "v": "two independent warning horns (clacker), captain's and first officer's side",
+   "q": "P",
+   "src": "nw6231",
+   "page": "9"
+  },
+  "speedbrake_horn": {
+   "v": "intermittent horn when the lever is out of the detent with flaps not up",
+   "q": "P",
+   "src": "gyfa",
+   "page": "2-3"
+  },
+  "gear_horn": {
+   "v": "steady horn: throttle at idle with gear up; cutout HORN CUTOUT on the pedestal, not with flaps beyond 25",
+   "q": "E",
+   "src": "guide",
+   "page": "36"
+  },
+  "cabin_altitude": {
+   "v": "same intermittent horn above 10,000 ft; ALTITUDE HORN CUTOUT on the flight engineer panel",
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "70-74; 57"
+  },
+  "fire": {
+   "v": "bell, red light in the fire handle and WHEEL WELL light; BELL CUTOUT",
+   "q": "E",
+   "src": "guide",
+   "page": "25"
+  },
+  "master_warning": {
+   "v": "red WARN light, press to reset, right of the engine instruments: loss of essential power",
+   "q": "E",
+   "src": [
+    "mmel",
+    "guide"
+   ],
+   "page": "19"
+  },
+  "gpws": {
+   "v": {
+    "modes": [
+     "SINK RATE / PULL UP",
+     "TERRAIN / WHOOP WHOOP PULL UP",
+     "DON'T SINK",
+     "TOO LOW GEAR / TOO LOW FLAPS / TOO LOW TERRAIN",
+     "GLIDE SLOPE"
+    ],
+    "lights": [
+     "PULL UP",
+     "BELOW G/S"
+    ],
+    "switches": [
+     "SYS TEST",
+     "FLAP/GEAR INHIBIT"
+    ]
+   },
+   "q": "E",
+   "src": [
+    "sys",
+    "guide"
+   ],
+   "page": "42-46; 13, 20"
+  },
+  "callouts_fedex": {
+   "v": [
+    1000,
+    500,
+    100,
+    50,
+    40,
+    30
+   ],
+   "q": "P",
+   "src": "fx1478",
+   "page": "17, 19",
+   "note": "heights called by the GPWS of this aircraft during the approach; BANK ANGLE call as well"
+  },
+  "instrument_comparator": {
+   "v": [
+    "MON PWR",
+    "HDG",
+    "PITCH",
+    "ROLL",
+    "GS",
+    "LOC",
+    "ALT"
+   ],
+   "q": "E",
+   "src": "guide",
+   "page": "13"
+  }
+ },
+ "checks": {
+  "dl1141_takeoff": {
+   "v": {
+    "what": "correct take-off computed by the maker for the accident day",
+    "mass_kg": 71524,
+    "cg_pct": 22.5,
+    "elevation_ft": 596,
+    "qnh_inhg": 29.99,
+    "oat_c": 23,
+    "flaps": 15,
+    "epr": [
+     1.95,
+     1.98,
+     1.95
+    ],
+    "v1": 131,
+    "vr": 131,
+    "v2": 145,
+    "rotation_s": 34,
+    "liftoff_kt": 144,
+    "liftoff_m": 1588,
+    "body_deg": 8.6,
+    "climb_fpm": 2500
+   },
+   "q": "P",
+   "src": "dl1141",
+   "page": "44-45, 47"
+  },
+  "dl1141_flaps_up": {
+   "v": {
+    "liftoff_kt": 158,
+    "liftoff_m": 1834,
+    "liftoff_s": 40.7,
+    "note": "same day, flaps 0"
+   },
+   "q": "P",
+   "src": "dl1141",
+   "page": "44"
+  },
+  "pa759_takeoff": {
+   "v": {
+    "mass_kg": 77627,
+    "cg_pct": 20.4,
+    "flaps": 15,
+    "oat_c": 33,
+    "qnh_inhg": 29.98,
+    "epr": [
+     1.9,
+     1.92,
+     1.9
+    ],
+    "v1": 138,
+    "vr": 138,
+    "v2": 151,
+    "liftoff_s": 43,
+    "impact_s": 63.9,
+    "impact_m": 3512
+   },
+   "q": "P",
+   "src": "pa759",
+   "page": "7, 10, 36, 61",
+   "note": "tree strike after a microburst; use the ground roll"
+  },
+  "nasa_approach": {
+   "v": {
+    "use": "performance.approach_epr",
+    "note": "EPR against flight path at Vref, two weights, two flap settings"
+   },
+   "q": "P",
+   "src": "nasa_noise",
+   "page": "20-21"
+  },
+  "gyfa_shaker": {
+   "v": {
+    "use": "stall.speedbrakes"
+   },
+   "q": "P",
+   "src": "gyfa",
+   "page": "2-3"
+  },
+  "nw6231_stall": {
+   "v": {
+    "use": "stall.clean_high_altitude",
+    "mass_kg": null,
+    "shaker_kt": 165,
+    "altitude_ft": 24000,
+    "pitch_deg": 30
+   },
+   "q": "P",
+   "src": "nw6231",
+   "page": "13, 17",
+   "note": "shaker at 165 kt in the climb"
+  },
+  "twa841_cruise": {
+   "v": {
+    "use": "speeds.cruise_low_margin and cruise_aoa_deg"
+   },
+   "q": "P",
+   "src": "twa841",
+   "page": "23"
+  },
+  "acap_tofl": {
+   "v": {
+    "use": "performance.takeoff_field_length"
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "51-53"
+  },
+  "acap_landing": {
+   "v": {
+    "use": "performance.landing_field_length"
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "59"
+  },
+  "acap_turn": {
+   "v": {
+    "use": "geometry.turn_radii_m"
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "64"
+  }
+ },
+ "cockpit": {
+  "crew": {
+   "v": 3,
+   "q": "E"
+  },
+  "seat_geometry": {
+   "v": {
+    "eye_x": 2.49,
+    "eye_y": 0.51,
+    "eye_z_above_ground": 3.84,
+    "down_view_deg": 15,
+    "up_view_main_window_deg": 18,
+    "eyebrow_deg": [
+     40,
+     81
+    ],
+    "side_view_deg": 133,
+    "side_view_head_moved_deg": 140,
+    "ground_hidden_ahead_of_nose_m": 11.8
+   },
+   "q": "P",
+   "src": "acap",
+   "page": "67"
+  },
+  "style": {
+   "v": "round electromechanical instruments with white marks on black, light grey-blue panels, amber, green, blue and red press-to-test lights, red and white edge lighting and flood lights",
+   "q": "E"
+  },
+  "captain_panel": {
+   "v": {
+    "left_column": [
+     {
+      "name": "clock",
+      "scale": "12 h dial with sweep second"
+     },
+     {
+      "name": "speed card",
+      "scale": "reference speeds for flaps 30 and 40 against weight, manoeuvring speeds"
+     }
+    ],
+    "second_column": [
+     {
+      "name": "AUTOPILOT DISENGAGE light, red"
+     },
+     {
+      "name": "PULL UP red and BELOW G/S amber lights"
+     },
+     {
+      "name": "airspeed and Mach indicator",
+      "scale": {
+       "kt": [
+        60,
+        400
+       ],
+       "mach_window": true,
+       "bug": "orange command bug with knob at the lower left, white plastic bugs on the rim"
+      }
+     },
+     {
+      "name": "RMI",
+      "scale": {
+       "deg": 360,
+       "pointers": 2,
+       "selectors": "VOR/ADF 1 and 2 at the lower corners"
+      }
+     }
+    ],
+    "third_column": [
+     {
+      "name": "instrument comparator",
+      "scale": [
+       "MON PWR",
+       "HDG",
+       "PITCH",
+       "ROLL",
+       "GS",
+       "LOC",
+       "ALT"
+      ],
+      "note": "amber row, push to cancel"
+     },
+     {
+      "name": "ADI",
+      "scale": {
+       "pitch_marks_deg": [
+        10,
+        20
+       ],
+       "bank_marks_deg": [
+        10,
+        20,
+        30,
+        45,
+        60
+       ],
+       "left": "glide slope",
+       "below": "slip ball, test knob",
+       "flags": [
+        "GS",
+        "GYRO",
+        "FD"
+       ]
+      }
+     },
+     {
+      "name": "HSI",
+      "scale": {
+       "windows": [
+        "DME top left",
+        "COURSE top right"
+       ],
+       "knobs": [
+        "course left",
+        "heading right"
+       ],
+       "left": "glide slope"
+      }
+     }
+    ],
+    "fourth_column": [
+     {
+      "name": "MDA amber light"
+     },
+     {
+      "name": "ALT amber light"
+     },
+     {
+      "name": "altimeter",
+      "scale": {
+       "ft_per_turn": 1000,
+       "drum": true,
+       "baro": [
+        "hPa",
+        "inHg"
+       ],
+       "bug": true
+      }
+     },
+     {
+      "name": "vertical speed",
+      "scale": {
+       "fpm": [
+        -6000,
+        6000
+       ],
+       "later": "with traffic display"
+      }
+     },
+     {
+      "name": "DME 2 window",
+      "scale": "nm, one decimal"
+     }
+    ],
+    "fifth_column": [
+     {
+      "name": "approach progress display",
+      "scale": [
+       "GO AROUND",
+       "ALT SELECT",
+       "ALT",
+       "HDG",
+       "VOR/LOC",
+       "GLIDE SLOPE",
+       "FLARE"
+      ],
+      "note": "two columns F/D and A/P, amber armed, green captured"
+     },
+     {
+      "name": "radio altimeter",
+      "scale": {
+       "ft": [
+        0,
+        2500
+       ],
+       "bug": "decision height",
+       "test": true
+      }
+     },
+     {
+      "name": "standby attitude indicator",
+      "scale": "caging knob at the lower right"
+     },
+     {
+      "name": "standby altimeter"
+     }
+    ]
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "13-16",
+   "note": "order and scales as in the 727-100 simulator guide; -200 Advanced panels differ by airline: check with photos"
+  },
+  "centre_left_panel": {
+   "v": [
+    {
+     "name": "PNEUMATIC BRAKE lever, red",
+     "scale": "turn for more pressure"
+    },
+    {
+     "name": "marker beacon lights",
+     "scale": "airways white, middle amber, outer blue; HIGH/LOW switch"
+    },
+    {
+     "name": "ALTITUDE SELECT window",
+     "scale": {
+      "ft": [
+       0,
+       50000
+      ],
+      "mode_switch": "thousands/hundreds"
+     }
+    },
+    {
+     "name": "total air temperature",
+     "scale": {
+      "c": [
+       -70,
+       50
+      ]
+     }
+    },
+    {
+     "name": "STAB OUT OF TRIM amber light"
+    },
+    {
+     "name": "ELEVATOR LOW PRESSURE light"
+    },
+    {
+     "name": "rudder and elevator position indicator",
+     "scale": "two rudders, two elevators, Y/D flags for upper and lower damper"
+    },
+    {
+     "name": "YAW DAMPER ENGAGE switches",
+     "scale": "UPPER, LOWER, guarded ON"
+    }
+   ],
+   "q": "E",
+   "src": "guide",
+   "page": "15-16",
+   "note": "order and scales as in the 727-100 simulator guide; -200 Advanced panels differ by airline: check with photos"
+  },
+  "engine_instruments": {
+   "v": {
+    "columns": [
+     "engine 1",
+     "engine 2",
+     "engine 3"
+    ],
+    "rows_top_to_bottom": [
+     {
+      "name": "REVERSER OPERATING light, amber"
+     },
+     {
+      "name": "EPR",
+      "scale": {
+       "range": [
+        1.0,
+        2.8
+       ],
+       "bug": "reference bug and window, knob SET",
+       "marks_seen": [
+        1.0,
+        1.2,
+        1.4,
+        1.6,
+        1.8,
+        2.0,
+        2.2,
+        2.4,
+        2.6,
+        2.8
+       ]
+      },
+      "note": "JT8D-15 aircraft may show 1.0 to 2.6"
+     },
+     {
+      "name": "N1 percent",
+      "scale": {
+       "range": [
+        0,
+        110
+       ],
+       "small_dial": "units 0-9",
+       "colours": "green arc, red line"
+      }
+     },
+     {
+      "name": "EXH TEMP",
+      "scale": {
+       "range_c_x100": [
+        0,
+        8
+       ],
+       "colours": "green arc, yellow, red line"
+      }
+     },
+     {
+      "name": "N2 percent",
+      "scale": {
+       "range": [
+        0,
+        110
+       ],
+       "small_dial": "units 0-9"
+      }
+     },
+     {
+      "name": "FUEL FLOW",
+      "scale": {
+       "range_pph_x1000": [
+        0,
+        12
+       ]
+      }
+     },
+     {
+      "name": "engine model plate",
+      "scale": "for example -15"
+     }
+    ]
+   },
+   "q": "E",
+   "src": [
+    "guide",
+    "b737"
+   ],
+   "page": "17",
+   "note": "the 727-200 Advanced has the order N1, EPR, EGT, N2, fuel flow on the 737 site's photo and EPR, N1, EGT, N2, fuel flow in the guide: choose by photo of the wanted aircraft"
+  },
+  "centre_right_panel": {
+   "v": [
+    {
+     "name": "INDICATOR LIGHTS test and dim switch",
+     "scale": [
+      "TEST",
+      "BRT",
+      "DIM"
+     ]
+    },
+    {
+     "name": "WARN red light, press to reset"
+    },
+    {
+     "name": "flap position OUTBD",
+     "scale": {
+      "marks_deg": [
+       "UP",
+       2,
+       5,
+       15,
+       20,
+       25,
+       30,
+       40
+      ],
+      "pointers": 2
+     }
+    },
+    {
+     "name": "flap position INBD",
+     "scale": {
+      "marks_deg": [
+       "UP",
+       2,
+       5,
+       15,
+       20,
+       25,
+       30,
+       40
+      ],
+      "pointers": 2
+     }
+    },
+    {
+     "name": "LE FLAPS amber light"
+    },
+    {
+     "name": "LE FLAPS green light"
+    },
+    {
+     "name": "LOW OIL PRESSURE OR FILTER BYPASS",
+     "scale": "three amber lights, below 35 psi"
+    },
+    {
+     "name": "landing gear lever",
+     "scale": [
+      "UP",
+      "OFF",
+      "DOWN"
+     ]
+    },
+    {
+     "name": "gear lights",
+     "scale": "NOSE, LEFT, RIGHT GEAR: green down and locked, red not agreeing; DOORS red"
+    },
+    {
+     "name": "placard of gear and flap speeds"
+    },
+    {
+     "name": "aileron, elevator and rudder low pressure lights A and B"
+    }
+   ],
+   "q": "E",
+   "src": "guide",
+   "page": "18-20",
+   "note": "order and scales as in the 727-100 simulator guide; -200 Advanced panels differ by airline: check with photos"
+  },
+  "first_officer_panel": {
+   "v": {
+    "left_column": [
+     {
+      "name": "approach progress display"
+     },
+     {
+      "name": "MDA and ALT lights"
+     },
+     {
+      "name": "static air temperature / true airspeed",
+      "scale": {
+       "c": [
+        -90,
+        50
+       ],
+       "tas_kt": "window"
+      }
+     },
+     {
+      "name": "PNEU BRAKE PRESS",
+      "scale": {
+       "psi_x1000": [
+        0,
+        4
+       ]
+      }
+     },
+     {
+      "name": "HYD BRAKE PRESS",
+      "scale": {
+       "psi_x1000": [
+        0,
+        4
+       ]
+      }
+     }
+    ],
+    "second_column": [
+     {
+      "name": "airspeed and Mach indicator"
+     },
+     {
+      "name": "RMI"
+     }
+    ],
+    "third_column": [
+     {
+      "name": "instrument comparator"
+     },
+     {
+      "name": "ADI"
+     },
+     {
+      "name": "HSI"
+     }
+    ],
+    "fourth_column": [
+     {
+      "name": "altimeter"
+     },
+     {
+      "name": "vertical speed"
+     },
+     {
+      "name": "radio altimeter"
+     },
+     {
+      "name": "clock"
+     }
+    ],
+    "below": [
+     {
+      "name": "GROUND PROXIMITY panel",
+      "scale": [
+       "light",
+       "SYS TEST",
+       "FLAP/GEAR INHIBIT - NORMAL"
+      ]
+     }
+    ]
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "19-21",
+   "note": "order and scales as in the 727-100 simulator guide; -200 Advanced panels differ by airline: check with photos"
+  },
+  "glareshield": {
+   "v": [
+    {
+     "name": "flight director panel",
+     "scale": [
+      "PITCH COMMAND knob",
+      "MODE SELECTOR",
+      "ALTITUDE HOLD switch"
+     ]
+    },
+    {
+     "name": "WHEEL WELL red light"
+    },
+    {
+     "name": "fire handle 1",
+     "scale": "red, pull; DISCH buttons left and right behind it"
+    },
+    {
+     "name": "BOTTLE DISCH amber, bottle 1"
+    },
+    {
+     "name": "BOTTLE TRANSFER switch"
+    },
+    {
+     "name": "fire handle 2"
+    },
+    {
+     "name": "fire handle 3"
+    },
+    {
+     "name": "BOTTLE DISCH amber, bottle 2"
+    },
+    {
+     "name": "FIRE TEST switch",
+     "scale": [
+      "TEST",
+      "OFF"
+     ]
+    },
+    {
+     "name": "BELL CUTOUT button"
+    }
+   ],
+   "q": "E",
+   "src": [
+    "guide",
+    "b737"
+   ],
+   "page": "25",
+   "note": "left to right; the 737 site says the fire switches are on the glareshield on early 727s and that later ones follow the 737-200"
+  },
+  "pedestal_control_stand": {
+   "v": [
+    {
+     "name": "SPEED BRAKE lever, left",
+     "scale": "forward down, ARM, aft up"
+    },
+    {
+     "name": "stabiliser trim wheels, both sides",
+     "scale": "folding cranks; scales APL NOSE DOWN / APL NOSE UP, green TAKEOFF band marked with % MAC"
+    },
+    {
+     "name": "throttles 1, 2, 3 with reverse levers"
+    },
+    {
+     "name": "FLAP lever, right",
+     "scale": [
+      "UP",
+      2,
+      5,
+      15,
+      20,
+      25,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "start levers 1, 2, 3",
+     "scale": [
+      "CUTOFF",
+      "IDLE"
+     ]
+    },
+    {
+     "name": "PARKING BRAKE pull lever, left",
+     "scale": "red light PARK BRAKE"
+    },
+    {
+     "name": "CRUISE TRIM switches"
+    },
+    {
+     "name": "STAB TRIM light, amber"
+    },
+    {
+     "name": "STAB TRIM cutout switches",
+     "scale": [
+      "MAIN ELEC",
+      "AUTOPILOT/CRUISE"
+     ]
+    }
+   ],
+   "q": "E",
+   "src": "guide",
+   "page": "29-30",
+   "note": "order and scales as in the 727-100 simulator guide; -200 Advanced panels differ by airline: check with photos"
+  },
+  "pedestal_aft": {
+   "v": [
+    {
+     "name": "weather radar with screen, ahead of the throttles",
+     "scale": [
+      "range",
+      "WX/MAP",
+      "TILT -15 to 15",
+      "GAIN"
+     ]
+    },
+    {
+     "name": "autopilot panel"
+    },
+    {
+     "name": "VHF COMM 1 and 2",
+     "scale": {
+      "mhz": [
+       118.0,
+       135.95
+      ],
+      "windows": 2
+     }
+    },
+    {
+     "name": "NAV 1 and 2",
+     "scale": {
+      "mhz": [
+       108.0,
+       117.95
+      ]
+     }
+    },
+    {
+     "name": "ADF 1 and 2",
+     "scale": {
+      "khz": [
+       190,
+       1750
+      ]
+     }
+    },
+    {
+     "name": "RUDDER TRIM knob",
+     "scale": {
+      "units": [
+       -15,
+       15
+      ]
+     }
+    },
+    {
+     "name": "AILERON TRIM knob, on the aft face"
+    },
+    {
+     "name": "HORN CUTOUT pull"
+    },
+    {
+     "name": "STAB BRAKE RELEASE pull"
+    },
+    {
+     "name": "panel light knob"
+    }
+   ],
+   "q": "E",
+   "src": "guide",
+   "page": "28, 34-36",
+   "note": "order and scales as in the 727-100 simulator guide; -200 Advanced panels differ by airline: check with photos"
+  },
+  "captain_side": {
+   "v": [
+    {
+     "name": "nose wheel tiller"
+    },
+    {
+     "name": "audio selector panel",
+     "scale": [
+      "VHF 1-3",
+      "SERV INT",
+      "INT",
+      "PA",
+      "NAV",
+      "DME",
+      "ADF"
+     ]
+    },
+    {
+     "name": "AIRSPEED WARNING test switches 1 and 2, mode switch",
+     "scale": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "name": "WINDSHIELD AIR and FOOT AIR pulls"
+    }
+   ],
+   "q": "E",
+   "src": "guide",
+   "page": "10-11",
+   "note": "order and scales as in the 727-100 simulator guide; -200 Advanced panels differ by airline: check with photos"
+  },
+  "overhead": {
+   "v": {
+    "front_row": [
+     {
+      "name": "panel light knobs",
+      "scale": [
+       "MAP",
+       "LEFT FWD & SIDE PANEL",
+       "CENTER FWD PANEL",
+       "FWD PANEL BACKGROUND",
+       "FWD PANEL FLUOR",
+       "OVERHEAD PANEL",
+       "CONTROL STAND RED",
+       "CONTROL STAND WHITE",
+       "LIGHT OVERRIDE",
+       "RIGHT FWD & SIDE PANEL",
+       "MAP"
+      ]
+     },
+     {
+      "name": "LANDING lights",
+      "scale": [
+       "OUTBOARD L",
+       "OUTBOARD R",
+       "INBOARD L",
+       "INBOARD R"
+      ]
+     },
+     {
+      "name": "TAXI"
+     },
+     {
+      "name": "RUNWAY TURNOFF L, R"
+     },
+     {
+      "name": "STROBE"
+     },
+     {
+      "name": "NAVIGATION"
+     },
+     {
+      "name": "BEACON"
+     },
+     {
+      "name": "WING"
+     },
+     {
+      "name": "LOGO"
+     },
+     {
+      "name": "DOME RED, DOME WHITE"
+     }
+    ],
+    "left_column_aft_to_front": [
+     {
+      "name": "HYDRAULIC POWER",
+      "scale": [
+       "AILERON SYS A, SYS B",
+       "SPOILER SYS A, SYS B",
+       "ELEVATOR SYS A, SYS B",
+       "RUDDER STANDBY, SYS A, SYS B"
+      ],
+      "note": "guarded ON switches"
+     },
+     {
+      "name": "loudspeaker"
+     },
+     {
+      "name": "FLT CONTROL WARNING TEST"
+     },
+     {
+      "name": "ANTI SKID switch with OUTBD INOP and INBD INOP lights"
+     }
+    ],
+    "second_column_aft_to_front": [
+     {
+      "name": "STALL WARNING",
+      "scale": [
+       "OFF light",
+       "test disc",
+       "HTR OFF / NORMAL / TEST"
+      ]
+     },
+     {
+      "name": "FLIGHT RECORDER",
+      "scale": [
+       "OFF light",
+       "TEST"
+      ]
+     },
+     {
+      "name": "COMPASS 1",
+      "scale": [
+       "sync indicator",
+       "FREE/SLAVED",
+       "SET HDG"
+      ]
+     },
+     {
+      "name": "VHF NAV and COMPASS transfer",
+      "scale": [
+       "BOTH ON 1",
+       "NORMAL",
+       "BOTH ON 2"
+      ]
+     },
+     {
+      "name": "VERTICAL GYRO transfer",
+      "scale": [
+       "BOTH ON 1",
+       "NORMAL",
+       "BOTH ON 2"
+      ]
+     },
+     {
+      "name": "cargo fire panel, option"
+     },
+     {
+      "name": "AUTO BRAKES",
+      "scale": [
+       "RTO",
+       "DISARM",
+       "MIN",
+       "MED",
+       "MAX"
+      ]
+     }
+    ],
+    "third_column_aft_to_front": [
+     {
+      "name": "flood light slides"
+     },
+     {
+      "name": "RAIN REPELLENT L, R"
+     },
+     {
+      "name": "WIPERS",
+      "scale": [
+       "PARK",
+       "OFF",
+       "LOW",
+       "1/2",
+       "3/4",
+       "HIGH"
+      ]
+     },
+     {
+      "name": "EMERGENCY EXIT LIGHTS",
+      "scale": [
+       "OFF",
+       "ARMED",
+       "ON"
+      ],
+      "note": "UNARMED amber light"
+     }
+    ],
+    "fourth_column_aft_to_front": [
+     {
+      "name": "ENG ACCESS DOOR amber light"
+     },
+     {
+      "name": "ENGINE START 1, 2, 3",
+      "scale": [
+       "GROUND",
+       "OFF",
+       "FLIGHT"
+      ],
+      "note": "guarded"
+     },
+     {
+      "name": "ALTERNATE FLAPS",
+      "scale": [
+       "master ON/OFF red guard",
+       "INBD UP/OFF/DN",
+       "OUTBD UP/OFF/DN"
+      ]
+     },
+     {
+      "name": "COMPASS 2"
+     },
+     {
+      "name": "MICROPHONE MONITOR (voice recorder)",
+      "scale": [
+       "TEST",
+       "ERASE",
+       "meter"
+      ]
+     },
+     {
+      "name": "NO SMOKING"
+     },
+     {
+      "name": "FASTEN SEATBELTS"
+     },
+     {
+      "name": "ATTENDANT CALL"
+     },
+     {
+      "name": "GROUND CREW CALL"
+     },
+     {
+      "name": "PASSENGER ADDRESS",
+      "scale": [
+       "volume",
+       "monitor"
+      ]
+     },
+     {
+      "name": "ATC transponder",
+      "scale": [
+       "OFF",
+       "ON",
+       "ON/ALT"
+      ]
+     }
+    ],
+    "right_column_aft_to_front": [
+     {
+      "name": "WINDOW HEAT",
+      "scale": [
+       "L1",
+       "L2",
+       "R1",
+       "R2"
+      ],
+      "note": "each: switch, ON green, OVERHEAT amber; test switch OVERHEAT TEST / POWER ON TEST"
+     },
+     {
+      "name": "ANTI-ICE duct temperature",
+      "scale": {
+       "c": [
+        0,
+        200
+       ]
+      },
+      "note": "DUCT OVERHEAT amber light, selector ENG 1, 2, 3"
+     },
+     {
+      "name": "WING ANTI-ICE left and right",
+      "scale": [
+       "GRD TEST",
+       "CLOSE",
+       "OPEN"
+      ],
+      "note": "green VALVE POS lights"
+     },
+     {
+      "name": "ENGINE ANTI-ICE 1, 2, 3",
+      "scale": [
+       "CLOSE",
+       "OPEN"
+      ],
+      "note": "green VALVE POS lights, selector OFF, L, COWL, R, WING"
+     },
+     {
+      "name": "PROBE HEATERS LEFT, RIGHT",
+      "scale": [
+       "ELEV PITOT L",
+       "PITOT L",
+       "PITOT R",
+       "ELEV PITOT R",
+       "STATIC L",
+       "TEMP PROBE",
+       "AUX PITOT",
+       "STATIC R"
+      ],
+      "note": "amber lights when off"
+     }
+    ],
+    "centre_post": [
+     {
+      "name": "magnetic compass"
+     }
+    ]
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "37-46",
+   "note": "order and scales as in the 727-100 simulator guide; -200 Advanced panels differ by airline: check with photos; the guide's picture puts the rudder labels upper = A, lower = B, the system text says lower = A, upper = B: use the text"
+  },
+  "flight_engineer_upper_panel": {
+   "v": {
+    "electrical_left": {
+     "top_row": [
+      {
+       "name": "DC VOLTS",
+       "scale": [
+        0,
+        40
+       ]
+      },
+      {
+       "name": "DC AMPS",
+       "scale": [
+        -50,
+        50
+       ],
+       "note": "battery and transformer rectifier scales"
+      },
+      {
+       "name": "DC METER selector",
+       "scale": [
+        "BAT",
+        "ESS TR",
+        "TR 1",
+        "TR 2"
+       ]
+      },
+      {
+       "name": "BATTERY switch, guarded"
+      }
+     ],
+     "generator_drive_1_2_3": [
+      {
+       "name": "DISCONNECT red guard",
+       "scale": "cannot be reset in flight"
+      },
+      {
+       "name": "LOW PRESS amber light"
+      },
+      {
+       "name": "DRIVE TEMPERATURE switch",
+       "scale": [
+        "RISE",
+        "IN"
+       ]
+      },
+      {
+       "name": "GEN DRIVE OIL TEMP",
+       "scale": {
+        "in_c": [
+         40,
+         160
+        ],
+        "rise_c": [
+         0,
+         30
+        ]
+       }
+      }
+     ],
+     "bus_columns_1_2_3": [
+      {
+       "name": "BUS TIE",
+       "scale": [
+        "CLOSE",
+        "TRIP"
+       ],
+       "note": "amber CIRCUIT OPEN"
+      },
+      {
+       "name": "GEN breaker",
+       "scale": [
+        "CLOSE",
+        "TRIP"
+       ],
+       "note": "amber CIRCUIT OPEN"
+      },
+      {
+       "name": "FIELD",
+       "scale": [
+        "CLOSE",
+        "TRIP"
+       ],
+       "note": "amber OFF"
+      },
+      {
+       "name": "KW / KVAR meter",
+       "scale": [
+        0,
+        60
+       ]
+      },
+      {
+       "name": "FREQ knob"
+      }
+     ],
+     "right_of_generators": [
+      {
+       "name": "GALLEY POWER 1 & 2, 3 & 4"
+      },
+      {
+       "name": "EXTERNAL POWER",
+       "scale": [
+        "ON",
+        "OFF",
+        "GRD SERVICE"
+       ],
+       "note": "white AC CONNECTED light"
+      },
+      {
+       "name": "ESSENTIAL POWER selector",
+       "scale": [
+        "STANDBY",
+        "APU",
+        "GEN 1",
+        "GEN 2",
+        "GEN 3",
+        "EXT PWR"
+       ],
+       "note": "red FAILURE light"
+      },
+      {
+       "name": "AC VOLTS",
+       "scale": [
+        100,
+        130
+       ],
+       "note": "RESIDUAL VOLTS button, second scale 0-30"
+      },
+      {
+       "name": "CPS FREQ",
+       "scale": [
+        380,
+        420
+       ]
+      },
+      {
+       "name": "KVARS button"
+      },
+      {
+       "name": "synchronising lights, two"
+      },
+      {
+       "name": "AC METERS selector",
+       "scale": [
+        "APU",
+        "BUS TIE",
+        "GEN 1",
+        "GEN 2",
+        "GEN 3",
+        "EXT PWR"
+       ]
+      }
+     ]
+    },
+    "middle": [
+     {
+      "name": "OXY PRESS crew",
+      "scale": {
+       "psi_x100": [
+        0,
+        20
+       ]
+      }
+     },
+     {
+      "name": "OXY PRESS passenger",
+      "scale": {
+       "psi_x100": [
+        0,
+        20
+       ]
+      }
+     },
+     {
+      "name": "PASSENGER OXYGEN",
+      "scale": [
+       "NORMAL",
+       "ON"
+      ],
+      "note": "amber ON light"
+     },
+     {
+      "name": "AUTO PACK TRIP",
+      "scale": [
+       "CUTOUT",
+       "NORMAL"
+      ]
+     },
+     {
+      "name": "AFT CABIN ZONE TEMP",
+      "scale": [
+       "COOLER",
+       "WARMER"
+      ],
+      "note": "valve indicator, OVERHEAT light"
+     },
+     {
+      "name": "START VALVES OPEN 1, 2, 3",
+      "scale": "amber lights"
+     },
+     {
+      "name": "OVERHEAT",
+      "scale": [
+       "ENG 1 STRUT",
+       "LOWER AFT BODY",
+       "ENG 2 STRUT"
+      ],
+      "note": "amber lights with TEST"
+     }
+    ],
+    "air_right": [
+     {
+      "name": "CARGO HEAT OUTFLOW",
+      "scale": [
+       "NORMAL",
+       "CLOSE"
+      ]
+     },
+     {
+      "name": "COOLING DOORS left and right",
+      "scale": [
+       "OPEN",
+       "CLOSE"
+      ],
+      "note": "position gauges"
+     },
+     {
+      "name": "PACK RESET button"
+     },
+     {
+      "name": "LEFT PACK, RIGHT PACK switches",
+      "scale": [
+       "ON",
+       "OFF"
+      ],
+      "note": "amber TRIP OFF lights"
+     },
+     {
+      "name": "PACK pressure, two",
+      "scale": {
+       "psi": [
+        0,
+        200
+       ]
+      }
+     },
+     {
+      "name": "GASPER FAN"
+     },
+     {
+      "name": "duct pressure",
+      "scale": {
+       "psi": [
+        0,
+        100
+       ]
+      }
+     },
+     {
+      "name": "AUTO PACK TRIP ARMED green light"
+     },
+     {
+      "name": "ENGINE 1 BLEED AIR",
+      "scale": [
+       "OPEN",
+       "CLOSE"
+      ],
+      "note": "amber TRIP OFF"
+     },
+     {
+      "name": "ENGINE 2 / APU BLEED, two switches",
+      "scale": [
+       "OPEN",
+       "CLOSE"
+      ],
+      "note": "amber HIGH TEMP"
+     },
+     {
+      "name": "ENGINE 3 BLEED AIR",
+      "scale": [
+       "OPEN",
+       "CLOSE"
+      ],
+      "note": "amber TRIP OFF"
+     },
+     {
+      "name": "CONTROL CABIN and PASSENGER CABIN temperature selectors",
+      "scale": [
+       "AUTO cool-warm",
+       "MAN cool-warm"
+      ],
+      "note": "amber DUCT OVERHEAT each"
+     },
+     {
+      "name": "AIR MIX VALVE indicators, two",
+      "scale": [
+       "COLD",
+       "HOT"
+      ]
+     },
+     {
+      "name": "AIR TEMP",
+      "scale": {
+       "c": [
+        0,
+        100
+       ]
+      }
+     },
+     {
+      "name": "AIR TEMP selector",
+      "scale": [
+       "MAIN SUPPLY",
+       "AFT SUPPLY",
+       "FWD SUPPLY",
+       "AFT CABIN",
+       "FWD CABIN"
+      ]
+     },
+     {
+      "name": "ALTITUDE HORN CUTOUT"
+     }
+    ],
+    "pressurisation": [
+     {
+      "name": "CABIN ALT and DIFF PRESS",
+      "scale": {
+       "ft_x1000": [
+        0,
+        50
+       ],
+       "psi": [
+        0,
+        10
+       ],
+       "red_from_psi": 9.6
+      }
+     },
+     {
+      "name": "CABIN CLIMB",
+      "scale": {
+       "fpm_x1000": [
+        -6,
+        6
+       ]
+      }
+     },
+     {
+      "name": "lights",
+      "scale": [
+       "AUTO FAIL",
+       "OFF SCHEDULE DESCENT",
+       "STANDBY",
+       "MANUAL"
+      ]
+     },
+     {
+      "name": "AUTO: FLT ALT and LAND ALT windows with knobs"
+     },
+     {
+      "name": "FLT / GRD switch"
+     },
+     {
+      "name": "STANDBY: CABIN RATE knob, CAB ALT window with knob"
+     },
+     {
+      "name": "MANUAL: outflow valve switch and position gauge",
+      "scale": [
+       "CLOSE",
+       "OPEN"
+      ]
+     },
+     {
+      "name": "mode selector",
+      "scale": [
+       "CHECK",
+       "AUTO",
+       "STBY",
+       "MAN AC",
+       "MAN DC"
+      ]
+     },
+     {
+      "name": "table of cabin altitude against flight altitude"
+     }
+    ]
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "53-58",
+   "note": "order and scales as in the 727-100 simulator guide; -200 Advanced panels differ by airline: check with photos"
+  },
+  "flight_engineer_lower_panel": {
+   "v": {
+    "fuel_left": {
+     "tank_1": [
+      {
+       "name": "BOOST PUMPS AFT, FWD",
+       "scale": "amber LOW PRESS lights"
+      },
+      {
+       "name": "FUEL QUANTITY",
+       "scale": {
+        "lb_x1000": [
+         0,
+         12
+        ],
+        "small_dial": "100 lb"
+       }
+      },
+      {
+       "name": "TEST button"
+      },
+      {
+       "name": "CROSSFEED rotary",
+       "scale": "blue VALVE IN TRANSIT"
+      },
+      {
+       "name": "ENG 1 FUEL SHUT OFF",
+       "scale": [
+        "OPEN",
+        "CLOSE"
+       ],
+       "note": "blue VALVE IN TRANSIT"
+      }
+     ],
+     "tank_2": [
+      {
+       "name": "BOOST PUMPS FWD L, FWD R, AFT L, AFT R",
+       "scale": "amber LOW PRESS lights"
+      },
+      {
+       "name": "FUEL QUANTITY",
+       "scale": {
+        "lb_x1000": [
+         0,
+         30
+        ]
+       }
+      },
+      {
+       "name": "CROSSFEED rotary"
+      },
+      {
+       "name": "ENG 2 FUEL SHUT OFF"
+      }
+     ],
+     "tank_3": [
+      {
+       "name": "BOOST PUMPS FWD, AFT"
+      },
+      {
+       "name": "FUEL QUANTITY",
+       "scale": {
+        "lb_x1000": [
+         0,
+         12
+        ]
+       }
+      },
+      {
+       "name": "CROSSFEED rotary"
+      },
+      {
+       "name": "ENG 3 FUEL SHUT OFF"
+      }
+     ],
+     "note": "flow lines are drawn on the panel from tank to engine"
+    },
+    "beside_fuel": [
+     {
+      "name": "HYD BRAKE INTERCONNECT",
+      "scale": [
+       "CLOSE",
+       "OPEN"
+      ],
+      "note": "guarded, green ON light"
+     }
+    ],
+    "oil": [
+     {
+      "name": "OIL QUANTITY 1, 2, 3",
+      "scale": {
+       "us_gal": [
+        0,
+        5
+       ]
+      }
+     },
+     {
+      "name": "OIL TEMP 1, 2, 3",
+      "scale": {
+       "c": [
+        -40,
+        180
+       ]
+      }
+     },
+     {
+      "name": "OIL PRESS 1, 2, 3",
+      "scale": {
+       "psi": [
+        0,
+        100
+       ]
+      }
+     }
+    ],
+    "lights_and_doors": [
+     {
+      "name": "light knobs",
+      "scale": [
+       "PANEL FLUOR",
+       "CIRCUIT BREAKER",
+       "PANEL BACKGROUND",
+       "PANEL",
+       "TABLE"
+      ]
+     },
+     {
+      "name": "door annunciator",
+      "scale": "amber, 3 columns by 5 rows, TEST button"
+     }
+    ],
+    "bottom_row_left_to_right": [
+     {
+      "name": "audio selector panel"
+     },
+     {
+      "name": "FUEL HEAT 1, 2, 3",
+      "scale": [
+       "OFF",
+       "ON"
+      ],
+      "note": "amber ICING, blue VALVE IN TRANSIT"
+     },
+     {
+      "name": "FUEL TEMP tank 1",
+      "scale": {
+       "c": [
+        -50,
+        50
+       ]
+      }
+     },
+     {
+      "name": "HYDRAULIC SYSTEM A",
+      "scale": [
+       "ENG 1 PUMP ON/OFF",
+       "ENG 2 PUMP ON/OFF",
+       "FLUID SHUTOFF ENG 1, ENG 2 guarded",
+       "GRD INTERCONNECT"
+      ],
+      "note": "amber LOW PRESS two, OVERHEAT; pressure 0-4,000 psi, quantity 0-5 US gal"
+     },
+     {
+      "name": "HYDRAULIC SYSTEM B",
+      "scale": [
+       "ELEC PUMP 1 ON/OFF",
+       "ELEC PUMP 2 ON/OFF"
+      ],
+      "note": "amber LOW PRESS two, OVERHEAT; pressure 0-4,000 psi, quantity gauge"
+     },
+     {
+      "name": "HYDRAULIC STANDBY SYSTEM",
+      "scale": "amber OVERHEAT, green ON, quantity gauge"
+     },
+     {
+      "name": "OIL COOLER CSD",
+      "scale": [
+       "FLIGHT ON",
+       "NORMAL",
+       "GROUND OFF"
+      ]
+     },
+     {
+      "name": "NO EQUIP COOLING amber light"
+     },
+     {
+      "name": "ELEV FEEL DIFF PRESS amber light"
+     },
+     {
+      "name": "RUDDER LOAD LIMITER amber light"
+     }
+    ]
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "48-52",
+   "note": "order and scales as in the 727-100 simulator guide; -200 Advanced panels differ by airline: check with photos"
+  },
+  "flight_engineer_aft_panel": {
+   "v": {
+    "fuel_dump": [
+     {
+      "name": "dump valves TANK 1, TANK 2, TANK 2, TANK 3",
+      "scale": [
+       "CLOSE",
+       "OPEN"
+      ],
+      "note": "blue VALVE IN TRANSIT"
+     },
+     {
+      "name": "L NOZZLE, R NOZZLE",
+      "scale": [
+       "CLOSE",
+       "OPEN"
+      ],
+      "note": "blue VALVE IN TRANSIT"
+     }
+    ],
+    "flight_recorder": [
+     {
+      "name": "TRIP and DATE thumb wheels"
+     },
+     {
+      "name": "RECORDING HOURS REMAINING"
+     }
+    ],
+    "apu": [
+     {
+      "name": "master",
+      "scale": [
+       "OFF",
+       "ON",
+       "START"
+      ]
+     },
+     {
+      "name": "GENERATOR breaker",
+      "scale": [
+       "CLOSE",
+       "TRIP"
+      ],
+      "note": "amber CIRCUIT OPEN"
+     },
+     {
+      "name": "FIELD",
+      "scale": [
+       "CLOSE",
+       "TRIP"
+      ],
+      "note": "amber light"
+     },
+     {
+      "name": "fire handle, red"
+     },
+     {
+      "name": "BOTTLE DISCHARGE"
+     },
+     {
+      "name": "AUTO FIRE SHUTDOWN",
+      "scale": [
+       "ARMED",
+       "OFF"
+      ]
+     },
+     {
+      "name": "FIRE",
+      "scale": [
+       "TEST",
+       "RESET"
+      ]
+     },
+     {
+      "name": "AC AMPERES",
+      "scale": [
+       0,
+       200
+      ]
+     },
+     {
+      "name": "EXH TEMP",
+      "scale": {
+       "c_x100": [
+        0,
+        8
+       ]
+      }
+     }
+    ],
+    "leading_edge": [
+     {
+      "name": "LE device annunciator",
+      "scale": "slats 1-4, flaps 1-3 | flaps 4-6, slats 5-8: green extended, amber in transit, off retracted"
+     },
+     {
+      "name": "switch",
+      "scale": [
+       "POSITION TEST",
+       "OFF",
+       "LIGHT TEST"
+      ]
+     }
+    ]
+   },
+   "q": "E",
+   "src": "guide",
+   "page": "59-61",
+   "note": "order and scales as in the 727-100 simulator guide; -200 Advanced panels differ by airline: check with photos"
+  },
+  "circuit_breakers": {
+   "v": {
+    "P6": "wall behind the flight engineer: P6-1 to P6-4 from top, below P6-11, P6-12, P6-13 for load buses 1, 2, 3 with power lights",
+    "P18": "left side wall over the observer seat, P18-1 to P18-4 from bottom"
+   },
+   "q": "E",
+   "src": "sys",
+   "page": "16"
+  },
+  "mmel_names": {
+   "v": [
+    "generator system annunciator panel",
+    "generator synchronization lights",
+    "KW/KVAR meters",
+    "essential power generator selector",
+    "fuel boost pump low pressure lights",
+    "fuel valve in-transit lights",
+    "flight deck fuel quantity gauges",
+    "fuel temperature gauge",
+    "pump low pressure lights A and B",
+    "overheat lights A, B and standby",
+    "leading edge device position lights",
+    "rudder and elevator position indicators",
+    "stabiliser main electric trim operating light",
+    "anti-ice duct overheat light",
+    "ground lock pin annunciator",
+    "tail skid light",
+    "parking brake light",
+    "engine bleed air trip-off lights",
+    "APU EGT indicator",
+    "fuel heat valve lights",
+    "angle of attack indicator (option)",
+    "turn and bank indicator (option)"
+   ],
+   "q": "P",
+   "src": "mmel",
+   "note": "names of installed items only; positions are not given"
+  },
+  "manual_gear_cranks": {
+   "v": "floor door behind the pedestal, three sockets",
+   "q": "E",
+   "src": "sys",
+   "page": "51-54"
+  }
+ },
+ "sounds": {
+  "fire": {
+   "v": "bell",
+   "q": "E"
+  },
+  "takeoff_and_cabin_altitude": {
+   "v": "intermittent horn",
+   "q": "E",
+   "src": [
+    "sys"
+   ],
+   "page": "35"
+  },
+  "gear": {
+   "v": "steady horn",
+   "q": "E"
+  },
+  "overspeed": {
+   "v": "clacker",
+   "q": "E",
+   "src": [
+    "guide"
+   ],
+   "page": "11"
+  },
+  "stall": {
+   "v": "stick shaker rattle",
+   "q": "E"
+  },
+  "trim": {
+   "v": "trim wheels turn with clatter when the fast motor runs",
+   "q": "E"
+  },
+  "gpws": {
+   "v": [
+    "WHOOP WHOOP PULL UP",
+    "TERRAIN",
+    "DON'T SINK",
+    "TOO LOW GEAR",
+    "TOO LOW FLAPS",
+    "GLIDE SLOPE",
+    "SINK RATE"
+   ],
+   "q": "E",
+   "src": "sys",
+   "page": "42-46"
+  },
+  "engines": {
+   "v": "low-bypass turbojet-like roar and crackle at take-off, rising compressor whine, loud buzz at approach EPR; cabin noise highest at the rear",
+   "q": "E"
+  },
+  "autopilot_disconnect": {
+   "v": "light only on early aircraft, later a tone",
+   "q": "E"
+  }
+ }
+}

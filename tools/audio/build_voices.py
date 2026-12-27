@@ -17,7 +17,8 @@ V = {
  'windshear': ('wind shear. wind shear. wind shear.', 2.4, 200), 'windshear_ahead': ('wind shear ahead.', 1.2, 190), 'go_around_windshear': ('go around. wind shear ahead.', 1.9, 195), 'priority_left': ('priority left.', .95, 180), 'priority_right': ('priority right.', .95, 180), 'dual_input': ('dual input.', .85, 180), 'pitch': ('pitch. pitch', 1.05, 180),
  'runway_too_short': ('runway too short.', 1.15, 185), 'if_wet': ('if wet, runway too short.', 1.6, 190), 'max_braking': ('brake, max braking.', 1.3, 190), 'max_reverse': ('set max reverse.', 1.15, 185), 'keep_max_reverse': ('keep max reverse.', 1.15, 185),
  'traffic': ('traffic. traffic.', 1.3, 185), 'climb': ('climb. climb.', 1.2, 185), 'descend': ('descend. descend.', 1.4, 185), 'adjust_vs': ('adjust vertical speed. adjust.', 2.0, 195), 'clear_of_conflict': ('clear of conflict.', 1.15, 185),
- 'approaching_minimum': ('approaching minimum.', 1.1, 185), 'plus_hundred': ('plus hundred.', .8, 185)}
+ 'approaching_minimum': ('approaching minimum.', 1.1, 185), 'plus_hundred': ('plus hundred.', .8, 185),
+ 'airspeed_low': ('airspeed low.', 1.1, 185), 'minimums': ('minimums.', .75, 175), 'approaching_minimums': ('approaching minimums.', 1.2, 185)}   # Boeing only: aircraft/common/boeing/sounds/voice (--voice am_michael --only airspeed_low)
 
 KOKORO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../build/tts'); _k = None
 def say(voice, text, rate):

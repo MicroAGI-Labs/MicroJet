@@ -1,0 +1,4335 @@
+{
+ "_about": "747-400 with CF6-80C2B1F. Values: v, q (P published, D derived, E estimate), src = key in sources. Units kg m kt ft deg psi litres kN. Frame x aft of the nose tip, y right, z up (above ground).",
+ "sources": {
+  "acap": "Boeing 747-400 Airplane Characteristics for Airport Planning D6-58326-1 Rev F, Dec 2024, refs/boeing/acap/747-400_Rev_F.pdf (pdf pages: 19 weights, 31 dimensions, 34 ground clearances, 63 payload-range, 74-75 take-off CF6-80C2B1, 96-97 landing, 103-107 turning, 112 pilot's eye, 159 gear)",
+  "caa747": "UK CAA type certificate data sheet UK.TC.A.00165 issue 1, 24 Mar 2026, refs/boeing/src/caa_747_a/uk_747a.pdf pp17-19",
+  "lps": "DOT/FAA/AR-04/44 Statistical Data for the Boeing 747-400 Aircraft in Commercial Operations, Jan 2005, refs/boeing/src/govinfo_lps64561/LPS64561.pdf (p11 table 1, p27 table 6, p42)",
+  "tm112191": "NASA TM-112191 (747-400 propulsion-controlled approach study, PW engines), refs/boeing/src/nasa_tm112191/TM-112191.pdf pp11-12, 17",
+  "cf6": "UK CAA engine data sheet CF6-80 series, refs/boeing/src/caa_cf6/uk_cf6_80.pdf pp9, 12-14",
+  "icao": "ICAO engine emissions databank, aircraft/common/airbus/engines_icao.csv, CF6-80C2B1F (2GE045)",
+  "nat102": "NTSB AAR-15/01 National Airlines 102, 747-400BCF N949CA, Bagram 2013, refs/boeing/src/ntsb_national102/AAR1501.pdf pp22-35",
+  "sq006": "ASC Taiwan, SQ006 747-412 9V-SPK, Taipei 2000, refs/boeing/src/fss_sq006/2000-10-31-TW.pdf pp14, 156, 289, 296, 551",
+  "bnlg": "AAIB Bulletin 6/2006 (747-436 G-BNLG, three-engine flight Los Angeles-Manchester), refs/boeing/src/aaib_g_bnlg pp6-8",
+  "taic": "TAIC New Zealand 03-003 (747-412 9V-SMT tail strike, Auckland 12 Mar 2003), refs/boeing/src/taic_03003/taic_03-003.pdf pp10-20",
+  "vlip": "AAIB Bulletin 6/2008 (747-443 G-VLIP, CF6-80C2B1F, nacelle contact, Gatwick 20 Mar 2007), refs/boeing/src/aaib_g_vlip/G-VLIP.pdf pp1-9",
+  "bkag": "AAIB Bulletin 6/2009 (747-412 B-KAG, nacelle contact, Manchester 1 Mar 2008), refs/boeing/src/aaib_b_kag/B-KAG.pdf pp4-13",
+  "mpc": "AAIB Bulletin 11/98 (747-400 9M-MPC tail strike, Heathrow 5 Apr 1998), refs/boeing/src/aaib_501929/a.pdf pp2-6",
+  "tfatd": "AAIB Bulletin 8/2003 (747-267B TF-ATD, classic), refs/boeing/src/aaib_g_monc/G-MONC.pdf",
+  "cr114494": "NASA CR-114494 (Boeing D6-30643 Vol II), The Simulation of a Large Jet Transport Aircraft, Sept 1970: 747-100 with JT9D-3, refs/boeing/src/cr114494_v2/CR-114494.pdf",
+  "note": "Pilot forum / training note found by web search (pprune thread on 747-400 speeds); no official page seen",
+  "immi": "NASA-CR-202220 Hutchins, The Integrated Mode Management Interface (747-400 modes), refs/boeing/src/nasa_19960047103/IMMI.pdf pdf pp51-63",
+  "bas": "Boeing, Airport reference code and approach speeds for Boeing airplanes, rev A Aug 2026, refs/boeing/src/boeing_approach_speeds/arcandapproachspeeds.pdf p4",
+  "cr2144": "NASA CR-2144 Heffley/Jewell, Aircraft Handling Qualities Data, 1972, refs/cr2144/cr2144.pdf pdf pp216-248 (747 classic)",
+  "cr159010": "NASA CR-159010 747 Primary Flight Control Systems Reliability and Maintenance (Boeing, 1979; classic), refs/boeing/src/nasa_19810018578/x.pdf pdf pp35-48",
+  "tm220176": "NASA/TM-2019-220176 The Role of Alerting System Failures in Loss of Control Accidents, refs/boeing/src/nasa_20190004927/tm2019-220176.pdf printed pp25-29 = pdf pp33-37",
+  "decks": "747-400 pilot study cards on brainscape.com read through a page summary (packs 12592271, 19622857, 9455923, 19398931, 1768189, 20095717, 21715899); not official, the cards contradict each other in places"
+ },
+ "identity": {
+  "title": {
+   "v": "Boeing 747-400",
+   "q": "P",
+   "src": "caa747"
+  },
+  "tc_name": {
+   "v": "747-400",
+   "q": "P",
+   "src": "caa747"
+  },
+  "engine": {
+   "v": "CF6-80C2B1F",
+   "q": "P",
+   "src": "caa747"
+  },
+  "winglets": {
+   "v": true,
+   "q": "P",
+   "src": "acap"
+  },
+  "variant_note": {
+   "v": "Passenger version; stretched upper deck; max 660 seats on the certificate",
+   "q": "E",
+   "src": "caa747"
+  }
+ },
+ "weights": {
+  "max_ramp": {
+   "v": 397800,
+   "q": "P",
+   "src": "acap"
+  },
+  "mtow": {
+   "v": 396893,
+   "q": "P",
+   "src": "acap+caa747"
+  },
+  "mtow_options": {
+   "v": [
+    362873,
+    377842,
+    385553,
+    394625
+   ],
+   "q": "P",
+   "src": "acap"
+  },
+  "mlw": {
+   "v": 285763,
+   "q": "P",
+   "src": "acap+caa747",
+   "note": "standard 260,362 kg, option 285,763 kg"
+  },
+  "mlw_standard": {
+   "v": 260362,
+   "q": "P",
+   "src": "acap"
+  },
+  "mzfw": {
+   "v": 246073,
+   "q": "P",
+   "src": "acap",
+   "note": "certificate prints 246,754 kg; lower option 242,671 kg"
+  },
+  "oew": {
+   "v": 178755,
+   "q": "P",
+   "src": "acap",
+   "note": "400 seats, three classes"
+  },
+  "max_payload": {
+   "v": 67318,
+   "q": "P",
+   "src": "acap"
+  },
+  "pax_typical": {
+   "v": {
+    "first": 24,
+    "business": 74,
+    "economy": 302
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "fuel_total": {
+   "v": {
+    "litres": 216014,
+    "kg": 173459
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "with 12,490-litre class tail tank; 203,522 L / 163,396 kg without"
+  },
+  "typical_landing": {
+   "v": 244940,
+   "q": "P",
+   "src": "tm112191",
+   "note": "540,000 lb, 22 % MAC"
+  },
+  "inertia_classic": {
+   "v": {
+    "mass_lb": [
+     350000,
+     790000
+    ],
+    "Ixx": [
+     11500000.0,
+     20600000.0
+    ],
+    "Iyy": [
+     22000000.0,
+     37000000.0
+    ],
+    "Izz": [
+     33000000.0,
+     54000000.0
+    ],
+    "Ixz": [
+     690000.0,
+     1260000.0
+    ]
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100, slug ft2, read from charts pdf pp25-28; use as shape, scale with mass"
+  }
+ },
+ "geometry": {
+  "length": {
+   "v": 70.67,
+   "q": "P",
+   "src": "acap"
+  },
+  "length_fuselage": {
+   "v": 68.63,
+   "q": "P",
+   "src": "acap"
+  },
+  "span": {
+   "v": 64.44,
+   "q": "P",
+   "src": "acap",
+   "note": "jig; 64.92 m at maximum weight on ground"
+  },
+  "height": {
+   "v": 19.41,
+   "q": "P",
+   "src": "acap",
+   "note": "fin top 18.80-19.51 m by loading; certificate 19.33 m"
+  },
+  "wing_area": {
+   "v": 511.0,
+   "q": "P",
+   "src": "tm112191",
+   "note": "5,500 ft2 reference area used by Boeing; FAA report lists 5,650 ft2 (525 m2)"
+  },
+  "mac": {
+   "v": 8.324,
+   "q": "P",
+   "src": "lps",
+   "note": "327.78 in"
+  },
+  "wing_sweep_c4": {
+   "v": 37.5,
+   "q": "P",
+   "src": "lps"
+  },
+  "span_reference": {
+   "v": 59.64,
+   "q": "P",
+   "src": "lps"
+  },
+  "wingtip_x": {
+   "v": {
+    "leading": 46.51,
+    "trailing": 50.78
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "nose_gear_x": {
+   "v": 7.75,
+   "q": "P",
+   "src": "acap"
+  },
+  "wheelbase": {
+   "v": {
+    "to_body_gear": 25.6,
+    "to_wing_gear": 24.07,
+    "middle": 24.84
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "middle derived"
+  },
+  "body_gear_behind_wing_gear": {
+   "v": 3.07,
+   "q": "P",
+   "src": "acap",
+   "note": "dimension of the outermost wheels; 1.53 m between strut centres follows from the two wheelbases"
+  },
+  "track": {
+   "v": {
+    "wing_gear": 11.0,
+    "body_gear": 3.84
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "tyre_main": {
+   "v": {
+    "size": "H49x19.0-22 32PR",
+    "psi": 200,
+    "diameter": 1.245,
+    "width": 0.483
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "200 psi at 396-398 t, 195 psi at 379-387 t, 190 psi at 364 t; metres from the size"
+  },
+  "tyre_nose": {
+   "v": {
+    "size": "49x17 32PR",
+    "psi": 200,
+    "apart": 0.91,
+    "diameter": 1.245,
+    "width": 0.432
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "bogie": {
+   "v": {
+    "axle_spacing": 1.47,
+    "twin_spacing": 1.12,
+    "wheels": 4,
+    "count": 4
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "fuselage_width": {
+   "v": 6.5,
+   "q": "P",
+   "src": "acap"
+  },
+  "tailplane_span": {
+   "v": 22.17,
+   "q": "P",
+   "src": "acap"
+  },
+  "engine_xyz": {
+   "v": {
+    "inboard_inlet_x": 23.01,
+    "inboard_y": 11.68,
+    "outboard_inlet_x": 32.16,
+    "outboard_y": 21.0,
+    "nacelle_width": 2.84
+   },
+   "q": "P",
+   "src": "acap"
+  },
+  "engine_arms_flight": {
+   "v": {
+    "inboard": {
+     "y": 12.07,
+     "z_below_cg": 2.32
+    },
+    "outboard": {
+     "y": 21.15,
+     "z_below_cg": 0.76
+    }
+   },
+   "q": "P",
+   "src": "tm112191",
+   "note": "ft 39.6/7.6 and 69.4/2.5"
+  },
+  "clearances_min_max": {
+   "v": {
+    "cabin_top": [
+     9.8,
+     10.23
+    ],
+    "nose_top": [
+     7.53,
+     7.91
+    ],
+    "door1_sill": [
+     4.74,
+     5.18
+    ],
+    "fwd_cargo_sill": [
+     2.71,
+     3.11
+    ],
+    "door2_sill": [
+     4.8,
+     5.15
+    ],
+    "door3_sill": [
+     4.87,
+     5.11
+    ],
+    "door4_sill": [
+     4.88,
+     5.19
+    ],
+    "door5_sill": [
+     4.82,
+     5.33
+    ],
+    "belly_wing_body": [
+     2.09,
+     2.42
+    ],
+    "aft_cargo_sill": [
+     2.82,
+     3.18
+    ],
+    "bulk_sill": [
+     3.0,
+     3.41
+    ],
+    "rear_crown": [
+     9.02,
+     9.56
+    ],
+    "fin_top": [
+     18.8,
+     19.51
+    ],
+    "tailcone": [
+     8.39,
+     9.09
+    ],
+    "winglet_top": [
+     6.71,
+     7.32
+    ],
+    "wing_tip": [
+     5.11,
+     5.71
+    ],
+    "engine_outboard": [
+     1.32,
+     1.8
+    ],
+    "engine_inboard": [
+     0.71,
+     0.93
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "metres above ground at the heaviest and lightest static loading"
+  },
+  "engine_clearance_measured": {
+   "v": {
+    "outboard": 1.81,
+    "inboard": 0.99
+   },
+   "q": "P",
+   "src": "bkag",
+   "note": "measured on the ground, empty aircraft, five gears"
+  },
+  "upper_deck_door_x": {
+   "v": 17.02,
+   "q": "P",
+   "src": "acap"
+  },
+  "tail_strike_deg": {
+   "v": {
+    "struts_compressed": 11.0,
+    "struts_extended": 12.5
+   },
+   "q": "P",
+   "src": "bkag+mpc",
+   "note": "12.5 deg: wheels on runway, struts extended (Boeing training manual quoted by AAIB). About 11 deg struts compressed: contact envelope figure 2 in the B-KAG report"
+  },
+  "ground_contact_envelope": {
+   "v": [
+    [
+     0,
+     11.0
+    ],
+    [
+     4,
+     11.5
+    ],
+    [
+     6,
+     11.6
+    ],
+    [
+     6.3,
+     8.0
+    ],
+    [
+     7.3,
+     2.0
+    ],
+    [
+     7.9,
+     -1.8
+    ],
+    [
+     7.4,
+     -2.3
+    ],
+    [
+     0,
+     -0.6
+    ]
+   ],
+   "q": "P",
+   "src": "bkag",
+   "note": "[roll deg, pitch deg]: tail, then outboard nacelle, inboard nacelle, nose gear; read from figure 2 (about 0.2 deg), rigid wing, struts compressed; nacelle limit about 7.8 deg, 6.3-6.8 deg with the wing bent down after a 6 ft/s touchdown (G-VLIP p9)"
+  },
+  "cg_limits_pct": {
+   "v": {
+    "takeoff_sq006": [
+     8.5,
+     33.0
+    ],
+    "takeoff_n949ca": [
+     15.5,
+     33.0
+    ]
+   },
+   "q": "P",
+   "src": "sq006+nat102",
+   "note": "first pair 747-412 load sheet, second for that freighter at 306 t"
+  },
+  "turning": {
+   "v": {
+    "nose_angle_max": 70,
+    "body_gear_steering": true
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "turning radii charts pdf pp103-107 with and without body gear steering"
+  },
+  "pilot_eye": {
+   "v": {
+    "x": 5.54,
+    "y": 0.53,
+    "z": 8.66,
+    "up_deg": 22.0,
+    "down_deg": 18.43,
+    "ground_seen_from_eye_m": 25.81,
+    "side_deg": 145
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "pdf p112"
+  },
+  "attitude_static": {
+   "v": 0.0,
+   "q": "D",
+   "src": "acap",
+   "note": "door sills differ by under 0.15 m over the cabin length"
+  }
+ },
+ "limits": {
+  "vmo": {
+   "v": 375,
+   "q": "P",
+   "src": "caa747",
+   "note": "CAS here; the FAA sheet A20WE is quoted elsewhere as EAS, see md"
+  },
+  "mmo": {
+   "v": 0.92,
+   "q": "P",
+   "src": "caa747+lps"
+  },
+  "max_operating_alt": {
+   "v": 45100,
+   "q": "P",
+   "src": "caa747"
+  },
+  "vfe": {
+   "1": {
+    "v": 280,
+    "q": "P",
+    "src": "lps"
+   },
+   "5": {
+    "v": 260,
+    "q": "P",
+    "src": "lps"
+   },
+   "10": {
+    "v": 240,
+    "q": "P",
+    "src": "lps"
+   },
+   "20": {
+    "v": 230,
+    "q": "P",
+    "src": "lps"
+   },
+   "25": {
+    "v": 205,
+    "q": "P",
+    "src": "lps"
+   },
+   "30": {
+    "v": 180,
+    "q": "P",
+    "src": "lps"
+   }
+  },
+  "vfe_design": {
+   "v": {
+    "1": 280,
+    "5": 260,
+    "10": 252,
+    "20": 242,
+    "25": 205,
+    "30": 180
+   },
+   "q": "P",
+   "src": "lps",
+   "note": "design (structural) speeds of the same table"
+  },
+  "load_factor": {
+   "v": {
+    "flaps_up": [
+     -1.0,
+     2.5
+    ],
+    "flaps_down": [
+     0.0,
+     2.0
+    ]
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 manual section; same rule (14 CFR 25) for the -400"
+  },
+  "crosswind": {
+   "v": {
+    "takeoff_dry": 30,
+    "takeoff_gust": 35,
+    "operator_landing_limit": 32,
+    "wet": 30
+   },
+   "q": "P",
+   "src": "mpc+vlip+sq006+bkag",
+   "note": "operators' limits: 9M-MPC 30 gusting 35 take-off dry; G-VLIP operator 32 landing; SIA 30 on wet runway; manufacturer guideline in the B-KAG report p11"
+  },
+  "tyre_speed": {
+   "v": 204,
+   "q": "P",
+   "src": "acap",
+   "note": "235 mph"
+  },
+  "max_flap_alt": {
+   "v": 20000,
+   "q": "E",
+   "src": "decks"
+  },
+  "vlo_vle": {
+   "v": {
+    "vlo_ext": 270,
+    "vlo_ret": 270,
+    "mlo": 0.82,
+    "vle": 320,
+    "mle": 0.82
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "270/0.82 for moving the gear is on two decks; 320/0.82 with gear down is general type knowledge"
+  },
+  "turbulence_speed": {
+   "v": {
+    "kt": [
+     290,
+     310
+    ],
+    "mach": [
+     0.82,
+     0.85
+    ]
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "whichever is lower"
+  },
+  "max_takeoff_landing_alt": {
+   "v": 10000,
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 environment envelope pdf p436: -1,000 to 10,000 ft; decks give 9,500 or 10,000 ft for the -400"
+  },
+  "temperature": {
+   "v": {
+    "isa_max": 39.4,
+    "min_ground_c": -54
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 envelope pdf p436"
+  },
+  "tailwind": {
+   "v": 15,
+   "q": "E",
+   "src": "decks",
+   "note": "one operator 10 kt"
+  },
+  "autoland": {
+   "v": {
+    "head": 25,
+    "cross": 25,
+    "tail": [
+     10,
+     15
+    ],
+    "glideslope": [
+     2.5,
+     3.25
+    ],
+    "flaps": [
+     25,
+     30
+    ]
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "autopilot": {
+   "v": {
+    "min_engage_ft": 250,
+    "single_channel_disconnect_ft": 100,
+    "below_mda": 50
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "max_mach_rvsm": {
+   "v": 0.9,
+   "q": "E",
+   "src": "decks"
+  }
+ },
+ "flaps": {
+  "detents": {
+   "v": [
+    0,
+    1,
+    5,
+    10,
+    20,
+    25,
+    30
+   ],
+   "q": "P",
+   "src": "lps"
+  },
+  "takeoff_flaps": {
+   "v": [
+    10,
+    20
+   ],
+   "q": "P",
+   "src": "acap"
+  },
+  "landing_flaps": {
+   "v": [
+    25,
+    30
+   ],
+   "q": "P",
+   "src": "acap"
+  },
+  "drive": {
+   "v": {
+    "trailing_edge": "hydraulic, electric backup",
+    "leading_edge": "pneumatic, electric backup"
+   },
+   "q": "P",
+   "src": "tm112191"
+  },
+  "leading_edge_classic": {
+   "v": {
+    "flaps1": "Krueger panels 6-8, 11-16, 19-21",
+    "flaps5": "all: also 1-5, 9-10, 17-18, 22-26"
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 pdf pp29-34; the -400 has 14 variable-camber panels per wing with inboard/midspan first, not confirmed by a source"
+  },
+  "extension_speed_seen": {
+   "v": {
+    "5": 220,
+    "10": 212,
+    "20": 202,
+    "25": 180,
+    "30": 162
+   },
+   "q": "P",
+   "src": "lps",
+   "note": "typical airspeed at selection on approach, airline statistics p42"
+  },
+  "asymmetry": {
+   "v": "inboard and outboard trailing edge drives separate, each with asymmetry shut-off",
+   "q": "P",
+   "src": "cr114494"
+  },
+  "gates": {
+   "v": [
+    1,
+    20
+   ],
+   "q": "E",
+   "src": "decks"
+  },
+  "drive_rate": {
+   "v": {
+    "screw_travel_pct_per_s": 2.2,
+    "pct_at": {
+     "0": 0,
+     "5": 70,
+     "30": 100
+    }
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 pdf pp282-283 (unit printed deg/s but used as percent)"
+  },
+  "extension_time_s": {
+   "v": {
+    "0_to_1": 6.4,
+    "1_to_5": 25.5,
+    "5_to_10": 2.7,
+    "10_to_20": 5.5,
+    "20_to_25": 2.7,
+    "25_to_30": 2.7,
+    "0_to_30": 45.5
+   },
+   "q": "D",
+   "src": "cr114494",
+   "note": "from 2.2 %/s and the screw travel table"
+  },
+  "flap_deg": {
+   "v": null,
+   "q": "E",
+   "note": "the printed detent numbers are not surface angles; no document with the angles of the three segments found (visual model: measure from the drawings in refs/boeing/dwg/7474)"
+  },
+  "leading_edge": {
+   "v": {
+    "1": "inboard Krueger and midspan groups",
+    "5": "all groups",
+    "reverse_on_ground": "inboard and midspan groups retract when reverse is selected"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "load_relief": {
+   "v": "flaps 30 go back to 25 and 25 to 20 when their speed limit is passed, and come back when slower",
+   "q": "E",
+   "src": "decks"
+  },
+  "modes": {
+   "v": {
+    "primary": "hydraulic/pneumatic",
+    "secondary": "a faulty group runs electrically, automatically; flaps 1 then moves the inboard and midspan groups only",
+    "alternate": "ALTN FLAPS switches, all groups together, no asymmetry protection, no load relief"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "retraction_speeds_v2": {
+   "v": {
+    "10": 20,
+    "5": 40,
+    "1": 60,
+    "0": 80
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 flight manual pdf p433: V2+20 select 10, +40 select 5, +60 select 1, +80 up; the -400 display uses Vref30+x"
+  }
+ },
+ "surfaces": {
+  "elevator": {
+   "v": {
+    "up": 23,
+    "down": 17,
+    "rate_down": 30,
+    "rate_up": 26,
+    "rate_normal": 37,
+    "segments": 4
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 pdf p42; -400 uses the same tail"
+  },
+  "elevator_hydraulics": {
+   "v": {
+    "left_outboard": [
+     1
+    ],
+    "left_inboard": [
+     1,
+     2
+    ],
+    "right_inboard": [
+     3,
+     4
+    ],
+    "right_outboard": [
+     4
+    ]
+   },
+   "q": "P",
+   "src": "nat102"
+  },
+  "stabiliser": {
+   "v": {
+    "range_deg_fuselage": [
+     3,
+     -12
+    ],
+    "electric_trim_range": [
+     0.5,
+     -10
+    ],
+    "units": "units = 3 - angle (0 to 15)",
+    "rate_deg_s": [
+     0.5,
+     0.2
+    ],
+    "motors": 2
+   },
+   "q": "P",
+   "src": "cr114494+nat102",
+   "note": "-400 cross-check: -0.85 deg = 3.85 units at take-off (NTSB p24). Rate 0.5 deg/s at low speed to 0.2 deg/s at high speed, half with one motor (747-100)"
+  },
+  "aileron_inboard": {
+   "v": {
+    "up": 20,
+    "down": 20,
+    "rate_down": 40,
+    "rate_up": 45
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 pdf p42"
+  },
+  "aileron_outboard": {
+   "v": {
+    "up": 25,
+    "down": 15,
+    "rate_down": 45,
+    "rate_up": 55,
+    "active": "flaps down only"
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100: locked out with flaps up. The -400 locks by speed (about 235-240 kt), not confirmed"
+  },
+  "spoilers": {
+   "v": {
+    "per_side": 6,
+    "outer_1_4_9_12": 45,
+    "inner_5_8": 20,
+    "ground_only_and_speedbrake_6_7": 20,
+    "rate": 75,
+    "rate_6_7": 25,
+    "roll": "five outer panels per wing",
+    "flight_speedbrake": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 pdf pp29-34, 42"
+  },
+  "rudder": {
+   "v": {
+    "segments": 2,
+    "max": 25,
+    "rate": 50,
+    "ratio_changers": "one per rudder"
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100; reduction with speed on report page 10.1-6 (pdf 273)"
+  },
+  "wheel_travel": {
+   "v": 90,
+   "q": "P",
+   "src": "vlip",
+   "note": "stops at +/-90 deg"
+  },
+  "body_gear_steering": {
+   "v": {
+    "nose_max": 70
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "body wheels steer opposite to the nose wheels in tight turns; active above about 20 deg of tiller below about 15 kt: general knowledge, not confirmed"
+  },
+  "stabiliser_rate_curve": {
+   "v": {
+    "kcas": [
+     0,
+     185,
+     260,
+     450
+    ],
+    "pilot_two_motors": [
+     0.5,
+     0.5,
+     0.2,
+     0.2
+    ],
+    "pilot_one_motor": [
+     0.27,
+     0.27,
+     0.1,
+     0.1
+    ],
+    "autopilot": "half of the pilot rate"
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 pdf p247, read to 0.02 deg/s"
+  },
+  "takeoff_trim_units": {
+   "v": {
+    "cg": [
+     15,
+     20,
+     25,
+     30,
+     33
+    ],
+    "mass_klb": {
+     "400": [
+      5.4,
+      4.3,
+      3.2,
+      2.5,
+      2.5
+     ],
+     "750": [
+      7.8,
+      6.6,
+      5.3,
+      4.0,
+      3.2
+     ]
+    }
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 pdf p442, read to 0.1; 675 klb at 30.4 % gives 3.6 against 3.85 units of N949CA"
+  },
+  "green_band": {
+   "v": [
+    2.5,
+    8.7
+   ],
+   "q": "E",
+   "src": "cr114494",
+   "note": "range covered by the classic take-off chart; the -400 band moves with weight, CG and thrust"
+  },
+  "elevator_blowdown_inboard": {
+   "v": {
+    "keas": [
+     310,
+     325,
+     350,
+     390,
+     430
+    ],
+    "up_two_systems": [
+     23,
+     20.5,
+     18,
+     14.5,
+     12.5
+    ],
+    "keas_one": [
+     222,
+     260,
+     300,
+     350,
+     435
+    ],
+    "up_one_system": [
+     23,
+     17.5,
+     13.5,
+     9.5,
+     5.3
+    ]
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 pdf p242, sea level, read to 0.5 deg"
+  },
+  "spoiler_blowdown_outer": {
+   "v": {
+    "mach_sl": [
+     0.53,
+     0.6,
+     0.65,
+     0.7,
+     0.8
+    ],
+    "deg": [
+     45,
+     35,
+     30,
+     25,
+     17.5
+    ]
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 panels 1/12 pdf p263"
+  },
+  "aileron_outboard_lockout": {
+   "v": {
+    "lock_kt": 238,
+    "unlock_kt": 232,
+    "lock_mach": 0.52,
+    "condition": "flaps up; always free with flaps out"
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "235 to 238 kt in the sources"
+  },
+  "spoiler_limits": {
+   "v": {
+    "panels_5_to_8": 20,
+    "others": 45,
+    "groups": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      8,
+      9,
+      10
+     ],
+     [
+      11,
+      12
+     ]
+    ],
+    "ground_only": [
+     6,
+     7
+    ]
+   },
+   "q": "P",
+   "src": "cr159010",
+   "note": "classic, pdf pp35-40; on the -400 the four inner panels also move with the speedbrake in flight (cards)"
+  },
+  "lateral_actuators": {
+   "v": {
+    "left_central": [
+     1,
+     2
+    ],
+    "right_central": [
+     3,
+     4
+    ],
+    "ground_spoilers": 4
+   },
+   "q": "P",
+   "src": "cr159010",
+   "note": "classic, hydraulic systems"
+  },
+  "rudder_trim_deg": {
+   "v": 16,
+   "q": "P",
+   "src": "cr159010",
+   "note": "classic"
+  },
+  "pedal": {
+   "v": {
+    "deg_max": 14,
+    "inches_max": 4.0,
+    "full_rudder_at_deg": 12.3
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "pdf p273"
+  },
+  "yaw_damper": {
+   "v": {
+    "lower": 2,
+    "upper": 3
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "hydraulic system for each rudder's damper"
+  },
+  "speedbrake": {
+   "v": {
+    "detents": [
+     "DN",
+     "ARM",
+     "FLT",
+     "UP"
+    ],
+    "auto_extend": "armed, levers 1 and 3 near idle, main gear on ground; or reverse levers 2 or 4 at idle detent",
+    "auto_stow": "lever 1 or 3 advanced",
+    "not_beyond_flaps": 20
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "one card says not with flaps past 10"
+  },
+  "steering": {
+   "v": {
+    "tiller": 70,
+    "pedals": 7,
+    "body_gear_from": 20,
+    "body_gear_max": 13,
+    "body_gear_arm_below_kt": 15,
+    "disarm_above_kt": 20
+   },
+   "q": "E",
+   "src": "decks"
+  }
+ },
+ "control": {
+  "type": {
+   "v": "cables and hydraulic power units, no fly-by-wire",
+   "q": "P",
+   "src": "cr114494"
+  },
+  "feel": {
+   "v": "hydraulic feel from airspeed (q), systems 2 and 3",
+   "q": "P",
+   "src": "cr114494"
+  },
+  "stick_shaker_alpha_classic": {
+   "v": {
+    "0": 11.6,
+    "1": 11.7,
+    "5": 16.1,
+    "10": 15.5,
+    "20": 15.4,
+    "25": 14.6,
+    "30": 14.5
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "wing design plane angle of attack, revised curve pdf p616"
+  },
+  "initial_buffet_alpha_classic": {
+   "v": {
+    "1": 12.9,
+    "5": 16.5,
+    "10": 17.3,
+    "20": 18.1,
+    "25": 17.0,
+    "30": 17.0
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "pdf p617"
+  },
+  "stick_nudger": {
+   "v": "a stick nudger exists on some certificates (UK), otherwise shaker only",
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "feel_failure": {
+   "v": "systems 2 and 3 lost: springs only",
+   "q": "E",
+   "src": "decks"
+  }
+ },
+ "stall": {
+  "vs_747_400": {
+   "v": {
+    "mass": 347150,
+    "flaps": 20,
+    "kcas": 151
+   },
+   "q": "P",
+   "src": "taic",
+   "note": "flight manual value quoted p17 (PW4056)"
+  },
+  "vs_classic_klb_kcas": {
+   "v": {
+    "0": [
+     [
+      350,
+      134
+     ],
+     [
+      750,
+      197
+     ]
+    ],
+    "1": [
+     [
+      350,
+      104
+     ],
+     [
+      750,
+      162
+     ]
+    ],
+    "5": [
+     [
+      350,
+      97.5
+     ],
+     [
+      750,
+      149
+     ]
+    ],
+    "10": [
+     [
+      350,
+      95.7
+     ],
+     [
+      750,
+      147
+     ]
+    ],
+    "20": [
+     [
+      350,
+      91
+     ],
+     [
+      750,
+      141
+     ]
+    ],
+    "25": [
+     [
+      350,
+      88.7
+     ],
+     [
+      650,
+      125
+     ]
+    ],
+    "30": [
+     [
+      350,
+      85
+     ],
+     [
+      650,
+      118
+     ]
+    ]
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 flight manual stall speeds pdf p445; ends of near-straight curves"
+  },
+  "cross_check": {
+   "v": {
+    "vs_flaps20_347t_classic_chart": 142.6,
+    "times_1.2": 171,
+    "v2_published": 172
+   },
+   "q": "D",
+   "src": "cr114494+taic",
+   "note": "the 747-100 chart times 1.2 gives the published V2 of the -400; the 151 kt of the TAIC report then is the 1 g stall speed (V2/1.139)"
+  },
+  "clmax_mach_classic": {
+   "v": [
+    [
+     0,
+     1.13
+    ],
+    [
+     0.5,
+     1.01
+    ],
+    [
+     0.7,
+     0.97
+    ],
+    [
+     0.8,
+     0.91
+    ],
+    [
+     0.9,
+     0.77
+    ],
+    [
+     0.97,
+     0.6
+    ]
+   ],
+   "q": "P",
+   "src": "cr114494",
+   "note": "flaps up, pdf p618"
+  },
+  "buffet_cl_mach_classic": {
+   "v": [
+    [
+     0,
+     0.87
+    ],
+    [
+     0.5,
+     0.84
+    ],
+    [
+     0.7,
+     0.8
+    ],
+    [
+     0.8,
+     0.76
+    ],
+    [
+     0.87,
+     0.65
+    ],
+    [
+     0.97,
+     0.33
+    ]
+   ],
+   "q": "P",
+   "src": "cr114494",
+   "note": "initial buffet, pdf p618"
+  },
+  "cl_alpha_classic": {
+   "v": {
+    "alpha": [
+     -5,
+     0,
+     5,
+     10,
+     15,
+     20,
+     25
+    ],
+    "0": [
+     -0.54,
+     -0.1,
+     0.4,
+     0.87,
+     1.18,
+     1.26,
+     1.35
+    ],
+    "1": [
+     -0.54,
+     -0.1,
+     0.4,
+     0.91,
+     1.32,
+     1.47,
+     1.55
+    ],
+    "5": [
+     -0.44,
+     -0.03,
+     0.47,
+     0.99,
+     1.52,
+     1.78,
+     1.8
+    ],
+    "10": [
+     -0.42,
+     0.1,
+     0.65,
+     1.15,
+     1.66,
+     1.85,
+     1.89
+    ],
+    "20": [
+     -0.25,
+     0.37,
+     0.93,
+     1.44,
+     1.91,
+     2.07,
+     1.99
+    ],
+    "25": [
+     0,
+     0.58,
+     1.15,
+     1.68,
+     2.1,
+     2.24,
+     2.06
+    ],
+    "30": [
+     0.21,
+     0.88,
+     1.43,
+     1.93,
+     2.33,
+     2.45,
+     2.16
+    ]
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "read from pdf p55 to 0.03; wing design plane, S 5500 ft2; the column 20 of flaps 25/30 is the peak at 19 deg"
+  },
+  "vs_flaps30": {
+   "v": {
+    "285.8": 117.7,
+    "244.9": 109
+   },
+   "q": "D",
+   "src": "bas+tm112191",
+   "note": "Vref30/1.3; the 747-100 chart gives 116 kt at 285.8 t"
+  },
+  "cd_alpha_classic": {
+   "v": {
+    "alpha": [
+     -2,
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14,
+     16,
+     18,
+     20,
+     22
+    ],
+    "30": [
+     0.116,
+     0.117,
+     0.127,
+     0.145,
+     0.175,
+     0.209,
+     0.247,
+     0.288,
+     0.329,
+     0.385,
+     0.45,
+     0.525,
+     0.597
+    ],
+    "25": [
+     0.082,
+     0.071,
+     0.074,
+     0.087,
+     0.107,
+     0.132,
+     0.164,
+     0.201,
+     0.249,
+     0.304,
+     0.37,
+     0.437,
+     0.521
+    ],
+    "20": [
+     0.071,
+     0.059,
+     0.058,
+     0.065,
+     0.08,
+     0.101,
+     0.128,
+     0.159,
+     0.193,
+     0.231,
+     0.276,
+     0.321,
+     0.4
+    ],
+    "10": [
+     0.069,
+     0.052,
+     0.044,
+     0.042,
+     0.05,
+     0.067,
+     0.09,
+     0.117,
+     0.151,
+     0.19,
+     0.234,
+     0.285,
+     0.35
+    ],
+    "5": [
+     0.069,
+     0.052,
+     0.043,
+     0.04,
+     0.045,
+     0.057,
+     0.075,
+     0.101,
+     0.133,
+     0.168,
+     0.207,
+     0.255,
+     0.328
+    ],
+    "1": [
+     0.054,
+     0.038,
+     0.031,
+     0.03,
+     0.034,
+     0.043,
+     0.057,
+     0.08,
+     0.11,
+     0.149,
+     0.2,
+     0.255,
+     0.32
+    ]
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "pdf p91, wing design plane, gear up, no stabiliser drag; curve tracing of a dark scan: 0.004 for 20-30, 0.008 for 1-10 below 8 deg; values at 16-22 deg partly interpolated"
+  },
+  "derivatives_classic": {
+   "v": {
+    "flaps30_131ktas_564klb": {
+     "alpha": 8.5,
+     "stab": -6.3,
+     "CL": 1.76,
+     "CD": 0.263,
+     "CLa": 5.67,
+     "CDa": 1.13,
+     "Cma": -1.45,
+     "Cmadot": -3.3,
+     "Cmq": -21.4,
+     "CLde": 0.356,
+     "Cmde": -1.4,
+     "Cyb": -1.08,
+     "Clb": -0.281,
+     "Cnb": 0.184,
+     "Clp": -0.502,
+     "Cnp": -0.222,
+     "Clr": 0.195,
+     "Cnr": -0.36,
+     "Clda": 0.053,
+     "Cnda": 0.0083,
+     "Cydr": 0.179,
+     "Cldr": 0,
+     "Cndr": -0.112
+    },
+    "flaps20_165ktas_gear_up": {
+     "alpha": 5.7,
+     "stab": -2.1,
+     "CL": 1.11,
+     "CD": 0.102,
+     "CLa": 5.7,
+     "CDa": 0.66,
+     "Cma": -1.26,
+     "Cmadot": -3.2,
+     "Cmq": -20.8,
+     "CLde": 0.338,
+     "Cmde": -1.34,
+     "Cyb": -0.96,
+     "Clb": -0.221,
+     "Cnb": 0.15,
+     "Clp": -0.45,
+     "Cnp": -0.121,
+     "Clr": 0.101,
+     "Cnr": -0.3,
+     "Clda": 0.0461,
+     "Cnda": 0.0064,
+     "Cydr": 0.175,
+     "Cldr": 0.007,
+     "Cndr": -0.109
+    }
+   },
+   "q": "P",
+   "src": "cr2144",
+   "note": "per rad, CG 25 %, pdf pp222-223; Mach charts to 0.95 pdf pp224-234"
+  },
+  "mach_effects": {
+   "v": "drag rise report pages 3.0-8/-9 (pdf 94-95), lift 2.0-8 (56), pitching moment 4.0-10 (117), rolling moment from sideslip changes sign of trend above M0.85 (CR-2144 pdf 230)",
+   "q": "P",
+   "src": "cr114494+cr2144"
+  },
+  "ground_effect_classic": {
+   "v": {
+    "factor_by_gear_height_ft": [
+     [
+      0,
+      1.0
+     ],
+     [
+      17,
+      0.8
+     ],
+     [
+      28,
+      0.6
+     ],
+     [
+      40,
+      0.4
+     ],
+     [
+      55,
+      0.2
+     ],
+     [
+      84,
+      0
+     ]
+    ],
+    "delta_cl_on_ground_at_alpha0": {
+     "0": -0.07,
+     "1": -0.06,
+     "5": -0.045,
+     "10": 0.04,
+     "20": 0.07,
+     "25": 0.22,
+     "30": 0.205
+    }
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "revised charts 19.0-3/-4, pdf pp614-615, read by eye to 0.01; drag in ground effect 19.0-8, pitching moment 19.0-9"
+  }
+ },
+ "speeds": {
+  "vref": {
+   "30": {
+    "v": [
+     [
+      226.5,
+      135
+     ],
+     [
+      244.9,
+      142
+     ],
+     [
+      285.76,
+      153
+     ]
+    ],
+    "q": "P",
+    "src": "vlip+tm112191+bas",
+    "note": "[t, kt]; the last is Boeing's own approach speed at maximum landing weight"
+   },
+   "25": {
+    "v": [
+     [
+      257.8,
+      152
+     ]
+    ],
+    "q": "P",
+    "src": "bkag"
+   }
+  },
+  "vref_fit": {
+   "v": {
+    "30": {
+     "200": 128,
+     "220": 134,
+     "240": 140,
+     "260": 146,
+     "285.8": 153
+    },
+    "25": {
+     "200": 134,
+     "220": 140.5,
+     "240": 146.5,
+     "260": 152.5,
+     "285.8": 160
+    }
+   },
+   "q": "D",
+   "src": "bas+bkag",
+   "note": "Vref30 = 153*sqrt(m/285.76); Vref25 = 1.046*Vref30 from 152 kt at 257.8 t"
+  },
+  "takeoff": {
+   "v": [
+    {
+     "mass": 347.15,
+     "flaps": 20,
+     "v1": 151,
+     "vr": 163,
+     "v2": 172,
+     "src_note": "airport analysis chart 353.7 t, full thrust 1.41 EPR"
+    },
+    {
+     "mass": 347.15,
+     "flaps": 20,
+     "v1": 145,
+     "vr": 158,
+     "v2": 174,
+     "src_note": "FMC of the simulator"
+    },
+    {
+     "mass": 250,
+     "flaps": 20,
+     "v1": 123,
+     "vr": 130,
+     "v2": 143
+    },
+    {
+     "mass": 342.46,
+     "flaps": 20,
+     "v1": 142,
+     "vr": 156,
+     "v2": 169
+    },
+    {
+     "mass": 372.3,
+     "flaps": 20,
+     "v1": 153,
+     "vr": 168,
+     "v2": 177
+    }
+   ],
+   "q": "P",
+   "src": "taic+sq006+mpc",
+   "note": "PW4056 aircraft; pages 10, 19; 289; 2"
+  },
+  "vmcg": {
+   "v": 121,
+   "q": "P",
+   "src": "taic",
+   "note": "full thrust, PW4056"
+  },
+  "vmca": {
+   "v": 118,
+   "q": "P",
+   "src": "taic"
+  },
+  "flap_manoeuvring": {
+   "v": {
+    "up": "Vref30+80",
+    "1": "Vref30+60",
+    "5": "Vref30+40",
+    "10": "Vref30+20",
+    "20": "Vref30+10",
+    "25": "Vref25",
+    "30": "Vref30"
+   },
+   "q": "E",
+   "src": "note"
+  },
+  "approach_additive": {
+   "v": {
+    "half_headwind": true,
+    "full_gust": true,
+    "max": 20,
+    "at_least": 5
+   },
+   "q": "P",
+   "src": "bkag+vlip",
+   "note": "5 kt minimum is the normal Vref+5"
+  },
+  "v2_low": {
+   "v": {
+    "vmcg_747_100_sl_cold": 110,
+    "vmca": 103,
+    "vmca_two_engines": 138
+   },
+   "q": "P",
+   "src": "cr114494",
+   "note": "JT9D-3, pdf p444, for comparison"
+  },
+  "climb": {
+   "v": {
+    "below_10000": "higher of 250 kt and Vref30+100",
+    "econ": [
+     320,
+     345
+    ],
+    "mach": [
+     0.82,
+     0.86
+    ],
+    "best_angle": "flaps up speed+20"
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "climb speed range is general type knowledge"
+  },
+  "minimum_drag": {
+   "v": "about Vref30+80 (flaps up manoeuvring speed) to Vref30+100",
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "max_climb_autopilot": {
+   "v": {
+    "toga_pitch": 8,
+    "target": "V2+10, at most V2+25"
+   },
+   "q": "E",
+   "src": "decks"
+  }
+ },
+ "performance": {
+  "takeoff": {
+   "v": [
+    [
+     294.8,
+     1790,
+     20,
+     "SL ISA dry no wind"
+    ],
+    [
+     317.5,
+     1999,
+     20,
+     "SL ISA dry no wind"
+    ],
+    [
+     340.2,
+     2317,
+     20,
+     "SL ISA dry no wind"
+    ],
+    [
+     362.9,
+     2674,
+     20,
+     "SL ISA dry no wind"
+    ],
+    [
+     374.2,
+     2867,
+     20,
+     "SL ISA dry no wind"
+    ],
+    [
+     385.6,
+     3070,
+     20,
+     "SL ISA dry no wind"
+    ],
+    [
+     390.1,
+     3129,
+     20,
+     "SL ISA dry no wind"
+    ],
+    [
+     394.6,
+     3187,
+     20,
+     "SL ISA dry no wind"
+    ],
+    [
+     396.4,
+     3213,
+     20,
+     "SL ISA dry no wind"
+    ],
+    [
+     294.8,
+     1807,
+     20,
+     "SL ISA+17 C"
+    ],
+    [
+     317.5,
+     2100,
+     20,
+     "SL ISA+17 C"
+    ],
+    [
+     340.2,
+     2437,
+     20,
+     "SL ISA+17 C"
+    ],
+    [
+     362.9,
+     2822,
+     20,
+     "SL ISA+17 C"
+    ],
+    [
+     374.2,
+     3035,
+     20,
+     "SL ISA+17 C"
+    ],
+    [
+     385.6,
+     3266,
+     20,
+     "SL ISA+17 C"
+    ],
+    [
+     396.4,
+     3417,
+     20,
+     "SL ISA+17 C"
+    ],
+    [
+     317.5,
+     2184,
+     20,
+     "2000 ft ISA"
+    ],
+    [
+     362.9,
+     2931,
+     20,
+     "2000 ft ISA"
+    ],
+    [
+     396.4,
+     3525,
+     20,
+     "2000 ft ISA"
+    ]
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "CF6-80C2B1, FAR field length, packs off, charts pdf 74-75 read by colour, about 20 m"
+  },
+  "landing": {
+   "v": [
+    [
+     217.7,
+     1720,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     226.8,
+     1781,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     238.1,
+     1856,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     249.5,
+     1933,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     260.4,
+     2008,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     268.5,
+     2064,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     272.2,
+     2105,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     283.5,
+     2235,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     301.6,
+     2441,
+     25,
+     "FAR dry SL"
+    ],
+    [
+     217.7,
+     1633,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     226.8,
+     1690,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     238.1,
+     1764,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     249.5,
+     1836,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     260.4,
+     1906,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     268.5,
+     1959,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     272.2,
+     1982,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     283.5,
+     2055,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     285.8,
+     2070,
+     30,
+     "FAR dry SL"
+    ],
+    [
+     301.6,
+     2241,
+     30,
+     "FAR dry SL"
+    ]
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "pdf 96-97; factored (divide by 1.67 for the actual distance); wet x1.15; metric axis used"
+  },
+  "payload_range": {
+   "v": [
+    {
+     "payload_plus_oew_t": 246.1,
+     "nm": 5720
+    },
+    {
+     "payload_plus_oew_t": 218.8,
+     "nm": 7130
+    },
+    {
+     "payload_plus_oew_t": 185.0,
+     "nm": 8000
+    }
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "M0.85 step cruise, 396.9 t, international reserves, pdf p63, about 50 nm"
+  },
+  "cruise_mach": {
+   "v": 0.85,
+   "q": "P",
+   "src": "acap"
+  },
+  "cruise_3_engine": {
+   "v": {
+    "fl": 270,
+    "mach": 0.75
+   },
+   "q": "P",
+   "src": "bnlg"
+  },
+  "takeoff_power_pw4056": {
+   "v": {
+    "347t_full": 1.41,
+    "347t_used": 1.34,
+    "342t": 1.52
+   },
+   "q": "P",
+   "src": "taic+sq006",
+   "note": "EPR; CF6 aircraft set N1"
+  },
+  "takeoff_n1": {
+   "v": "mostly above 85 %",
+   "q": "P",
+   "src": "lps",
+   "note": "airline statistics p42"
+  },
+  "rotation": {
+   "v": {
+    "rate_deg_s": [
+     2,
+     3
+    ],
+    "liftoff_pitch": [
+     8.5,
+     10
+    ],
+    "s_to_10deg": [
+     3,
+     5
+    ],
+    "s_to_10deg_3eng": [
+     5,
+     6
+    ]
+   },
+   "q": "P",
+   "src": "mpc"
+  },
+  "approach_pitch": {
+   "v": {
+    "touchdown": [
+     4,
+     5
+    ],
+    "flare_ft": 30,
+    "flare_change_deg": [
+     2,
+     3
+    ],
+    "per_5kt": -1
+   },
+   "q": "P",
+   "src": "vlip",
+   "note": "Vref30+0 at touchdown; one degree less for each 5 kt above"
+  },
+  "dynamics": {
+   "v": {
+    "short_period": [
+     1.6,
+     0.6
+    ],
+    "phugoid": [
+     0.105,
+     0.15
+    ],
+    "dutch_roll": [
+     1.04,
+     0.23
+    ],
+    "spiral_tau": 31,
+    "roll_tau": 0.33
+   },
+   "q": "P",
+   "src": "tm112191",
+   "note": "[rad/s, damping]; 244.9 t, 2,000 ft, flaps 20, gear down, CG 22 %"
+  },
+  "approach_thrust": {
+   "v": {
+    "cl_at_vref30": 1.445,
+    "cd": 0.206,
+    "thrust_to_weight_3deg": 0.09,
+    "thrust_kN_at_250t": 221
+   },
+   "q": "D",
+   "src": "bas+cr2144",
+   "note": "CL from 153 kt at 285,764 kg on 511 m2; CD from CR-2144 (CL 1.76, CD .263, CDa/CLa .199) as CD0 + k CL^2 = .0876 + .0566 CL^2, classic, flaps 30, gear down; T/W = CD/CL - sin 3 deg; about 22 % of take-off thrust. The -400 with winglets may need slightly less"
+  },
+  "pitch_n1_tables": {
+   "v": null,
+   "q": "E",
+   "note": "no public unreliable airspeed table for the CF6 747-400 found; B-KAG flew flaps 25 at 257.8 t with EPR 1.04-1.20 and pitch 0-4 deg in gusts"
+  },
+  "cruise": {
+   "v": {
+    "mass": 300,
+    "fl": 350,
+    "mach": 0.85,
+    "fuel_flow_kg_h": 10500,
+    "n1": [
+     88,
+     95
+    ]
+   },
+   "q": "E",
+   "note": "general type knowledge, no source at hand; check against the payload-range chart"
+  }
+ },
+ "engines": {
+  "takeoff_kN": {
+   "v": 254.26,
+   "q": "P",
+   "src": "cf6+icao"
+  },
+  "max_continuous_kN": {
+   "v": 221.566,
+   "q": "P",
+   "src": "cf6"
+  },
+  "takeoff_minutes": {
+   "v": 5,
+   "q": "P",
+   "src": "cf6"
+  },
+  "n1_100_rpm": {
+   "v": 3280,
+   "q": "D",
+   "src": "cf6",
+   "note": "3854 rpm is 117.5 %"
+  },
+  "n2_100_rpm": {
+   "v": 9827,
+   "q": "D",
+   "src": "cf6",
+   "note": "11,055 rpm is 112.5 %"
+  },
+  "n1_red": {
+   "v": 117.5,
+   "q": "P",
+   "src": "cf6"
+  },
+  "n2_red": {
+   "v": 112.5,
+   "q": "P",
+   "src": "cf6"
+  },
+  "egt": {
+   "v": {
+    "takeoff": 960,
+    "continuous": 925,
+    "start_transient": 870,
+    "start_ground": 750
+   },
+   "q": "P",
+   "src": "cf6"
+  },
+  "oil": {
+   "v": {
+    "temp_cont": 160,
+    "temp_15min": 175,
+    "press_min_psid": 9.5,
+    "press_normal": [
+     26,
+     120
+    ]
+   },
+   "q": "P",
+   "src": "cf6"
+  },
+  "bpr": {
+   "v": 5.1,
+   "q": "P",
+   "src": "icao"
+  },
+  "opr": {
+   "v": 30.13,
+   "q": "P",
+   "src": "icao"
+  },
+  "fuel_flow_kg_s": {
+   "v": {
+    "takeoff": 2.422,
+    "climb": 1.983,
+    "approach": 0.65,
+    "idle": 0.199
+   },
+   "q": "P",
+   "src": "icao",
+   "note": "sea level static"
+  },
+  "layout": {
+   "v": "one fan and four booster stages, 14-stage HPC, 2-stage HPT, 5-stage LPT, FADEC",
+   "q": "P",
+   "src": "cf6"
+  },
+  "weight_kg": {
+   "v": 4440.7,
+   "q": "P",
+   "src": "cf6"
+  },
+  "length_m": {
+   "v": 4.274,
+   "q": "P",
+   "src": "cf6"
+  },
+  "epr_time_constant": {
+   "v": {
+    "low": 1.1,
+    "35000ft": 2.5
+   },
+   "q": "P",
+   "src": "tm112191",
+   "note": "PW4056, small changes, seconds"
+  },
+  "reverser": {
+   "v": {
+    "n1_at_deploy": [
+     30,
+     40
+    ],
+    "n1_max": 80,
+    "used_s": 50,
+    "stow_kt": [
+     30,
+     70
+    ]
+   },
+   "q": "P",
+   "src": "lps",
+   "note": "airline statistics; air driven according to the cards"
+  },
+  "n1_idle": {
+   "v": [
+    22,
+    26
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "n2_idle": {
+   "v": [
+    60,
+    65
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "n1_amber": {
+   "v": "amber line on the N1 display is the EEC limit; EGT amber (continuous limit) hidden for 5 min after TO/GA",
+   "q": "E",
+   "src": "decks"
+  },
+  "flat_rating_c": {
+   "v": null,
+   "q": "E",
+   "note": "not printed in the sheets read"
+  },
+  "fan_diameter_m": {
+   "v": 2.36,
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "fan_blades": {
+   "v": 38,
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "start": {
+   "v": {
+    "autostart": true,
+    "egt_limit": 750,
+    "tries_on_ground": 3,
+    "min_n2_fuel": 15,
+    "starter_minutes": 5,
+    "starter_cooldown_s_per_min": 30
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "spool": {
+   "v": {
+    "idle_to_goaround_s": [
+     6,
+     8
+    ]
+   },
+   "q": "E",
+   "note": "general type knowledge, no source at hand; the 767 with the same engine: levers full forward in 6 s (NTSB AAR-20/02)"
+  },
+  "ratings": {
+   "v": [
+    "TO",
+    "TO 1",
+    "TO 2",
+    "CLB",
+    "CLB 1",
+    "CLB 2",
+    "CON",
+    "CRZ",
+    "GA"
+   ],
+   "q": "E",
+   "src": "decks",
+   "note": "fixed derates by airline"
+  }
+ },
+ "fuel": {
+  "tanks_t": {
+   "v": {
+    "main_1": 13.6,
+    "main_2": 38.1,
+    "main_3": 38.1,
+    "main_4": 13.6,
+    "reserve_2": 4.0,
+    "reserve_3": 4.0,
+    "centre": 52.2,
+    "stabiliser": 10.0,
+    "total": 173.7
+   },
+   "q": "P",
+   "src": "bnlg",
+   "note": "figure 2, pdf p6, at 0.8029 kg/L"
+  },
+  "order": {
+   "v": [
+    "stabiliser to centre",
+    "centre",
+    "reserve 2 and 3 to main 2 and 3",
+    "main 2 and 3 feed all engines until equal to 1 and 4",
+    "tank to engine"
+   ],
+   "q": "P",
+   "src": "bnlg"
+  },
+  "pumps": {
+   "v": {
+    "main_per_tank": 2,
+    "main_psi": 20,
+    "override_jettison": [
+     "2",
+     "3",
+     "centre"
+    ],
+    "override_per_tank": 2,
+    "override_psi": 45
+   },
+   "q": "P",
+   "src": "bnlg"
+  },
+  "override_standpipe_t": {
+   "v": 3.2,
+   "q": "P",
+   "src": "bnlg",
+   "note": "override pumps of 2 and 3 stop there"
+  },
+  "tank_to_engine_t": {
+   "v": 55,
+   "q": "P",
+   "src": "bnlg",
+   "note": "EICAS FUEL TANK/ENG; crew closes crossfeeds 1 and 4 and switches off override pumps 2 and 3"
+  },
+  "imbalance_kg": {
+   "v": {
+    "1-4": 1360,
+    "2-3": 2700,
+    "inner_outer": 2700
+   },
+   "q": "P",
+   "src": "bnlg"
+  },
+  "low_kg": {
+   "v": 900,
+   "q": "P",
+   "src": "bnlg",
+   "note": "any main tank"
+  },
+  "jettison": {
+   "v": {
+    "t": 70,
+    "minutes": 40
+   },
+   "q": "P",
+   "src": "bnlg"
+  },
+  "jettison_seen": {
+   "v": 74000,
+   "q": "P",
+   "src": "mpc",
+   "note": "kg dumped after a return"
+  },
+  "apu_from": {
+   "v": "main 2",
+   "q": "P",
+   "src": "bnlg"
+  },
+  "density": {
+   "v": 0.8029,
+   "q": "P",
+   "src": "bnlg+acap"
+  },
+  "reserve_30min_t": {
+   "v": 4.5,
+   "q": "P",
+   "src": "bnlg"
+  },
+  "tanks_litres": {
+   "v": {
+    "main_1": 16940,
+    "main_2": 47450,
+    "main_3": 47450,
+    "main_4": 16940,
+    "reserve_2": 4980,
+    "reserve_3": 4980,
+    "centre": 65010,
+    "stabiliser": 12490
+   },
+   "q": "D",
+   "src": "bnlg+acap",
+   "note": "tonnes / 0.8029; stabiliser from the difference of the two ACAP capacities 216,014 - 203,522 L"
+  },
+  "automatic_steps": {
+   "v": {
+    "stab_transfer_starts_centre_t": 36.6,
+    "reserve_transfer_main_2_3_t": 18.2,
+    "centre_low_t": 0.9,
+    "centre_scavenge_t": 27,
+    "main_1_4_transfer_jettison_t": 9.1,
+    "crossfeed_2_3_close_with_takeoff_flaps": true
+   },
+   "q": "E",
+   "src": "decks"
+  }
+ },
+ "systems": {
+  "hydraulics": {
+   "v": {
+    "systems": 4,
+    "psi": 3000,
+    "gear": {
+     "1": "body and nose gear, nose and body gear steering",
+     "4": "wing gear"
+    },
+    "elevators": {
+     "1": [
+      "left outboard",
+      "left inboard"
+     ],
+     "2": [
+      "left inboard"
+     ],
+     "3": [
+      "right inboard"
+     ],
+     "4": [
+      "right inboard",
+      "right outboard"
+     ]
+    }
+   },
+   "q": "P",
+   "src": "nat102"
+  },
+  "gear_alternate": {
+   "v": "doors and locks released electrically, gears fall by gravity",
+   "q": "P",
+   "src": "tm112191"
+  },
+  "apu": {
+   "v": "Pratt & Whitney Canada PW901A",
+   "q": "P",
+   "src": "caa747"
+  },
+  "brakes": {
+   "v": {
+    "autobrake": [
+     "RTO",
+     "OFF",
+     "DISARM",
+     "1",
+     "2",
+     "3",
+     "4",
+     "MAX AUTO"
+    ],
+    "normal": 4,
+    "alternate": [
+     1,
+     2
+    ],
+    "rto_above_kt": 85,
+    "accumulator_precharge_psi": 750,
+    "parking_accumulator_system": 4,
+    "disarm": [
+     "pedal",
+     "thrust lever advanced after landing",
+     "speedbrake to DN",
+     "fault"
+    ],
+    "antiskid": "each wheel normal, axle pairs alternate"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "hydraulic_users": {
+   "v": {
+    "1": [
+     "centre autopilot",
+     "left outboard elevator",
+     "left inboard elevator",
+     "inboard trailing edge flaps",
+     "nose and body gear",
+     "nose and body steering",
+     "alternate brakes"
+    ],
+    "2": [
+     "right autopilot",
+     "left inboard elevator",
+     "stabiliser",
+     "elevator feel",
+     "lower rudder damper",
+     "flight spoilers",
+     "reserve brakes"
+    ],
+    "3": [
+     "left autopilot",
+     "right inboard elevator",
+     "stabiliser",
+     "elevator feel",
+     "upper rudder damper",
+     "flight spoilers"
+    ],
+    "4": [
+     "right elevators",
+     "outboard trailing edge flaps",
+     "wing gear",
+     "normal brakes and autobrake",
+     "two inboard spoilers each wing"
+    ]
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "losses named on the cards; system 2/3 autopilot split is general type knowledge"
+  },
+  "hydraulic_pumps": {
+   "v": {
+    "engine_driven": 4,
+    "demand": {
+     "1": "air",
+     "2": "electric",
+     "3": "electric",
+     "4": "air"
+    },
+    "auxiliary": {
+     "4": "electric, ground"
+    },
+    "demand_auto": "low engine pump pressure, fuel control cutoff; 1 and 4 also with flaps moving or out",
+    "quantity_ok": 0.8
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "electrics": {
+   "v": {
+    "idg": 4,
+    "idg_kva": 90,
+    "apu_generators": 2,
+    "external": 2,
+    "apu_generators_in_flight": false,
+    "batteries_min": 30,
+    "buses": [
+     "AC BUS 1-4",
+     "captain transfer (from 3, backup 1)",
+     "first officer transfer (from 2, backup 1)",
+     "main standby",
+     "APU standby",
+     "DC 1-4",
+     "ground service",
+     "ground handling"
+    ],
+    "split_system_breaker": true,
+    "autoland": "buses 1, 2, 3 isolate"
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "90 kVA is general type knowledge"
+  },
+  "bleed_packs": {
+   "v": {
+    "engine_bleeds": 4,
+    "isolation_valves": 2,
+    "apu_bleed_to_ft": 15000,
+    "packs": 3,
+    "users": [
+     "pressurisation",
+     "anti-ice",
+     "air driven hydraulic pumps",
+     "leading edge flaps",
+     "reversers",
+     "starters",
+     "aft cargo heat",
+     "potable water"
+    ]
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "pressurisation": {
+   "v": {
+    "max_diff_psi": 9.4,
+    "max_diff_takeoff_landing_psi": 0.11,
+    "cabin_warning_ft": 10000,
+    "masks_ft": 14000,
+    "outflow_valves": 2,
+    "controllers": [
+     "NORM",
+     "A",
+     "B"
+    ]
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "apu_use": {
+   "v": {
+    "bleed_max_ft": 15000,
+    "electric_in_flight": false,
+    "operates_to_ft": 20000,
+    "start_in_flight": false
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "anti_ice": {
+   "v": {
+    "nacelle": [
+     "OFF",
+     "AUTO",
+     "ON"
+    ],
+    "wing": [
+     "OFF",
+     "AUTO",
+     "ON"
+    ],
+    "wing_protects": "leading edge with flaps up only, not on the ground"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "fire": {
+   "v": {
+    "engine_bottles_per_pair": 2,
+    "apu_bottles": 1,
+    "engine_loops": "two, both must agree",
+    "wheel_well_extinguisher": false,
+    "handle_actions": [
+     "bottles armed",
+     "engine and spar fuel valves",
+     "bleed valves",
+     "hydraulic shutoff and pump depressurised",
+     "generator off",
+     "reverser isolation"
+    ]
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "gear": {
+   "v": {
+    "lever": [
+     "UP",
+     "DN"
+    ],
+    "indication_removed_s": 10,
+    "alternate": [
+     "ALTN NOSE/BODY",
+     "ALTN WING"
+    ],
+    "time_extend_s": 25,
+    "time_retract_s": 20
+   },
+   "q": "E",
+   "src": "decks",
+   "note": "times are estimates without source; the -400 lever has UP and DN only on many aircraft"
+  },
+  "oxygen": {
+   "v": {
+    "passenger_masks_ft": 14000,
+    "emergency_descent_min": 10
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "emergency_lights_min": {
+   "v": 15,
+   "q": "E",
+   "src": "decks"
+  }
+ },
+ "autoflight": {
+  "autothrottle": {
+   "v": "one servo for all four levers, about 5 % individual trim by the engine controls",
+   "q": "P",
+   "src": "tm112191"
+  },
+  "fma_order": {
+   "v": [
+    "autothrottle",
+    "roll",
+    "pitch"
+   ],
+   "q": "P",
+   "src": "immi",
+   "note": "pdf p53; roll sits between the other two; autopilot status below on the PFD"
+  },
+  "autothrottle_modes": {
+   "v": [
+    "THR",
+    "THR REF",
+    "HOLD",
+    "IDLE",
+    "SPD"
+   ],
+   "q": "P",
+   "src": "immi",
+   "note": "pdf p53"
+  },
+  "roll_modes": {
+   "v": [
+    "TO/GA",
+    "HDG SEL",
+    "HDG HOLD",
+    "LNAV",
+    "LOC",
+    "ROLLOUT",
+    "ATT"
+   ],
+   "q": "P",
+   "src": "immi",
+   "note": "pdf p51"
+  },
+  "pitch_modes": {
+   "v": [
+    "TO/GA",
+    "ALT",
+    "V/S",
+    "VNAV PTH",
+    "VNAV SPD",
+    "VNAV ALT",
+    "G/S",
+    "FLARE",
+    "FLCH SPD"
+   ],
+   "q": "P",
+   "src": "immi",
+   "note": "pdf p53"
+  },
+  "status": {
+   "v": [
+    "FD",
+    "CMD",
+    "LAND 3",
+    "LAND 2",
+    "NO AUTOLAND",
+    "TEST"
+   ],
+   "q": "E",
+   "src": "decks"
+  },
+  "pairing": {
+   "v": {
+    "TO/GA": [
+     "THR REF",
+     "HOLD"
+    ],
+    "FLCH SPD": [
+     "THR",
+     "HOLD",
+     "IDLE"
+    ],
+    "VNAV SPD": [
+     "THR REF",
+     "THR",
+     "HOLD",
+     "IDLE"
+    ],
+    "VNAV PTH": [
+     "SPD",
+     "HOLD",
+     "IDLE"
+    ],
+    "VNAV ALT": [
+     "SPD"
+    ],
+    "ALT": [
+     "SPD"
+    ],
+    "V/S": [
+     "SPD"
+    ],
+    "G/S": [
+     "SPD"
+    ],
+    "FLARE": [
+     "SPD",
+     "IDLE"
+    ]
+   },
+   "q": "D",
+   "src": "immi",
+   "note": "from the rule (pitch holds speed, then thrust holds a thrust; pitch holds a path, then thrust holds speed) and figure 5 pdf p61; which thrust word belongs to which phase is type knowledge"
+  },
+  "att_mode": {
+   "v": "only when a flight director is switched on in flight with more than 5 deg bank",
+   "q": "P",
+   "src": "immi"
+  },
+  "arming": {
+   "v": {
+    "LNAV_ft": 50,
+    "flare_ft": 50,
+    "idle_ft": 25
+   },
+   "q": "P",
+   "src": "immi",
+   "note": "pdf p55 flare and idle (about), p71 LNAV"
+  },
+  "arming_cards": {
+   "v": {
+    "VNAV_ft": 400,
+    "rollout_ft": 5,
+    "rollout_arm_ft": 1500,
+    "flare_ft": [
+     60,
+     40
+    ],
+    "land3_seen_ft": 1500,
+    "hold_kt": 65,
+    "toga_inhibit_ft": 5
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "spd_button": {
+   "v": "inactive while pitch is FLCH, VNAV or TO/GA",
+   "q": "P",
+   "src": "immi"
+  },
+  "speed_window": {
+   "v": "does not go blank when pushed in SPD, FLCH or TO/GA; VNAV: push opens the window (speed intervention)",
+   "q": "P",
+   "src": "immi"
+  },
+  "mcp_altitude": {
+   "v": "a lower altitude in the flight plan is still obeyed in VNAV below the MCP altitude",
+   "q": "P",
+   "src": "immi",
+   "note": "pdf pp35-37"
+  },
+  "colours": {
+   "v": {
+    "active": "green large",
+    "armed": "white small below",
+    "new_mode_box_s": 10,
+    "flight_director": "magenta"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "mcp": {
+   "v": [
+    "F/D switch left",
+    "A/T ARM switch",
+    "THR button",
+    "SPD button",
+    "IAS/MACH window with SEL button and knob (push = speed intervention)",
+    "LNAV",
+    "VNAV",
+    "FL CH",
+    "HDG window",
+    "HDG knob push SEL, outer ring bank limit AUTO 5 10 15 20 25",
+    "HDG HOLD",
+    "VERT SPD window and thumbwheel DN/UP",
+    "V/S button",
+    "ALT window and knob (push = altitude intervention)",
+    "ALT HOLD",
+    "LOC",
+    "APP",
+    "A/P ENGAGE L C R (CMD)",
+    "DISENGAGE bar",
+    "F/D switch right"
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand, left to right"
+  },
+  "capture": {
+   "v": {
+    "loc_max_angle": 120,
+    "gs_max_angle": 80,
+    "lnav_within_nm": 2.5
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "go_around": {
+   "v": {
+    "min_climb_fpm": 2000,
+    "armed": "flaps out of up or glideslope captured",
+    "speed": "higher of window and present speed, at most +25"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "disconnect": {
+   "v": {
+    "autothrottle": [
+     "arm switch",
+     "lever buttons",
+     "reverse thrust",
+     "two engines shut down",
+     "both FMC failed"
+    ],
+    "wheel_trim_with_one_autopilot": true,
+    "autoland_isolated_electrics": true
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "wake_up": {
+   "v": "autothrottle armed but off: comes on by itself for low speed or flap limit in most modes, not in V/S beyond, not in HOLD",
+   "q": "E",
+   "note": "general type knowledge, no source at hand; one card set denies protection in V/S"
+  }
+ },
+ "warnings": {
+  "eicas": {
+   "FUEL TANK/ENG": {
+    "v": "advisory",
+    "q": "P",
+    "src": "bnlg"
+   },
+   "FUEL IMBALANCE 1-4": {
+    "v": "advisory",
+    "q": "P",
+    "src": "bnlg"
+   },
+   "FUEL IMBALANCE 2-3": {
+    "v": "advisory",
+    "q": "P",
+    "src": "bnlg"
+   },
+   "FUEL IMBALANCE": {
+    "v": "advisory",
+    "q": "P",
+    "src": "bnlg"
+   },
+   "FUEL QTY LOW": {
+    "v": "caution",
+    "q": "P",
+    "src": "bnlg"
+   },
+   "FIRE ENG 1": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FIRE ENG 2": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FIRE ENG 3": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FIRE ENG 4": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FIRE APU": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FIRE CARGO FWD": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FIRE CARGO AFT": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FIRE WHEEL WELL": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "CABIN ALTITUDE": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "CONFIG FLAPS": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "CONFIG GEAR": {
+    "v": "warning",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "CONFIG GEAR CTR": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "CONFIG PARK BRK": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "CONFIG SPOILERS": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "CONFIG STAB": {
+    "v": "warning",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "OVERSPEED": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "AUTOPILOT DISC": {
+    "v": "warning",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "AIRSPEED LOW": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ALTITUDE ALERT": {
+    "v": "caution",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   ">AUTOPILOT": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "AUTOTHROT DISC": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "BRAKE SOURCE": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "BRAKE LIMITER": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "CABIN ALT AUTO": {
+    "v": "caution",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "CARGO DET AIR": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ELEC AC BUS 1": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ELEC AC BUS 2": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ELEC AC BUS 3": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ELEC AC BUS 4": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ENG 1 FAIL": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ENG 1 SHUTDOWN": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "EQUIP COOLING": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FLAPS CONTROL": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FLAPS DRIVE": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FLAPS PRIMARY": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FMC LEFT": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FMC RIGHT": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FMC MESSAGE": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FUEL PRESS ENG 1": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "GEAR DISAGREE": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "GEAR TILT": {
+    "v": "advisory",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "GLIDE SLOPE": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HYD PRESS SYS 1": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HYD PRESS SYS 2": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HYD PRESS SYS 3": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HYD PRESS SYS 4": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ILS ANTENNA": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "INSTR SWITCHING": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "NO AUTOLAND": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "NO LAND 3": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "OVHT ENG 1 NAC": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "SPEEDBRAKES EXT": {
+    "v": "caution",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "STAB TRIM UNSCHD": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "UNABLE RNP": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "AILERON LOCKOUT": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ANTISKID": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "BARO DISAGREE": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "BLEED 1 OVHT": {
+    "v": "caution",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ANTI-ICE NAC": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ANTI-ICE WING": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "AUTOBRAKES": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "AUTOTHROTTLE": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "BAT DISCH APU": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "BAT DISCH MAIN": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "BATTERY OFF": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "BLEED 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "BLEED 1 OFF": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "BODY GEAR STRG": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "BOTTLE LOW APU": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "CONFIG WARN SYS": {
+    "v": "advisory",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "CREW OXY LOW": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "DOOR ENTRY L1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "DOOR FWD CARGO": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "DOORS ENTRY": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "DRIVE DISC 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ELEC BUS ISLN 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ELEC DRIVE 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ELEC GEN OFF 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ELEC SSB OPEN": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ELEC UTIL BUS L": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "EFIS CONTROL L": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ENG 1 EEC MODE": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ENG 1 REVERSER": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "ENG 1 LIM PROT": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "E/E CLNG CARD": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FLAP RELIEF": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FLT CONT VLVS": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FUEL AUTO MGMT": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FUEL OVRD CTR L": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FUEL OVD 2 FWD": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FUEL PMP STAB L": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FUEL PUMP 1 FWD": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FUEL RES XFR 2": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FUEL STAB XFR": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FUEL TEMP LOW": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FUEL XFER 1+4": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "FUEL X FEED 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "GND PROX SYS": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HEAT P/S CAPT": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HEAT L AOA": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HEAT WINDOW L": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HYD CONTROL 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HYD PRESS DEM 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HYD PRESS ENG 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HYD QTY LOW 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "HYD OVHT SYS 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "IDLE DISAGREE": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "IRS LEFT": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "IRS MOTION": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "JETT NOZ ON": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "LANDING ALT": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "OUTFLOW VLV L": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "PACK 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "PACK CONTROL": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "PRESS RELIEF": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "RUD RATIO DUAL": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "RUD RATIO SNGL": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "SPEEDBRAKE AUTO": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "STAB TRIM 2": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "STAB TRIM 3": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "STARTER CUTOUT 1": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "STBY BUS APU": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "STBY BUS MAIN": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "TEMP ZONE": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "TRIM AIR OFF": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "YAW DAMPER LWR": {
+    "v": "advisory",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "YAW DAMPER UPR": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   ">TCAS OFF": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   ">SBY POWER OFF": {
+    "v": "advisory",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "APU RUNNING": {
+    "v": "memo",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "AUTOBRAKES 1": {
+    "v": "memo",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "AUTOBRAKES RTO": {
+    "v": "memo",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "CON IGNITION ON": {
+    "v": "memo",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "DOORS AUTO": {
+    "v": "memo",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "DOORS MANUAL": {
+    "v": "memo",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "IRS ALIGN MODE L/C/R": {
+    "v": "memo",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "NO SMOKING ON": {
+    "v": "memo",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "SEATBELTS ON": {
+    "v": "memo",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "PACKS OFF": {
+    "v": "memo",
+    "q": "E",
+    "src": "decks",
+    "note": "message named on the cards"
+   },
+   "PACK 1 OFF": {
+    "v": "memo",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "PACKS HIGH FLOW": {
+    "v": "memo",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "PARK BRAKE SET": {
+    "v": "memo",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "PASS SIGNS ON": {
+    "v": "memo",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "SPEEDBRAKE ARMED": {
+    "v": "memo",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   },
+   "STBY IGNITION ON": {
+    "v": "memo",
+    "q": "E",
+    "note": "general type knowledge, no source at hand: wording and level to be confirmed against a handbook"
+   }
+  },
+  "callouts": {
+   "v": [
+    "2500",
+    "1000",
+    "500",
+    "100 above",
+    "minimums",
+    "50",
+    "40",
+    "30",
+    "20",
+    "10"
+   ],
+   "q": "P",
+   "src": "bkag",
+   "note": "EGPWS callouts of that operator, p5"
+  },
+  "apu_fire_seen": {
+   "v": "tail strike set off the APU fire warning; stick shaker 6 s at 154-158 kt",
+   "q": "P",
+   "src": "taic"
+  },
+  "low_airspeed": {
+   "v": "master caution light and beeper, EICAS message, amber speed tape",
+   "q": "P",
+   "src": "tm220176",
+   "note": "table 6 p25"
+  },
+  "stall": {
+   "v": "stick shaker and red bars on the PFD speed tape",
+   "q": "P",
+   "src": "tm220176",
+   "note": "table 8 p27"
+  },
+  "bank_angle": {
+   "v": {
+    "deg": 35,
+    "voice": "BANK ANGLE",
+    "pfd": true
+   },
+   "q": "P",
+   "src": "tm220176",
+   "note": "pp27-28; one deck shows the slip mark amber too"
+  },
+  "ground_proximity": {
+   "v": "voice and red text on the PFD",
+   "q": "P",
+   "src": "tm220176",
+   "note": "table 10 p29"
+  },
+  "unreliable_airspeed": {
+   "v": {
+    "1994": "advisory message",
+    "1997": "caution"
+   },
+   "q": "P",
+   "src": "tm220176",
+   "note": "table 7 p26"
+  },
+  "takeoff_config": {
+   "v": {
+    "when": "on ground, fuel controls RUN, engine 2 or 3 in take-off range, below V1",
+    "causes": [
+     "flaps",
+     "stabiliser outside green band",
+     "parking brake",
+     "speedbrake lever not DN",
+     "body gear not centred"
+    ],
+    "sound": "siren"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "landing_config": {
+   "v": {
+    "gear_not_down": [
+     "a lever closed below 800 ft radio height",
+     "flaps 25 or 30"
+    ],
+    "sound": "siren"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "speedbrake": {
+   "v": "caution with lever past ARM and landing flaps, or between 800 and 15 ft, or thrust levers forward",
+   "q": "E",
+   "src": "decks"
+  },
+  "altitude_alert": {
+   "v": {
+    "approach_ft": 900,
+    "deviation_ft": 300,
+    "sound": "C chord / beeper"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "inhibits": {
+   "v": {
+    "caution": "80 kt to 400 ft or 20 s after rotation",
+    "fire_bell_and_master_warning": "V1 to 400 ft or 25 s",
+    "windshear_predictive": "100 kt to 50 ft"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "sounds": {
+   "v": {
+    "fire": "bell",
+    "config, cabin altitude, overspeed, autopilot disconnect": "siren",
+    "caution": "beeper, four quick tones"
+   },
+   "q": "E",
+   "src": "decks"
+  },
+  "levels": {
+   "v": {
+    "warning": "red, cannot be cancelled",
+    "caution": "amber, beeper",
+    "advisory": "amber, indented one space, no sound",
+    "memo": "white, bottom of the last page",
+    "status": "cyan STATUS cue; list on the lower screen"
+   },
+   "q": "E",
+   "src": "decks"
+  }
+ },
+ "cockpit": {
+  "eye": {
+   "v": [
+    5.54,
+    0.53,
+    8.66
+   ],
+   "q": "P",
+   "src": "acap"
+  },
+  "cutoff_down": {
+   "v": 18.43,
+   "q": "P",
+   "src": "acap"
+  },
+  "view_side_deg": {
+   "v": 145,
+   "q": "P",
+   "src": "acap"
+  },
+  "screens": {
+   "v": {
+    "count": 6,
+    "size_in": [
+     8,
+     8
+    ],
+    "names": [
+     "left outboard PFD",
+     "left inboard ND",
+     "upper EICAS",
+     "lower EICAS",
+     "right inboard ND",
+     "right outboard PFD"
+    ],
+    "cdu": 3
+   },
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "colours": {
+   "v": {
+    "panels": "brown-grey (Boeing BAC 7xx warm brown-grey)",
+    "lettering": "white",
+    "engraved lamps": "amber/white/green"
+   },
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "eicas_upper": {
+   "v": [
+    "N1 (top)",
+    "EGT",
+    "N2 selectable below",
+    "TAT, thrust mode, assumed temperature",
+    "fuel total",
+    "gear",
+    "flaps",
+    "duct pressure",
+    "cabin altitude, rate, differential, landing altitude",
+    "messages right half, eleven lines"
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "eicas_lower_pages": {
+   "v": [
+    "ENG (N2, fuel flow, oil press, oil temp, oil qty, vib)",
+    "STAT",
+    "ELEC",
+    "FUEL",
+    "ECS",
+    "HYD",
+    "DRS",
+    "GEAR"
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "overhead_maintenance_top": {
+   "v": [
+    "EEC MAINT power switches",
+    "GEN FIELD manual reset 1-4",
+    "SPLIT SYSTEM BREAKER",
+    "APU START SOURCE",
+    "centre tank scavenge pump",
+    "RESERVE 2 & 3 TRANSFER",
+    "FLT CONTROL HYD POWER wing and tail 1-4 with VALVE CLOSED",
+    "SQUIB test 1, 2",
+    "GND TESTS",
+    "ELT",
+    "cockpit voice recorder",
+    "flight deck access lights"
+   ],
+   "q": "E",
+   "src": "decks",
+   "note": "list from the overhead cards; order is a guess"
+  },
+  "overhead_left_column": {
+   "v": [
+    "IRS mode selectors L C R (OFF ALIGN NAV ATT), ON BAT light",
+    "ELECTRICAL: STANDBY POWER (OFF AUTO BAT), UTILITY L R, BATTERY, APU selector (OFF ON START), APU GEN 1 2 (AVAIL/ON), EXT PWR 1 2 (AVAIL/ON), BUS TIE 1-4 (AUTO/ISLN), GEN CONT 1-4 (ON/OFF), DRIVE DISC 1-4",
+    "HYDRAULIC 1-4: SYS FAULT, DEMAND PUMP selector (OFF AUTO ON, 4 also AUX), PRESS, ENGINE PUMP (ON/PRESS)",
+    "storm, circuit breaker, glareshield, dome, aisle stand lights",
+    "landing lights OUTBD L R INBD L R, runway turnoff L R, taxi"
+   ],
+   "q": "E",
+   "src": "decks",
+   "note": "panels and switches from the cards; the position is general type knowledge"
+  },
+  "overhead_centre_column": {
+   "v": [
+    "EEC NORM/ALTN 1-4",
+    "emergency lights, observer audio, service interphone, fuel transfer main 1 & 4",
+    "FIRE: APU handle, cargo fire arm FWD/AFT and DISCH, engine handles 1-4 with BTL A/B DISCH, FIRE/OVHT TEST",
+    "ENGINE START 1-4 pull, STBY IGNITION (NORM 1 2), CON IGNITION, AUTO IGNITION (1 BOTH 2), AUTOSTART",
+    "FUEL JETTISON: TO REMAIN, NOZZLE L R, selector A OFF B",
+    "FUEL: X FEED 1-4, CTR L R, STAB L R, MAIN 1-4 FWD AFT, OVRD 2 3 FWD AFT",
+    "ANTI-ICE: NACELLE 1-4, WING; WINDOW HEAT L R; WIPERS and WASHERS L R",
+    "beacon, navigation, strobe, wing, logo, indicator lights test"
+   ],
+   "q": "E",
+   "src": "decks",
+   "note": "as above"
+  },
+  "overhead_right_column": {
+   "v": [
+    "YAW DAMPER UPPER LOWER",
+    "PASSENGER OXYGEN",
+    "CABIN ALTITUDE AUTO SELECT, LDG ALT, OUTFLOW VALVES L R manual, position",
+    "EQUIP COOLING, HI FLOW, GASPER, HUMID, TRIM AIR, ZONE RST, FLT DECK and PASS TEMP, AFT CARGO HT",
+    "PACKS 1 2 3 (OFF NORM A B), PACK RST, SYS FAULT",
+    "BLEED: ISLN L R, APU, ENGINE 1-4 with SYS FAULT and OFF"
+   ],
+   "q": "E",
+   "src": "decks",
+   "note": "as above"
+  },
+  "glareshield": {
+   "v": [
+    "warning/caution reset with lamps left",
+    "EFIS control left (MINS, BARO, FPV, MTRS, mode, range, WXR STA WPT ARPT DATA POS TERR, VOR/ADF)",
+    "MCP",
+    "EICAS display select: ENG STAT ELEC FUEL ECS HYD DRS GEAR, CANC, RCL",
+    "EFIS control right",
+    "warning/caution reset right"
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "forward_panel_left": {
+   "v": [
+    "clock",
+    "source selectors: FLT DIR, NAV, EIU, IRS, AIR DATA",
+    "PFD",
+    "ND",
+    "INBD/LWR CRT selectors",
+    "GND PROX light and G/S inhibit"
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "forward_panel_centre": {
+   "v": [
+    "standby horizon with ILS",
+    "standby airspeed",
+    "standby altimeter",
+    "upper EICAS",
+    "AUTOBRAKES selector and BRAKE SOURCE lamp",
+    "gear lever, ALTN GEAR NOSE/BODY and WING",
+    "ALTN FLAPS selector and arm switches",
+    "GND PROX FLAP OVRD, CONFIG GEAR OVRD, TERR OVRD",
+    "EIU selector",
+    "standby compass above on the window post"
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "pedestal": {
+   "v": [
+    "CDU left",
+    "lower EICAS",
+    "CDU right",
+    "speedbrake lever DN ARM FLT UP",
+    "thrust levers 1-4 with reverse levers, TO/GA and A/T disconnect",
+    "flap lever UP 1 5 10 20 25 30",
+    "stabiliser trim indicators both sides, ALTN STAB TRIM levers",
+    "STAB TRIM CUTOUT 2 and 3",
+    "parking brake lever",
+    "FUEL CONTROL 1-4 RUN/CUTOFF",
+    "CDU centre",
+    "radio tuning panels L C R",
+    "audio control panels",
+    "weather radar, transponder/TCAS",
+    "rudder trim knob and aileron trim switches",
+    "evacuation, passenger signs"
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "yoke": {
+   "v": [
+    "stabiliser trim switches",
+    "autopilot disconnect",
+    "push to talk",
+    "checklist clip and light"
+   ],
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  },
+  "crew": {
+   "v": {
+    "seats": [
+     "captain",
+     "first officer",
+     "first observer",
+     "second observer"
+    ],
+    "bunks": 2
+   },
+   "q": "E",
+   "note": "general type knowledge, no source at hand"
+  }
+ },
+ "checks": {
+  "sq286_auckland": {
+   "v": {
+    "mass": 347150,
+    "flaps": 20,
+    "stab_units": 6.6,
+    "epr": 1.34,
+    "events": [
+     [
+      132,
+      "pull begins"
+     ],
+     [
+      137,
+      "pitch starts"
+     ],
+     [
+      150,
+      "10.8 deg"
+     ],
+     [
+      151,
+      "11.8 deg, tail contact, lift-off 12.7 deg"
+     ]
+    ],
+    "mean_pitch_rate": 1.3,
+    "shaker_kt": [
+     154,
+     158
+    ],
+    "climb": "V2 172 kt at 1,000 ft 64 s after lift-off",
+    "oat": 22,
+    "wind": "210/13, runway 23"
+   },
+   "q": "P",
+   "src": "taic",
+   "note": "tables pp12-20, plots in the appendix"
+  },
+  "g_vlip_landing": {
+   "v": {
+    "mass": 226495,
+    "flaps": 30,
+    "vref": 135,
+    "approach_kt": [
+     147,
+     156
+    ],
+    "touchdown_kt": 145,
+    "nz": 1.43,
+    "sink_ft_s": 6,
+    "crosswind": 20
+   },
+   "q": "P",
+   "src": "vlip",
+   "note": "figure 2 p8: height, speed, roll, wheel, column, pedals, heading for 32 s"
+  },
+  "b_kag_approach": {
+   "v": {
+    "mass": 257800,
+    "cg": 21.1,
+    "flaps": 25,
+    "vref": 152,
+    "target": 167,
+    "thrust_lever_pct": [
+     43,
+     56
+    ],
+    "epr": [
+     1.04,
+     1.2
+    ],
+    "pitch": [
+     0,
+     4
+    ],
+    "cas": [
+     155,
+     178
+    ]
+   },
+   "q": "P",
+   "src": "bkag",
+   "note": "figure 5 p9, gusting 36 kt"
+  },
+  "9m_mpc_takeoff": {
+   "v": {
+    "mass": 372304,
+    "flaps": 20,
+    "v1": 153,
+    "vr": 168,
+    "v2": 177,
+    "pitch_rate": [
+     3.6,
+     5.5
+    ],
+    "tail_contact": 12.5
+   },
+   "q": "P",
+   "src": "mpc"
+  },
+  "national102": {
+   "v": {
+    "mass": 306300,
+    "flaps": 10,
+    "stab_units": 3.85,
+    "cg": 30.4,
+    "trimmed_pitch_boeing_sim": 16.2,
+    "unrecoverable_units": 9
+   },
+   "q": "P",
+   "src": "nat102",
+   "note": "pp22-35"
+  },
+  "nasa_dynamics": {
+   "v": "frequencies and damping in performance.dynamics",
+   "q": "P",
+   "src": "tm112191"
+  },
+  "classic_model": {
+   "v": "trim tables 14.1.4 pdf 336-347, Dutch roll/short period/phugoid 350-374, take-off 394-399, climb 400-402, sideslip 412-414, roll rate 415-419, VMCA 420-421",
+   "q": "P",
+   "src": "cr114494",
+   "note": "747-100 flight-matched simulator checks"
+  },
+  "approach_speed_mlw": {
+   "v": {
+    "mass": 285764,
+    "kt": 153
+   },
+   "q": "P",
+   "src": "bas"
+  },
+  "trim_check": {
+   "v": {
+    "mass": 346500,
+    "units": 6.6,
+    "what": "SQ286 take-off, CG on the load sheet"
+   },
+   "q": "P",
+   "src": "taic"
+  },
+  "cr2144_points": {
+   "v": "trim angle of attack, stabiliser and drag of stall.derivatives_classic with thrust line 2.5 deg",
+   "q": "P",
+   "src": "cr2144"
+  }
+ }
+}

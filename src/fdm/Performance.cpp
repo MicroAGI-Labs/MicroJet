@@ -6,6 +6,7 @@ SpeedModel::SpeedModel(const json& c) {
     alphaProt = a["alpha_prot"].get<std::vector<double>>(); alphaFloor = a["alpha_floor"].get<std::vector<double>>(); alphaMax = a["alpha_max"].get<std::vector<double>>(); alphaStall = a["alpha_stall"].get<std::vector<double>>();
     auto mach = a["mach"].get<std::vector<double>>(); clmaxM = Table1(mach, a["clmax_mach"].get<std::vector<double>>()); protM = Table1(mach, a["alpha_prot_mach"].get<std::vector<double>>()); maxM = Table1(mach, a["alpha_max_mach"].get<std::vector<double>>());
     if (a.contains("cl_spoiler")) { clSp = a["cl_spoiler"].get<std::vector<double>>(); std::vector<double> x, y; for (auto& r : a["spoiler_alpha"]) { x.push_back(r[0]); y.push_back(r[1]); } spAl = Table1(x, y); const json& u = c["surfaces"]; spMx = std::sin((double)u["spoiler_ground"] * kRad); spW = u.value("spoiler_weight", std::vector<double>{1.2, 1.2, 1, 1, 0.95, 0.9, 0.75, 0.7}); }
+    if (j.contains("boeing")) { const json& q = j["boeing"]; bo = true; levConf = c["surfaces"]["lever_conf"].get<std::vector<double>>(); vfeLev = l["vfe_lever_kt"].get<std::vector<double>>(); for (auto& v : vfeLev) v *= kKt; manAdd = q["man_add_kt"].get<std::vector<double>>(); for (auto& v : manAdd) v *= kKt; toDet = q["takeoff"].get<std::vector<int>>(); ldDet = q["landing"].get<std::vector<int>>(); refDet = q["ref"]; ldgDet = q.value("landing_default", refDet); vrefK = q.value("vref", 1.23); manF = q.value("f", 3); if (q.contains("cl_ref")) clRef = q["cl_ref"].get<std::vector<double>>(); }
     cla = a["cla"]; S = a["s"]; kSb = j.value("vls_speedbrake", 0.0022); vmo = (double)l["vmo_kt"] * kKt; mmo = l["mmo"]; vle = (double)l["vle_kt"] * kKt; mle = l["mle"];
     fVls = j["vls"]; fVlsTo = j["vls_to"]; fVlsClean = j["vls_clean"]; fF = j["f"]; fS = j["s"]; gdCl = j["green_dot_cl"]; vmca = (double)j["vmca_kt"] * kKt; vmcg = (double)j["vmcg_kt"] * kKt; vmcl = (double)j["vmcl_kt"] * kKt;
     kV2 = j["v2"]; v2Min = j["v2_vmca"]; dVr = (double)j["v2_minus_vr_kt"] * kKt; { std::vector<double> x, y[3]; if (j.contains("v1_ratio")) for (auto& r : j["v1_ratio"]) { x.push_back((double)r[0] * 1000); for (int k = 0; k < 3; k++) y[k].push_back(r[k + 1]); } else { const double a = j["v1_vr"][0], b = j["v1_vr"][1]; x = {120000, 200000, 280000}; for (auto& v : y) v = {a - b, a, a + b}; } for (int k = 0; k < 3; k++) v1R[k] = Table1(x, y[k]); } vappAdd = (double)j["vapp_add_kt"] * kKt;
@@ -22,11 +23,13 @@ double SpeedModel::spoilerLift(const State& s, const Surfaces& f, int c) const {
 }
 double SpeedModel::greenDot(double m, double pAlt) const { double W = m * kG, p = isaPressure(pAlt), M = std::sqrt(W / (0.7 * p * S * gdCl)); return casFromMach(std::min(M, mmo - 0.05), p); }
 void SpeedModel::takeoff(double m, int conf, double pAlt, double slope, bool wet, Speeds& o) const {
+    if (bo) { size_t k = 0; for (size_t n = 0; n < toDet.size(); n++) if (toDet[n] <= det) k = n; const double vs = vsRef(m, levConf[(size_t)toDet[k]], pAlt); o.v2 = std::max(kV2 * vs, v2Min * vmca * vmcF); o.vr = std::max(o.v2 - dVr, 1.05 * vmca * vmcF); const double r = clamp(v1R[std::min<size_t>(k, 2)](m / sq(vmcF)) + 0.3 * slope - (wet ? 0.05 : 0), 0.80, 1.0); o.v1 = clamp(o.vr * r, std::min(vmcg * vmcF, o.vr), o.vr); return; }
     int c = (int)clamp(conf, 1, 3) + 1;   /* lever 1 on the ground is CONF 1+F (index 2), lever 2 CONF 2 (3), lever 3 CONF 3 (4) */ double vs = vs1g(m, c, pAlt);
     o.v2 = std::max(kV2 * vs, v2Min * vmca * vmcF); o.vr = std::max(o.v2 - dVr, 1.05 * vmca * vmcF); double ratio = clamp(v1R[c - 2](m / sq(vmcF)) + 0.3 * slope - (wet ? 0.05 : 0), 0.80, 1.0);
     o.v1 = clamp(o.vr * ratio, std::min(vmcg * vmcF, o.vr), o.vr);
 }
 void SpeedModel::step(double dt, const State& s, const Surfaces& f, int lc, bool gear, bool to, double head, Speeds& o) const {
+    if (bo) { stepBoeing(dt, s, f, gear, head, o); return; }
     const int ci = (int)std::lround(clamp(f.conf, 0, 5)); double vs[6]; for (int i = 0; i < 6; i++) { vs[i] = vs1g(s.mass, i, s.pAlt); o.vsConf[(size_t)i] = vs[i]; }
     double k = f.conf, a = vs[(int)k], b = vs[std::min(5, (int)k + 1)], vsN = lerp(a, b, k - (int)k); o.vs1g = vsN;
     double fac = to && ci > 0 ? fVlsTo : ci == 0 ? fVlsClean : fVls;
@@ -54,6 +57,20 @@ void SpeedModel::step(double dt, const State& s, const Surfaces& f, int lc, bool
         vp = clamp(speed(false), 0.4 * vp, 1.8 * vp); vw = std::min(clamp(speed(true), 0.4 * vw, 1.8 * vw), vp);
     }
     o.vprot = o.vprot > 0 ? lag(o.vprot, vp, 0.5, dt) : vp; o.vsw = o.vsw > 0 ? lag(o.vsw, vw, 0.5, dt) : vw;
+}
+// Boeing: VREF = 1.23 VS1g with landing flaps; the manoeuvring speed of every flap position is VREF of the reference position plus a fixed amount. The lowest manoeuvring speed (top of the amber band)
+// keeps 1.3 g to the stick shaker (40 degrees of bank), high up 1.3 g to the buffet.
+void SpeedModel::stepBoeing(double dt, const State& s, const Surfaces& f, bool gear, double head, Speeds& o) const {
+    for (int i = 0; i < 6; i++) o.vsConf[(size_t)i] = vs1g(s.mass, i, s.pAlt); const double vsN = vs1gAt(s.mass, f.conf, s.pAlt), ref = vrefK * vsRef(s.mass, levConf[(size_t)refDet], s.pAlt); o.vs1g = vsN; o.det = det; o.ldgDet = ldgDet; o.landing = false; for (int d : ldDet) o.landing |= d == det;
+    const size_t nd = std::min(levConf.size(), o.manV.size()); for (size_t d = 0; d < nd; d++) { bool ld = false; for (int q : ldDet) ld |= (size_t)q == d; o.manV[d] = ld ? std::max(vrefK * vsRef(s.mass, levConf[d], s.pAlt), vmcl) : std::max(ref + manAdd[d], vmcl); }
+    o.man = o.manV[(size_t)det]; o.up = o.gd = o.manV[0]; o.s = o.manV[1]; o.f = o.manV[(size_t)manF]; const int ld = o.landing ? det : ldgDet; o.vref = o.manV[(size_t)ld]; o.vapp = o.vref + clamp(0.5 * head, 5 * kKt, 20 * kKt);
+    const double cl0 = clamp(1 - f.conf, 0, 1); auto at = [&](const std::vector<double>& v) { const int i = std::min(4, (int)f.conf); return lerp(v[(size_t)i], v[(size_t)i + 1], clamp(f.conf - i, 0, 1)); };
+    double sb = 1; if (!s.wow && !clSp.empty()) { const double d = spoilerLift(s, f, (int)std::lround(clamp(f.conf, 0, 5))); if (d > 0.002) sb = std::sqrt(1 / clamp(1 - d / std::max(0.4, lerp(at(clmax), clmaxM(s.mach), cl0)), 0.4, 1)); }
+    double vw = 1.05 * vsN * sb;                                                                              // stick shaker, on the ground and right after lift-off from the weight, in flight from the measured angle of attack
+    if (!s.wow && s.cas > 40 && s.airTime > 1 && warnDeg > 0) { const double k = 0.95 * cla * kRad, al = s.alpha * kDeg, CL = std::max(s.cl, 0.02), aM = std::max(warnDeg - 3, 6.0), g = CL + k * (std::min(warnDeg, aM) - al) + 0.8 * k * std::max(0.0, warnDeg - aM); vw = clamp(s.cas * std::sqrt(CL / std::max(g, 0.05)), 0.4 * vw, 1.8 * vw); }
+    double low = vw * std::sqrt(1.3 / (s.wow ? 1.0 : clamp(s.nzS, 0.7, 1.6)));      /* the margin is meant for straight flight: it does not rise again in a turn */ if (const double up = smooth(s.pAlt / kFt, 15000, 22000) * cl0; up > 0 && !s.wow) { const double R = 1.3 * s.mass * kG / (0.7 * s.press * S); double M = 0.3; for (int i = 0; i < 24; i++) M = lerp(M, clamp(std::sqrt(R / std::max(0.1, clmaxM(M))), 0.2, mmo - 0.02), 0.5); low = std::max(low, lerp(low, casFromMach(M, s.press), up)); }
+    o.vsw = o.vsw > 0 ? lag(o.vsw, vw, 0.6, dt) : vw; o.vls = o.vls > 0 ? lag(o.vls, low, 1.0, dt) : low; o.vprot = o.vsw; o.vfloor = o.vsw;
+    double vm = std::min(vmo, casFromMach(mmo, s.press)); if (det > 0 || f.conf > 0.5) vm = std::min(vm, vfeLev[(size_t)std::max(det, 1)]); if (gear) vm = std::min(vm, std::min(vle, casFromMach(mle, s.press))); o.vmax = vm; o.vfeNext = (size_t)det + 1 < vfeLev.size() ? vfeLev[(size_t)det + 1] : 0;
 }
 void Turbulence::step(double dt, double sev, double agl, double tas) {
     double V = std::max(tas, 15.0), h = clamp(agl, 6, 600), Lw = clamp(h * 0.9, 8, 530), Lu = clamp(h / std::pow(0.177 + 0.0027 * h, 1.2), 183, 530), sw = 3.4 * clamp(sev, 0, 1.5), su = sw * std::min(1.65, 1 / std::pow(clamp(0.177 + 0.0027 * h, 0.177, 1), 0.4));   // Dryden (MIL-F-8785C), near the ground with the CS-AWO 131 length scale and intensity ratio

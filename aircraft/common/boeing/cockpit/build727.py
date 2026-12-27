@@ -1,0 +1,15 @@
+"""Builds the flight deck of the 727-200 with the flight engineer's station: aircraft/b727-200/cockpit/{cockpit.glb,cockpit.json,textures/}.   usage: build727.py [--notex] [--tiles] [--loose]     (COCKPIT_OUT = other folder)"""
+from lay727 import *
+import deck,main727,ped727,ovh727,eng727,shell727,furn727
+from deck import m,t,V,L
+deck.more_panes(5); deck.begin(); main727.build(); ped727.build(); ovh727.build(); eng727.build(); shell727.build(); furn727.build()
+OWN=lambda: dict(trim_side=t('plastic',0xA5A89E,1.,.8),trim_light=t('plastic',0xC4C5BB,1.05,.8),trim_grey=t('plastic',0x69767A,1.,.8),trim_frame=t('plastic',0x7E888A,1.,.8),glareshield=t('leather',0x1B1D1F,1.15,.9),seat_shell=t('plastic',0x7E8786,.85,.5),fabric=t('fabric',0x3F5A66,1.,1.),sheepskin=t('sheep',0x7C6F5C,1.,1.),carpet=t('carpet',0x3B4146,1.,1.),panel_plain=m(ck.PAN,.5),radar_glass=m(0x0C1510,.07))
+E0=[float(x) for x in EYE]; EF=[E0[0],-E0[1],E0[2]]; xc=FX0+FW*.0005
+views=[V('Captain',E0,0,-14,64),V('First Officer',EF,0,-14,64),V('Centre',[2.86,0,.80],0,-16,66),V('Overhead',[2.607,0,.44],0,70,65),V('Aft overhead',[2.90,0,.50],0,81,50),V('Pedestal',[2.52,0,.62],0,-76,64),V('Aft pedestal',[2.86,0,.48],0,-72,56),V('Autopilot',[2.70,0,.36],0,-62,44),V('Captain instruments',[2.03,-.40,.315],0,-15,58),V('Engine instruments',[2.10,.02,.33],0,-15,54),V('Jump seat',[3.18,0.,.78],0,-10,62),
+ V('Flight Engineer',[float(q) for q in FEYE],90,-6,74),V('Engineer upper panel',[xc,.42,.50],90,34,56),V('Engineer lower panel',[xc,.45,.36],90,-3,58),V('Engineer aft panel',[3.42,.72,.62],180,0,50),V('Flight deck',[3.86,-.20,.95],8,-14,74)]
+rx=('vhf1','vhf2','vhf3','hf1','hf2','int','cab','pa','vor1','vor2','adf1','adf2','ils','mkr')
+D={**{f'controls/rmp{n}-vol-{k}':.6 for n in(1,2) for k in rx},**{f'b/x/obs-vol-{k}':.6 for k in rx},**{f'controls/rmp{n}-rx-{k}':1 for n in(1,2) for k in('vhf1','vhf2','int','cab')},**{f'mcdu/{n}/bright':.8 for n in(1,2)},**{f'b/start-{n}':1 for n in(1,2,3)},**{f'b/x/speaker-{s}':.6 for s in 'lr'},**{f'b/sw/{k}':1 for k in('vhf-nav','compass','irs')},
+ 'cfg/rmp-classic':1,'controls/wxr-mode':1,'controls/wxr-bright-l':1,'controls/wxr-bright-r':1,'controls/xpdr-sys':1,'controls/tcas-mode':3,'cockpit/lamp':1,'cockpit/integ':.35,'cockpit/integ-ovhd':.35,'controls/light-panel':.35,'controls/light-ovhd':.35,'controls/light-cabin':1,
+ 'controls/ovhd/air-flow':1,'controls/ovhd/xbleed':1,'controls/seat-belts':1,'controls/no-mobile':1,'sys/brakes/accu-psi':3000,'b/x/pneu-brake-psi':3000,'sys/oxygen/pass-psi':1800,'b/x/fdr-hours':187,'b/x/pa-volume':.6,'b/x/hf-sens':.6,'b/x/adf1-gain':.6,'b/x/adf2-gain':.6,'b/x/air-temp-sel':3,'b/elec/ess-sel':4,'b/elec/ac-meter':2,'b/elec/dc-meter':2,'b/press/stby-rate':.2,'b/press/stby-alt':.5,
+ 'controls/efis-l-range':40,'controls/efis-r-range':40,'controls/baro-std':0,'controls/baro-inhg':0,'b/clock/l/et':1,'b/clock/r/et':1}
+deck.finish(OWN,'b727',views,shell727.lights(L),D,dict(captain=E0,first_officer=EF,flight_engineer=[float(q) for q in FEYE]))

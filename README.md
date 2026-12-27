@@ -3,21 +3,21 @@
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/microjet-logo-white.svg"><img src="assets/brand/microjet-logo-dark.svg" alt="microjet" height="64"></picture></h1>
 
 <p align="center"><b>An open-source flight simulator for the Mac and the iPad.</b><br>
-Twelve airliners, the real Alps, and a cockpit where the switches do something.<br>
+Nineteen airliners, the real Alps, and a cockpit where the switches do something.<br>
 Made over the Christmas holidays by one person giving short directions and Claude doing the building.</p>
 
 <p align="center"><a href="#play-it-on-a-mac">Play it</a> · <a href="https://github.com/MicroAGI-Labs/MicroJet/releases/latest/download/making-of.mp4">Watch the making-of</a> · <a href="docs/MANUAL.md">Manual</a> · <a href="#on-the-ipad">iPad</a> · <a href="#how-it-was-made">How it was made</a></p>
 
 ## Play it on a Mac
-You need a Mac with Apple silicon (M1 or newer), macOS 15 or newer and about 16 GB of free space. Open *Terminal*, paste this line and press Return:
+You need a Mac with Apple silicon (M1 or newer), macOS 15 or newer and about 23 GB of free space. Open *Terminal*, paste this line and press Return:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/MicroAGI-Labs/MicroJet/main/install.sh | bash
 ```
 
-It downloads about 9 GB into the folder `MicroJet` in your home folder and starts the game. An interrupted download continues when you run the line again. To remove the game, delete the folder.
+It downloads about 11 GB into the folder `MicroJet` in your home folder and starts the game. An interrupted download continues when you run the line again. To remove the game, delete the folder.
 
-This includes Zurich and Geneva in full detail, with the Alps between them as seen from high up. For full detail everywhere, 11 airports with their surroundings, Mont Blanc and the Matterhorn, take the whole scenery (29 GB to load, about 36 GB free space):
+This includes Zurich and Geneva in full detail, with the Alps between them as seen from high up. For full detail everywhere, 11 airports with their surroundings, Mont Blanc and the Matterhorn, take the whole scenery (32 GB to load, about 44 GB free space):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/MicroAGI-Labs/MicroJet/main/install.sh | bash -s -- --alps
@@ -43,10 +43,11 @@ Press **Fly now**. You stand on the runway with everything set. *Easy* (stick, t
 A line at the top always tells the next step. Everything else is in the [manual](docs/MANUAL.md): flight plans, cold and dark starts, failures, weather, game controllers.
 
 ## What is in it
-<p align="center"><img src="docs/pictures/fleet.jpg" alt="The twelve aircraft and their paint schemes" width="100%"></p>
+<p align="center"><img src="docs/pictures/fleet.jpg" alt="The nineteen aircraft and their paint schemes" width="100%"></p>
 
-* **Aircraft:** Airbus A350-900 and -1000, A330-200, -300, -800 and -900, A340-200, -300, -500 and -600, A380-800. Each has its own numbers, cockpit family and paint. The twelfth is the Shift jet.
-* **Physics:** flight dynamics on top of [JSBSim](https://github.com/JSBSim-Team/jsbsim), with flight computers, engines, hydraulics, electrics, fuel, brakes, ice, ground effect and wake turbulence written for this project. 642 automatic checks; [how close it comes to published A350 figures](docs/PHYSICS.md).
+* **Aircraft:** Airbus A350-900 and -1000, A330-200, -300, -800 and -900, A340-200, -300, -500 and -600, A380-800; Boeing 727-200, 737-800, 747-400, 757-200, 767-300ER, 777-300ER and 787-9. Each has its own numbers, cockpit and paint. The nineteenth is the Shift jet.
+* **Two ways of flying:** an Airbus has a sidestick and computers that keep it inside its limits. A Boeing has a yoke, moving thrust levers, trim and a stick shaker, and it stalls when you ask for it. The 727 has round dials and a third seat with the flight engineer's panel.
+* **Physics:** flight dynamics on top of [JSBSim](https://github.com/JSBSim-Team/jsbsim), with flight computers, engines, hydraulics, electrics, fuel, brakes, ice, ground effect and wake turbulence written for this project. 646 automatic checks; [how close it comes to published A350 figures](docs/PHYSICS.md).
 * **Damage:** every main part has the strength that certification asks for. Overload it and that part bends or comes off, there, at that load, and the aircraft flies on without it, or does not.
 * **Cockpit:** displays, overhead, flight computer, checklists, radios, warnings and 71 failures. Buttons are clicked with the mouse or tapped with a finger.
 * **Another try:** after a crash, or at any time, go back 10 seconds to 5 minutes and fly it again. Every landing gets points. Three quick flights are challenges, the co-pilot can take over at any moment, and any airport within reach is one click away.
@@ -91,13 +92,14 @@ Pull requests are welcome.
 ## How it was made
 MicroJet is a holiday project. One person at [MicroAGI](https://www.micro-agi.com) wrote to Claude (Anthropic's AI model, in Claude Code), and Claude planned, wrote, drew, measured and tested everything on one MacBook Pro.
 
-Three messages set the direction:
+Three messages set the direction, and a fourth, on 26 December, asked for the Boeings:
 
 1. *Create the most realistic flight simulator you can, running locally on this computer.*
 2. *The plane and its physics come first: at real loads, real parts come off in the right places.*
 3. *Bring it to the iPad Pro.*
+4. *Add the Boeings from the 727 on, with the same physics and looks.*
 
-In total it took about 45 short messages, many of them "continue", plus some test flights and feedback, from the evening of 21 December to 25 December 2026. In that time Claude took about 6,500 steps: roughly two million characters of C++, Objective-C++ and Metal, another 1.6 million of Python for models, scenery and tests. The aircraft you fly, their cockpits, their sounds and the renderer were made from nothing for this project. Flight dynamics build on JSBSim, vehicles and parked aircraft are open 3D models, and the scenery comes from open map data.
+In total it took about 60 short messages, some of them only "continue", plus some test flights and feedback, from the evening of 21 December to 27 December 2026. In that time Claude took about 15,000 steps: a little over three million characters of C++, Objective-C++ and Metal, and 2.7 million of Python for models, scenery and tests. The aircraft you fly, their cockpits, their sounds and the renderer were made from nothing for this project. Flight dynamics build on JSBSim, vehicles and parked aircraft are open 3D models, and the scenery comes from open map data.
 
 <p align="center"><img src="docs/pictures/making.jpg" alt="Test pictures from the first two days" width="100%"></p>
 
@@ -112,4 +114,4 @@ Code, aircraft and sounds: [MIT](LICENSE). Names, logos and liveries, map data a
 
 Scenery: © swisstopo · © OpenStreetMap contributors (ODbL) · IGN France (Licence Ouverte 2.0) · contains modified Copernicus Sentinel data · Copernicus DEM © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH, provided under COPERNICUS by the European Union and ESA · Sentinel-2 cloudless 2016 by EOX (CC BY 4.0).
 
-Not connected with Airbus, Rolls-Royce, Apple or Microsoft. Their names are trademarks of their owners.
+Not connected with Airbus, Boeing, Rolls-Royce, GE Aerospace, CFM International, Pratt & Whitney, Apple or Microsoft. Their names are trademarks of their owners.

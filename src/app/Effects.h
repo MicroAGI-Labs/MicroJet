@@ -12,6 +12,6 @@ class Effects{ public:
     void stream(size_t id,double3 p,float k,double dt){if(lk.size()<=id)lk.resize(id+1);trail(lk[id],p,k,1.6,dt);}/*continuous mist, e.g. leaking fuel; call every step*/
 private: struct Pt{double3 p;float age,k;double arc;};struct Trail{std::deque<Pt> q;double3 last;bool on=false;double arc=0;};struct Puff{double3 p,v;float age,life,r0,r1,tau,seed,drag;simd_float3 col;float heat=0,rise=0;};
     struct Src{double3 pos,dir;float r;std::string prop;};std::vector<Src> jets;std::vector<double3> edge,tips;std::vector<Trail> con,vor,lk;std::vector<Puff> puffs;double3 wheel[3],engAt[4]={{26,-10.5,-2.8},{26,10.5,-2.8},{26,-10.5,-2.8},{26,10.5,-2.8}};double lastTd=0,screech=0,emit=0,vt=0;/*vt: clock of the intake vortices*/float tdK=0;double3 rainOff={0,0,0},wind={0,0,0};
-    struct W{double3 pivot,axis,tip;float swing,r0,r1;std::string prop,pos;double ph=0,rate=0,on=0,hold=0;};std::vector<W> wip;uint32_t rnd=1;float rf(){rnd=rnd*1664525u+1013904223u;return (rnd>>8)/16777216.f;}
+    struct W{double3 pivot,axis,tip;float swing,r0,r1;std::string prop,pos;double ph=0,rate=0,on=0,hold=0,shed=0,shot=0;/*rain repellent: how well the pane sheds water; button before*/};std::vector<W> wip;uint32_t rnd=1;float rf(){rnd=rnd*1664525u+1013904223u;return (rnd>>8)/16777216.f;}
     void trail(Trail&t,double3 p,float k,double gap,double dt);
 };

@@ -1,4 +1,5 @@
-# Flight decks of the A330/A340 and A380: what the 3D cockpit and the screens agree on
+# Flight decks: what the 3D cockpits and the screens agree on
+A330/A340 and A380 first, [the Boeings](#the-boeings) at the end. The A350 is described in `docs/ARCHITECTURE.md`.
 
 ## Files
 | | A330 / A340 | A380 |
@@ -62,3 +63,18 @@ PFD_L, ND_L, EWD, SD, ND_R, PFD_R, MFD_L, MFD_R: 1024 x 1366 (eight identical up
 * **Controls that act only in rare situations**: `fuel-split-l/-r` (fuel leak), `evac-capt-only` (fire on the ground after landing).
 * **Without a function**: `apu-ext-reset`, `cond-fans-reset`, `cmc-1`, `tmr-reset`, `svce-int`, `hf-dl-off`, `foot-warmer-l/-r` (maintenance and comfort); RMP 3 and ACP 3 on the overhead panel, the MLS and BFO keys and the DCDU places are only shown.
 * **Estimated**: places and sizes of many small panels (taken from general arrangement drawings), the ends of the glareshield, the view down over the glareshield (about 18 degrees, the chart says 20.6), blanking time after a DMC change. Seats and side sticks are the A350's.
+
+## The Boeings
+The complete list of names, one table per panel, is `aircraft/common/boeing/INTERFACES.md`; why things are as they are is in `aircraft/common/boeing/PLAN.md`.
+
+| | 727-200 | 737-800 | 747-400 | 757-200, 767-300ER | 777-300ER | 787-9 |
+|---|---|---|---|---|---|---|
+| 3D cockpit, in `aircraft/common/boeing/cockpit/` | `build727.py` | `build737.py` | `build747.py` | `build757.py`, `build767.py` | `build777.py` | `build787.py` |
+| screens, in `src/avionics/boeing/` | `Suite727.mm` | `Suite737.mm` | `Suite747.mm` | `Suite757.mm` | `Suite777.mm` | `Suite787.mm` |
+| flight computer | none in the cockpit | `Fmc737.mm` | `Fmc777.mm` | `Fmc737.mm`, with the thrust mode panel | `Fmc777.mm` | `Fmc777.mm` |
+| warnings | lamps and horns | lamps, MASTER CAUTION, six-pack | EICAS | EICAS | EICAS, electronic checklist | EICAS, electronic checklist |
+
+* **Build** one: `AC=747 aircraft/common/boeing/cockpit/b.sh` (1 to 2 min), then `tools/merge_aircraft.py aircraft/b747-400`; the game reads only the merged `aircraft.json`. `cockpit/check.py <type>` looks for controls and lamps without a partner.
+* **Names**: a switch that every aircraft has uses the general name (`controls/...`). Whatever only a Boeing has starts with `b/`, its lamps with `b/lt/`. A control without a function in the simulation starts with `b/x/` and is listed in `cockpit/NO_EFFECT*.md`.
+* **Keys that count**: a push button raises `count/<name>` by one. Read it with `push()` (screens) or by comparing the counter with the last step. Do not look at the value of the property: it may be zero again before you see it.
+* **Tests**: `AC=b767-300er sh tests/controls/audit.sh boeing` presses everything in 16 situations, then `AC=b767-300er .venv/bin/python tests/controls/report.py dead`.

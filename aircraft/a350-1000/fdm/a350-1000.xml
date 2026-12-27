@@ -9,7 +9,7 @@
     <location name="EYEPOINT" unit="M"><x>2.9000</x><y>-0.5300</y><z>0.9500</z></location>
     <location name="VRP" unit="M"><x>0.0000</x><y>0.0000</y><z>0.0000</z></location>
   </metrics>
-  <mass_balance>
+  <mass_balance negated_crossproduct_inertia="false">
     <ixx unit="KG*M2">1.09e+07</ixx><iyy unit="KG*M2">2.75e+07</iyy><izz unit="KG*M2">3.67e+07</izz><ixz unit="KG*M2">1.2e+06</ixz>
     <emptywt unit="KG">155700</emptywt>
     <location name="CG" unit="M"><x>34.9440</x><y>0.0000</y><z>-0.7500</z></location>

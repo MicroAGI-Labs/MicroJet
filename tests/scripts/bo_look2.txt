@@ -1,0 +1,18 @@
+size 1920 1200
+start final LSZH 14 7
+utc 11
+wx fair
+6 view 0
+8 shot shots/bo/game/cap.png
+9 view 3
+11 shot shots/bo/game/ovh.png
+12 view 4
+14 shot shots/bo/game/aft.png
+15 view 5
+17 shot shots/bo/game/ped.png
+18 view 7
+20 shot shots/bo/game/mcp.png
+21 view 8
+23 shot shots/bo/game/dus.png
+24 view 9
+26 shot shots/bo/game/cdu.png

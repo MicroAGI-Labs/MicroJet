@@ -1,0 +1,11 @@
+{
+ "name": "microagi Bow",
+ "registration": "HB-BGC",
+ "textures": [
+  "fuselage_basecolor.jpg",
+  "wing_basecolor.jpg",
+  "tail_basecolor.jpg",
+  "nacelle_basecolor.jpg",
+  "decals.png"
+ ]
+}

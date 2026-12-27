@@ -17,15 +17,18 @@ Missing: airways, departure and arrival routes, drift of the inertial systems. H
 * A330 and A340, maintenance panel: APU AUTO EXTING RESET, OVHT COND FANS RESET and TMR RESET light up and do nothing: what they would reset never trips here. The other entries of `report.py dead` work, but only in situations the audit does not play (a failed air data computer, manual cabin pressure, speaking on the radio, fuel jettison with ARM and ACTIVE together).
 * A380: gatelink, cabin and avionics network servers, cabin satellite phone, landscape camera and the maintenance ground supply have no effect in the cockpit. The two tables move.
 
+* Boeings: switches that move and are read by nothing, and lamps that never light, are listed type by type by `aircraft/common/boeing/cockpit/check.py <type>`. Most of them belong to radios (HF, selcal, the third audio panel), door lights, oxygen tests and maintenance panels.
+
 ## Pictures, later
 Landing light beams and strobe flashes in fog and cloud; nose wheel shimmy; a voice for air traffic control outside the replies that exist.
 
 ## Physics
 * Most published figures exist for the A350-900 (`docs/PHYSICS.md`). The other types are fitted to fewer, and the A340-200 and A330-800 to the fewest.
-* Three departures from Sion 25 are refused by the co-pilot in the A330 and A340 (high ground ahead). That is on purpose.
+* Three departures from Sion 25 are refused by the co-pilot in the A330, A340 and 727 (high ground ahead). That is on purpose.
+* Boeings: what is published and what is estimated is marked in `aircraft/common/boeing/data/<type>.md`, known deviations are at the end of `aircraft/common/boeing/PLAN.md`. The largest gaps: angles of flaps, slats and Krueger flaps, stability figures of the 757 and 767, positions of many small panels, the wording of rare messages.
 
-## Where the work stands (26 December 2026)
-* All eleven aircraft types and the Shift jet were gone over up close (outside views, wing window, gear, cockpits). 642 physics checks pass.
+## Where the work stands (27 December 2026)
+* All eighteen aircraft types and the Shift jet were gone over up close (outside views, wing window, gear, cockpits). 646 physics checks pass for the A350-900, between 135 and 290 more for each other type.
 * Going back in time (`src/app/Rewind.mm`, `FlightModel::save/load`): once a second the whole state is kept for five minutes. A second flight from the same moment is the same to the last digit in calm air (`tests/fdm/rewind.inc`, all types). Views without a cockpit (`CamMode::Ahead`, `HeadUp`), destination page, landing points, challenges: `tests/scripts/play_*.txt`, `pad_play.txt`, `ipad_play.txt`.
 * The pilot always has the last word (`Sim::leverHand`, `Sim::yourControls` in `Autopilot.mm`): a hand on levers, stick or autopilot buttons takes over from the co-pilot; levers to idle end A.FLOOR and TOGA LK, and the levers never jump. Test: `tests/scripts/pad_takeover.txt`, `easy_idle.txt`, `scProtect` in the physics tests.
 * A340-500/-600: wing lift limit at high Mach corrected (`tune.json` "buffet", `DATA.md` last section); every type is tested at its highest altitude (`type-high`), and a recorded A340 incident is flown again (`type-jdn`).

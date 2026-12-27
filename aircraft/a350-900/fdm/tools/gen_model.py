@@ -99,6 +99,14 @@ AREAS = (82.0, 31.5, 51.0, 30.0)                            # tailplane area and
 EYE = (2.9, -0.53, 0.95)
 ENGINES = [(25.6, -10.5, -2.80), (25.6, 10.5, -2.80)]       # where the thrust acts; 1.5 deg toe-in, 2 deg nose-up inclination of the pylon-mounted engine
 GROUND = os.path.join(HERE, "ground.json")
+GE_747, GE_LAT747 = False, -0.0973                                      # True for the Boeing types (gen_fdm.py there)
+def ge_moment(g):
+    """Nose-down moment near the ground per unit of lift. Airbus: from the lattice; with it the A350 follows its flight recordings (Heathrow, Johannesburg), with the curve below it does not. Boeing: measured on the 747 (D6-30643,
+    pages 19.0-3 and 19.0-9 in NASA CR-114494): -0.061 per CL with the wheels on the ground, within 10 % the same at all angles of attack, fading with the height of the wheels; scaled with the size of the effect that the lattice
+    gives the shape at 0.10 spans and small angles."""
+    if not GE_747: return g["cm"]
+    ft = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 83, 999]; k = [1, .955, .90, .82, .74, .655, .57, .48, .40, .32, .25, .15, .07, 0, 0]; lat = g["cm"][g["hb"].index(.1)]; size = (lat[0] + lat[1]) / 2 / GE_LAT747
+    return [[round(-.061 * size * float(np.interp((h - .078) * 195.7, ft, k)), 4)] * len(g["alpha"]) for h in g["hb"]]
 CLA_RAD = 5.05
 FLEX_WING, FLEX_TAIL = -0.0045, -0.0085                     # lift lost per kPa of dynamic pressure: wing, tail
 CL_STAB, CL_ELEV, CL_Q, CL_AD = 0.628, 0.300, 6.6, 1.65     # per rad, tailplane: size of the change
@@ -157,7 +165,7 @@ def aerodynamics():
     x += func("aero/sky/att-tail", t1(AL, [-90, -60, -40, -28, -18, 22, 32, 45, 60, 90], [0.1, 0.2, 0.3, 0.6, 1, 1, 0.65, 0.35, 0.22, 0.1]), "product", "attached flow at the tailplane: elevator and stabiliser lose their grip when the tail stalls")
     x += func("aero/sky/att-b", t1("aero/mag-beta-deg", [0, 20, 45, 70, 90], [1, 1, 0.6, 0.2, 0]), "product", "flow along the span instead of over the chord: alpha loses its meaning at 90 deg sideslip")
     x += func("aero/sky/ad-hat", P("aero/alphadot-rad_sec") + P("aero/sky/c2v") + t1("aero/qbar-psf", [1, 8], [0, 1]) + P("aero/sky/att-tail") + P("aero/sky/att-b"), desc="gated at taxi speed where alpha itself is ill-defined")
-    GE = json.load(open(GROUND)); hb = GE["hb"]      # tools/vlm_ground.py: vortex lattice of this shape over a mirror image
+    GE = json.load(open(GROUND)); GE["cm"] = ge_moment(GE); hb = GE["hb"]      # tools/vlm_ground.py: vortex lattice of this shape over a mirror image
     x += func("aero/sky/CL-clean", t2(AL, MA, ALPHAS, MACHS, cl_clean) + P("aero/sky/flex"))
     x += func("aero/sky/CL-hl", t2(AL, CF, ALPHAS, CONF, lambda a, c: cl_conf(a, c) - cl_conf(a, 0)), "product")
     x += func("aero/sky/CL-free", P("aero/sky/CL-clean") + P("aero/sky/CL-hl"), "sum", "wing and body lift coefficient away from the ground")
@@ -234,7 +242,7 @@ def xml():
     {loc("EYEPOINT", EYE)}
     {loc("VRP", (0, 0, 0))}
   </metrics>
-  <mass_balance>
+  <mass_balance negated_crossproduct_inertia="false">
     <ixx unit="KG*M2">{IXX:g}</ixx><iyy unit="KG*M2">{IYY:g}</iyy><izz unit="KG*M2">{IZZ:g}</izz><ixz unit="KG*M2">{IXZ:g}</ixz>
     <emptywt unit="KG">{OEW:g}</emptywt>
     {loc("CG", OEW_CG)}

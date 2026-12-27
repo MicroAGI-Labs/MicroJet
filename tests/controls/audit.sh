@@ -2,6 +2,24 @@
 export AC=${AC:-a350-900}; L=logs; [ $AC = a350-900 ] || L=logs/ctl_$AC; mkdir -p $L; export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
 AIR='start air 46.9 7.4 25000 240 290'; LOW='start air 46.9 7.4 9000 240 230'; GATE='start gate LSZH 28 E43 LSGG'; AP='ap/cmd/ap1=1 ap/cmd/athr=1 controls/tla-1=0.7 controls/tla-2=0.7'; case $AC in a34*|a380*) AP="$AP controls/tla-3=0.7 controls/tla-4=0.7";; esac
 run(){ printf 'norender\n%s\nutc 12\nwx %s\ncalm\n1 ctlaudit %s\n' "$2" "$3" "$4" > $L/aud_$1.txt; tools/norun.sh $L/aud_$1.txt 1200 > $L/aud_$1.log 2>&1; echo "$1 $(grep -c '^CTL' $L/aud_$1.log) $(tail -1 $L/aud_$1.log | cut -c1-80)"; }
+if [ "$1" = boeing ]; then      # special situations of the Boeings; first: AC=<type> SKY_ALL_AIRCRAFT=1 sh tests/controls/audit.sh base
+NE=2; case $AC in b727*) NE=3;; b747*) NE=4;; esac; case $AC in b747*) AP="$AP controls/tla-3=0.7 controls/tla-4=0.7";; b727*) AP="$AP controls/tla-3=0.7";; esac
+n=1; while [ $n -le $NE ]; do run bfire$n "$AIR" Fair "14 14 agent-eng-$n $AP fail/fire-$n=1 controls/ovhd/fire-eng-$n=1"; n=$((n+1)); done
+run bfireapu "$GATE" Fair "20 14 agent-apu fail/apu-fire=1 controls/ovhd/fire-apu=1"
+run bjett1 "$AIR" Fair "8 14 jett $AP controls/ovhd/jett-arm=1"
+run bjett2 "$AIR" Fair "8 14 jett $AP controls/ovhd/jett-active=1"
+run bjett3 "$AIR" Fair "8 40 remain $AP controls/ovhd/jett-arm=1 controls/ovhd/jett-active=1"
+run bpress "$AIR" Fair "14 30 cab- $AP controls/ovhd/cab-alt-man=1 controls/ovhd/cab-vs-man=1"
+run bevac "$GATE" Fair "4 4 horn controls/ovhd/evac=1"
+run bgear "start final LSZH 14 1.2" Fair "5 9 ear controls/gear=0 controls/flaps=2"
+run bflap "start final LSZH 14 0.8" Fair "5 7 lap controls/gear=1 controls/flaps=1"
+run bgs "start final LSZH 14 2" Fair "8 10 gs-off controls/pitch=-0.25"
+run bterr "start air 46.66 7.83 9000 124 280" Fair "24 14 terr"
+run bbank "$AIR" Fair "8 10 bank $AP ap/cmd/b-hdgsel=1 ap/cmd/hdg-pull=1 ap/target-hdg-deg=60"
+run baltf "$LOW" Fair "4 14 alt controls/alt-flaps-arm=1"
+run bwx "$AIR" Thunderstorm "8 6 wx $AP controls/efis-l-wx=1 controls/efis-r-wx=1 @traffic=6"
+run balrt "$AIR" Fair "12 14 $AP fail/hyd-green=1 fail/gen-1=1"
+fi
 if [ "$1" = special ] || [ "$1" = all ]; then
 run fire1 "$AIR" Fair "14 14 agent-eng-1 $AP fail/fire-1=1 @Pb_Fire_ENG1=1"
 run fire2 "$AIR" Fair "14 14 agent-eng-2 $AP fail/fire-2=1 @Pb_Fire_ENG2=1"

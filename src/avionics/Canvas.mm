@@ -116,6 +116,7 @@ Canvas::Run Canvas::layout(const std::string& s, double size, Font f) {
 double Canvas::textWidth(const std::string& s, double size, Font f) { return layout(s, size, f).w; }
 void Canvas::text(double x, double y, const std::string& s, double size, Col k, Align a, Font f) {
     if (s.empty()) return; Run r = layout(s, size, f); double ox = a == L ? 0 : a == C ? -r.w / 2 : -r.w;
+    if (textBars) { uint64_t h = 1469598103934665603ull; auto mix = [&](const void* p, size_t n) { for (size_t i = 0; i < n; i++) h = (h ^ ((const uint8_t*)p)[i]) * 1099511628211ull; }; mix(s.data(), s.size()); mix(&k, sizeof k); mix(&size, sizeof size); CGContextSetRGBFillColor(c, (h & 255) / 255., (h >> 8 & 255) / 255., (h >> 16 & 255) / 255., 1); CGContextFillRect(c, CGRectMake(x + ox, y - size / 2, std::max(r.w, size), size)); return; }
     Face& F = face(f); fkText(c, k); CGContextSetFont(c, F.font); CGContextSetFontSize(c, size / F.cap); CGContextSetTextDrawingMode(c, kCGTextFill);
     CGContextSetTextMatrix(c, CGAffineTransformMake(1, 0, 0, -1, 0, 0));
     for (auto& p : r.p) { p.x += x + ox; p.y = -(y + size / 2); }
@@ -123,6 +124,7 @@ void Canvas::text(double x, double y, const std::string& s, double size, Col k, 
 }
 void Canvas::textHalo(double x, double y, const std::string& s, double size, Col k_, Align a, double halo) {
     if (s.empty()) return; Run r = layout(s, size, Font::Mono); double ox = a == L ? 0 : a == C ? -r.w / 2 : -r.w;
+    if (textBars) { uint64_t h = 1469598103934665603ull; auto mix = [&](const void* p, size_t n) { for (size_t i = 0; i < n; i++) h = (h ^ ((const uint8_t*)p)[i]) * 1099511628211ull; }; mix(s.data(), s.size()); mix(&k_, sizeof k_); mix(&size, sizeof size); CGContextSetRGBFillColor(c, (h & 255) / 255., (h >> 8 & 255) / 255., (h >> 16 & 255) / 255., 1); CGContextFillRect(c, CGRectMake(x + ox, y - size / 2, std::max(r.w, size), size)); return; }
     Face& F = face(Font::Mono); CGContextSetFont(c, F.font); CGContextSetFontSize(c, size / F.cap); CGContextSetTextMatrix(c, CGAffineTransformMake(1, 0, 0, -1, 0, 0));
     for (auto& p : r.p) { p.x += x + ox; p.y = -(y + size / 2); }
     // black halo from cached glyph bitmaps drawn at 8 offsets (stroked glyphs are ~50x slower)

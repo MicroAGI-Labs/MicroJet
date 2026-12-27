@@ -1,0 +1,11 @@
+{
+ "name": "microagi Cheat line",
+ "registration": "HB-BGH",
+ "textures": [
+  "fuselage_basecolor.jpg",
+  "wing_basecolor.jpg",
+  "tail_basecolor.jpg",
+  "nacelle_basecolor.jpg",
+  "decals.png"
+ ]
+}

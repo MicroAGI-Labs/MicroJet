@@ -3,9 +3,11 @@ usage: fit_type.py <type> [--write] [--start '{"cdhl":1.05}'] [--par cdhl,slip,t
 import fcntl, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "../../..")); sys.path.insert(0, HERE); os.chdir(ROOT)
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "../../..")); os.chdir(ROOT)
+if any(a.startswith("b7") for a in sys.argv): HERE = os.path.join(os.path.dirname(HERE), "boeing")          # the Boeing generator has the same interface
+sys.path.insert(0, HERE)
 import gen_fdm as g, gen_engine as ge
-EXE = os.environ.get("FDM_TEST", "build/fdm/fdm_test")
+EXE = os.environ.get("FDM_TEST", "build/fdmb/fdm_test" if HERE.endswith("boeing") else "build/fdm/fdm_test")
 AFM = {"a340-300": 1.07, "a340-200": 1.07}      # the A340-300 chart is 7 % shorter than the flight-manual distances in the BEA report on F-GLZU (236.3 t, 8000 ft: 35 ft after 3318 m, times 1.15) and than the 3000 m Airbus quotes at 276.5 t
 def run(d, *a): return subprocess.run(["taskpolicy", "-b", EXE, "--dir=" + d, *map(str, a)], capture_output=True, text=True).stdout
 def build(t, tune, root): os.makedirs(os.path.join(root, t), exist_ok=True); k = g.Type(t, tune); k.write(root); return os.path.join(root, t)
@@ -13,7 +15,7 @@ def chart(c, alt, w):
     for q in c:
         if abs(q["alt_ft"] - alt) < 1: return float(np.interp(w, q["w"], q["len_m"])) if q["w"][0] - .1 <= w <= q["w"][-1] + .1 else None
 def points(k):
-    ch = json.load(open(os.path.join(HERE, "charts.json")))[k.t]; P = []; top = lambda c, a: min([q["w"][-1] for q in c if abs(q["alt_ft"] - a) < 1] + [k.p["mtow"] / 1000])
+    ch = k.published() if HERE.endswith("boeing") else json.load(open(os.path.join(HERE, "charts.json")))[k.t]; P = []; top = lambda c, a: min([q["w"][-1] for q in c if abs(q["alt_ft"] - a) < 1] + [k.p["mtow"] / 1000])
     for alt, isa, c, fr in ((0, 0, "tofl", (1, .93, .85, .77)), (4000, 0, "tofl", (.95, .85)), (8000, 0, "tofl", (.93,)), (0, 15, "tofl15", (.96,))):
         if not any(abs(q["alt_ft"] - alt) < 1 for q in ch[c]): continue
         for f in fr:
@@ -31,7 +33,7 @@ def score(t, tune, pool, say=False):
     return c, e, ls
 if __name__ == "__main__":
     t = sys.argv[1]; arg = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d; par = arg("--par", "cdhl,slip,tmach").split(","); x = {"cdhl": 1.05, "slip": .030, "tmach": .0}; x = {k: x.get(k, 1.0) for k in par}; x.update({k: v for k, v in g.TUNE.get(t, {}).items() if k in par}); x.update(json.loads(arg("--start", "{}"))); step = {k: .05 for k in par}; step["slip"] = .004; step["tmach"] = .04; step["clto"] = .04
-    lim = {"cdhl": (.8, 1.5), "slip": (.015, .045), "tmach": ge.lapse_band(g.Type(t, {}).p["engine"]), "clto": (.84, 1.06)}; x = {k: float(np.clip(v, *lim.get(k, (.5, 2)))) for k, v in x.items()}; print("bounds", lim, flush=True)
+    lim = {"cdhl": (.8, 1.5), "slip": (.015, .045), "brake": (.7, 1.6), "tmach": ge.lapse_band(g.Type(t, {}).p["engine"]) if not HERE.endswith("boeing") else (-.12, .12), "clto": (.84, 1.06)}; x = {k: float(np.clip(v, *lim.get(k, (.5, 2)))) for k, v in x.items()}; print("bounds", lim, flush=True)
     with ThreadPoolExecutor(int(arg("--jobs", "6"))) as pool:                                              # Gauss-Newton: one flight programme for each parameter gives the slopes, then the best fit
         best, e, ls = score(t, x, pool)
         for rnd in range(int(arg("--rounds", "2"))):

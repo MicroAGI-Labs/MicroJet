@@ -1,0 +1,3882 @@
+{
+ "id": "b777-300er",
+ "identity": {
+  "title": {
+   "v": "Boeing 777-300ER",
+   "q": "E",
+   "note": "display name"
+  },
+  "tc_name": {
+   "v": "777-300ER",
+   "q": "P",
+   "src": "easa",
+   "note": "p. 25"
+  },
+  "engine": {
+   "v": "GE90-115B (also listed as GE90-115BL in Boeing documents), 2 engines",
+   "q": "P",
+   "src": "easa",
+   "note": "p. 25"
+  },
+  "first_flight": {
+   "v": "2003-02-24",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "certified": {
+   "v": "2004-03-16",
+   "q": "P",
+   "src": "easa",
+   "note": "EASA/FAA certification date in the sheet"
+  },
+  "winglets": {
+   "v": "none: raked wing tips; the outer wing tip lies outside the 60.9 m span of the 777-300",
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18"
+  },
+  "sister_types_in_reports": {
+   "v": "777-300 (GCAA) has the same fuselage length but the short wing, Trent 892, no semi-levered gear; 777-200ER (NTSB, AAIB) has the same cross section, wing box, laws and flight deck",
+   "q": "D",
+   "src": "gcaa",
+   "also": [
+    "ntsb",
+    "ba38"
+   ],
+   "note": "used where the -300ER itself has no published value"
+  }
+ },
+ "weights": {
+  "mtow": {
+   "v": 351534,
+   "q": "P",
+   "src": "acap",
+   "also": [
+    "easa"
+   ],
+   "note": "775,000 lb; ACAP PDF p. 16, EASA p. 26 (optional weight). Basic EASA MTOW 340,194 kg (750,000 lb)"
+  },
+  "max_ramp": {
+   "v": 352441,
+   "q": "P",
+   "src": "acap",
+   "also": [
+    "easa"
+   ],
+   "note": "777,000 lb"
+  },
+  "mlw": {
+   "v": 251290,
+   "q": "P",
+   "src": "acap",
+   "also": [
+    "easa"
+   ],
+   "note": "554,000 lb"
+  },
+  "mzfw": {
+   "v": 239950,
+   "q": "P",
+   "src": "easa",
+   "also": [
+    "ansv"
+   ],
+   "note": "529,000 lb; EASA p. 26 and ANSV p. 5. The airport planning document says 237,682 kg (524,000 lb), PDF p. 16"
+  },
+  "oew": {
+   "v": 167829,
+   "q": "E",
+   "note": "370,000 lb: figure of older Boeing planning documents, seen again on public pages (166,440 to 168,560 kg); Rev G no longer states it. Airline aircraft in service are heavier, near 170 to 175 t"
+  },
+  "zero_fuel_weight_sample": {
+   "v": 219460,
+   "q": "P",
+   "src": "ansv",
+   "note": "load sheet of the PT-MUG flight, passengers and freight included; the \"maximum payload 28,625 kg\" of that report cannot be the structural payload"
+  },
+  "fuel_total": {
+   "v": 145570,
+   "q": "P",
+   "src": "acap",
+   "note": "47,890 US gal = 181,283 l at 0.803 kg/l (6.7 lb/gal); PT-MUG lists 145,538 kg (ANSV p. 5)"
+  },
+  "max_payload": {
+   "v": 72121,
+   "q": "D",
+   "src": "easa",
+   "note": "MZFW 239,950 minus the estimated empty weight 167,829; airport planning: 69,853 with MZFW 237,682"
+  },
+  "pax_typical": {
+   "v": 370,
+   "q": "P",
+   "src": "acap",
+   "note": "three classes 339 to 370 depending on the layout; exit limit 550 (EASA p. 26)"
+  },
+  "min_flight_weight": {
+   "v": null,
+   "q": "E",
+   "note": "not found"
+  }
+ },
+ "geometry": {
+  "length": {
+   "v": 73.86,
+   "q": "P",
+   "src": "acap",
+   "note": "PDF p. 18, drawing 2.2.2"
+  },
+  "fuselage_length": {
+   "v": 73.08,
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18"
+  },
+  "span": {
+   "v": 64.8,
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18"
+  },
+  "height": {
+   "v": [
+    18.24,
+    18.85
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "p. 21, letter K, min and max over loading; EASA says 18.5"
+  },
+  "wing_area": {
+   "v": 427.8,
+   "q": "P",
+   "src": "easa",
+   "note": "p. 25: 4,605 sq ft, reference area without the raked tips"
+  },
+  "wing_area_with_tips": {
+   "v": 436.8,
+   "q": "E",
+   "note": "widely quoted gross area with raked tips; not in the certificate"
+  },
+  "mac": {
+   "v": 7.08,
+   "q": "P",
+   "src": "easa",
+   "note": "278.5 in, p. 26"
+  },
+  "lemac_x": {
+   "v": 32.82,
+   "q": "E",
+   "note": "body station 1384.5 in with the station zero 92.5 in ahead of the nose (memory of the FAA sheet T00001SE, original not obtained). Puts the main gear at 60.6 % MAC and the maximum taxi weight centre of gravity at 27 % MAC, which fits the loads in the ACAP and 29.7 to 30 % at 328.9 t in ANSV p. 8/32"
+  },
+  "nose_gear_x": {
+   "v": 5.89,
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18"
+  },
+  "wheelbase": {
+   "v": 31.22,
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18, to the centre of the six-wheel truck"
+  },
+  "main_gear_x": {
+   "v": 37.11,
+   "q": "D",
+   "src": "acap",
+   "note": "5.89 + 31.22"
+  },
+  "track": {
+   "v": 10.97,
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18"
+  },
+  "tyre_main": {
+   "v": {
+    "size": "52x21.0R22 36PR",
+    "diameter": 1.321,
+    "width": 0.533,
+    "count": 12,
+    "psi": 221
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "p. 137; metres from the size code"
+  },
+  "tyre_nose": {
+   "v": {
+    "size": "43x17.5R17 32PR",
+    "diameter": 1.092,
+    "width": 0.445,
+    "count": 2,
+    "psi": 218
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "p. 137"
+  },
+  "bogie": {
+   "v": {
+    "wheels_per_truck": 6,
+    "axles": 3,
+    "axle_spacing": 1.46,
+    "twin_spacing": 1.4
+   },
+   "q": "E",
+   "note": "six wheels per truck is published (GCAA p. 20); spacings from memory, the drawing on ACAP p. 137 shows them"
+  },
+  "truck_tilt": {
+   "v": {
+    "extended_deg": 13,
+    "retraction_deg": -5,
+    "untilt_signal_deg": 10
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 20 (777-300): 13 deg toes up for landing, 5 deg toes down for retraction. The -300ER truck is held by the semi-levered actuator, same directions"
+  },
+  "fuselage_width": {
+   "v": 6.2,
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18"
+  },
+  "fuselage_height": {
+   "v": 6.2,
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18"
+  },
+  "tailplane_span": {
+   "v": 21.53,
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18"
+  },
+  "tailplane_area": {
+   "v": 101.26,
+   "q": "P",
+   "src": "jenk",
+   "note": "777-300, same tail"
+  },
+  "tailplane_arm": {
+   "v": 32.95,
+   "q": "P",
+   "src": "jenk",
+   "note": "777-300"
+  },
+  "fin_area": {
+   "v": 53.23,
+   "q": "P",
+   "src": "jenk"
+  },
+  "fin_arm": {
+   "v": 31.65,
+   "q": "P",
+   "src": "jenk"
+  },
+  "fin_height": {
+   "v": 9.24,
+   "q": "P",
+   "src": "jenk"
+  },
+  "wing_sweep_c4": {
+   "v": 31.6,
+   "q": "P",
+   "src": "jenk",
+   "note": "777 family"
+  },
+  "wing_taper": {
+   "v": 0.149,
+   "q": "P",
+   "src": "jenk",
+   "note": "777 family without raked tips"
+  },
+  "wing_body_le_x": {
+   "v": 26.89,
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18: leading edge at the body side"
+  },
+  "wing_tip_x": {
+   "v": {
+    "le": 48.5,
+    "te": 49.11
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18"
+  },
+  "engine_xyz": {
+   "v": [
+    25.76,
+    9.61,
+    null
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18: inlet lip x, engine centreline y; nacelle clearance 0.73 to 0.99 m (p. 21)"
+  },
+  "nacelle_width": {
+   "v": 3.96,
+   "q": "P",
+   "src": "acap",
+   "note": "p. 18"
+  },
+  "tail_strike_deg": {
+   "v": {
+    "slg_operative": 10.0,
+    "slg_inoperative": 8.9
+   },
+   "q": "E",
+   "src": "study",
+   "also": [
+    "ansv"
+   ],
+   "note": "body attitude at contact with wheels on the ground (study notes quoting FCTM 3.10); PT-MUG scraped with 8.3 to 11.4 deg in rotation, struts extending (ANSV p. 33-36)"
+  },
+  "liftoff_attitude": {
+   "v": {
+    "deg": 8.5,
+    "min_tail_clearance_m": 0.76
+   },
+   "q": "E",
+   "src": "study",
+   "note": "flaps 5, 15 and 20, all engines, semi-levered gear working"
+  },
+  "cg_limits_pct": {
+   "v": {
+    "at_max_taxi_weight": [
+     27.1,
+     27.3
+    ]
+   },
+   "q": "D",
+   "src": "acap",
+   "note": "p. 138: nose load 59,019 lb at the forward limit, main 359,207 lb per strut at the aft limit, 777,000 lb, with the estimated LEMAC. The envelope is nearly a point at this weight"
+  },
+  "cg_limits_light_pct": {
+   "v": [
+    14,
+    44
+   ],
+   "q": "E",
+   "note": "take-off/landing envelope at medium weights; the crosswind table in the study notes ends at 39 % and an \"aft limit\" column behind it"
+  },
+  "ground_clearances": {
+   "v": {
+    "A_fwd_fuselage_top": [
+     8.46,
+     8.78
+    ],
+    "B_door1_sill": [
+     4.8,
+     5.13
+    ],
+    "C_fwd_belly": [
+     2.88,
+     3.19
+    ],
+    "D_door2_sill": [
+     4.92,
+     5.2
+    ],
+    "E_engine": [
+     0.73,
+     0.99
+    ],
+    "F_door3_sill": [
+     5.11,
+     5.32
+    ],
+    "G_aft_cargo": [
+     3.19,
+     3.58
+    ],
+    "H_bulk_cargo": [
+     3.32,
+     3.76
+    ],
+    "J_door5_sill": [
+     5.19,
+     5.66
+    ],
+    "K_tail": [
+     18.24,
+     18.85
+    ],
+    "L_tailplane": [
+     7.29,
+     7.9
+    ],
+    "M_wing_tip": [
+     7.79,
+     8.43
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "p. 21, metres min and max; the letter names are my reading of the drawing"
+  },
+  "turning_radii_m": {
+   "v": {
+    "nose_steer_deg": [
+     30,
+     70
+    ],
+    "R1_inner_gear": [
+     46.5,
+     4.7
+    ],
+    "R2_outer_gear": [
+     59.5,
+     17.6
+    ],
+    "R3_nose_gear": [
+     62.1,
+     33.7
+    ],
+    "R4_wing_tip": [
+     86.4,
+     45.2
+    ],
+    "R5_nose": [
+     64.7,
+     38.0
+    ],
+    "R6_tail_tip": [
+     73.6,
+     42.8
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "p. 79"
+  },
+  "turn_180_width_m": {
+   "v": 56.5,
+   "q": "P",
+   "src": "acap",
+   "note": "p. 80, at 64 deg effective steering"
+  }
+ },
+ "limits": {
+  "vmo": {
+   "v": 330,
+   "q": "E",
+   "src": "cards",
+   "also": [
+    "jenk"
+   ],
+   "note": "KIAS. The certificate sheet refers to the flight manual. Two card decks disagree: 330 kt, or 350 kt for the -300ER; 330/.87 is published for 777-200/-300 (jenk). Use 330"
+  },
+  "mmo": {
+   "v": 0.89,
+   "q": "E",
+   "src": "cards",
+   "note": "cards: .87 for the -200, .89 for the -300ER"
+  },
+  "vd": {
+   "v": null,
+   "q": "E",
+   "note": "not found"
+  },
+  "md": {
+   "v": null,
+   "q": "E",
+   "note": "not found"
+  },
+  "vfe": {
+   "v": {
+    "1": 265,
+    "5": 245,
+    "15": 230,
+    "20": 225,
+    "25": 200,
+    "30": 180
+   },
+   "q": "E",
+   "src": "cards",
+   "note": "two decks agree. For comparison the 777-200ER in NTSB p. 20: 1 255, 5 235, 20 195, 30 170"
+  },
+  "vfe_777_200er": {
+   "v": {
+    "1": 255,
+    "5": 235,
+    "20": 195,
+    "30": 170
+   },
+   "q": "P",
+   "src": "ntsb",
+   "note": "p. 20"
+  },
+  "vlo_ret": {
+   "v": 270,
+   "q": "E",
+   "src": "cards"
+  },
+  "vlo_ext": {
+   "v": 270,
+   "q": "E",
+   "src": "cards"
+  },
+  "mlo": {
+   "v": 0.82,
+   "q": "E",
+   "src": "cards"
+  },
+  "vle": {
+   "v": 270,
+   "q": "E",
+   "src": "cards"
+  },
+  "mle": {
+   "v": 0.82,
+   "q": "E",
+   "src": "cards"
+  },
+  "turbulence_speed": {
+   "v": {
+    "below_25000ft": 270,
+    "above_25000ft": 280,
+    "mach": 0.82,
+    "margin_over_min_manoeuvre": 15
+   },
+   "q": "E",
+   "src": "cards"
+  },
+  "max_operating_alt": {
+   "v": 43100,
+   "q": "P",
+   "src": "easa",
+   "note": "p. 26"
+  },
+  "max_flap_alt": {
+   "v": 20000,
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "max_takeoff_landing_alt": {
+   "v": 8400,
+   "q": "E",
+   "src": "cards"
+  },
+  "crosswind_takeoff": {
+   "v": {
+    "demonstrated": 38,
+    "guideline_dry": 40
+   },
+   "q": "E",
+   "src": "study",
+   "also": [
+    "cards"
+   ],
+   "note": "38 kt demonstrated in the flight manual; guidelines up to 40 kt at forward centre of gravity and high weight"
+  },
+  "crosswind_land": {
+   "v": 38,
+   "q": "E",
+   "src": "cards"
+  },
+  "crosswind_autoland": {
+   "v": 25,
+   "q": "E",
+   "src": "cards"
+  },
+  "headwind_autoland": {
+   "v": 25,
+   "q": "E",
+   "src": "cards"
+  },
+  "tailwind": {
+   "v": 15,
+   "q": "E",
+   "src": "cards",
+   "note": "-200ER 10 kt"
+  },
+  "crosswind_takeoff_guide": {
+   "v": {
+    "cg_pct": [
+     30,
+     35,
+     39,
+     "aft limit"
+    ],
+    "dry": {
+     "250t": [
+      40,
+      40,
+      40,
+      29
+     ],
+     "215t": [
+      40,
+      40,
+      33,
+      24
+     ],
+     "180t": [
+      40,
+      33,
+      28,
+      22
+     ]
+    },
+    "wet": {
+     "250t": [
+      40,
+      40,
+      34,
+      25
+     ],
+     "215t": [
+      40,
+      34,
+      29,
+      21
+     ],
+     "180t": [
+      35,
+      29,
+      24,
+      20
+     ]
+    }
+   },
+   "q": "E",
+   "src": "study",
+   "note": "guidelines of the training manual as copied in the study notes; not limits"
+  },
+  "ground_power_wind": {
+   "v": {
+    "wind_30_to_45kt_max_n1": 70
+   },
+   "q": "E",
+   "src": "cards",
+   "note": "above 30 kt crosswind or tailwind on the ground"
+  },
+  "load_factors": {
+   "v": {
+    "flaps_up": [
+     -1.0,
+     2.5
+    ],
+    "flaps_down": [
+     0.0,
+     2.0
+    ]
+   },
+   "q": "E",
+   "src": "cards",
+   "note": "also the certification standard of CS/FAR 25"
+  },
+  "tyre_speed": {
+   "v": {
+    "mph": 235,
+    "kt": 204
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "p. 54 ff.: tyre speed limit in the take-off charts"
+  },
+  "runway_slope_pct": {
+   "v": 2,
+   "q": "E",
+   "src": "cards"
+  },
+  "autopilot_min_after_takeoff_ft": {
+   "v": 200,
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "door_wind": {
+   "v": {
+    "moving": 40,
+    "open": 65
+   },
+   "q": "E",
+   "src": "cards"
+  },
+  "fuel_temp": {
+   "v": {
+    "max_c": 49,
+    "min_takeoff_c": -40,
+    "above_freezing_c": 3
+   },
+   "q": "E",
+   "src": "cards"
+  },
+  "flch_use": {
+   "v": "not after the final approach fix, not below 1,500 ft on a visual approach",
+   "q": "E",
+   "src": "study",
+   "note": "operator rule after Asiana 214"
+  }
+ },
+ "flaps": {
+  "detents": {
+   "v": [
+    "UP",
+    "1",
+    "5",
+    "15",
+    "20",
+    "25",
+    "30"
+   ],
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 14-15: seven positions, gates at 20 and at 1"
+  },
+  "gates": {
+   "v": {
+    "20": "stops retraction past the go-around setting",
+    "1": "stops retraction of the slats past mid range"
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 15"
+  },
+  "flap_deg": {
+   "v": {
+    "UP": 0,
+    "1": 0,
+    "5": 5,
+    "15": 15,
+    "20": 20,
+    "25": 25,
+    "30": 30
+   },
+   "q": "D",
+   "src": "quiz",
+   "note": "flaps 1 moves only the slats; from 5 on the detent name is the nominal angle of the trailing edge flaps"
+  },
+  "slats": {
+   "v": {
+    "UP": "retracted",
+    "1": "mid (sealed)",
+    "5": "mid",
+    "15": "mid",
+    "20": "mid",
+    "25": "full (gapped)",
+    "30": "full (gapped)"
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "flaperon_droop": {
+   "v": "droop with the flaps at 5 and more; ailerons droop too at 5, 15 and 20",
+   "q": "E",
+   "src": "quiz"
+  },
+  "flaperon_droop_deg": {
+   "v": {
+    "5": 10,
+    "15": 20,
+    "20": 25,
+    "25": 31,
+    "30": 31
+   },
+   "q": "E",
+   "note": "order of magnitude only, no source"
+  },
+  "aileron_droop_deg": {
+   "v": {
+    "5": 5,
+    "15": 10,
+    "20": 10,
+    "25": 0,
+    "30": 0
+   },
+   "q": "E",
+   "note": "order of magnitude only, no source"
+  },
+  "takeoff_flaps": {
+   "v": [
+    "5",
+    "15",
+    "20"
+   ],
+   "q": "P",
+   "src": "acap",
+   "also": [
+    "ansv"
+   ],
+   "note": "ACAP p. 54-57 use 15 and 20; PT-MUG took off with 5 (ANSV p. 32)"
+  },
+  "landing_flaps": {
+   "v": [
+    "25",
+    "30"
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "pp. 70, 71"
+  },
+  "non_normal_landing_flaps": {
+   "v": "20",
+   "q": "E",
+   "src": "study"
+  },
+  "type": {
+   "v": "double-slotted inboard and single-slotted outboard flaps, flaperon between them; slats over the whole leading edge, sealed by a Krueger flap at the pylon",
+   "q": "P",
+   "src": "jenk",
+   "also": [
+    "quiz"
+   ]
+  },
+  "power": {
+   "v": "primary: centre hydraulic system; secondary: electric motors, automatic when the primary fails; alternate: electric, ALTN FLAPS ARM + selector RET/OFF/EXT",
+   "q": "E",
+   "src": "quiz",
+   "also": [
+    "study"
+   ]
+  },
+  "alternate_mode": {
+   "v": {
+    "max": "20",
+    "slats": "mid",
+    "protection": "none: no asymmetry protection, no autoslat, no load relief"
+   },
+   "q": "E",
+   "src": "study"
+  },
+  "extension_times_s": {
+   "v": {
+    "0-1": 18,
+    "1-5": 12,
+    "5-15": 9,
+    "15-20": 6,
+    "20-25": 12,
+    "25-30": 5
+   },
+   "q": "E",
+   "note": "no source; alternate extension takes several times as long"
+  },
+  "load_relief": {
+   "v": {
+    "function": "above the placard speed of the detent the flaps retract to a safer setting, not beyond 5; return when the speed falls",
+    "message": "FLAP LOAD RELIEF",
+    "mode": "primary only"
+   },
+   "q": "E",
+   "src": "quiz",
+   "also": [
+    "study"
+   ]
+  },
+  "autoslat": {
+   "v": "stall warning with slats at mid extends them fully, back at mid some seconds after the warning ends; primary mode only",
+   "q": "E",
+   "src": "study"
+  },
+  "asymmetry_protection": {
+   "v": "drive stops on asymmetry or uncommanded motion (FLAPS DRIVE, SLATS DRIVE)",
+   "q": "E",
+   "src": "quiz"
+  },
+  "indicator": {
+   "v": "on EICAS, appears when the lever leaves UP, blank 10 s after all surfaces are up",
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 16"
+  }
+ },
+ "surfaces": {
+  "aileron": {
+   "v": {
+    "up_deg": 33,
+    "down_deg": 19,
+    "outboard": "locked at about the flaps-up manoeuvring speed (about 235 to 240 kt)"
+   },
+   "q": "E",
+   "src": "bartley",
+   "note": "angles are an estimate; the lock-out rule is in Bartley PDF p. 11"
+  },
+  "flaperon": {
+   "v": {
+    "up_deg": 11,
+    "down_deg": 37
+   },
+   "q": "E",
+   "note": "estimate; works at all speeds"
+  },
+  "roll_mix": {
+   "v": "low speed: ailerons, flaperons and spoilers; high speed: flaperons and spoilers, with outboard ailerons and spoilers 5 and 10 locked",
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 11"
+  },
+  "elevator": {
+   "v": {
+    "up_deg": 33,
+    "down_deg": 27
+   },
+   "q": "E",
+   "note": "estimate"
+  },
+  "rudder": {
+   "v": {
+    "max_deg": 27.3,
+    "tab_ratio": 2.0
+   },
+   "q": "E",
+   "note": "estimate; tab on the lower part"
+  },
+  "rudder_reduction": {
+   "v": "rudder ratio changer: authority falls with airspeed; in secondary and direct mode two steps set by the flap position",
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 10-11 (first part)"
+  },
+  "stabiliser": {
+   "v": {
+    "nose_up_trim_deg": -11,
+    "nose_down_trim_deg": 4,
+    "units": "units = 4 - angle in degrees",
+    "range_units": [
+     0,
+     15
+    ]
+   },
+   "q": "E",
+   "src": "ansv",
+   "note": "range from memory. PT-MUG recorded a stabiliser of -1.148 deg for take-off at 30 % MAC, flaps 5, 328.9 t (ANSV p. 32), which is 5.1 units with this scale, a normal value"
+  },
+  "stabiliser_takeoff_sample": {
+   "v": {
+    "deg": -1.148,
+    "cg_pct": 30,
+    "weight_t": 328.9,
+    "flaps": "5"
+   },
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 32"
+  },
+  "green_band": {
+   "v": "three bands (nose down, middle, nose up) chosen by weight, centre of gravity and thrust from the FMC; shown only on the ground; CONFIG STABILIZER when outside",
+   "q": "E",
+   "src": "quiz"
+  },
+  "stab_actuation": {
+   "v": "two hydraulic motors on one jackscrew (left/centre and right system through two trim control modules)",
+   "q": "P",
+   "src": "bartley",
+   "also": [
+    "bea"
+   ],
+   "note": "Bartley PDF p. 5; BEA p. 17"
+  },
+  "spoilers": {
+   "v": {
+    "per_side": 7,
+    "numbers": "1-7 left, 8-14 right",
+    "mechanical_backup": "4 and 11 by cable from the captain wheel; as speedbrake only stowed or full",
+    "locked_at_high_speed": "5 and 10"
+   },
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF pp. 5, 7, 11"
+  },
+  "spoiler_max_deg": {
+   "v": {
+    "ground": 60,
+    "roll": 60,
+    "speedbrake_air": 45
+   },
+   "q": "E",
+   "src": "gcaa",
+   "note": "lever travel to UP is 60 deg (GCAA p. 20); panel angles estimated"
+  },
+  "speedbrake_lever": {
+   "v": {
+    "positions": [
+     "DOWN",
+     "ARMED",
+     "UP"
+    ],
+    "up_deg": 60,
+    "auto_deploy_s": 1.5
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "pp. 15, 20: 60 deg from ARM to UP in 1.5 s"
+  },
+  "auto_speedbrake": {
+   "v": "lever armed, main gear height below 5 ft, both weight-on-wheels or both trucks untilted, thrust levers idle; stows again if a condition is lost or a lever is advanced",
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 20"
+  },
+  "alternate_pitch_trim": {
+   "v": "levers on the pedestal, cable to the stabiliser modules, stronger than the wheel switches",
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 7"
+  },
+  "wheel": {
+   "v": {
+    "max_deg": 65,
+    "breakout_kg": 2,
+    "max_kg": 6,
+    "note": "force does not change with speed"
+   },
+   "q": "P",
+   "src": "bea",
+   "note": "pp. 9, 22"
+  },
+  "column": {
+   "v": {
+    "force_low_speed_kg": [
+     2.9,
+     19.6
+    ],
+    "force_high_speed_max_kg": 45.4,
+    "feel_increases_above_kt": 150,
+    "recorded_range_deg": [
+     -8,
+     8
+    ]
+   },
+   "q": "P",
+   "src": "bea",
+   "note": "pp. 19-20, 34; range seen in figure 10 p. 29, not the stops"
+  },
+  "dual_control": {
+   "v": {
+    "column_split_lb": 50,
+    "wheel_split_lb": 50,
+    "spring_lb": 25,
+    "surface_command": "mean of both pilots"
+   },
+   "q": "P",
+   "src": "bea",
+   "note": "pp. 20-23, 39"
+  },
+  "pedal": {
+   "v": "rudder trim selector on the pedestal, automatic zero of the trim on the take-off roll does not exist on the 777; manual cancel button MAN TRIM CANCEL",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "actuators": {
+   "v": {
+    "elevator": "2 per side",
+    "aileron": "2 each",
+    "flaperon": "2 each",
+    "rudder": 3,
+    "spoiler": "1 per panel",
+    "stabiliser": "2 motors"
+   },
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 5"
+  }
+ },
+ "control": {
+  "type": {
+   "v": "fly-by-wire: 4 actuator control electronics (L1, L2, C, R), 3 primary flight computers with 3 lanes each, three ARINC 629 buses",
+   "q": "P",
+   "src": "bartley",
+   "also": [
+    "bea"
+   ],
+   "note": "Bartley PDF p. 4; BEA p. 16-17"
+  },
+  "normal_pitch": {
+   "v": "C*U: the column commands a mix of pitch rate (low speed) and load factor (high speed); a speed term returns the aircraft to the trim reference speed; no trim change with flaps, gear, speedbrake or thrust",
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF pp. 9-10"
+  },
+  "trim": {
+   "v": {
+    "air": "wheel switches move the trim reference speed; computers move the elevator, then the stabiliser off-loads it",
+    "ground": "switches move the stabiliser directly",
+    "limits": "reference speed stays between the minimum speed and VMO/MMO"
+   },
+   "q": "P",
+   "src": "bartley",
+   "also": [
+    "ntsb"
+   ],
+   "note": "Bartley PDF p. 9-10. NTSB p. 103: reference speed 170 kt when the autopilot of flight 214 was disconnected"
+  },
+  "turn_compensation": {
+   "v": "level turns need almost no column force",
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 10"
+  },
+  "turn_compensation_bank_deg": {
+   "v": 30,
+   "q": "E",
+   "src": "quiz"
+  },
+  "flare": {
+   "v": "landing flare compensation makes flare and landing feel like a conventional aircraft (steady back pressure needed)",
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 10"
+  },
+  "stall_protection": {
+   "v": "nose-up trim stops at the minimum manoeuvring speed (top of the amber band); below it a steady pull is needed and the force grows; the pilot can still go to the stall",
+   "q": "P",
+   "src": "bartley",
+   "also": [
+    "ntsb"
+   ],
+   "note": "Bartley PDF p. 3, 10; NTSB p. 20 ff., 69"
+  },
+  "overspeed_protection": {
+   "v": "nose-down trim stops at VMO/MMO; a steady push is needed to go faster",
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 10"
+  },
+  "bank_protection": {
+   "v": {
+    "action": "wheel force rises strongly at the boundary, the backdrive turns the wheel back",
+    "override": "the pilot can roll on with more force"
+   },
+   "q": "P",
+   "src": "bartley",
+   "also": [
+    "bea"
+   ],
+   "note": "Bartley PDF p. 3; BEA p. 18 for the backdrive"
+  },
+  "bank_protection_numbers": {
+   "v": {
+    "boundary_deg": 35,
+    "returns_inside_deg": 30,
+    "off": "A/P DISENGAGE bar down"
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "thrust_asymmetry": {
+   "v": {
+    "name": "TAC, thrust asymmetry compensation",
+    "starts_at_thrust_difference_pct": 10,
+    "min_speed_kt": 80,
+    "off": "reverse thrust, engine data lost, THRUST ASYM COMP switch"
+   },
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 10-11; leaves a small yaw as a cue and moves the pedals (memory)"
+  },
+  "yaw": {
+   "v": "yaw damper and turn coordination, gust suppression from pressure sensors on the fin, wheel to rudder crosstie at low speed",
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 10-11"
+  },
+  "crosstie": {
+   "v": {
+    "max_kt": 210,
+    "max_rudder_deg": 8
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "tail_strike_protection": {
+   "v": {
+    "action": "the computers estimate the tail clearance in take-off and landing and reduce the nose-up elevator",
+    "authority_units": 10,
+    "feel": "no movement of the column",
+    "override": "pull more"
+   },
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 9 from the FCOM 9.20.13; active from 8.3 deg and 160 kt with 6 to 9 units in the accident, p. 33"
+  },
+  "semi_levered_gear": {
+   "v": "actuator holds the truck so that the aircraft turns about the aft axle in rotation: higher attitude and lift-off earlier; only -300ER (and 787-10)",
+   "q": "E",
+   "src": "study",
+   "note": "AAIB/BEA describe it in words only; effect 8.9 to 10 deg tail contact"
+  },
+  "autopilot_backdrive": {
+   "v": "six backdrive motors move columns, wheels and pedals with the autopilot and for bank protection; slip clutches",
+   "q": "P",
+   "src": "bea",
+   "note": "pp. 17-18"
+  },
+  "secondary": {
+   "v": {
+    "when": "automatic, for example when all air data are lost",
+    "lost": "envelope protection and other functions"
+   },
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 9"
+  },
+  "secondary_details": {
+   "v": {
+    "lost": "autopilot, thrust asymmetry compensation, turn compensation, gust suppression, tail strike protection, auto speedbrake",
+    "feel": "elevator and rudder gains set by flap position; trim switches move the stabiliser directly",
+    "message": "FLIGHT CONTROL MODE"
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "direct": {
+   "v": {
+    "when": "all flight computers lost or PRIMARY FLIGHT COMPUTERS DISC",
+    "path": "wheel and column positions go through the actuator electronics to the surfaces"
+   },
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 9; handling close to secondary mode; message PRI FLIGHT COMPUTERS (quiz)"
+  },
+  "mechanical": {
+   "v": "cables: stabiliser from the alternate pitch trim levers, spoilers 4 and 11 from the wheel",
+   "q": "P",
+   "src": "bartley",
+   "note": "PDF p. 7"
+  },
+  "stick_shaker": {
+   "v": {
+    "777_200er_flaps30": "108 kt with a calculated stall speed of 104 kt at 186.4 t (4 %)",
+    "777_200er_flaps25": "110 kt with 106 kt"
+   },
+   "q": "P",
+   "src": "ba38",
+   "note": "p. 10; computed by the warning electronics from angle of attack, flaps and thrust"
+  },
+  "pusher": {
+   "v": "none",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  }
+ },
+ "stall": {
+  "measured_777_200er": {
+   "v": {
+    "weight_t": 186.372,
+    "flaps_30_kt": 104,
+    "flaps_25_kt": 106,
+    "shaker_30_kt": 108,
+    "shaker_25_kt": 110
+   },
+   "q": "P",
+   "src": "ba38",
+   "note": "p. 10, calculated by the manufacturer for G-YMMM"
+  },
+  "clmax_777_200er": {
+   "v": {
+    "30": 2.44,
+    "25": 2.35
+   },
+   "q": "D",
+   "src": "ba38",
+   "note": "from the speeds above with 427.8 m2, sea level density, 1 g"
+  },
+  "vref_rule": {
+   "v": 1.23,
+   "q": "P",
+   "src": "ntsb",
+   "note": "p. 4: reference speed is 1.23 times the stall speed in landing configuration (1 g)"
+  },
+  "stall_flaps_30": {
+   "v": [
+    [
+     180,
+     103.2
+    ],
+    [
+     200,
+     108.7
+    ],
+    [
+     228.8,
+     116.3
+    ],
+    [
+     251.3,
+     121.9
+    ],
+    [
+     300,
+     133.2
+    ],
+    [
+     351.5,
+     144.2
+    ]
+   ],
+   "q": "D",
+   "src": "ansv",
+   "also": [
+    "ntsb"
+   ],
+   "note": "Vref30 143 kt at 228.8 t (ANSV p. 60) divided by 1.23 gives 116.3 kt, CL 2.392 on 427.8 m2; other weights with the square root"
+  },
+  "clmax": {
+   "v": {
+    "UP": 1.45,
+    "1": 1.75,
+    "5": 1.95,
+    "15": 2.1,
+    "20": 2.2,
+    "25": 2.23,
+    "30": 2.392
+   },
+   "q": "E",
+   "note": "30 derived as above, the others are estimates that fit V2 with flaps 5: 156 kt at 228.8 t and 186 kt at 328.4 t (1.13 Vs would need CL 1.70 and 1.71: V2 there is above the minimum because of tail clearance)"
+  },
+  "min_manoeuvre_speed": {
+   "v": "1.3 g to the stick shaker with flaps out; top of the amber band",
+   "q": "P",
+   "src": "ntsb",
+   "note": "p. 21-23"
+  }
+ },
+ "speeds": {
+  "vref": {
+   "v": {
+    "30": [
+     [
+      180,
+      127
+     ],
+     [
+      200,
+      134
+     ],
+     [
+      220,
+      140
+     ],
+     [
+      228.8,
+      143
+     ],
+     [
+      240,
+      146
+     ],
+     [
+      251.3,
+      150
+     ],
+     [
+      270,
+      155
+     ],
+     [
+      290,
+      161
+     ]
+    ],
+    "25": [
+     [
+      180,
+      131
+     ],
+     [
+      200,
+      138
+     ],
+     [
+      220,
+      145
+     ],
+     [
+      240,
+      152
+     ],
+     [
+      251.3,
+      155
+     ],
+     [
+      270,
+      161
+     ],
+     [
+      290,
+      167
+     ]
+    ],
+    "20": [
+     [
+      180,
+      138
+     ],
+     [
+      200,
+      145
+     ],
+     [
+      220,
+      152
+     ],
+     [
+      240,
+      159
+     ],
+     [
+      251.3,
+      163
+     ],
+     [
+      270,
+      169
+     ],
+     [
+      290,
+      175
+     ]
+    ]
+   },
+   "q": "D",
+   "src": "ansv",
+   "note": "30: one published point, 143 kt at 228.8 t (ANSV p. 60, output of the Boeing performance tool), scaled with the root of the weight. 25 and 20 are estimates: +3.5 % and +8.5 %"
+  },
+  "vref30_point": {
+   "v": {
+    "t": 228.8,
+    "kt": 143
+   },
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 60"
+  },
+  "vref30_777_300": {
+   "v": {
+    "t": 229.7,
+    "kt": 147
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "pp. 1, 56: 777-300 with the shorter wing, 3 % more than the -300ER"
+  },
+  "takeoff_speeds": {
+   "v": [
+    {
+     "t": 228.8,
+     "flaps": "5",
+     "v1": 145,
+     "vr": 149,
+     "v2": 156,
+     "cond": "30 C, 212 m elevation, TORA 3914 m, assumed temperature 56 C (N1 92.6 %)"
+    },
+    {
+     "t": 328.425,
+     "flaps": "5",
+     "v1": 173,
+     "vr": 181,
+     "v2": 186,
+     "cond": "same runway, assumed temperature 38 C (N1 101.4 %)"
+    }
+   ],
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 60-62, Boeing onboard performance tool"
+  },
+  "takeoff_speeds_table": {
+   "v": [
+    [
+     200,
+     "5",
+     133,
+     138,
+     146
+    ],
+    [
+     228.8,
+     "5",
+     145,
+     149,
+     156
+    ],
+    [
+     260,
+     "5",
+     154,
+     160,
+     167
+    ],
+    [
+     290,
+     "5",
+     162,
+     169,
+     175
+    ],
+    [
+     328.4,
+     "5",
+     173,
+     181,
+     186
+    ],
+    [
+     351.5,
+     "5",
+     179,
+     188,
+     192
+    ]
+   ],
+   "q": "D",
+   "src": "ansv",
+   "note": "straight line through the two published points in the root of the weight; weight t, flaps, V1, VR, V2. Flaps 15 about 6 kt and flaps 20 about 10 kt lower (estimate)"
+  },
+  "manoeuvring": {
+   "v": {
+    "UP": "Vref30+80",
+    "1": "Vref30+60",
+    "5": "Vref30+40",
+    "15": "Vref30+20",
+    "20": "Vref30+20",
+    "25": "Vref25",
+    "30": "Vref30"
+   },
+   "q": "E",
+   "src": "pprune",
+   "note": "green marks on the speed tape; the FMC block is per flap lever position"
+  },
+  "approach_speed": {
+   "v": "Vref + 5 kt with autothrottle, up to +20 with wind additions by hand",
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 56: 5 kt are bled off in the flare"
+  },
+  "touchdown_min": {
+   "v": "Vref30 - 5 kt",
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 56"
+  },
+  "climb": {
+   "v": {
+    "below_10000": 250,
+    "above": 310,
+    "mach": 0.84
+   },
+   "q": "E",
+   "src": "cards",
+   "note": "schedule when no FMC data"
+  },
+  "descent": {
+   "v": {
+    "mach": 0.84,
+    "kias": 310,
+    "below_10000": 240
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "cruise_mach": {
+   "v": 0.84,
+   "q": "P",
+   "src": "acap",
+   "note": "payload-range chart p. 44"
+  },
+  "min_drag": {
+   "v": "about Vref30 + 80 kt (flaps-up manoeuvring speed), the FMC holding speed is close to it",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "vmcg": {
+   "v": null,
+   "q": "E",
+   "note": "not found; at 228.8 t V1 of 145 kt is not limited by it"
+  },
+  "vmca": {
+   "v": null,
+   "q": "E",
+   "note": "not found"
+  },
+  "vmcl": {
+   "v": null,
+   "q": "E",
+   "note": "not found"
+  },
+  "pitch_after_takeoff": {
+   "v": 15,
+   "q": "P",
+   "src": "bea",
+   "note": "p. 43: go-around and initial climb attitude target"
+  },
+  "rotation_rate_deg_s": {
+   "v": "2 to 2.5; first reaches 15 deg at about 35 ft + a few seconds",
+   "q": "E",
+   "src": "study",
+   "note": "training rule for the family"
+  },
+  "v2_plus": {
+   "v": "flight director holds V2+15 (or speed at rotation +15) on all engines, up to +25 after some seconds",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  }
+ },
+ "performance": {
+  "takeoff_field_length": {
+   "v": [
+    [
+     187.3,
+     1294,
+     "20",
+     "ISA"
+    ],
+    [
+     232.7,
+     1382,
+     "20",
+     "ISA"
+    ],
+    [
+     244.0,
+     1500,
+     "20",
+     "ISA"
+    ],
+    [
+     255.4,
+     1624,
+     "20",
+     "ISA"
+    ],
+    [
+     266.7,
+     1758,
+     "20",
+     "ISA"
+    ],
+    [
+     278.1,
+     1897,
+     "20",
+     "ISA"
+    ],
+    [
+     289.4,
+     2047,
+     "20",
+     "ISA"
+    ],
+    [
+     300.7,
+     2206,
+     "20",
+     "ISA"
+    ],
+    [
+     312.1,
+     2384,
+     "20",
+     "ISA"
+    ],
+    [
+     323.4,
+     2578,
+     "20",
+     "ISA"
+    ],
+    [
+     334.8,
+     2771,
+     "20",
+     "ISA"
+    ],
+    [
+     346.1,
+     2975,
+     "20",
+     "ISA"
+    ],
+    [
+     351.5,
+     3063,
+     "20",
+     "ISA"
+    ],
+    [
+     232.7,
+     1438,
+     "20",
+     "ISA+15"
+    ],
+    [
+     244.0,
+     1567,
+     "20",
+     "ISA+15"
+    ],
+    [
+     255.4,
+     1696,
+     "20",
+     "ISA+15"
+    ],
+    [
+     266.7,
+     1835,
+     "20",
+     "ISA+15"
+    ],
+    [
+     278.1,
+     1980,
+     "20",
+     "ISA+15"
+    ],
+    [
+     289.4,
+     2140,
+     "20",
+     "ISA+15"
+    ],
+    [
+     300.7,
+     2309,
+     "20",
+     "ISA+15"
+    ],
+    [
+     312.1,
+     2500,
+     "20",
+     "ISA+15"
+    ],
+    [
+     323.4,
+     2701,
+     "20",
+     "ISA+15"
+    ],
+    [
+     334.8,
+     2907,
+     "20",
+     "ISA+15"
+    ],
+    [
+     346.1,
+     3124,
+     "20",
+     "ISA+15"
+    ],
+    [
+     351.5,
+     3216,
+     "20",
+     "ISA+15"
+    ],
+    [
+     221.4,
+     1511,
+     "20",
+     "ISA+27"
+    ],
+    [
+     232.7,
+     1650,
+     "20",
+     "ISA+27"
+    ],
+    [
+     244.0,
+     1799,
+     "20",
+     "ISA+27"
+    ],
+    [
+     255.4,
+     1954,
+     "20",
+     "ISA+27"
+    ],
+    [
+     266.7,
+     2113,
+     "20",
+     "ISA+27"
+    ],
+    [
+     278.1,
+     2283,
+     "20",
+     "ISA+27"
+    ],
+    [
+     289.4,
+     2474,
+     "20",
+     "ISA+27"
+    ],
+    [
+     300.7,
+     2686,
+     "20",
+     "ISA+27"
+    ],
+    [
+     312.1,
+     2913,
+     "20",
+     "ISA+27"
+    ],
+    [
+     319.8,
+     3078,
+     "20",
+     "ISA+27"
+    ],
+    [
+     323.4,
+     3304,
+     "15",
+     "ISA+27"
+    ],
+    [
+     334.8,
+     3584,
+     "15",
+     "ISA+27"
+    ],
+    [
+     342.9,
+     4225,
+     "15",
+     "ISA+27"
+    ]
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "t, m, flaps, condition; read from the curves pp. 54, 55, 56 (reading error about 30 m): sea level, dry, no wind, zero slope, air conditioning off, GE90-115BL. A last chart for ISA+33 is on p. 57. The flaps 15 end at 756,000 lb is the tyre speed limit"
+  },
+  "landing_distance": {
+   "v": [
+    [
+     174.6,
+     1360,
+     "30",
+     "dry"
+    ],
+    [
+     192.8,
+     1460,
+     "30",
+     "dry"
+    ],
+    [
+     215.5,
+     1584,
+     "30",
+     "dry"
+    ],
+    [
+     229.1,
+     1656,
+     "30",
+     "dry"
+    ],
+    [
+     238.1,
+     1702,
+     "30",
+     "dry"
+    ],
+    [
+     247.2,
+     1751,
+     "30",
+     "dry"
+    ],
+    [
+     251.3,
+     1771,
+     "30",
+     "dry"
+    ],
+    [
+     174.6,
+     1564,
+     "30",
+     "wet"
+    ],
+    [
+     192.8,
+     1684,
+     "30",
+     "wet"
+    ],
+    [
+     215.5,
+     1821,
+     "30",
+     "wet"
+    ],
+    [
+     229.1,
+     1903,
+     "30",
+     "wet"
+    ],
+    [
+     251.3,
+     2039,
+     "30",
+     "wet"
+    ],
+    [
+     172.4,
+     1433,
+     "25",
+     "dry"
+    ],
+    [
+     183.7,
+     1504,
+     "25",
+     "dry"
+    ],
+    [
+     192.8,
+     1558,
+     "25",
+     "dry"
+    ],
+    [
+     215.5,
+     1689,
+     "25",
+     "dry"
+    ],
+    [
+     229.1,
+     1767,
+     "25",
+     "dry"
+    ],
+    [
+     251.3,
+     1893,
+     "25",
+     "dry"
+    ],
+    [
+     251.3,
+     2173,
+     "25",
+     "wet"
+    ]
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "required field length (certified distance divided by 0.6, wet 1.15 times more), sea level, automatic spoilers, antiskid, no reverse; pp. 70, 71"
+  },
+  "payload_range": {
+   "v": [
+    {
+     "oew_plus_payload_t": 237.7,
+     "range_nm": 5670,
+     "tow_t": 351.5
+    },
+    {
+     "oew_plus_payload_t": 206.3,
+     "range_nm": 7840,
+     "tow_t": 351.5,
+     "fuel": "full"
+    },
+    {
+     "oew_plus_payload_t": 186.0,
+     "range_nm": 8460,
+     "fuel": "full"
+    }
+   ],
+   "q": "P",
+   "src": "acap",
+   "note": "p. 44: M .84, standard day, step climb 2,000 ft, typical mission rules"
+  },
+  "service_ceiling": {
+   "v": 43100,
+   "q": "P",
+   "src": "easa"
+  },
+  "cruise": {
+   "v": {
+    "mach": 0.84,
+    "fuel_flow_kg_h_total": [
+     7000,
+     8500
+    ],
+    "alt": "FL310 heavy to FL390 light"
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "cruise_777_200er": {
+   "v": {
+    "average_fuel_flow_per_engine_pph": [
+     7100,
+     7000
+    ],
+    "time_h": 9.5,
+    "levels": "FL348 to FL400",
+    "takeoff_weight_t": 254.755,
+    "takeoff_fuel_t": 78.7
+   },
+   "q": "P",
+   "src": "ba38",
+   "note": "pp. 39-41: Trent 895"
+  },
+  "unreliable_airspeed": {
+   "v": {
+    "flaps_extended": {
+     "pitch": 10,
+     "n1": 85
+    },
+    "flaps_up": {
+     "pitch": 4,
+     "n1": 70
+    }
+   },
+   "q": "E",
+   "src": "study",
+   "note": "memory items for -200/-300/-300ER with GE engines, gear up"
+  },
+  "approach_3deg_777_200er": {
+   "v": [
+    {
+     "t": 204.1,
+     "flaps": "30",
+     "speed": "Vref+10",
+     "pitch": 0.0,
+     "n1": 57.9
+    },
+    {
+     "t": 158.8,
+     "flaps": "30",
+     "speed": "Vref+10",
+     "pitch": -0.5,
+     "n1": 51.2
+    }
+   ],
+   "q": "P",
+   "src": "ntsb",
+   "note": "p. 66, PW4090, gear down"
+  },
+  "approach_3deg": {
+   "v": {
+    "pitch": 2.0,
+    "flaps": "landing",
+    "gear": "down"
+   },
+   "q": "E",
+   "src": "bea",
+   "note": "read by eye from the plot of F-GSQJ (-300ER) on the glide slope, figure 10 p. 29; weight and speed not given"
+  },
+  "descent_idle_777_200er": {
+   "v": {
+    "speed_kt": 210,
+    "idle_fpm": 1000,
+    "idle_speedbrake_fpm": 2300
+   },
+   "q": "P",
+   "src": "ntsb",
+   "note": "p. 63; configuration in the text there"
+  },
+  "go_around": {
+   "v": {
+    "first_push": "thrust for about 2,000 ft/min",
+    "n1_auto": 88,
+    "second_push": "full go-around thrust",
+    "pitch": 15
+   },
+   "q": "P",
+   "src": "bea",
+   "note": "pp. 24, 36"
+  },
+  "takeoff_n1": {
+   "v": [
+    {
+     "n1": 92.8,
+     "n2": 113,
+     "oat": 30,
+     "assumed_temp": 56,
+     "elev_ft": 696
+    },
+    {
+     "n1": 106,
+     "note": "TO/GA, levers full forward, 30 C, 178 kt"
+    }
+   ],
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 33"
+  },
+  "jettison": {
+   "v": {
+    "kg": 72000,
+    "minutes": 32,
+    "rate_kg_min": 2240,
+    "speed_kt": 190,
+    "alt_ft": 6000
+   },
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 39: 103,700 to 31,600 kg"
+  },
+  "climb_time_777_200er": {
+   "v": {
+    "takeoff_weight_t": 254.755,
+    "to_ft": 34750,
+    "minutes": 23,
+    "peak_takeoff_fuel_flow_pph": [
+     24176,
+     23334
+    ]
+   },
+   "q": "P",
+   "src": "ba38",
+   "note": "p. 39: take-off 02:09, level 02:32, ground at -6 C"
+  },
+  "climb_time": {
+   "v": null,
+   "q": "E",
+   "note": "not found for the -300ER"
+  },
+  "stopping_777_300": {
+   "v": {
+    "groundspeed_kt": 161,
+    "from_threshold_m": {
+     "autobrake_2": 3765,
+     "autobrake_3": 3417,
+     "autobrake_4": 2991,
+     "autobrake_max": 2564,
+     "manual_max": 2146
+    },
+    "with_max_reverse": {
+     "autobrake_2": 3652,
+     "autobrake_3": 3414,
+     "autobrake_4": 2991,
+     "autobrake_max": 2564,
+     "manual_max": 2096
+    }
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 49, late touchdown of A6-EMW, dry; differences between the settings are what can be compared"
+  }
+ },
+ "engines": {
+  "max_takeoff_thrust": {
+   "v": {
+    "kN": 513.9,
+    "lbf": 115540,
+    "minutes": 5
+   },
+   "q": "P",
+   "src": "ge90",
+   "note": "p. 1"
+  },
+  "max_continuous": {
+   "v": {
+    "kN": 489.3,
+    "lbf": 110000
+   },
+   "q": "P",
+   "src": "ge90",
+   "note": "p. 1"
+  },
+  "flat_rating": {
+   "v": {
+    "takeoff_c": 30,
+    "continuous_c": 25
+   },
+   "q": "P",
+   "src": "ge90",
+   "note": "p. 1-4"
+  },
+  "n1_100_rpm": {
+   "v": 2355,
+   "q": "P",
+   "src": "ge90"
+  },
+  "n2_100_rpm": {
+   "v": 9332,
+   "q": "P",
+   "src": "ge90"
+  },
+  "n1_max_pct": {
+   "v": 110.5,
+   "q": "P",
+   "src": "ge90",
+   "note": "2602 rpm"
+  },
+  "n2_max_pct": {
+   "v": 121.0,
+   "q": "P",
+   "src": "ge90",
+   "note": "11,292 rpm"
+  },
+  "egt": {
+   "v": {
+    "takeoff_5min": 1090,
+    "transient_30s": 1095,
+    "continuous": 1050,
+    "start_ground": 750,
+    "start_air": 825
+   },
+   "q": "P",
+   "src": "ge90",
+   "also": [
+    "cards"
+   ],
+   "note": "p. 4"
+  },
+  "oil": {
+   "v": {
+    "temp_continuous": 132,
+    "temp_15min": 143,
+    "min_pressure_psid": 10
+   },
+   "q": "P",
+   "src": "ge90",
+   "note": "p. 4"
+  },
+  "primary_parameter": {
+   "v": "N1",
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 12, 33: N1 command"
+  },
+  "idle": {
+   "v": {
+    "n1_ground": 22,
+    "n1_flight_approach": 27,
+    "n2": 63
+   },
+   "q": "E",
+   "note": "estimate; the PW4090 showed 24 % N1 on an idle approach (NTSB p. 12)"
+  },
+  "idle_logic": {
+   "v": "three idle levels: approach (high) idle with landing flaps until 5 ft, intermediate with gear down, low idle; continuous ignition with flaps out or engine anti-ice",
+   "q": "P",
+   "src": "gcaa",
+   "also": [
+    "quiz"
+   ],
+   "note": "GCAA pp. 34-35 for the Trent, same EEC inputs"
+  },
+  "spool_up": {
+   "v": {
+    "777_200er_idle_to_90pct_s": [
+     6,
+     7
+    ],
+    "requirement_s": 8
+   },
+   "q": "P",
+   "src": "ntsb",
+   "note": "p. 12 footnote 25"
+  },
+  "spool_ge90_partial": {
+   "v": {
+    "from_n1": 92.8,
+    "to_n1": 106,
+    "s": 6
+   },
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 33, levers moved over 5 s"
+  },
+  "bypass_ratio": {
+   "v": 7.1,
+   "q": "P",
+   "src": "icao"
+  },
+  "overall_pressure_ratio": {
+   "v": 42.94,
+   "q": "P",
+   "src": "icao"
+  },
+  "fuel_flow_kg_s": {
+   "v": {
+    "takeoff": 4.6,
+    "climb_out": 3.566,
+    "approach": 1.073,
+    "idle": 0.341
+   },
+   "q": "P",
+   "src": "icao",
+   "note": "per engine, sea level static, 100/85/30/7 %"
+  },
+  "stages": {
+   "v": "fan, 4 low pressure, 9 high pressure compressor, 2 high pressure, 6 low pressure turbine",
+   "q": "P",
+   "src": "ge90",
+   "note": "p. 1"
+  },
+  "fan": {
+   "v": {
+    "diameter_m": 3.25,
+    "blades": 22
+   },
+   "q": "E",
+   "note": "128 in, composite blades, published widely by the maker"
+  },
+  "rotation": {
+   "v": "both spools clockwise seen from behind? check",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "size": {
+   "v": {
+    "length_m": 7.28,
+    "width_m": 3.77,
+    "height_m": 3.93,
+    "dry_kg": 8762
+   },
+   "q": "P",
+   "src": "ge90",
+   "note": "286.67 x 148.38 x 154.56 in, 19,316 lb"
+  },
+  "reverser": {
+   "v": {
+    "type": "translating sleeve, fan air only",
+    "power": "own hydraulic system (left or right)",
+    "annunciation": "REV above N1, amber in transit, green deployed",
+    "max_kt_idle": 60
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "start": {
+   "v": {
+    "sequence": "START/IGNITION selector to START, FUEL CONTROL to RUN; autostart does the rest, right engine first is common",
+    "starter_cutout_n2": 50,
+    "light_up_n2": 20,
+    "time_s": 60,
+    "abort": "hot start, hung start, no N1, starter time"
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "eec": {
+   "v": "NORM, soft alternate (automatic) and hard alternate (switch ALTN): no overboost protection at full lever in alternate",
+   "q": "E",
+   "src": "quiz"
+  },
+  "eng_fail_alert": {
+   "v": {
+    "pfd": "ENG FAIL red, voice ENGINE FAIL, master warning",
+    "from_kt": 65,
+    "to": "6 kt before V1"
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "derates": {
+   "v": "TO, TO 1 (-10 %), TO 2 (-20 %), assumed temperature on top; CLB, CLB 1, CLB 2",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "lever": {
+   "v": {
+    "idle_tra_deg": 34,
+    "full_tra_deg": 85,
+    "goaround_tra_deg": 81,
+    "travel_deg": 50,
+    "at_max_rate_deg_s": 10.5,
+    "gates": "none"
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "pp. 14, 19 footnote 12 (777 maintenance manual); PT-MUG: 72 deg for 92.8 % N1"
+  },
+  "nacelle_icing": {
+   "v": null,
+   "q": "E",
+   "note": "not collected"
+  }
+ },
+ "fuel": {
+  "tanks": {
+   "v": {
+    "left_main": 39045,
+    "centre": 103290,
+    "right_main": 39045
+   },
+   "q": "E",
+   "note": "litres; sums to the published total within 100 l (long range family tank split from memory)"
+  },
+  "usable": {
+   "v": 181283,
+   "q": "P",
+   "src": "acap",
+   "note": "litres, 47,890 US gal, p. 16"
+  },
+  "density_used": {
+   "v": 0.803,
+   "q": "P",
+   "src": "acap"
+  },
+  "order": {
+   "v": "centre tank first by its higher pump pressure (override/jettison pumps), then each main tank feeds its engine; scavenge from the centre at low level",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "pumps": {
+   "v": {
+    "main": "2 AC pumps per main tank (FWD, AFT)",
+    "centre": "2 override/jettison pumps (L, R)",
+    "apu": "DC pump in the left main tank"
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "crossfeed": {
+   "v": "two crossfeed valves, FWD and AFT",
+   "q": "P",
+   "src": "ba38",
+   "note": "p. 11"
+  },
+  "imbalance": {
+   "v": "FUEL IMBALANCE advisory on the synoptic at about 910 kg, message FUEL IMBALANCE",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "low_quantity": {
+   "v": "FUEL QTY LOW caution at about 2,000 kg in a main tank",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "jettison": {
+   "v": {
+    "rate_kg_min": 2240
+   },
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 39; two nozzles inboard of the ailerons (memory)"
+  },
+  "temperature_limits": {
+   "v": {
+    "max": 49,
+    "min_takeoff": -40
+   },
+   "q": "E",
+   "src": "cards"
+  }
+ },
+ "systems": {
+  "hydraulics": {
+   "v": {
+    "psi": 3000,
+    "left": "engine pump + electric demand pump: flight controls, left reverser",
+    "centre": "2 electric primaries C1/C2, 2 air driven demand pumps, ram air turbine: flight controls, flaps, slats, gear, nose and main steering, alternate/reserve brakes",
+    "right": "engine pump + electric demand pump: flight controls, normal brakes, right reverser",
+    "rat_press_light_psi": 1500,
+    "right_demand": "runs all the time on the ground",
+    "order_after_start": "R demand AUTO, C1/C2 primary ON, demand AUTO, L demand AUTO",
+    "isolation": "low centre quantity above 60 kt isolates nose gear, steering and keeps reserve brakes"
+   },
+   "q": "E",
+   "src": "quiz",
+   "note": "pressure from memory, layout from quizzes"
+  },
+  "electrics": {
+   "v": {
+    "idg_kva": 120,
+    "backup_generator_kva": 20,
+    "apu_generator_kva": 120,
+    "rat": "supplies the standby and flight instrument buses",
+    "main_buses": [
+     "L MAIN AC",
+     "R MAIN AC"
+    ],
+    "transfer_buses": [
+     "L XFR",
+     "R XFR"
+    ],
+    "backup": "two backup generators, one converter for the transfer buses",
+    "trus": [
+     "L",
+     "R",
+     "C1",
+     "C2"
+    ],
+    "batteries": [
+     "main",
+     "APU"
+    ],
+    "flight_control_dc": "3 permanent magnet generator channels"
+   },
+   "q": "E",
+   "src": "ge90",
+   "also": [
+    "ba38"
+   ],
+   "note": "published: main generator 120 kVA and backup generator 20 kVA, 30 in overload (GE90 sheet p. 4), transfer bus logic (BA38 p. 11); APU generator size and bus names from memory"
+  },
+  "pneumatics": {
+   "v": {
+    "packs": 2,
+    "sources": [
+     "engine L",
+     "engine R",
+     "APU to 22,000 ft",
+     "ground"
+    ],
+    "zones": 7,
+    "temp_range_c": [
+     18,
+     29
+    ],
+    "isolation": [
+     "L",
+     "C",
+     "R"
+    ]
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "pressurisation": {
+   "v": {
+    "cabin_alt_at_43100": 8000,
+    "max_diff_psi": 8.6,
+    "relief_psi": 8.95,
+    "landing_alt_range": [
+     -2000,
+     14000
+    ],
+    "default_cruise_alt": 39000,
+    "warning_ft": 10000,
+    "mask_drop_ft": 13500,
+    "outflow_close_ft": 15000,
+    "valves": [
+     "FWD",
+     "AFT"
+    ]
+   },
+   "q": "E",
+   "src": "quiz",
+   "note": "pressure differential from memory"
+  },
+  "apu": {
+   "v": {
+    "type": "Honeywell 331-500"
+   },
+   "q": "P",
+   "src": "easa",
+   "note": "p. 25"
+  },
+  "apu_use": {
+   "v": {
+    "start_alt": 43100,
+    "bleed_alt": 22000,
+    "electric_alt": 43100,
+    "starter": "electric, or air when available",
+    "auto_start": "both transfer buses lose power in flight"
+   },
+   "q": "E",
+   "src": "quiz",
+   "also": [
+    "ba38"
+   ]
+  },
+  "anti_ice": {
+   "v": {
+    "wing": "bleed air to 3 slats per wing (outboard of the engine), AUTO inhibited for 10 min after take-off",
+    "engine": "bleed air inlet lip",
+    "modes": [
+     "OFF",
+     "AUTO",
+     "ON"
+    ],
+    "detector": "two ice detectors on the nose",
+    "windows": "electric"
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "fire": {
+   "v": {
+    "engine_loops": 2,
+    "bottles_engine": 2,
+    "apu_bottle": 1,
+    "cargo_bottles": 5,
+    "wheel_well": "detection, no extinguisher",
+    "apu_ground": "automatic discharge when both engines are off"
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "oxygen": {
+   "v": {
+    "crew": "gaseous",
+    "passengers": "gaseous or chemical by option",
+    "cabin_masks_ft": 13500
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "brakes": {
+   "v": {
+    "autobrake": [
+     "RTO",
+     "OFF",
+     "DISARM",
+     "1",
+     "2",
+     "3",
+     "4",
+     "MAX AUTO"
+    ],
+    "rto_min_kt": 85,
+    "decel_ft_s2": {
+     "1": 4,
+     "2": 5,
+     "3": 6,
+     "4": 7.5,
+     "MAX AUTO": 11
+    },
+    "taxi_brake_release": "at low taxi speed one pair of the six wheels is released in turn",
+    "antiskid": "per wheel pair",
+    "accumulator": "yes, parking brake"
+   },
+   "q": "E",
+   "src": "gcaa",
+   "also": [
+    "quiz"
+   ],
+   "note": "decelerations of the family from memory; GCAA p. 48-49 says four levels were usable besides MAX"
+  },
+  "autobrake_deceleration_check": {
+   "v": "from 161 kt groundspeed: the manufacturer figures in performance.stopping_777_300 differ by 348 m between levels 2 and 3 and 426 m between 3 and 4",
+   "q": "D",
+   "src": "gcaa",
+   "note": "v^2/2a with v = 82.8 m/s: 348 m between a2 and a3, which fits 1.6 and 1.9 m/s2 within the scatter"
+  },
+  "steering": {
+   "v": {
+    "tiller_deg": 70,
+    "turn_angle_effective_deg": 64
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "p. 79-80"
+  },
+  "steering_more": {
+   "v": {
+    "pedal_deg": 7,
+    "main_aft_axle_deg": 8,
+    "aft_axle_active": "nose steering above 13 deg"
+   },
+   "q": "E",
+   "src": "cards",
+   "note": "card says 13 deg main aft axle self-castering, axle angle from memory"
+  },
+  "gear_times_s": {
+   "v": {
+    "retract": 12,
+    "extend": 17,
+    "alternate_extend": 25
+   },
+   "q": "E",
+   "note": "no source"
+  },
+  "gear_alternate": {
+   "v": "ALTN GEAR DOWN switch, own electric pump opens the uplocks, free fall",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "tail_skid": {
+   "v": "extends for take-off and landing with the gear hydraulics; TAIL SKID advisory when it disagrees with the lever",
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 8"
+  },
+  "tail_strike_sensor": {
+   "v": "blade target on the aft body; TAIL STRIKE caution, inhibited from 80 kt to 400 ft or 20 s after lift-off",
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 9"
+  },
+  "air_ground": {
+   "v": "two load sensors on each main gear beam",
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 20"
+  }
+ },
+ "autoflight": {
+  "mcp_left_to_right": {
+   "v": [
+    "A/P engage switch left",
+    "F/D switch left (ON/OFF)",
+    "A/T ARM L and R toggles",
+    "CLB/CON thrust switch",
+    "A/T engage switch",
+    "IAS/MACH reference switch",
+    "IAS/MACH window and selector (push = speed intervention)",
+    "LNAV",
+    "VNAV",
+    "FLCH",
+    "HDG/TRK reference switch",
+    "HDG/TRK window, heading selector with BANK LIMIT ring (AUTO, 5, 10, 15, 20, 25), SEL push",
+    "HDG/TRK HOLD",
+    "V/S-FPA reference switch",
+    "V/S-FPA window and thumbwheel",
+    "VS/FPA",
+    "ALTITUDE window and selector (push = altitude intervention), increment ring AUTO/1000",
+    "ALT HOLD",
+    "LOC",
+    "APP",
+    "F/D switch right",
+    "A/P engage switch right",
+    "A/P DISENGAGE bar below the centre"
+   ],
+   "q": "E",
+   "src": "ntsb",
+   "note": "order from memory of the panel; the functions are in NTSB p. 24-30"
+  },
+  "windows": {
+   "v": [
+    "IAS/MACH",
+    "HDG/TRK",
+    "V/S-FPA",
+    "ALTITUDE"
+   ],
+   "q": "P",
+   "src": "ntsb",
+   "note": "p. 24"
+  },
+  "window_ranges": {
+   "v": {
+    "ias": [
+     100,
+     399
+    ],
+    "mach": [
+     0.4,
+     0.95
+    ],
+    "vs": [
+     -8000,
+     6000
+    ],
+    "fpa": [
+     -9.9,
+     9.9
+    ],
+    "power_up": {
+     "ias": 200,
+     "hdg": 360,
+     "alt": 10000
+    },
+    "ias_to_mach": 0.84,
+    "mach_to_ias": 330
+   },
+   "q": "E",
+   "src": "quiz",
+   "note": "heading and altitude at power-up from memory"
+  },
+  "fma_order": {
+   "v": "autothrottle, roll, pitch from left to right; engaged green, armed white and smaller below; new mode in a green box for 10 s",
+   "q": "P",
+   "src": "ntsb",
+   "also": [
+    "gcaa"
+   ],
+   "note": "NTSB p. 21; GCAA p. 17"
+  },
+  "fma_autothrottle": {
+   "v": [
+    "THR",
+    "THR REF",
+    "IDLE",
+    "HOLD",
+    "SPD"
+   ],
+   "q": "P",
+   "src": "gcaa",
+   "also": [
+    "bea"
+   ],
+   "note": "GCAA p. 17, BEA p. 24"
+  },
+  "fma_roll": {
+   "v": [
+    "LNAV",
+    "HDG HOLD",
+    "HDG SEL",
+    "TRK SEL",
+    "TRK HOLD",
+    "ATT",
+    "LOC",
+    "TO/GA",
+    "ROLLOUT"
+   ],
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 17; B/CRS exists as an option"
+  },
+  "fma_roll_armed": {
+   "v": [
+    "LOC",
+    "LNAV",
+    "ROLLOUT"
+   ],
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 17"
+  },
+  "fma_pitch": {
+   "v": [
+    "TO/GA",
+    "ALT",
+    "V/S",
+    "VNAV PTH",
+    "VNAV SPD",
+    "VNAV ALT",
+    "G/S",
+    "FLARE",
+    "FLCH SPD",
+    "FPA"
+   ],
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 17"
+  },
+  "fma_pitch_armed": {
+   "v": [
+    "G/S",
+    "FLARE",
+    "VNAV"
+   ],
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 17"
+  },
+  "afds_status": {
+   "v": [
+    "A/P",
+    "FLT DIR",
+    "LAND 3",
+    "LAND 2",
+    "NO AUTOLAND"
+   ],
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 17 with footnote 11"
+  },
+  "autothrottle_rules": {
+   "v": {
+    "speed_modes": "SPD with V/S, FPA, ALT, G/S, VNAV PTH; THR with FLCH; THR REF with TO/GA and VNAV climbs; IDLE in descents and flare; HOLD when the servo is released",
+    "hold": "at the aft stop in an FLCH or VNAV SPD descent, after a manual override in those modes, and above 80 kt on take-off",
+    "flare": "to idle from 25 ft radio height",
+    "override": "levers can be moved by hand; the system returns them except in HOLD",
+    "takeoff": "TO/GA below 50 kt with flaps out starts THR REF; if not pushed below 50 kt it cannot engage until 400 ft"
+   },
+   "q": "P",
+   "src": "ntsb",
+   "also": [
+    "gcaa"
+   ],
+   "note": "NTSB p. 24-28, GCAA p. 17-19"
+  },
+  "wake_up": {
+   "v": {
+    "when": "armed but not active, speed below the threshold for 1 s",
+    "threshold": "about Vref30 - 8 kt with flaps 30 (part of the amber band)",
+    "not_in": [
+     "FLCH SPD",
+     "TO/GA",
+     "HOLD modes"
+    ],
+    "altitude": "above 100 ft on approach, above 400 ft after take-off",
+    "then": "SPD or THR REF, speed to the higher of minimum manoeuvring and selected speed"
+   },
+   "q": "P",
+   "src": "ntsb",
+   "note": "p. 28-30"
+  },
+  "flch": {
+   "v": {
+    "climb_thrust": "THR, climb limit",
+    "ends": "ALT capture; the five conditions that leave HOLD are listed in NTSB p. 27"
+   },
+   "q": "P",
+   "src": "ntsb",
+   "note": "p. 26-27; the rate depends on the size of the change, about 2 min is the aim (memory)"
+  },
+  "toga_air": {
+   "v": {
+    "armed": "flaps not up or glide slope captured; GA shown as thrust limit",
+    "first": "THR, about 2,000 ft/min; roll and pitch TO/GA (LNAV above 50 ft by hand, 200 ft with autopilot)",
+    "second": "THR REF full thrust",
+    "speed": "MCP speed or present speed if higher, up to +25 kt",
+    "inhibit": "on the ground: radio height under 2 ft for 3 s or weight on wheels"
+   },
+   "q": "P",
+   "src": "gcaa",
+   "also": [
+    "bea"
+   ],
+   "note": "GCAA pp. 17-19, 74; BEA p. 24"
+  },
+  "autoland": {
+   "v": {
+    "idle_ft": 25,
+    "rollout": "replaces LOC after touchdown",
+    "category": 3
+   },
+   "q": "P",
+   "src": "gcaa",
+   "also": [
+    "easa"
+   ],
+   "note": "GCAA pp. 17-19; EASA p. 26"
+  },
+  "autoland_heights": {
+   "v": {
+    "flare_rollout_armed_below_ft": 1500,
+    "rollout_active_ft": 2
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "runway_align": {
+   "v": {
+    "crab_over_10deg_ft": 500,
+    "crab_5_to_10deg_ft": 200,
+    "sideslip_deg": 5,
+    "engine_out_sideslip_ft": 1300
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "flare_height_ft": {
+   "v": [
+    60,
+    40
+   ],
+   "q": "E",
+   "src": "quiz",
+   "note": "autopilot flare starts between 60 and 40 ft"
+  },
+  "capture": {
+   "v": {
+    "loc_within_deg_of_course": 120,
+    "app_deselect_above_ft": 1500,
+    "altitude_capture": "depends on rate, about 0.05 g"
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "bank_limit": {
+   "v": {
+    "hdg_auto": [
+     15,
+     25
+    ],
+    "lnav_max": 25,
+    "toga": 15
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "lnav_vnav_takeoff": {
+   "v": {
+    "lnav_ft": 50,
+    "vnav_ft": 400,
+    "accel": "FMC height, usually 1,500 or 3,000 ft"
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "ap_disconnect": {
+   "v": {
+    "ways": [
+     "wheel switch",
+     "A/P DISENGAGE bar",
+     "A/P engage switch",
+     "override of column, wheel or pedals"
+    ],
+    "alert": "red AUTOPILOT DISC, master warning, siren; second push cancels"
+   },
+   "q": "P",
+   "src": "bea",
+   "also": [
+    "ntsb"
+   ],
+   "note": "BEA p. 24; NTSB p. 24"
+  },
+  "at_disconnect": {
+   "v": {
+    "ways": [
+     "switches on the lever sides",
+     "A/T ARM switches",
+     "reverse thrust (no alert)",
+     "override after flare retard begins"
+    ],
+    "alert": "AUTOTHROTTLE DISC caution, master caution, beeper of four tones"
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 19"
+  },
+  "speed_protection": {
+   "v": "VNAV and FLCH stay inside placard and minimum manoeuvring speeds; autopilot limits the command with an amber line through the mode and AUTOPILOT caution",
+   "q": "E",
+   "src": "quiz"
+  }
+ },
+ "warnings": {
+  "levels": {
+   "v": {
+    "warning": "red, sound",
+    "caution": "amber, sound",
+    "advisory": "amber, no sound",
+    "status": "white, items for dispatch",
+    "memo": "white"
+   },
+   "q": "P",
+   "src": "bartley",
+   "also": [
+    "gcaa"
+   ],
+   "note": "Bartley PDF p. 12, GCAA p. 16"
+  },
+  "levels_details": {
+   "v": {
+    "advisory": "indented one space",
+    "communication": "white with a dot",
+    "status_cue": "STATUS in cyan on EICAS",
+    "recall": "CANC/RCL on the display select panel"
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "takeoff_config": {
+   "v": {
+    "messages": [
+     "CONFIG DOORS",
+     "CONFIG FLAPS",
+     "CONFIG GEAR STEERING",
+     "CONFIG PARKING BRAKE",
+     "CONFIG RUDDER",
+     "CONFIG SPOILERS",
+     "CONFIG STABILIZER"
+    ],
+    "when": "on the ground, either engine at take-off thrust, below V1",
+    "sound": "siren"
+   },
+   "q": "E",
+   "src": "gcaa",
+   "note": "CONFIG SPOILERS wording from GCAA p. 16; doors and rudder from memory"
+  },
+  "gear_config": {
+   "v": {
+    "sound": "siren",
+    "when": "flap lever in a landing position and gear not down and locked"
+   },
+   "q": "P",
+   "src": "bea",
+   "note": "p. 38: from gear up selection to flap retraction in the go-around. Message CONFIG GEAR and a second trigger with idle thrust below 800 ft are from memory"
+  },
+  "speedbrake_extended": {
+   "v": {
+    "level": "caution",
+    "when": "lever extended between 15 and 800 ft radio height, or with landing flaps, or a thrust lever more than 5 deg above idle"
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 16"
+  },
+  "overspeed": {
+   "v": {
+    "message": "OVERSPEED",
+    "level": "warning",
+    "sound": "siren"
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "airspeed_low": {
+   "v": {
+    "message": "AIRSPEED LOW",
+    "level": "caution",
+    "sound": "beeper of four tones",
+    "when": "30 % into the amber band",
+    "pfd": "speed box amber"
+   },
+   "q": "P",
+   "src": "gcaa",
+   "also": [
+    "ba38"
+   ],
+   "note": "GCAA p. 15-16; BA38 p. 9: sounded at 115 kt at 186 t, flaps 30"
+  },
+  "stall": {
+   "v": "stick shaker on both columns, no voice",
+   "q": "P",
+   "src": "ba38",
+   "note": "p. 9"
+  },
+  "altitude_alert": {
+   "v": {
+    "approach_ft": 900,
+    "deviation_ft": [
+     200,
+     900
+    ],
+    "message": "ALTITUDE ALERT caution on deviation"
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "cabin_altitude": {
+   "v": {
+    "message": "CABIN ALTITUDE",
+    "sound": "siren",
+    "ft": 10000
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "fire": {
+   "v": {
+    "sound": "bell",
+    "messages": [
+     "FIRE ENG L",
+     "FIRE ENG R",
+     "FIRE APU",
+     "FIRE CARGO FWD",
+     "FIRE CARGO AFT",
+     "FIRE WHEEL WELL"
+    ]
+   },
+   "q": "E",
+   "src": "quiz"
+  },
+  "eicas_warning": {
+   "v": [
+    "AUTOPILOT DISC",
+    "CABIN ALTITUDE",
+    "CONFIG DOORS",
+    "CONFIG FLAPS",
+    "CONFIG GEAR",
+    "CONFIG GEAR STEERING",
+    "CONFIG PARKING BRAKE",
+    "CONFIG RUDDER",
+    "CONFIG SPOILERS",
+    "CONFIG STABILIZER",
+    "FIRE APU",
+    "FIRE CARGO AFT",
+    "FIRE CARGO FWD",
+    "FIRE ENG L",
+    "FIRE ENG R",
+    "FIRE WHEEL WELL",
+    "OVERSPEED",
+    "PILOT RESPONSE",
+    "STABILIZER"
+   ],
+   "q": "E",
+   "src": "quiz",
+   "also": [
+    "bea",
+    "gcaa"
+   ],
+   "note": "those in the reports: AUTOPILOT DISC, CONFIG SPOILERS; the others from quizzes and memory"
+  },
+  "eicas_caution": {
+   "v": [
+    "AIR DATA SYS",
+    "AIRSPEED LOW",
+    "ALTITUDE ALERT",
+    "AUTOPILOT",
+    "AUTOTHROTTLE DISC",
+    "BLEED LEAK BODY",
+    "BLEED LEAK L",
+    "BLEED LEAK R",
+    "BRAKE SOURCE",
+    "CABIN ALTITUDE AUTO",
+    "CHKL INCOMPLETE NORM",
+    "ELEC AC BUS L",
+    "ELEC AC BUS R",
+    "ENG AUTOSTART L",
+    "ENG AUTOSTART R",
+    "ENG FAIL L",
+    "ENG FAIL R",
+    "ENG OIL PRESS L",
+    "ENG OIL PRESS R",
+    "ENG SURGE L",
+    "ENG SURGE R",
+    "FLAP/SLAT CONTROL",
+    "FLAPS DRIVE",
+    "FLAPS PRIMARY FAIL",
+    "FLIGHT CONTROL MODE",
+    "FLIGHT CONTROLS",
+    "FUEL PRESS ENG L",
+    "FUEL PRESS ENG R",
+    "FUEL QTY LOW",
+    "GEAR DISAGREE",
+    "HYD PRESS SYS C",
+    "HYD PRESS SYS L",
+    "HYD PRESS SYS R",
+    "HYD PRESS SYS L+C",
+    "HYD PRESS SYS L+R",
+    "HYD PRESS SYS R+C",
+    "HYD PRESS SYS L+C+R",
+    "NAV AIR DATA SYS",
+    "NAV UNABLE RNP",
+    "NO AUTOLAND",
+    "OVERHEAT ENG L",
+    "OVERHEAT ENG R",
+    "PITCH DOWN AUTHORITY",
+    "PITCH UP AUTHORITY",
+    "PRI FLIGHT COMPUTERS",
+    "SLATS DRIVE",
+    "SLATS PRIMARY FAIL",
+    "SPEEDBRAKE EXTENDED",
+    "TAIL STRIKE",
+    "WINDSHEAR SYS"
+   ],
+   "q": "E",
+   "src": "quiz",
+   "also": [
+    "gcaa",
+    "ansv",
+    "bea"
+   ],
+   "note": "AIRSPEED LOW, AUTOTHROTTLE DISC, SPEEDBRAKE EXTENDED, TAIL STRIKE, CHKL INCOMPLETE NORM are in the reports; rest from quizzes and memory"
+  },
+  "eicas_advisory": {
+   "v": [
+    "ALTN ATTITUDE",
+    "ANTI-ICE ENG L",
+    "ANTI-ICE ENG R",
+    "ANTI-ICE WING",
+    "ANTISKID",
+    "APU SHUTDOWN",
+    "AUTOBRAKE",
+    "AUTOTHROTTLE L",
+    "AUTOTHROTTLE R",
+    "BOTTLE 1 DISCH ENG",
+    "BOTTLE 2 DISCH ENG",
+    "BOTTLE DISCH APU",
+    "BOTTLE DISCH CARGO",
+    "BRAKE TEMP",
+    "DET FIRE APU",
+    "DET FIRE CARGO AFT",
+    "DET FIRE CARGO FWD",
+    "DET FIRE ENG L",
+    "DET FIRE ENG R",
+    "DOOR ENTRY 1L",
+    "ELEC BACKUP GEN L",
+    "ELEC BACKUP GEN R",
+    "ELEC BATTERY OFF",
+    "ELEC GEN DRIVE L",
+    "ELEC GEN DRIVE R",
+    "ELEC GEN OFF APU",
+    "ELEC GEN OFF L",
+    "ELEC GEN OFF R",
+    "ELEC STANDBY SYS",
+    "EMER LIGHTS",
+    "ENG EEC MODE L",
+    "ENG EEC MODE R",
+    "ENG FUEL VALVE L",
+    "ENG FUEL VALVE R",
+    "ENG OIL TEMP L",
+    "ENG OIL TEMP R",
+    "ENG REV LIMITED L",
+    "ENG REV LIMITED R",
+    "ENG REVERSER L",
+    "ENG REVERSER R",
+    "ENG START VALVE L",
+    "ENG START VALVE R",
+    "EQUIP COOLING OVRD",
+    "FMC L",
+    "FMC R",
+    "FUEL CROSSFEED AFT",
+    "FUEL CROSSFEED FWD",
+    "FUEL IMBALANCE",
+    "FUEL JETT NOZZLE L",
+    "FUEL JETT NOZZLE R",
+    "FUEL LOW CENTER",
+    "FUEL PUMP CENTER L",
+    "FUEL PUMP CENTER R",
+    "FUEL PUMP L AFT",
+    "FUEL PUMP L FWD",
+    "FUEL PUMP R AFT",
+    "FUEL PUMP R FWD",
+    "FUEL TEMP LOW",
+    "GEAR DOOR",
+    "GND PROX SYS",
+    "HYD PRESS DEM C1",
+    "HYD PRESS DEM C2",
+    "HYD PRESS DEM L",
+    "HYD PRESS DEM R",
+    "HYD PRESS PRI C1",
+    "HYD PRESS PRI C2",
+    "HYD PRESS PRI L",
+    "HYD PRESS PRI R",
+    "HYD QTY LOW C",
+    "HYD QTY LOW L",
+    "HYD QTY LOW R",
+    "LANDING ALTITUDE",
+    "NO LAND 3",
+    "OUTFLOW VALVE AFT",
+    "OUTFLOW VALVE FWD",
+    "PACK L",
+    "PACK R",
+    "PACK MODE L",
+    "PACK MODE R",
+    "PASS OXYGEN ON",
+    "RAT UNLOCKED",
+    "SPOILERS",
+    "STAB GREENBAND",
+    "TAIL SKID",
+    "TCAS OFF",
+    "THRUST ASYM COMP",
+    "TIRE PRESS",
+    "TRANSPONDER L",
+    "WINDOW HEAT"
+   ],
+   "q": "E",
+   "src": "quiz",
+   "also": [
+    "ansv"
+   ],
+   "note": "TAIL SKID and BOTTLE DISCH APU are in ANSV pp. 2, 8; others from quizzes and memory"
+  },
+  "memo": {
+   "v": [
+    "APU RUNNING",
+    "AUTOBRAKE RTO",
+    "AUTOBRAKE 1",
+    "AUTOBRAKE 2",
+    "AUTOBRAKE 3",
+    "AUTOBRAKE 4",
+    "AUTOBRAKE MAX",
+    "CON IGNITION ON",
+    "PARKING BRAKE SET",
+    "PASS SIGNS ON",
+    "NO SMOKING ON",
+    "SEATBELTS ON",
+    "SPEEDBRAKE ARMED",
+    "PACKS OFF",
+    "RECALL",
+    "STATUS"
+   ],
+   "q": "E",
+   "src": "gcaa",
+   "note": "SPEEDBRAKE ARMED is in GCAA p. 16"
+  },
+  "inhibits": {
+   "v": "TAIL STRIKE caution inhibited from 80 kt to 400 ft or 20 s",
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 9"
+  },
+  "inhibits_general": {
+   "v": "cautions, their sounds and the master caution are inhibited from 80 kt to 400 ft or 20 s after rotation; fire bell and master warning from V1 or rotation to 400 ft or 25 s",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "callouts": {
+   "v": [
+    "500",
+    "200",
+    "100",
+    "50",
+    "40",
+    "30",
+    "20",
+    "10",
+    "MINIMUMS"
+   ],
+   "q": "P",
+   "src": "ntsb",
+   "also": [
+    "gcaa"
+   ],
+   "note": "NTSB p. 10: heights and the minimums call; GCAA p. 20: every 10 ft from 50. Others (2500, 1000, APPROACHING MINIMUMS) are options"
+  },
+  "v1_callout": {
+   "v": "synthetic voice V1",
+   "q": "P",
+   "src": "ansv",
+   "note": "pp. 33, 73; option"
+  },
+  "gpws": {
+   "v": {
+    "type": "EGPWS with 7 modes",
+    "windshear_reactive_ft": [
+     10,
+     1500
+    ],
+    "windshear_predictive_below_ft": 1200,
+    "predictive_new_alert_inhibit_ft": 50,
+    "voices": [
+     "WINDSHEAR AHEAD, WINDSHEAR AHEAD",
+     "GO AROUND, WINDSHEAR AHEAD",
+     "MONITOR RADAR DISPLAY"
+    ]
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 21"
+  },
+  "raas": {
+   "v": "runway awareness system with LONG LANDING callout, operator option",
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 16, 57"
+  },
+  "gen_status_messages": {
+   "v": null,
+   "q": "E",
+   "note": "status message list not collected"
+  }
+ },
+ "cockpit": {
+  "eye_position": {
+   "v": {
+    "x": 2.26,
+    "y": 0.53,
+    "z": 5.5
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "p. 81: 3.63 m ahead of the nose gear, 0.53 m from the centreline, 5.5 +-0.3 m above the ground"
+  },
+  "vision": {
+   "v": {
+    "down_deg": 21,
+    "up_deg": 32,
+    "side_deg": 125,
+    "lateral_wing_view_deg": [
+     31,
+     27
+    ]
+   },
+   "q": "P",
+   "src": "acap",
+   "note": "p. 81"
+  },
+  "screens": {
+   "v": {
+    "count": 6,
+    "layout": "left outboard PFD, left inboard ND, upper centre EICAS, right inboard ND, right outboard PFD, lower centre multifunction display",
+    "control_display_units": 3
+   },
+   "q": "P",
+   "src": "gcaa",
+   "also": [
+    "ansv"
+   ],
+   "note": "GCAA p. 15; CDUs ANSV p. 10"
+  },
+  "screen_size": {
+   "v": {
+    "type": "liquid crystal, 8 x 8 in (D size)",
+    "px": null
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "standby_instruments": {
+   "v": "three small round or one combined display right of the left inboard screen: attitude, airspeed, altitude",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "seats": {
+   "v": {
+    "pilots": 2,
+    "observers": 2
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 14"
+  },
+  "yoke": {
+   "v": "pitch trim switches, autopilot disconnect switch, push-to-talk; chart clip and checklist switch by option",
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 14"
+  },
+  "glareshield": {
+   "v": {
+    "left_to_right": [
+     "MASTER WARNING/CAUTION light with reset, ACCEPT/CANCEL/REJECT datalink switches",
+     "EFIS control panel left (MINS, BARO, MODE, RANGE, FPV, MTRS, WXR, STA, WPT, ARPT, DATA, POS, TERR)",
+     "MCP",
+     "DISPLAY SELECT PANEL (L INBD, LWR CTR, R INBD, ENG, STAT, ELEC, HYD, FUEL, AIR, DOOR, GEAR, FCTL, CAM, CHKL, COMM, NAV, CANC/RCL)",
+     "EFIS control panel right",
+     "MASTER WARNING/CAUTION light, datalink switches"
+    ]
+   },
+   "q": "E",
+   "note": "on the 777 the display select panel is right of the MCP"
+  },
+  "forward_panel": {
+   "v": {
+    "captain": [
+     "clock",
+     "INBD DSPL source selector (EICAS, NAV, MFD, PFD)",
+     "FMC selector"
+    ],
+    "centre": [
+     "landing gear lever with LOCK OVRD",
+     "ALTN GEAR switch",
+     "GND PROX: G/S INHIBIT, FLAP OVRD, GEAR OVRD, TERR OVRD",
+     "AUTOBRAKE selector",
+     "standby displays"
+    ],
+    "first_officer": [
+     "INBD DSPL selector",
+     "clock"
+    ]
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "pedestal": {
+   "v": {
+    "forward": [
+     "CDU left",
+     "lower centre display",
+     "CDU right",
+     "thrust levers with TO/GA and A/T disconnect switches, reverse levers",
+     "speedbrake lever left",
+     "flap lever right (UP 1 5 15 20 25 30)",
+     "stabiliser position indicators both sides",
+     "alternate pitch trim levers",
+     "STAB cutout switches C and R",
+     "FUEL CONTROL switches L and R (RUN/CUTOFF)",
+     "parking brake lever",
+     "ALTN FLAPS ARM and RET/OFF/EXT selector"
+    ],
+    "aft": [
+     "CDU centre",
+     "radio tuning panels L, C, R",
+     "audio control panels",
+     "transponder/TCAS panel",
+     "weather radar panel",
+     "aileron and rudder trim, MAN TRIM CANCEL",
+     "EVAC COMMAND",
+     "FLIGHT DECK DOOR lock selector",
+     "printer",
+     "observer audio panel"
+    ]
+   },
+   "q": "E",
+   "note": "fire switches: see overhead"
+  },
+  "overhead": {
+   "v": {
+    "left_column": [
+     "ADIRU",
+     "THRUST ASYM COMP AUTO/OFF",
+     "PRIMARY FLIGHT COMPUTERS AUTO/DISC (guarded)",
+     "ELECTRICAL: IFE/PASS SEATS, CABIN/UTILITY, APU GEN, BUS TIE L/R, BATTERY, GEN CTRL L/R with DRIVE DISC, BACKUP GEN L/R, EXT PWR primary/secondary",
+     "APU selector OFF/ON/START",
+     "L WIPER"
+    ],
+    "centre_column": [
+     "EMER LIGHTS",
+     "SERV INTPH",
+     "PASS OXYGEN",
+     "WINDOW HEAT 4 switches",
+     "RAM AIR TURBINE",
+     "HYDRAULIC: PRIMARY L ENG, C1 ELEC, C2 ELEC, R ENG; DEMAND L ELEC, C1 AIR, C2 AIR, R ELEC",
+     "NO SMOKING, SEATBELTS",
+     "CARGO FIRE: ARM FWD/AFT, DISCH",
+     "engine and APU fire switches in the centre",
+     "ENGINE: EEC MODE L/R, START/IGNITION L/R, AUTOSTART",
+     "FUEL JETTISON",
+     "FUEL: CROSSFEED FWD/AFT, pumps L FWD/AFT, CENTER L/R, R FWD/AFT",
+     "ANTI-ICE: WING, ENGINE L, ENGINE R"
+    ],
+    "right_column": [
+     "AIR CONDITIONING: PACK L/R, TRIM AIR, RECIRC FANS UPR/LWR, EQUIP COOLING, GASPER, zone selectors",
+     "BLEED AIR: ENG L/R, APU, ISLN L/C/R",
+     "PRESSURIZATION: OUTFLOW VALVE FWD/AFT AUTO/MAN, LDG ALT",
+     "R WIPER"
+    ],
+    "front_edge": [
+     "LANDING L/NOSE/R",
+     "RUNWAY TURNOFF L/R",
+     "TAXI",
+     "STROBE",
+     "BEACON, NAV, LOGO, WING",
+     "INDICATOR LIGHTS",
+     "OVHD/CB, MASTER BRIGHT, GLARESHIELD PNL/FLOOD, DOME, STORM"
+    ]
+   },
+   "q": "E",
+   "src": "quiz",
+   "note": "names from quizzes and memory, positions from memory of the panel"
+  },
+  "switches_reported": {
+   "v": {
+    "thrust_levers": "TO/GA on the forward side, A/T disconnect on the outer side",
+    "mcp": "two A/T ARM switches, one A/T switch, disengage bar"
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 14"
+  },
+  "colours": {
+   "v": {
+    "panels": "grey-brown (Boeing warm grey-brown, about #7d7468)",
+    "lettering": "white, back-lit",
+    "screens": "black, green engaged, magenta targets, cyan scales, amber/red alerts"
+   },
+   "q": "E",
+   "note": "no measured colour"
+  },
+  "cdu_pages": {
+   "v": [
+    "IDENT",
+    "POS INIT",
+    "RTE",
+    "DEPARTURES",
+    "NAV RAD",
+    "PERF INIT",
+    "THRUST LIM",
+    "TAKEOFF REF"
+   ],
+   "q": "P",
+   "src": "ansv",
+   "note": "pp. 11-16: preflight order; messages V SPEEDS UNAVAILABLE, TAKEOFF SPEEDS DELETED, tape flag NO V SPD"
+  },
+  "ecl": {
+   "v": {
+    "normal": [
+     "PREFLIGHT",
+     "BEFORE START",
+     "BEFORE TAXI",
+     "BEFORE TAKEOFF",
+     "AFTER TAKEOFF",
+     "DESCENT",
+     "APPROACH",
+     "LANDING",
+     "SHUTDOWN",
+     "SECURE"
+    ],
+    "shown_on": "lower centre or inboard display with CHKL; sensed items tick themselves green"
+   },
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "synoptics": {
+   "v": [
+    "ELEC",
+    "HYD",
+    "FUEL",
+    "AIR",
+    "DOOR",
+    "GEAR",
+    "FCTL",
+    "STAT",
+    "ENG"
+   ],
+   "q": "E",
+   "src": "gcaa",
+   "note": "names from memory; the display itself is in GCAA p. 15"
+  }
+ },
+ "sounds": {
+  "ap_disconnect": {
+   "v": "siren (two-tone wailer) until the second push",
+   "q": "P",
+   "src": "bea",
+   "also": [
+    "ntsb"
+   ],
+   "note": "BEA p. 38: recorded each time the wheel switch was pushed, even with the autopilot already off"
+  },
+  "caution": {
+   "v": "beeper, four quick tones",
+   "q": "P",
+   "src": "gcaa",
+   "also": [
+    "ntsb"
+   ],
+   "note": "GCAA p. 15, 19; NTSB p. 9"
+  },
+  "config": {
+   "v": "siren with CONFIG messages",
+   "q": "P",
+   "src": "bea",
+   "note": "p. 10"
+  },
+  "fire": {
+   "v": "bell",
+   "q": "E",
+   "src": "quiz"
+  },
+  "comm": {
+   "v": "high-low chime",
+   "q": "E",
+   "note": "general knowledge of the type, no page found: check before relying on it"
+  },
+  "engine": {
+   "v": "GE90-115B: strong buzz-saw from about 85 % N1, low hum at idle, characteristic rumble at start; 22 blades x 2355 rpm = 863 Hz blade passing at 100 % N1",
+   "q": "E",
+   "note": "computed from blade count and speed"
+  }
+ },
+ "checks": {
+  "ptmug_takeoff": {
+   "v": {
+    "weight_t": 328.909,
+    "cg_pct": 30,
+    "flaps": "5",
+    "stab_deg": -1.148,
+    "n1": 92.8,
+    "n2": 113,
+    "oat_c": 30,
+    "qnh": 1018,
+    "elev_ft": 696,
+    "slope_pct": 0.58,
+    "times_s": {
+     "thrust_set": 0,
+     "v1_145kt": 35,
+     "rotate_150kt": 38,
+     "nose_off_153kt": 39,
+     "8.3deg_160kt": 42,
+     "11.2deg_178kt": 50,
+     "airborne_179kt_aoa_10.5": 51,
+     "155ft_181kt": 59
+    }
+   },
+   "q": "P",
+   "src": "ansv",
+   "note": "p. 32-38 and figures 21-27: times relative to 11:25:58. Checks acceleration, lift-off speed at tail-limited attitude, thrust at 92.8 % N1"
+  },
+  "fgsqj_go_around": {
+   "v": {
+    "config": "landing flaps, gear down, approach speed",
+    "n1_first": 88,
+    "pitch_rate_max_deg_s": 6,
+    "mean_rate": 4.05,
+    "pitch_max": 24,
+    "normal_rate": 1.25
+   },
+   "q": "P",
+   "src": "bea",
+   "note": "pp. 9-10 and figures 10-17: columns, wheel, forces, elevator, N1 against time; weight not given"
+  },
+  "asiana214": {
+   "v": {
+    "type": "777-200ER, PW4090",
+    "weight_t": null,
+    "points": [
+     {
+      "t": -35.4,
+      "ra": 500,
+      "kt": 136.7
+     },
+     {
+      "t": -27.0,
+      "ra": 344,
+      "kt": 130.5
+     },
+     {
+      "t": -19.3,
+      "ra": 219,
+      "kt": 121.9
+     },
+     {
+      "t": -11.0,
+      "ra": 124,
+      "kt": 113.9,
+      "event": "low speed caution"
+     },
+     {
+      "t": -6.6,
+      "ra": 81,
+      "kt": 108.4,
+      "event": "levers forward"
+     },
+     {
+      "t": -3.9,
+      "ra": 46,
+      "kt": 103.6,
+      "event": "stick shaker"
+     },
+     {
+      "t": 0,
+      "kt": 105.5,
+      "pitch": 12,
+      "n1": 92
+     }
+    ]
+   },
+   "q": "P",
+   "src": "ntsb",
+   "note": "pp. 9-12: flaps 30, gear down, idle thrust; deceleration and spool-up"
+  },
+  "ba38": {
+   "v": {
+    "type": "777-236ER, Trent 895",
+    "weight_t": 186.372,
+    "approach_kt": 135,
+    "flaps": "30",
+    "low_speed_alert_kt": 115,
+    "shaker_kt": 108,
+    "impact_fpm": 1400
+   },
+   "q": "P",
+   "src": "ba38",
+   "note": "pp. 41-43"
+  },
+  "uae521_go_around": {
+   "v": {
+    "type": "777-300, Trent 892",
+    "vref30_kt": 147,
+    "touchdown_attitude_deg": 3.8,
+    "thrust_lever_rate_deg_s": 10.5,
+    "epr_time_s": 8,
+    "max_height_ft": 85,
+    "kt_at_max_height": 131
+   },
+   "q": "P",
+   "src": "gcaa",
+   "note": "pp. 49, 56; appendix A plots of the last 100 s; 85 ft and 131 kt in the history of the flight"
+  },
+  "autobrake": {
+   "v": "stopping distances for all autobrake levels, see performance.stopping_777_300",
+   "q": "P",
+   "src": "gcaa",
+   "note": "p. 49"
+  },
+  "wing_ground": {
+   "v": null,
+   "q": "E",
+   "note": "no NASA wind tunnel data of this type found"
+  }
+ },
+ "sources": {
+  "acap": "Boeing, 777-200LR/-300ER/-Freighter Airplane Characteristics for Airport Planning, D6-58329-2 Rev G, Dec 2024 | refs/boeing/acap/777-200LR-300ER-F_Rev_G.pdf; PDF pages in the notes",
+  "easa": "EASA type certificate data sheet IM.A.003 issue 20, 13 May 2026, section 4 (-300ER), pp. 25-27 | refs/boeing/src/easa_777/tcds.pdf; https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_IM_A_003_B777__Iss_20_0_2026-05-13.pdf",
+  "ge90": "JCAB type approval data sheet 611 rev 4 (GE90 series), 12 Jul 2024, pp. 1-4 | refs/boeing/src/jcab_ge90/tads.pdf",
+  "icao": "ICAO aircraft engine emissions databank, engine 21GE184 (GE90-115B) | aircraft/common/airbus/engines_icao.csv",
+  "ansv": "ANSV (Italy) final report, accident to 777-32WER PT-MUG, Milan Malpensa, 9 July 2024 | refs/boeing/src/ansv_ptmug/ansv_ptmug.pdf; https://ansv.it/wp-content/uploads/2026/02/PT-MUG-english.pdf; report page = PDF page - 9",
+  "bea": "BEA final report, serious incident to 777-328ER F-GSQJ, Paris CDG, 5 April 2022 | refs/boeing/src/bea_fgsqj/bea_fgsqj.pdf; https://bea.aero/fileadmin/user_upload/F-GSQJ_finalreport_EN.pdf",
+  "gcaa": "GCAA (UAE) final report AIFN/0008/2016, 777-31H A6-EMW (Emirates 521), Dubai, 3 August 2016 (777-300, Trent 892) | refs/boeing/src/gcaa_uae521/gcaa_uae521.pdf; report page = PDF page - 14",
+  "ntsb": "NTSB AAR-14/01, 777-200ER HL7742 (Asiana 214), San Francisco, 6 July 2013 (777-200ER, PW4090) | refs/boeing/src/ntsb_aar1401/ntsb_aar1401.pdf; https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1401.pdf; report page = PDF page - 18",
+  "ba38": "AAIB report 1/2010, 777-236ER G-YMMM (British Airways 38), Heathrow, 17 January 2008 (777-200ER, Trent 895) | refs/boeing/src/aaib_ba38/aaib_ba38.pdf; https://assets.publishing.service.gov.uk/media/5422f3dbe5274a1314000495/1-2010_G-YMMM.pdf; report page = PDF page - 14",
+  "bartley": "G. F. Bartley (Boeing), \"Boeing B-777: Fly-By-Wire Flight Controls\", Avionics Handbook ch. 11, CRC Press 2001 | refs/boeing/src/bartley3/bartley3.pdf; http://www.helitavia.com/avionics/TheAvionicsHandbook_Cap_11.pdf",
+  "jenk": "Jenkinson/Simpkin/Rhodes, Civil Jet Aircraft Design, data file A table 4 (777-300, classic wing) | refs/boeing/src/elsevier_data_a4; https://booksite.elsevier.com/9780340741528/appendices/data%2Da/table-4/table.htm",
+  "quiz": "SmartCockpit 777 training quizzes (general, auto-flight, engines, hydraulics, air systems, anti-ice, fire, APU, electrical, emergency, flight controls) | refs/boeing/src/scq_b777-*, sc3380, sc4437; https://www.smartcockpit.com",
+  "cards": "Brainscape flashcard decks \"Boeing 777 limitations / AFM limitations / operations\" (pilots' own notes, 777-200ER and -300ER) | refs/boeing/src/bs_300er_lim, bs_afm, bs_op",
+  "study": "B777 study wiki of an airline pilot (quotes page numbers of FCTM, FCOM, QRH): tail strike, crosswind, unreliable airspeed, alternate flaps | refs/boeing/src/wiki777_tail, wiki777_xw, wiki777_ias, wiki777_flap; https://b777-wiki.pages.dev",
+  "pprune": "PPRuNe thread 433579 (777 manoeuvring speeds, one pilot) | https://www.pprune.org"
+ }
+}

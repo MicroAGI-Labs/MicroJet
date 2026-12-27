@@ -10,6 +10,12 @@ double Autoflight::leverN1c(double t, const EngineDeck& d, const EngineAmb& a, b
     double f0 = d.netThrust(idle, a), f1 = d.netThrust(clb, a);
     return std::max(idle, d.n1cForThrust(lerp(f0, f1, t / 0.70), a));
 }
+double Autoflight::leverThrustN1(double t, const EngineDeck& d, const EngineAmb& a, bool fi, bool ai, double over) {
+    const double idle = d.idle(a, fi, ai), top = d.rating(EngineDeck::TOGA, a); if (t <= 0) return idle; const double f0 = d.netThrust(idle, a), f1 = d.netThrust(top, a); return std::max(idle, d.n1cForThrust(lerp(f0, f1 * (1 + over), std::min(t, 1.0)), a));
+}
+double Autoflight::leverForN1(double n, const EngineDeck& d, const EngineAmb& a, bool fi, bool ai, double over) {
+    const double idle = d.idle(a, fi, ai), top = d.rating(EngineDeck::TOGA, a), f0 = d.netThrust(idle, a), f1 = d.netThrust(top, a) * (1 + over); return clamp((d.netThrust(n, a) - f0) / std::max(1.0, f1 - f0), 0, 1);
+}
 namespace {
 class NoAutoflight : public Autoflight {
     std::unique_ptr<Autoflight> clone() const override { return std::make_unique<NoAutoflight>(*this); }
@@ -21,9 +27,9 @@ class NoAutoflight : public Autoflight {
     }
 };
 }  // namespace
-std::unique_ptr<Autoflight> makeAirbusAutoflight(const json&);
+std::unique_ptr<Autoflight> makeAirbusAutoflight(const json&); std::unique_ptr<Autoflight> makeBoeingAutoflight(const json&);
 std::map<std::string, Autoflight::Factory>& Autoflight::registry() {
-    static std::map<std::string, Factory> r{{"none", [](const json&) { return std::make_unique<NoAutoflight>(); }}, {"airbus", [](const json& j) { return makeAirbusAutoflight(j); }}};
+    static std::map<std::string, Factory> r{{"none", [](const json&) { return std::make_unique<NoAutoflight>(); }}, {"airbus", [](const json& j) { return makeAirbusAutoflight(j); }}, {"boeing", [](const json& j) { return makeBoeingAutoflight(j); }}};
     return r;
 }
 std::unique_ptr<Autoflight> Autoflight::make(const std::string& n, const json& j) { auto& r = registry(); auto it = r.find(n); return (it == r.end() ? r.at("none") : it->second)(j); }

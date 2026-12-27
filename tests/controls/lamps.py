@@ -12,7 +12,10 @@ for l in dict.fromkeys(open(f)):
 never, always, still = {}, {}, set()
 for a in json.load(open(f'aircraft/{t}/aircraft.json'))['animations']:
     p = a.get('prop')
-    if isinstance(p, dict): p = p.get('prop') or p.get('name')
+    if isinstance(p, dict) and 'sum' in p:      # the lamp test is not counted: a lamp that only the test lights is one that never lit
+        q = [(n, k) for n, k in p['sum'] if 'lights-test' not in n and 'lamp-test' not in n]; n_ = '+'.join(n for n, k in q); z = [(r.get(n, (0, 0)), k) for n, k in q]
+        r[n_] = (sum(min(v[0] * k, v[1] * k) for v, k in z), sum(max(v[0] * k, v[1] * k) for v, k in z)); p = n_
+    elif isinstance(p, dict): p = p.get('prop') or p.get('name')
     if not isinstance(p, str): continue
     lo, hi = r.get(p, (0, 0))
     if a['type'] == 'visible':

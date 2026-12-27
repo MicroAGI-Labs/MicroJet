@@ -6,7 +6,7 @@ The deck of the Trent XWB-84 gives the shape of the curves (fan flow and pressur
   * its cruise fuel consumption, from which the deck takes the loss with Mach number.
 Speeds inside the deck are normalised so that 1.0 is the design speed of the fan; "n1_scale" turns them into the N1 of the real engine.
 usage: gen_engine.py            writes engines/<name>.json next to this file and prints a check of each"""
-import copy, csv, json, os
+import math, copy, csv, json, os
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "../../.."); X = json.load(open(os.path.join(HERE, "../../a350-900/fdm/engines/trent-xwb-84.json")))
 ICAO = {r["uid"]: r for r in csv.DictReader(open(os.path.join(HERE, "engines_icao.csv")))}
@@ -17,7 +17,7 @@ def isa(h, M, dT=0.0):
 def perf(d, n, a):
     """the same arithmetic as EngineDeck::perf in src/fdm/Engine.cpp: net thrust N, fuel flow kg/s, normalised jet power"""
     p, T, M, V = a; Tt = T * (1 + .2 * M * M); pt = p * (1 + .2 * M * M) ** 3.5 * .995; th = np.sqrt(Tt / T0); dl = pt / P0; W = tab(d["fan_flow_kgps"])(n) * dl / th; f = tab(d["fan_pr"])(n); tau = 1 + (f ** .2857 - 1) / d["eta_fan"]; pr = max(1.0, pt * f / p)
-    Vj = np.sqrt(2 * 1005 * Tt * tau * max(0.0, 1 - pr ** -.2857)) * d["cv"]; c = dl * th; Pj = max(0.0, .5 * W * (Vj * Vj - V * V)) / (c * 1e6); return W * (Vj - V), c * tab(d["ff_vs_jet_power"])(Pj) * (1 - d["ff_mach"] * M), Pj
+    Vj = np.sqrt(2 * 1005 * Tt * tau * d.get("jet_heat", 1.0) * max(0.0, 1 - pr ** -.2857)) * d["cv"]; c = dl * th; Pj = max(0.0, .5 * W * (Vj * Vj - V * V)) / (c * 1e6); return W * (Vj - V), c * tab(d["ff_vs_jet_power"])(Pj) * (1 - d["ff_mach"] * M), Pj
 def solve(f, lo, hi):
     for _ in range(60):
         m = .5 * (lo + hi); lo, hi = (m, hi) if f(m) < 0 else (lo, m)
@@ -36,8 +36,9 @@ E = {
 }
 def make(key):
     e = E[key]; d = copy.deepcopy(X); q = ICAO[e["uid"]]; wx, fx = tab(X["fan_flow_kgps"]), tab(X["fan_pr"]); m = e["m"]; s = isa(0, 0)
+    if "heat" in e: d["jet_heat"] = e["heat"]          # low bypass ratio: hot jet
     d["name"] = e["name"]; d["static_toga_n"] = e["F"]; d["n1_ref_rpm"] = e["rpm"]; d["n1_scale"] = round(e["n1"] / m, 4); d["spools"] = e["spools"]; d["thrust_parameter"] = e["param"]; d["fan_diameter_m"] = e["D"]
-    d["fan_flow_kgps"] = [[n, round(w * e["W"] / wx(m), 1)] for n, w in X["fan_flow_kgps"]]; g = lambda k: [[n, round(1 + k * (f - 1), 5)] for n, f in X["fan_pr"]]
+    d["fan_flow_kgps"] = [[n, round(w * e["W"] / wx(m), 1)] for n, w in X["fan_flow_kgps"]]; dp = e.get("dip"); w = (lambda n: 1 - dp[0] * math.exp(-((n - dp[1]) / dp[2]) ** 2)) if dp else (lambda n: 1); g = lambda k: [[n, round(1 + k * w(n) * (f - 1), 5)] for n, f in X["fan_pr"]]      # dip (depth, place, width): less thrust in the middle of the speed range than the XWB
     def F(k): d["fan_pr"] = g(k); return perf(d, m, s)[0] - e["F"]
     d["fan_pr"] = g(solve(F, .3, 4.0)); at = lambda T: solve(lambda n: perf(d, n, s)[0] - T, .1, 1.04)
     # fuel: databank points on the jet power of the deck; below idle and above take-off the slope of the XWB deck
@@ -50,6 +51,9 @@ def make(key):
     if "clb" in e: T, M, h = e["clb"]; a = isa(h * .3048, M); v = tab(d["clb_n1c"])(h); n = solve(lambda n: perf(d, n, a)[0] - T, .5, 1.2); d["clb_n1c"] = [[q, round(cl + (w - cl) * (n - cl) / (v - cl), 4)] for q, w in d["clb_n1c"]]          # published maximum climb thrust
     d["egt_ratio"] = [[a, round(1.8 + (b - 1.8) * e.get("egt", 1.0) if a else b, 3)] for a, b in X["egt_ratio"]]; d["n3c"] = [[a, round(b * (1 + (e["n3"] - 1) * min(1, a / .8)), 4)] for a, b in X["n3c"]]
     d["accel"] = [[a, round(b * e.get("accel", 1.0), 4)] for a, b in X["accel"]]; d["windmill_cda"] = round(2.9 * (e["D"] / 2.997) ** 2, 2); L = d["limits"]; L.update(e["lim"]); L["egt_to"] = e["lim"].get("egt_to", 900); L["egt_mct"] = e["lim"].get("egt_mct", 850)
+    # exhaust temperature: a take-off on the warmest day of the flat rating stays 25 degrees below the limit (engine in mid-life, E)
+    hot = lambda: (T0 + d["flat_rating_isa_dev"]) * tab(d["egt_ratio"])(m) - 273.15; want = L["egt_to"] - 25
+    if hot() > want: k = ((want + 273.15) / (T0 + d["flat_rating_isa_dev"]) - 1.8) / (tab(d["egt_ratio"])(m) - 1.8); d["egt_ratio"] = [[a, round(1.8 + (b - 1.8) * k if a else b, 3)] for a, b in d["egt_ratio"]]
     d["windmill_n1"] = 1.0; return d
 def lapse_band(k, M=.24, G=1.1):
     """how much the take-off thrust may rise or fall with speed ("toga_mach_n1c") so that thrust(M)/thrust(0) stays between two published formulas for the bypass ratio of the engine

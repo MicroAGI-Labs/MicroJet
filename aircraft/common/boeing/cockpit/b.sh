@@ -1,0 +1,3 @@
+#!/bin/sh
+# builds a flight deck at low priority and shows the end of the messages:  [AC=777] b.sh [--notex] [--loose]      AC = 737 (default), 777, 787, 747 ...
+cd "$(dirname "$0")/../../../.." && nice -n 10 .venv/bin/python aircraft/common/boeing/cockpit/build${AC:-737}.py "$@" 2>&1 | tail -${LINES_OUT:-14}

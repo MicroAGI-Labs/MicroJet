@@ -1,5 +1,5 @@
 // Offline test of the sound system: renders scripted scenarios to WAV. Never opens the audio device (MICROJET_NO_AUDIO is forced).
-// usage: audiotest <repo root> <out dir> [scenario ...]      scenarios: start takeoff climb cruise approach flyby flyover walkaround landing views alerts clicks selftest
+// usage: audiotest <repo root> <out dir> [scenario ...]      scenarios: start takeoff climb cruise approach flyby flyover walkaround landing views alerts clicks selftest; boeing (types b7... only)
 #import <CoreAudio/CoreAudio.h>
 #import <Foundation/Foundation.h>
 #include <atomic>
@@ -14,8 +14,8 @@ static double lin(double t, std::initializer_list<std::pair<double, double>> k) 
 struct Sim {   // crude but plausible bus writer
     PropertyBus b; AudioListener l; double dt = 1.0 / 60, n1[2] = {0, 0}, n1c[2] = {0, 0}, alt = 0, gs = 0; int call = 0; std::map<std::string, bool> once; std::map<std::string, double> val;
     void run(int e, double target) { double r = lin(n1[e], {{0, 4}, {22, 4.5}, {40, 9}, {60, 15}, {90, 18}}); n1[e] += clampd((target - n1[e]) * 3, -r * 1.1, r) * dt; std::string p = "eng/" + std::to_string(e + 1) + "/"; double c = n1[e] / 100; b.set(p + "n1", n1[e]); b.set(p + "n2", 100 * lin(c, {{0, 0}, {.22, .5}, {.5, .72}, {.7, .84}, {.885, .955}, {1, 1.03}})); b.set(p + "n3", 100 * lin(c, {{0, 0}, {.22, .63}, {.5, .79}, {.7, .87}, {.885, .945}, {1, .99}})); b.set(p + "running", 1); b.set(p + "egt-c", 450); }
-    void four() { if (engines == 4) for (int e = 1; e <= 2; e++) for (const char* k : {"n1", "n2", "n3", "running", "starting", "egt-c", "rev-pos", "bangs", "fire-int"}) b.set("eng/" + std::to_string(e + 2) + "/" + k, b.get("eng/" + std::to_string(e) + "/" + k) * (e == 1 ? 1.004 : .997)); }
-    int engines = g_ac.find("a34") == 0 || g_ac.find("a38") == 0 ? 4 : 2;
+    void four() { for (int e = 1; e <= engines - 2; e++) for (const char* k : {"n1", "n2", "n3", "running", "starting", "egt-c", "rev-pos", "bangs", "fire-int"}) b.set("eng/" + std::to_string(e + 2) + "/" + k, b.get("eng/" + std::to_string(e) + "/" + k) * (e == 1 ? 1.004 : .997)); }
+    int engines = g_ac.find("a34") == 0 || g_ac.find("a38") == 0 || g_ac.find("b74") == 0 ? 4 : g_ac.find("b72") == 0 ? 3 : 2;
     void both(double t) { run(0, t); run(1, t - 0.12); }
     void idle() { for (int e = 0; e < 2; e++) n1[e] = e ? 21.9 : 22; both(22); }
     void slew(const std::string& n, double target, double rate) { auto it = val.find(n); if (it == val.end()) it = val.emplace(n, b.get(n)).first; double& v = it->second; v += clampd(target - v, -rate * dt, rate * dt); b.set(n, v); }
@@ -73,6 +73,11 @@ static std::map<std::string, Scenario> scenarios() {
             s.b.setStr("cabin/chime-kind", t < 5.5 ? "1" : "3"); seq("cabin/chime-seq", 3); seq("cabin/chime-seq", 6); seq("cabin/sign-seq", 11); on("atc/ring", 14, 14.4); seq("cabin/printer-seq", 17); on("controls/cockpit-door", 21, 22); on("cabin/horn", 24, 26); on("cabin/evac-horn", 27, 29.5); on("sys/rcdr/tone", 31, 33);
             s.b.set("radio/morse", t > 34 && t < 37 && std::fmod(t, .4) < .2); on("radio/elt", 38, 40); for (const char* c : {"l", "r"}) s.b.set(std::string("controls/wiper-pos-") + c, t > 41 && t < 46 ? .5 - .5 * std::cos((t - 41) * 2 * M_PI * 1.05) : 0); on("controls/ovhd/rain-rplnt-l", 47, 47.3);
             say("ZURICH GND: MJT350, taxi to runway 28 via C, H, B1", 0, 49); say("Ground crew: pushback complete, parking brake set", 1, 55); say("Positive climb, gear up", 2, 60); }};
+    // Boeing types only: every warning, set the way src/fdm/BoeingSystems.cpp sets it; tests/audio/verify_boeing.py knows the times
+    if (g_ac.find("b7") == 0) m["boeing"] = {58, [](Sim& s) { s.base(); s.ground(true, 0); s.b.set("ap/target-alt-ft", 0); },
+        [](Sim& s, AudioEngine&, double t) { const bool old = g_ac.find("b72") == 0 || g_ac.find("b73") == 0, b737 = g_ac.find("b73") == 0; auto in = [&](double a, double e) { return t >= a && t < e; }; const bool over = in(6, 9), cfg = in(10, 13) || in(48, 51), gear = in(14, 17) || in(40, 43) || in(48, 51), bell = in(18, 21) || in(52, 55), ap = in(22, 25), stall = in(2, 5);
+            s.b.set("warn/stall", stall); s.b.set("warn/shaker", stall); s.b.set("warn/overspeed", over); s.b.set("warn/clacker", over && old); s.b.set("warn/config", cfg); s.b.set("warn/to-horn", cfg && old); s.b.set("warn/gear-not-down", gear); s.b.set("warn/gear-horn", gear && old); s.b.set("warn/bell", bell); s.b.set("warn/wailer", ap && b737); s.b.set("warn/siren", !old && !bell && (over || cfg || gear || ap)); s.b.set("warn/beeper", t >= 26); s.b.set("warn/trim-clack", in(29, 32)); s.b.set("warn/pull-up", in(40, 43)); s.b.set("warn/alt-alert", in(44, 47));
+            if (t >= 34) s.say("AIRSPEED LOW"); if (t >= 37) s.b.set("ui/call-seq", 1); }};
     m["clicks"] = {14, [](Sim& s) { s.base(); s.ground(true, 0); s.b.set("sys/bleed/apu-psi", 40); s.b.set("sys/bleed/eng1-psi", 0); s.b.set("sys/bleed/eng2-psi", 0); }, [](Sim& s, AudioEngine&, double t) { const char* k[] = {"button", "knob", "toggle", "lever-detent", "guard"}; int i = (int)(t / .5); if (i != s.call && i < 25) { s.call = i; s.b.setStr("ui/click-type", k[i % 5]); s.b.set("ui/click-seq", i); } }};
     return m;
 }

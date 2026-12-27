@@ -3,7 +3,7 @@
 #include "Sim.h"
 struct Sim::Moment{
   double simTime,utc;int day;double gearLever;std::shared_ptr<const void> fdm;PropertyBus b;CamMode mode;int view;double yaw,pitch,fov;
-#define KEEP(X) X(route) X(routeActive) X(planCrz) X(planNm) X(planUnsafe) X(planArr) X(todSaid) X(ils) X(ilsAuto) X(strip) X(water) X(toPlan) X(perfT) X(easy) X(atWas) X(msgT) X(bgT) X(bgIce) X(leverTo) X(apT) X(clbT) X(floorWas) X(apSay) X(apFresh) X(pAp) X(pAt) X(pSm) X(pCa) X(pLa) X(pVe) \
+#define KEEP(X) X(route) X(routeActive) X(planCrz) X(planNm) X(planUnsafe) X(planArr) X(todSaid) X(ils) X(ilsAuto) X(minAuto) X(minWas) X(strip) X(water) X(toPlan) X(perfT) X(easy) X(atWas) X(msgT) X(bgT) X(bgIce) X(leverTo) X(apT) X(clbT) X(floorWas) X(apSay) X(apFresh) X(pAp) X(pAt) X(pSm) X(pCa) X(pLa) X(pVe) \
   X(panels) X(bursts) X(wakeCmd) X(wakeT) X(hailT) X(hazT) X(ash) X(tp) X(tug) X(es) X(prep) X(prepT) X(tugV) X(taxiT) X(lined) X(flown) X(mapRoute) X(cp) X(tadT) X(rainK) X(lrw) X(exits) X(exitAt) X(exitHand) X(tgt) X(wx) X(wetT) X(mirror) X(last) X(badT) X(easyBack) X(destPicked) X(chDone)
 #define X(m) decltype(Sim::m) m;
   KEEP(X)

@@ -10,7 +10,7 @@ if b and not c:
     o['models']=[m for m in o['models'] if m.get('where')!='interior']+[{'file':q+'/model/cockpit.glb','where':'interior','offset':O}]
 a=dict(o); a['fdm']=f; a['models']=o.get('models') or [{"file":"model/exterior.glb","where":"exterior"},{"file":"model/cockpit.glb","where":"interior"}]
 a['animations']=e.get('animations',[])+c.get('animations',[]); a['materials']={**e.get('materials',{}),**c.get('materials',{})}; a['displays']=c.get('displays',{}); a['controls']=c.get('controls',[]); a['property_defaults']={**c.get('property_defaults',{}),**o.get('property_defaults',{})}
-a['views']=c.get('views',[])+e.get('views',[]); a['lights']=e.get('lights',[])+c.get('lights',[]); a['eye']=c.get('eye') or e.get('eye')
+a['views']=c.get('views',[])+e.get('views',[])+o.get('views',[]); a['lights']=e.get('lights',[])+c.get('lights',[]); a['eye']=c.get('eye') or e.get('eye')
 for k in('exhaust','wingtips','vortex','gear','lods','proxy'): a[k]=e.get(k)
 for g in('tug','bridge','service'):   # aircraft/common/ground
     t=L(f'model/{g}.json'); a['models']=a['models']+t.get('models',[]); a['animations']+=t.get('animations',[]); a['materials'].update(t.get('materials',{}))

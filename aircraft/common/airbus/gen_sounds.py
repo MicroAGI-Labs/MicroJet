@@ -25,7 +25,7 @@ def make(t):
     F = json.load(open(os.path.join(AC, t, "fdm/fdm.json"))); P = json.load(open(os.path.join(HERE, "published.json")))[t] if os.path.exists(os.path.join(HERE, "published.json")) else {}
     pos = F.get("engines") or [[28.31, -10.5, -2.8], [28.31, 10.5, -2.8]]; n = len(pos); name = F["engine"].split("/")[-1].replace(".json", ""); r1, r2, r3, B, D = ENG[name]; X1, X2, X3, XB, XD = ENG["xwb"]; q = os.path.join(HERE, "engines", name + ".json"); deck = json.load(open(q if os.path.exists(q) else os.path.join(AC, t, "fdm/engines", name + ".json"))); L = LEN[t]; xs = L / 66.8
     tip = (XD * X1) / (D * r1); bpf = B * r1 / (XB * X1); area = 20 * math.log10(D / XD); two = r2 == 0; j = copy.deepcopy(A); ids = [str(i + 1) for i in range(n)]
-    v = [[x, y * vjet(deck, x) / max(vjet(ge.X, x), 1)] for x, y in ([0, 0], [10, 25], [22, 62], [40, 118], [60, 186], [80, 258], [90, 292], [100, 325], [104, 338])]; vj = [[x, round(y, 1)] for x, y in v]; vr = v[6][1] / 292
+    v = [[x, y * vjet(deck, x) / max(vjet(ge.X, x), 1)] for x, y in ([0, 0], [10, 25], [22, 62], [40, 118], [60, 186], [80, 258], [90, 292], [100, 325], [104, 338])]; v[1][1] = v[2][1] * 25 / 62; vj = [[x, round(y, 1)] for x, y in v]; vr = v[6][1] / 292       # at 10 % N1 the decks give no usable jet speed: same course as on the A350
     for e in j["shafts"]:
         k = e["name"][:2]
         if k in ("n1", "n2", "n3"):

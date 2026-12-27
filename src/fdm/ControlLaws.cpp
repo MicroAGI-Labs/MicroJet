@@ -19,9 +19,9 @@ private:
 };
 class NoLaw : public ControlLaw { std::unique_ptr<ControlLaw> clone() const override { return std::make_unique<NoLaw>(*this); } void reset(const State&, const Surfaces&) override {} void step(double, const LawIn& i, SurfaceCmd& c, LawInfo& f) override { c = SurfaceCmd{}; c.stab = i.surf.stab; f.law = "NONE"; } };
 }  // namespace
-std::unique_ptr<ControlLaw> makeAirbusFbw(const json&);
+std::unique_ptr<ControlLaw> makeAirbusFbw(const json&); std::unique_ptr<ControlLaw> makeBoeing(const json&);
 std::map<std::string, ControlLaw::Factory>& ControlLaw::registry() {
-    static std::map<std::string, Factory> r{{"none", [](const json&) { return std::make_unique<NoLaw>(); }}, {"direct", [](const json& j) { return std::make_unique<DirectLaw>(j); }}, {"airbus-fbw", [](const json& j) { return makeAirbusFbw(j); }}};
+    static std::map<std::string, Factory> r{{"none", [](const json&) { return std::make_unique<NoLaw>(); }}, {"direct", [](const json& j) { return std::make_unique<DirectLaw>(j); }}, {"airbus-fbw", [](const json& j) { return makeAirbusFbw(j); }}, {"boeing", [](const json& j) { return makeBoeing(j); }}};
     return r;
 }
 std::unique_ptr<ControlLaw> ControlLaw::make(const std::string& n, const json& j) { auto& r = registry(); auto it = r.find(n); return (it == r.end() ? r.at("direct") : it->second)(j); }

@@ -16,7 +16,7 @@ Gear::Gear(const json& c) {
     }
     auto& b = c["brakes"]; tMaxBrake_ = b["max_torque"]; asSlip_ = b.value("antiskid_slip", 0.085); brakeMass_ = b["heat_mass"]; brakeCp_ = b["heat_cp"]; for (int i = 0; i < 4; i++) abDecel_[i] = b["autobrake"][i];
     auto& s = c["steering"]; steerMax_ = s["tiller_deg"]; pedalSteer_ = s["pedal_deg"]; steerRate_ = s["rate_dps"];
-    sigma_ = c["tyre"]["relaxation"]; kLong_ = c["tyre"]["long_stiffness"]; bogieTrim = trim_[1]; bodySteer_ = s.value("body_steer_deg", 0.0); noseX_ = 0.5 * (leg[0].pos.x + leg[1].pos.x); 
+    sigma_ = c["tyre"]["relaxation"]; kLong_ = c["tyre"]["long_stiffness"]; bogieTrim = trim_[1]; bodySteer_ = s.value("body_steer_deg", 0.0); aftSteer_ = s.value("aft_axle_steer_deg", 0.0); noseX_ = 0.5 * (leg[0].pos.x + leg[1].pos.x); 
     for (auto& p : c["contacts"]) { Contact k; k.name = p["name"]; k.p = k.p0 = v3(p["pos"]); k.k = p["k"]; k.kind = p["kind"]; contacts.push_back(k); }
 }
 double Gear::maxBrakeTemp() const { double m = -99; for (auto& w : wheel) if (w.braked) m = std::max(m, w.temp); return m; }
@@ -54,10 +54,10 @@ double Gear::solveStance(State& s, const GroundPlane* g, double& theta) {
 void Gear::retract(double dt, const State& s, const GearIn& in) {
     const double tDoor = 2.5; const double tMove[kLegs] = {7.5, 9.0, 9.4, 9.2, 9.6}; bool lock = s.wow && !in.gearDown;
     for (int i = 0; i < n; i++) {
-        Leg& l = leg[i]; if (l.collapsed || l.jam) continue; const bool hyd = i > 2 ? in.hydBody : in.hydGear; double tgt = in.gearDown || lock || in.gravity ? 1 : 0; bool move = std::fabs(l.ext - tgt) > 1e-6;
-        double sp = in.gravity ? 0.55 : hyd && !in.inhibit ? 1.0 : 0.0;                                                      // gravity extension unlocks doors and legs, they fall; the doors stay open
+        Leg& l = leg[i]; if (l.collapsed || l.jam) continue; const bool hyd = i > 2 ? in.hydBody : in.hydGear, grav = i == 1 || i == 2 ? in.gravityW : in.gravity; double tgt = in.gearDown || lock || grav ? 1 : 0; bool move = std::fabs(l.ext - tgt) > 1e-6;
+        double sp = grav ? 0.55 : hyd && !in.inhibit ? 1.0 : 0.0;                                                      // gravity extension unlocks doors and legs, they fall; the doors stay open
         if (move) { l.door = std::min(1.0, l.door + dt / tDoor * sp); if (l.door >= 1) l.ext = seek(l.ext, tgt, sp / tMove[i], dt); }
-        else if (in.bayDoor && i > 0 && s.wow) l.door = std::min(1.0, l.door + dt / tDoor * 0.5 * hyd); else l.door = std::max(0.0, l.door - dt / tDoor * (hyd && !in.gravity ? 1 : 0));
+        else if (in.bayDoor && i > 0 && s.wow) l.door = std::min(1.0, l.door + dt / tDoor * 0.5 * hyd); else l.door = std::max(0.0, l.door - dt / tDoor * (hyd && !grav ? 1 : 0));
     }
 }
 void Gear::step(double dt, State& s, const GearIn& in, const GroundPlane* g, V3& Fo, V3& Mo) {
@@ -69,6 +69,7 @@ void Gear::step(double dt, State& s, const GearIn& in, const GroundPlane* g, V3&
     double sc = in.steerAutoOn ? in.steerAuto : sgn(in.tiller) * std::pow(std::fabs(in.tiller), 1.5) * steerMax_ * auth + in.pedal * ped;
     if (!nl.wow || nl.ext < 0.999) sc = 0;
     if (in.tug) nl.steer = seek(nl.steer, clamp(in.tugSteer, -steerMax_, steerMax_), 9, dt); else nl.steer = seek(nl.steer, clamp(sc, -steerMax_, steerMax_), in.hydSteer && in.nws ? steerRate_ : 0, dt);
+    if (aftSteer_ > 0) { const double a = std::fabs(nl.steer), t = in.hydBody && in.nws && a > 13 ? -(a - 13) / (steerMax_ - 13) * sgn(nl.steer) * aftSteer_ : 0; for (int i = 1; i < 3; i++) leg[i].steer = seek(leg[i].steer, t, 4, dt); }      // 777: the rear axles of the main gear steer once the nose wheels are past 13 degrees
     if (bodySteer_ > 0) { const double t = kt < 40 && in.hydBody && in.nws && std::fabs(nl.steer) > 20 ? -clamp((std::fabs(nl.steer) - 20) / 50, 0, 1) * sgn(nl.steer) * bodySteer_ : 0; for (int i = 3; i < n; i++) leg[i].steer = seek(leg[i].steer, t, 4, dt); }      // the last axle of the body gear turns the other way once the nose wheels are past 20 degrees
     // ---- brake commands (0..1 of max torque)
     bool mainWow = (leg[1].wow || (n == 5 && leg[3].wow)) && (leg[2].wow || (n == 5 && leg[4].wow));
@@ -96,7 +97,7 @@ void Gear::step(double dt, State& s, const GearIn& in, const GroundPlane* g, V3&
         V3 ang{s.pdot, s.qdot, s.rdot}; V3 aLeg = s.aBody + cross(ang, pb) + cross(om0, cross(om0, pb)); double fUp = -aLeg.z;
         const V3 upB = R.inv(up);
         const double st = l.steer * kRad * (i == 0), cs = std::cos(st), ss = std::sin(st);
-        V3 fwdB{cs, ss, 0}; const V3 exL = unit(fwdB - upB * dot(fwdB, upB)), eyL = cross(exL, upB); V3 exA = exL, eyA = eyL; if (i > 2 && std::fabs(l.steer) > 0.01) { const double sa = l.steer * kRad; const V3 fa{std::cos(sa), std::sin(sa), 0}; exA = unit(fa - upB * dot(fa, upB)); eyA = cross(exA, upB); }
+        V3 fwdB{cs, ss, 0}; const V3 exL = unit(fwdB - upB * dot(fwdB, upB)), eyL = cross(exL, upB); V3 exA = exL, eyA = eyL; if (i > 0 && std::fabs(l.steer) > 0.01) { const double sa = l.steer * kRad; const V3 fa{std::cos(sa), std::sin(sa), 0}; exA = unit(fa - upB * dot(fa, upB)); eyA = cross(exA, upB); }
         const V3 legN = R.fwd({pb.x, pb.y, 0});                                                                          // plane is referenced at the leg position
         const V3 aN = R.fwd(s.aBody) + V3{0, 0, kG}, aB = R.inv(aN);                                                      // the integrator applies these loads one step later: predict the body motion by that step
         const double typeGrass = gp.type == 1 ? 1 : 0;
@@ -165,7 +166,7 @@ void Gear::step(double dt, State& s, const GearIn& in, const GroundPlane* g, V3&
             double Fs = Fg + Fd + fr; if (l.s < 0) Fs += 2.5e7 * l.s + 3e5 * l.sd;
             double sdd = (N - Fs) / l.mu - fUp;
             l.sd += clamp(sdd, -5000, 5000) * h; l.sd = clamp(l.sd, -15, 15); l.s = clamp(l.s + l.sd * h, -0.05, l.stroke + 0.25);
-            if (l.bogie) { double tq = Mb - 6.0e4 * (l.bp - trim) - 2.8e4 * l.bpd; l.bpd += tq / 2200 * h; l.bpd = clamp(l.bpd, -12, 12); l.bp = clamp(l.bp + l.bpd * h, -20 * kRad, 20 * kRad); if (std::fabs(l.bp) >= 20 * kRad) l.bpd = 0; }
+            if (l.bogie) { double tq = Mb - 6.0e4 * (l.bp - trim) - 2.8e4 * l.bpd; l.bpd += tq / 2200 * h; l.bpd = clamp(l.bpd, -12, 12); const double stop = std::max(20 * kRad, std::fabs(trim) + 6 * kRad); l.bp = clamp(l.bp + l.bpd * h, -stop, stop); if (std::fabs(l.bp) >= stop) l.bpd = 0; }
             double corr = -l.mu * sdd;                                                                                   // momentum-consistent axial load on the sprung airframe
             fl.z -= corr; ml += cross(pb, V3{0, 0, -corr});
             fSum += fl * (1.0 / nsub); mSum += ml * (1.0 / nsub); loadAvg[i] += N / nsub;

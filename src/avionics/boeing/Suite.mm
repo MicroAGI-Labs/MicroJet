@@ -1,0 +1,84 @@
+// Common panel logic of the Boeing suites, see Suite.h
+#include "Suite.h"
+#include "Syn.h"
+namespace av::boeing {
+SuiteBase::SuiteBase(PropertyBus& b, FmcLogic* fmc, int cdus) : p_(b), fmc_(fmc) {      // a line on the glass of a CDU does what the key beside it does
+    for (int n = 1; n <= cdus; n++) { std::vector<Spot> q; for (int l = 1; l <= 6; l++) for (int r = 0; r < 2; r++) { const float y = (float)((42 + 52.6 * (2 * l - 1.5)) / 768); q.push_back({r * .5f, y, r * .5f + .5f, y + 105.2f / 768, fmt("mkey %d %c%d", n, r ? 'R' : 'L', l)}); } touch.put(fmt("CDU_%d", n), q); }
+}
+void SuiteBase::common(PropertyBus& b, double dt, int panels, const int* fixed) {
+    const double now = b.get("sim/flight-time-s"); fresh_ = now < flight_ - 1; flight_ = now;
+    defaults(b, {{"b/clock/l/et", 1}, {"b/clock/r/et", 1}, {"b/isfd/bright", .85}, {"controls/efis-l-range", 20}, {"controls/efis-r-range", 40}, {"controls/efis-l-mode", 3}, {"controls/efis-r-mode", 3}, {"controls/efis-l-traf", 1}, {"controls/efis-r-traf", 1}, {"controls/tcas-mode", 3}, {"controls/xpdr-sys", 1}, {"b/sw/fmc", 1}});
+    // WXR and TERR exclude each other; minimums of the captain's panel are what callouts and tablet use
+    for (int s = 0; s < 2; s++) {
+        const std::string q = s ? "controls/efis-r-" : "controls/efis-l-", e = s ? "b/efis/r/" : "b/efis/l/"; const bool wx = moved(b, q + "wx") && b.get(q + "wx") > .5, te = moved(b, q + "terr") && b.get(q + "terr") > .5; if (wx && b.get(q + "terr") > .5) b.set(q + "terr", 0), last_[q + "terr"].first = 0; else if (te && b.get(q + "wx") > .5) b.set(q + "wx", 0), last_[q + "wx"].first = 0;
+        const bool m = moved(b, e + "mins"), r = moved(b, e + "mins-ref"); if ((m || r) && s == 0) { b.set("fms/radio-min-ft", b.get(e + "mins-ref") < .5 ? std::max(0.0, b.get(e + "mins")) : 0); b.set("fms/baro-min-ft", b.get(e + "mins-ref") > .5 ? std::max(0.0, b.get(e + "mins")) : 0); } if (m || r || b.get("pos/ra-ft") > 2600) b.set(e + "mins-seen", 0); if (hit(b, e + "mins-rst")) b.set(e + "mins-seen", 1), b.set(e + "mins-rst", 0), last_[e + "mins-rst"].first = 0;
+        // clock: chronograph (start, stop, zero), elapsed time, date, a time zone of its own
+        const std::string c = s ? "b/clock/r/" : "b/clock/l/"; if (hit(b, s ? "controls/chrono-r" : "controls/chrono-l")) { const int st = ((int)b.get(c + "chr-st") + 1) % 3; b.set(c + "chr-st", st); if (!st) b.set(c + "chr-s", 0); } if (b.get(c + "chr-st") == 1) b.set(c + "chr-s", b.get(c + "chr-s") + dt); const double et = b.get(c + "et"); if (et < -.5) b.set(c + "et-s", 0); else if (et > .5) b.set(c + "et-s", b.get(c + "et-s") + dt); if (hit(b, c + "time")) b.set(c + "show", ((int)b.get(c + "show") + 1) % 4); if (hit(b, c + "plus")) b.set(c + "zone", std::min(14.0, b.get(c + "zone") + 1)); if (hit(b, c + "minus")) b.set(c + "zone", std::max(-12.0, b.get(c + "zone") - 1)); if (fresh_) b.set(c + "chr-st", 0), b.set(c + "chr-s", 0), b.set(c + "et-s", 0);
+    }
+    // transponder: four digit knobs next to the keys
+    { const double q = b.get("com/squawk"); bool m = false; static const char* const d[4] = {"b/xpdr/d1", "b/xpdr/d2", "b/xpdr/d3", "b/xpdr/d4"}; if (q != squawk_) { int k = (int)q; for (int i = 3; i >= 0; i--) b.set(d[i], k % 10), last_[d[i]].first = k % 10, k /= 10; squawk_ = q; } else { double k = 0; for (auto* n : d) { m |= moved(b, n); const int c = (((int)std::lround(b.get(n)) % 8) + 8) % 8; if (c != (int)std::lround(b.get(n))) b.set(n, c), last_[n].first = c; k = k * 10 + c; } if (m) b.set("com/squawk", k), squawk_ = k; } if (b.has("controls/tcas-mode")) { const double z = b.get("controls/tcas-mode"); if (moved(b, "controls/tcas-mode")) b.set("com/xpdr-stby", z < .5), b.set("com/alt-rptg-off", z > .5 && z < 1.5); } }
+    // standby instrument: its own altimeter setting follows the captain's until its knob is turned
+    { if (moved(b, "controls/baro-hpa") || b.get("b/isfd/baro") < 800) b.set("b/isfd/baro", std::max(940.0, b.get("controls/baro-hpa"))); if (moved(b, "controls/baro-std")) b.set("b/isfd/std", b.get("controls/baro-std")); if (hit(b, "b/isfd/app")) b.set("b/isfd/app-on", ((int)b.get("b/isfd/app-on") + 1) % 3); if (hit(b, "b/isfd/hpin")) b.set("b/isfd/in", b.get("b/isfd/in") < .5); if (hit(b, "b/isfd/plus")) b.set("b/isfd/bright", std::min(1.0, b.get("b/isfd/bright") + .1)); if (hit(b, "b/isfd/minus")) b.set("b/isfd/bright", std::max(.1, b.get("b/isfd/bright") - .1)); if (hit(b, "b/isfd/rst")) b.set("b/isfd/att-s", 10), b.set("b/isfd/rst", 0), last_["b/isfd/rst"].first = 0; b.set("b/isfd/att-s", std::max(0.0, b.get("b/isfd/att-s") - dt)); }
+    if (b.get("cfg/rmp-classic") > .5) radios(b, panels, fixed);
+}
+
+// ---------------------------------------------------------------- radio tuning panels. The radios themselves belong to the simulator (src/app/Panels.cpp), where one panel is both microphone selector and tuner; here every tuning panel keeps
+// a standby frequency of its own for every radio. A transfer types the frequency into one of the simulator's panels, makes it active and puts the microphone selection back, one key per step.
+void SuiteBase::transfer(PropertyBus& b, int panel, int radio) {
+    if (radio > 2) { std::swap(sby_[panel][radio], act_[radio]); return; } if (!seq_.empty()) return; const double f = sby_[panel][radio]; if (f < 118 || f >= 137) return;
+    const std::string u = b.get("sys/elec/ac-2") > .5 ? "2" : "1", q = "controls/rmp" + u + "-", P = "com/rmp" + u + "/"; const int row = (int)std::lround(b.get(P + "row")), page = (int)std::lround(b.get(P + "page")); auto key = [q](const std::string& n) { return [k = "count/" + q + n](PropertyBus& c) { c.set(k, c.get(k) + 1); }; }; if (page == 1 || page > 5) return;
+    if (page) seq_.push_back(key("vhf")); for (char c : fmt("%.3f", f)) { const int d = c == '.' ? 10 : c == '0' ? 11 : c - '0'; seq_.push_back([q, d](PropertyBus& a) { a.set(q + "key", d); a.set("count/" + q + "key", a.get("count/" + q + "key") + 1); }); }
+    const std::string lsk = "lsk" + std::to_string(radio + 1); seq_.push_back(key(lsk)); seq_.push_back(key(lsk)); if (!page && row != radio && row >= 0 && row < 3) seq_.push_back(key("lsk" + std::to_string(row + 1))); if (act_[radio] > 118) sby_[panel][radio] = act_[radio]; act_[radio] = f; wait_ = 4;
+}
+void SuiteBase::radios(PropertyBus& b, int panels, const int* fixed) {
+    const bool busy = !seq_.empty() || wait_ > 0; if (!seq_.empty()) { seq_.front()(b); seq_.pop_front(); } else if (wait_ > 0) wait_--;
+    // what the simulator's radios have: active frequencies, and standby frequencies set by the controller's message, a new flight or the old knobs
+    for (int u = 0; u < 2; u++) { const std::string P = u ? "com/rmp2/" : "com/rmp1/"; if (std::lround(b.get(P + "page"))) continue; for (int k = 0; k < 3; k++) { const std::string r = P + "r" + std::to_string(k) + "/"; const double s = atof(b.str(r + "sby").c_str()), a = atof(b.str(r + "act").c_str()); if (!busy && !u) act_[k] = a; if (s > 100 && std::fabs(s - seen_[u][k]) > 1e-4) { if (!busy || seen_[u][k] == 0) for (int n = 0; n < panels; n++) if (!fixed || fixed[n] != k || u == n || seen_[u][k] == 0) sby_[n][k] = s; seen_[u][k] = s; } } }
+    for (int n = 0; n < panels; n++) {
+        const std::string q = "b/com/" + std::to_string(n + 1) + "/"; if (!b.has(q + "sel")) b.set(q + "sel", fixed ? fixed[n] : n == 0 ? 0 : n == 1 ? 1 : 2); int k = std::clamp((int)std::lround(b.get(q + "sel")), 0, 4); if (fixed) k = fixed[n]; else { static const char* const kn[5] = {"vhf-l", "vhf-c", "vhf-r", "hf-l", "hf-r"}; for (int i = 0; i < 5; i++) if (push(b, q + kn[i])) k = i; }
+        b.set(q + "sel", k); const bool off = b.get(q + "off") > .5; const int m = turned(b, q + "mhz"), h = turned(b, q + "khz"); double& f = sby_[n][k]; auto wrap = [](int v, int c) { return ((v % c) + c) % c; };
+        if (!off && (m || h)) { if (k < 3) { int c = f >= 118 && f < 137 ? (int)std::lround((f - 118) * 40) : 0; c = wrap(c / 40 + m, 19) * 40 + wrap(c % 40 + h, 40); f = 118 + c * .025; } else f = clampd((f > 0 ? f : 5000) + m * 100 + h, 2000, 29999); } if (push(b, q + "xfr") && !off) transfer(b, n, k);
+        const std::string f1 = k < 3 ? act_[k] > 100 ? fmt("%.3f", act_[k]) : "dAtA" : fmt("%.0f", act_[k]), f2 = k < 3 ? fmt("%.3f", f > 100 ? f : 118) : fmt("%.0f", f > 0 ? f : 5000); if (b.str(q + "act") != f1) b.setStr(q + "act", f1); if (b.str(q + "sby") != f2) b.setStr(q + "sby", f2);
+    }
+    // a panel that tunes a radio of the other side lights the white offside lamps
+    if (!fixed) { bool o = false; for (int n = 0; n < panels; n++) { const int k = (int)std::lround(b.get("b/com/" + std::to_string(n + 1) + "/sel")); o |= (n == 0 && (k == 2 || k == 4)) || (n == 2 && (k == 0 || k == 3)); } for (int n = 1; n <= panels; n++) b.set("b/lt/com-offside-" + std::to_string(n), o); }
+}
+
+// ---------------------------------------------------------------- 747-400, 777, 787: EICAS keys, data link, checklist
+bool SuiteBase::noCockpit(const std::string& id, CGContextRef ctx, int w, int h, double t) { if (id != "HUD_V") return false; CGContextClearRect(ctx, CGRectMake(0, 0, w, h)); Canvas v(ctx); Frame f{v, p_, st_, t}; v.begin(w, h, 1280, 960); headUp(f, 2); v.end(); return true; }
+void SuiteBase::cancelRecall(PropertyBus& b) { if (push(b, "b/dsp/canc-rcl")) { bool any = false; for (int i = 0; i < 20 && !any; i++) { const std::string s = b.str("ecam/line/" + std::to_string(i)); any = s.rfind("AMBER|", 0) == 0 || s.rfind("ADVISORY|", 0) == 0; } b.set(any ? "eicas/cancel" : "eicas/recall", 1); } }
+bool SuiteBase::engineWanted(PropertyBus& b, bool& all) {      // the secondary instruments come by themselves for a start, when an engine stops in flight or when one of their limits is passed
+    bool want = false; all = true; const EngLim q0 = engLim(p_); const int ne = b.has("cfg/engines") ? (int)b.get("cfg/engines") : 2; for (int e = 1; e <= ne; e++) { const std::string q = "eng/" + std::to_string(e) + "/"; const bool run = b.get(q + "running") > .5; all &= run; want |= b.get(q + "starting") > .5 || (run && (b.get(q + "oil-press-psi") < q0.oilP || b.get(q + "oil-temp-c") > q0.oilTr - 1 || b.get(q + "oil-qty") < 3 || b.get(q + "n2") > q0.n2 || b.get(q + "vib") > 4)) || (!run && b.get("gear/left/wow") < .5); } return want;
+}
+void SuiteBase::statusCue(PropertyBus& b, bool open) { const auto now = statusMessages(b); bool fresh = false; for (auto& m : now) if (std::find(known_.begin(), known_.end(), m) == known_.end()) fresh = true; if (open) known_ = now; else if (now.empty()) known_.clear(); b.set("b/status-cue", !open && fresh && flight_ > 8); }
+// ready values for mechanical instruments of the cockpit model: pointers of the radio magnetic indicator, course deviation indicator of each pilot, DME, pressure ratio gauges
+void SuiteBase::needles(PropertyBus& b, double dt) {
+    const double la = b.get("pos/lat-deg"), lo = b.get("pos/lon-deg"), ht = b.get("att/hdg-true-deg"), dm = b.get("att/hdg-mag-deg") - ht, alt = b.get("pos/alt-msl-ft") / 6076.1; const bool pw = !b.has("sys/elec/ac") || b.get("sys/elec/ac") > .5;
+    auto move = [&](const std::string& n, double to, double rate, bool angle) { auto i = ease_.find(n); if (i == ease_.end() || fresh_) i = ease_.insert_or_assign(n, to).first; double& q = i->second; const double e = angle ? wrap180(to - q) : to - q, s = std::min(1.0, dt * 5); q = std::fabs(e) < 1e-3 ? to : q + clampd(e * s, -rate * dt, rate * dt); if (angle) q = wrap360(q); b.set(n, q); };
+    for (int s = 0; s < 2; s++) {
+        const std::string c = s ? "b/cdi/r/" : "b/cdi/l/", r = s ? "b/rmi/n2-" : "b/rmi/n1-", n = std::to_string(s + 1) + "/"; const bool adf = b.get(r + "adf") > .5; auto at = [&](const std::string& q, double reach, double& brg, double& d) { if (b.str(q + "ident").empty()) return false; const double y = b.get(q + "lat"), x = b.get(q + "lon"); d = fm::hav(la, lo, y, x); brg = fm::brg(la, lo, y, x); return pw && d < reach; };
+        double brg = 0, d = 0; const bool have = at((adf ? "nav/adf" : "nav/vor") + n, adf ? 90 : 200, brg, d); b.set(r + "ok", have); move(r + "deg", have ? wrap360(brg - ht) : 90, 120, true);      // without a signal the pointer rests at 3 o'clock
+        const double f = b.get(s ? "b/nav/r/act" : "b/nav/l/act"), crs0 = b.get(s ? "nav/crs-2" : "nav/crs-1"); const double q0 = b.get("nav/ils/freq"); const bool ils = b.get("nav/ils/tuned") > .5 && std::fabs((q0 > 1000 ? q0 / 1000 : q0) - f) < .02; double dev = 0, gs = 0, to = 0, dme = 0; bool ok = false, gok = false, dok = false; double crs = crs0 > 0 ? crs0 : ils ? b.get("nav/ils/course-deg") : 360;
+        if (ils) { ok = pw && b.get("nav/ils/loc-valid") > .5; gok = ok && b.get("nav/ils/gs-valid") > .5; dev = ok ? b.get("nav/ils/loc-dev") * 2 : 0; gs = gok ? b.get("nav/ils/gs-dev") * 2 : 0; dme = b.get("nav/ils/dist-nm"); dok = pw && dme > 0 && dme < 40; }
+        else { double q = 0, z = 0; ok = at("nav/vor" + n, 200, q, z); if (ok) { q += dm; const bool in = std::fabs(wrap180(q - crs)) < 90; dev = (in ? wrap180(q - crs) : -wrap180(q + 180 - crs)) / 5; to = in ? 1 : -1; dme = std::hypot(z, alt); dok = true; } }
+        b.set(c + "crs-deg", wrap360(crs)); b.set(c + "ok", ok); b.set(c + "gs-ok", gok); b.set(c + "to", to); move(c + "dev", clampd(dev, -2.4, 2.4), 6, false); move(c + "gs", clampd(gs, -2.4, 2.4), 6, false); b.set(c + "dme-nm", dok ? dme : 0); b.set(c + "dme-ok", dok);
+    }
+    const int ne = b.has("cfg/engines") ? (int)b.get("cfg/engines") : 2; for (int e = 1; e <= ne; e++) b.set("b/epr/" + std::to_string(e), std::max(1.0, b.get("eng/" + std::to_string(e) + "/epr-ind")));
+}
+void SuiteBase::glareshield(PropertyBus& b) {
+    // ring of the altitude knob on 1000: every click of the knob (100 ft) becomes 1000 ft
+    { const double a = b.get("ap/target-alt-ft"), d = a - alt_; if (b.get("b/mcp/alt-1000") > .5 && !fresh_ && alt_ > -1 && std::fabs(d) > 50 && std::fabs(d) < 950 && std::fabs(std::remainder(d, 100)) < 1) b.set("ap/target-alt-ft", std::clamp((d > 0 ? std::floor(alt_ / 1000 + .001) : std::ceil(alt_ / 1000 - .001)) * 1000 + std::round(d / 100) * 1000, 0., 50000.)); alt_ = b.get("ap/target-alt-ft"); }
+    // data link keys: accept and cancel take the message away, reject answers and drops it
+    if (push(b, "b/atc/accept")) b.set("count/atc/ack", b.get("count/atc/ack") + 1); if (push(b, "b/atc/reject") && b.get("atc/msg-pending") > .5) { b.set("atc/msg-pending", 0); b.setStr("atc/mailbox", b.str("atc/mailbox") + "\nUNABLE SENT"); } if (push(b, "b/atc/cancel") && b.get("atc/msg-pending") < .5) b.setStr("atc/mailbox", "");
+}
+// electronic checklist: lines pressed on the glass, cursor pads and the switch on the yoke all work the runner of the app with its own five keys, one per step
+void SuiteBase::lists(PropertyBus& b, const char* const* kWin, int n, bool keys) {
+    static const char* const L[3] = {"loc-l", "loc-c", "loc-r"}; const int mode = (int)std::lround(b.get("ecam/cl/mode")), cur = (int)std::lround(b.get("ecam/cl/cursor")); bool open = false; for (int i = 0; i < n; i++) open |= std::lround(b.get(kWin[i])) == P_CHKL;
+    if (push(b, "b/ecl/normal")) keys_ = mode == 1 ? std::deque<std::string>{} : mode == 2 ? std::deque<std::string>{"cl-menu", "cl-menu"} : std::deque<std::string>{"cl-menu"}; if (push(b, "b/ecl/abnormal")) keys_ = mode == 3 ? std::deque<std::string>{} : mode == 4 ? std::deque<std::string>{"abn-proc", "abn-proc"} : std::deque<std::string>{"abn-proc"};
+    if (push(b, "b/ecl/exit")) { if (mode) keys_ = {mode < 3 ? "cl-menu" : "abn-proc"}; for (int i = 0; i < n; i++) if (std::lround(b.get(kWin[i])) == P_CHKL) b.set(kWin[i], 0); }
+    if (const int go = (int)std::lround(b.get("b/ecl/go")); go > 0) { b.set("b/ecl/go", 0); if (keys_.empty() && mode) { for (int i = cur; i < go - 1; i++) keys_.push_back("down"); for (int i = cur; i > go - 1; i--) keys_.push_back("up"); keys_.push_back("tick"); } }
+    if (push(b, "b/ecl/yoke") && open && mode) keys_.push_back("tick");
+    for (int s = 0; s < 2; s++) { const std::string q = s ? "b/ccd/r/" : "b/ccd/l/"; if (!b.has("b/ccd/at")) b.set("b/ccd/at", 1); if (keys) for (int i = 0; i < 3; i++) if (push(b, q + L[i])) b.set("b/ccd/at", i), b.set("b/ccd/show-s", 6); if (const int d = turned(b, q + "move")) { b.set("b/ccd/show-s", 6); if (mode && open) for (int i = 0; i < std::min(12, std::abs(d)); i++) keys_.push_back(d > 0 ? "down" : "up"); } if (push(b, q + "sel")) { b.set("b/ccd/show-s", 6); if (std::lround(b.get(kWin[(int)clampd(b.get("b/ccd/at"), 0, n - 1)])) == P_CHKL && mode) keys_.push_back("tick"); else if (std::lround(b.get(kWin[(int)clampd(b.get("b/ccd/at"), 0, n - 1)])) == P_COMM) b.set("b/atc/accept", 1); } }
+    if (rest_ > 0) rest_--; else if (!keys_.empty()) { const std::string k = "count/ecam/" + keys_.front(); keys_.pop_front(); b.set(k, b.get(k) + 1); rest_ = 1; }
+}
+} // namespace av::boeing

@@ -67,8 +67,9 @@ namespace { std::map<std::string, DisplaySuite::Factory>& registry() { static st
 bool DisplaySuite::registerSuite(const std::string& n, Factory f) { registry()[n] = f; return true; }
 namespace av::a330 { void linkSuite(); }
 namespace av::a380 { void linkSuite(); }
+namespace av::boeing { void linkSuite(); }
 std::unique_ptr<DisplaySuite> DisplaySuite::create(const std::string& s, PropertyBus& b, const std::string& d) { av::a350::linkSuite();
 #ifndef SKY_NO_FAMILY_SUITES
-    av::a330::linkSuite(); av::a380::linkSuite();
+    av::a330::linkSuite(); av::a380::linkSuite(); av::boeing::linkSuite();
 #endif
     auto it = registry().find(s); return it == registry().end() ? nullptr : it->second(b, d); }

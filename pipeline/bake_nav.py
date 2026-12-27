@@ -96,7 +96,7 @@ def main():
     nv=[]
     for r in csv.DictReader(open(RAW+'/nav/navaids.csv',encoding='utf8')):
         lo,la=float(r['longitude_deg']),float(r['latitude_deg'])
-        if inb(lo,la): k=float(r['frequency_khz'] or 0); nv.append(dict(ident=r['ident'],name=r['name'],type=r['type'],freq=k/1000 if k>5000 else k,lat=la,lon=lo,elev_ft=float(r['elevation_ft'] or 0)))
+        if inb(lo,la): k=float(r['frequency_khz'] or 0); k*=10 if 'VOR' in r['type'] and 10800<=k<11800 else 1; nv.append(dict(ident=r['ident'],name=r['name'],type=r['type'],freq=k/1000 if k>5000 else k,lat=la,lon=lo,elev_ft=float(r['elevation_ft'] or 0)))
     A={k:v for k,v in A.items() if v['runways']}; json.dump(dict(airports=list(A.values()),navaids=nv),open(OUT+'/nav.json','w')); print(len(A),'airports',len(nv),'navaids',len(L),'airport lights',flush=True)
     E=np.array([l[0] for l in L]); N=np.array([l[1] for l in L]); Z=zat(E,N,True)+np.array([l[2] for l in L]); R=np.zeros(len(L),DT); R['I']=[l[3] for l in L]; R['d']=[l[4] if l[4] else (0,0,1) for l in L]; R['cone']=[l[5] for l in L]; R['col']=[l[6] for l in L]; R['size']=[l[7] for l in L]; R['kind']=[l[8] for l in L]; R['pad']=[l[9] for l in L]
     # ---- town lights

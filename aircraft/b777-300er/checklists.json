@@ -1,0 +1,575 @@
+{
+ "//": "Own wording, shortened; not for real use. Made by aircraft/common/boeing/gen_checklists.py",
+ "normal": [
+  {
+   "name": "BEFORE START",
+   "items": [
+    [
+     "FLIGHT DECK DOOR",
+     "CLOSED"
+    ],
+    [
+     "FUEL",
+     "CHECKED, PUMPS ON"
+    ],
+    [
+     "PASSENGER SIGNS",
+     "ON",
+     [
+      "controls/seat-belts",
+      0.4,
+      2
+     ]
+    ],
+    [
+     "WINDOWS",
+     "LOCKED"
+    ],
+    [
+     "MCP",
+     "V2, HEADING, ALTITUDE SET"
+    ],
+    [
+     "TAKEOFF SPEEDS",
+     "SET",
+     [
+      "perf/v2",
+      80,
+      220
+     ]
+    ],
+    [
+     "TRIM",
+     "SET"
+    ],
+    [
+     "BEACON",
+     "ON",
+     [
+      "controls/light-beacon",
+      0.5,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "BEFORE TAXI",
+   "items": [
+    [
+     "GENERATORS",
+     "ON"
+    ],
+    [
+     "ANTI-ICE",
+     "AS REQUIRED"
+    ],
+    [
+     "RECALL",
+     "CHECKED"
+    ],
+    [
+     "AUTOBRAKE",
+     "RTO",
+     [
+      "controls/autobrake-arm",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "FLIGHT CONTROLS",
+     "CHECKED"
+    ],
+    [
+     "GROUND EQUIPMENT",
+     "CLEAR"
+    ]
+   ]
+  },
+  {
+   "name": "BEFORE TAKEOFF",
+   "items": [
+    [
+     "FLAPS",
+     "TAKEOFF",
+     [
+      "controls/flaps",
+      1.9,
+      4.1
+     ]
+    ],
+    [
+     "STABILIZER TRIM",
+     "IN GREEN BAND"
+    ],
+    [
+     "SPEED BRAKE",
+     "DOWN",
+     [
+      "controls/speedbrake",
+      -0.1,
+      0.05
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "AFTER TAKEOFF",
+   "items": [
+    [
+     "LANDING GEAR",
+     "UP",
+     [
+      "gear/left/pos",
+      0,
+      0.01
+     ]
+    ],
+    [
+     "FLAPS",
+     "UP, NO LIGHTS",
+     [
+      "controls/flaps",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "ENGINE BLEEDS / PACKS",
+     "ON",
+     [
+      "sys/packs-running",
+      1.4,
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "DESCENT",
+   "items": [
+    [
+     "PRESSURIZATION",
+     "LANDING ALTITUDE SET"
+    ],
+    [
+     "RECALL",
+     "CHECKED"
+    ],
+    [
+     "AUTOBRAKE",
+     "AS REQUIRED"
+    ],
+    [
+     "LANDING DATA",
+     "VREF AND MINIMUMS SET"
+    ],
+    [
+     "APPROACH BRIEFING",
+     "COMPLETED"
+    ]
+   ]
+  },
+  {
+   "name": "APPROACH",
+   "items": [
+    [
+     "ALTIMETERS",
+     "SET"
+    ],
+    [
+     "PASSENGER SIGNS",
+     "ON",
+     [
+      "controls/seat-belts",
+      0.4,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "LANDING",
+   "items": [
+    [
+     "SPEED BRAKE",
+     "ARMED",
+     [
+      "controls/spoilers-armed",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "LANDING GEAR",
+     "DOWN",
+     [
+      "gear/nose/pos",
+      0.99,
+      2
+     ],
+     [
+      "gear/left/pos",
+      0.99,
+      2
+     ],
+     [
+      "gear/right/pos",
+      0.99,
+      2
+     ]
+    ],
+    [
+     "FLAPS",
+     "25 OR 30",
+     [
+      "controls/flaps",
+      4.9,
+      6.1
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "SHUTDOWN",
+   "items": [
+    [
+     "FUEL PUMPS",
+     "OFF"
+    ],
+    [
+     "HYDRAULIC PANEL",
+     "SET"
+    ],
+    [
+     "FLAPS",
+     "UP",
+     [
+      "controls/flaps",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "PARKING BRAKE",
+     "SET",
+     [
+      "controls/parking-brake",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "FUEL CONTROL / START LEVERS",
+     "CUTOFF",
+     [
+      "controls/engine-master-1",
+      0,
+      0.1
+     ],
+     [
+      "controls/engine-master-2",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "WEATHER RADAR",
+     "OFF"
+    ]
+   ]
+  },
+  {
+   "name": "SECURE",
+   "items": [
+    [
+     "IRS / ADIRU",
+     "OFF",
+     [
+      "controls/ir-1",
+      0,
+      0.1
+     ],
+     [
+      "controls/ir-2",
+      0,
+      0.1
+     ],
+     [
+      "controls/ir-3",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "EMERGENCY LIGHTS",
+     "OFF"
+    ],
+    [
+     "WINDOW HEAT",
+     "OFF"
+    ],
+    [
+     "PACKS",
+     "OFF"
+    ],
+    [
+     "APU",
+     "OFF",
+     [
+      "controls/apu-master",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "BATTERY",
+     "OFF",
+     [
+      "controls/ovhd/bat-1-off",
+      0.5,
+      2
+     ]
+    ]
+   ]
+  }
+ ],
+ "abnormal": [
+  {
+   "name": "ENGINE FIRE",
+   "items": [
+    [
+     "AUTOTHROTTLE",
+     "DISCONNECT",
+     [
+      "ap/athr",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "THRUST LEVER, AFFECTED ENGINE",
+     "CLOSE"
+    ],
+    [
+     "FUEL CONTROL, AFFECTED ENGINE",
+     "CUTOFF"
+    ],
+    [
+     "FIRE SWITCH",
+     "PULL"
+    ],
+    [
+     "IF THE FIRE WARNING STAYS ON:",
+     ""
+    ],
+    [
+     "FIRE SWITCH",
+     "ROTATE TO FIRST BOTTLE"
+    ],
+    [
+     "AFTER 30 SECONDS, STILL ON",
+     "ROTATE TO THE OTHER BOTTLE"
+    ],
+    [
+     "LAND",
+     "AT THE NEAREST SUITABLE AIRPORT"
+    ]
+   ]
+  },
+  {
+   "name": "ENGINE FAILURE OR SHUTDOWN",
+   "items": [
+    [
+     "AUTOTHROTTLE",
+     "DISCONNECT"
+    ],
+    [
+     "THRUST LEVER, AFFECTED ENGINE",
+     "CLOSE"
+    ],
+    [
+     "FUEL CONTROL, AFFECTED ENGINE",
+     "CUTOFF"
+    ],
+    [
+     "APU",
+     "START"
+    ],
+    [
+     "FUEL BALANCE",
+     "WATCH"
+    ],
+    [
+     "LANDING FLAPS",
+     "20"
+    ]
+   ]
+  },
+  {
+   "name": "STALL OR STICK SHAKER",
+   "items": [
+    [
+     "AUTOPILOT, AUTOTHROTTLE",
+     "OFF"
+    ],
+    [
+     "CONTROL COLUMN",
+     "FORWARD UNTIL THE SHAKER STOPS",
+     [
+      "warn/shaker",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "WINGS",
+     "LEVEL"
+    ],
+    [
+     "THRUST",
+     "ADVANCE AS NEEDED"
+    ],
+    [
+     "SPEED BRAKE",
+     "DOWN",
+     [
+      "controls/speedbrake",
+      -0.1,
+      0.05
+     ]
+    ],
+    [
+     "RETURN GENTLY",
+     "TO THE FLIGHT PATH"
+    ]
+   ]
+  },
+  {
+   "name": "CABIN ALTITUDE WARNING OR RAPID DEPRESSURIZATION",
+   "items": [
+    [
+     "OXYGEN MASKS",
+     "ON"
+    ],
+    [
+     "CREW COMMUNICATION",
+     "ESTABLISH"
+    ],
+    [
+     "PASSENGER OXYGEN",
+     "ON"
+    ],
+    [
+     "DESCENT",
+     "TO 10,000 FT OR SAFE ALTITUDE"
+    ],
+    [
+     "THRUST LEVERS",
+     "CLOSE"
+    ],
+    [
+     "SPEED BRAKE",
+     "FLIGHT DETENT"
+    ],
+    [
+     "SPEED",
+     "VMO/MMO, LESS WITH DAMAGE"
+    ]
+   ]
+  },
+  {
+   "name": "WINDSHEAR ESCAPE",
+   "items": [
+    [
+     "AUTOPILOT, AUTOTHROTTLE",
+     "OFF"
+    ],
+    [
+     "THRUST",
+     "MAXIMUM"
+    ],
+    [
+     "PITCH",
+     "15 DEGREES, BELOW THE SHAKER"
+    ],
+    [
+     "GEAR AND FLAPS",
+     "DO NOT CHANGE"
+    ]
+   ]
+  },
+  {
+   "name": "RUNAWAY STABILIZER",
+   "items": [
+    [
+     "CONTROL COLUMN",
+     "HOLD FIRMLY"
+    ],
+    [
+     "AUTOPILOT, AUTOTHROTTLE",
+     "OFF"
+    ],
+    [
+     "STAB TRIM CUTOUT SWITCHES",
+     "CUTOUT"
+    ],
+    [
+     "TRIM",
+     "ALTERNATE TRIM"
+    ]
+   ]
+  },
+  {
+   "name": "EVACUATION",
+   "items": [
+    [
+     "PARKING BRAKE",
+     "SET",
+     [
+      "controls/parking-brake",
+      0.5,
+      2
+     ]
+    ],
+    [
+     "OUTFLOW VALVE",
+     "OPEN"
+    ],
+    [
+     "FUEL CONTROLS / START LEVERS",
+     "CUTOFF",
+     [
+      "controls/engine-master-1",
+      0,
+      0.1
+     ],
+     [
+      "controls/engine-master-2",
+      0,
+      0.1
+     ]
+    ],
+    [
+     "CABIN CREW",
+     "EVACUATE"
+    ],
+    [
+     "FIRE SWITCHES",
+     "PULL AND ROTATE",
+     [
+      "controls/ovhd/fire-eng-1",
+      0.5,
+      2
+     ],
+     [
+      "controls/ovhd/fire-eng-2",
+      0.5,
+      2
+     ]
+    ]
+   ]
+  }
+ ]
+}

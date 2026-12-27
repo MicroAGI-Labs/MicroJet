@@ -57,6 +57,7 @@ public:
     void gradV(double x, double y, double w, double h, Col top, Col bot);
     // text. size = CAP HEIGHT in logical units; y = vertical CENTRE of the capitals.
     void text(double x, double y, const std::string& s, double size, Col k, Align a = L, Font f = Font::Mono);
+    static inline bool textBars = false;      // cockpit test: a bar whose colour depends on the wording instead of letters (drawing letters uses several processor cores, which ends a copied process)
     // text with a black halo (labels over graphics)
     void textHalo(double x, double y, const std::string& s, double size, Col k, Align a = L, double halo = 4);
     // number with smaller decimals, Airbus style ("27.2" -> big 27, small .2)

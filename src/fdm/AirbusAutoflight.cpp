@@ -1,46 +1,7 @@
 // Airbus autoflight: FD, AP1/2, A/THR with FMA. Vertical guidance produces a flight-path-angle demand, lateral guidance a bank demand; the control law flies them.
 #include <cstdio>
-#include "Autoflight.h"
-#include "Geo.h"
-#include "Holding.h"
+#include "AirbusAutoflight.h"
 namespace fdm {
-class AirbusAutoflight final : public Autoflight {
-public:
-    explicit AirbusAutoflight(const json& c) {
-        const json j = c.value("autoflight_data", json::object()); auto g = [&](const char* k, double d) { return j.value(k, d); };
-        accAlt_ = g("acceleration_alt_ft", 1500); redAlt_ = g("thrust_reduction_alt_ft", 1500); climbCas_ = g("climb_cas_kt", 310) * kKt; desCas_ = g("descent_cas_kt", 300) * kKt; crzMach_ = g("cruise_mach", 0.85); clbMach_ = g("climb_mach", crzMach_); desMach_ = g("descent_mach", crzMach_); limCas_ = g("speed_limit_kt", 250) * kKt; limAlt_ = g("speed_limit_alt_ft", 10000);
-        bank_ = g("bank_limit_deg", 25) * kRad; flareH_ = g("flare_height_ft", 50) * kFt; tdVs_ = g("touchdown_vs_mps", 0.85); maxLandGs_ = g("autoland_max_gs_deg", 3.5); mmo_ = c["limits"]["mmo"]; vmo_ = (double)c["limits"]["vmo_kt"] * kKt; appIdle_ = 3;
-    }
-    std::unique_ptr<Autoflight> clone() const override { return std::make_unique<AirbusAutoflight>(*this); }
-    void reset(const State&, PropertyBus&, bool onGround) override;
-    void step(double dt, const AfIn&, PropertyBus&, Guidance&, AfOut&) override;
-
-private:
-    enum V { VNone, SRS, GA, CLB, OPCLB, DES, OPDES, VS, ALTs, ALT, GSs, GS, LAND, FLARE, ROLL };
-    enum L { LNone, RWY, HDG, NAV, LOCs, LOC, GATRK };
-    enum T { TOff, TMan, TSpeed, TClb, TIdle, TFloor, TLk, TThrLk };
-    void buttons(const AfIn&, PropertyBus&);
-    void ils(double dt, const AfIn&, PropertyBus&);
-    void navLeg(const AfIn&, PropertyBus&);
-    void vertical(double dt, const AfIn&, PropertyBus&, Guidance&);
-    void lateral(double dt, const AfIn&, PropertyBus&, Guidance&);
-    void speeds(double dt, const AfIn&, PropertyBus&, AfOut&);
-    void thrust(double dt, const AfIn&, PropertyBus&, AfOut&);
-    void fma(const AfIn&, PropertyBus&);
-    void disconnect(PropertyBus&, bool byPilot);
-    void hush(PropertyBus& b) { if (offW_ > 1 || (offW_ && offT_ < 1.5)) b.set("ap/disc-cut", b.get("ap/disc-cut") + 1); offW_ = 0; }      // second press, MASTER WARN or autopilot on again: the tone stops at once
-    void offWarnings(double dt, const AfIn&, PropertyBus&, bool on);
-    double typed(PropertyBus& b, const char* n, double d) const { const double a = b.get(n); return a > 0 ? std::max(400.0, a - field_ / kFt) : d; }   // thrust reduction and acceleration altitudes from the PERF page, as heights above the airport
-    bool land() const { return v_ == LAND || v_ == FLARE || v_ == ROLL; }
-    bool glide() const { return v_ == GSs || v_ == GS || land(); }
-    static double altProfile(double e) { const double a = 0.42, k = 0.115, l = a / (k * k); double m = std::fabs(e); return sgn(e) * (m > l ? std::sqrt(2 * a * (m - l / 2)) : k * m); }
-    double accAlt_, redAlt_, climbCas_, desCas_, crzMach_, clbMach_, desMach_, limCas_, limAlt_, bank_, flareH_, tdVs_, maxLandGs_, mmo_, vmo_; int appIdle_;
-    double discT_ = 0;
-    int offW_ = 0, atW_ = 0; double offT_ = 0, offSeq_ = 0, atT_ = 0, upT_ = 0; bool athrP_ = false, bank45_ = false;      // autopilot off, autothrust off: 1 = by the pilot, 2 = by itself
-    double spdPre_ = 0, hdgPre_ = 0, vsPre_ = 0, spdSeen_ = -1, hdgSeen_ = -1, vsSeen_ = -1e9, fpaSeen_ = -1e9;      // selector knobs turned while the aircraft follows managed targets: seconds left in which a pull takes the new value
-    V v_ = VNone; L l_ = LNone; T t_ = TOff; bool conDes_ = false, decel_ = false; bool gaPh_ = false, vProt_ = false, guided_ = true; double vpT_ = 0, vpOff_ = 9; int capP_ = 0; bool ap_[2] = {false, false}, fd_ = true, athr_ = false, armAlt_ = true, armLoc_ = false, armGs_ = false, armNav_ = false, spdMan_ = true, app_ = false, togaPrev_ = false, altMan_ = false, machSel_ = false, machMan_ = false, trk_ = false, trkP_ = false, floor_ = false, flHold_ = false, gaTrk_ = false, wasGnd_ = true, eoLatched_ = false;
-    double leT_ = 0, tgt_ = 0, tgtF_ = 0, vsSel_ = 0, trkHold_ = 0, phiCmd_ = 0, gamCmd_ = 0, field_ = 0, modeT_ = 0, locT_ = 0, y_ = 0, yb_ = 0, ey_ = 0, vy_ = 0, he_ = 0, heb_ = 0, vhe_ = 0, fLp_ = 0, casLp_ = 0, n1Cmd_[kEng] = {0.25, 0.25, 0.25, 0.25}, lkN1_[kEng] = {0.5, 0.5, 0.5, 0.5}, crs_ = 0, bpF_ = 0, brF_ = 0, tlaPrev_[kEng] = {0, 0, 0, 0}, altRef_ = 0, nzF_ = 1, slopeF_ = 0, raP_ = 0, gsInt_ = 0, roInt_ = 0, flInt_ = 0, eoSpeed_ = 0, clkT_ = 0, msgT_ = 0, v2Hold_ = 0, xtk_ = 0, legCrs_ = 0, legDist_ = 0; bool locOk_ = false, gsOk_ = false, gsInit_ = false, ilsInit_ = false, navOk_ = false; int leg_ = -1, legSeen_ = -1; double seq_ = 0; double fromLat_ = 0, fromLon_ = 0; double dLoc_ = 0, dGs_ = 0, conAlt_ = 0, conDist_ = 0; HoldPath hold_; double hLat_ = 0, hLon_ = 0, conSpd_ = 0; bool holdSlow_ = false;   /* conSpd_: speed limit of the flight plan that counts now (m/s, 0 = none); holdSlow_: slow down for a hold, or in it */ std::string msg_;
-};
 void AirbusAutoflight::reset(const State& s, PropertyBus& b, bool gnd) {
     *this = AirbusAutoflight(*this); v_ = VNone; l_ = LNone; ap_[0] = ap_[1] = false; fd_ = true; armLoc_ = armGs_ = armNav_ = false; armAlt_ = true; spdMan_ = true; app_ = floor_ = eoLatched_ = false; modeT_ = 0; phiCmd_ = 0; gamCmd_ = s.gamma; field_ = s.groundElev; ilsInit_ = gsInit_ = false; leg_ = legSeen_ = -1; casLp_ = s.cas; fLp_ = 0; y_ = yb_ = heb_ = he_ = 0; msg_.clear(); wasGnd_ = gnd; togaPrev_ = false; msgT_ = 0; tgt_ = s.cas; altMan_ = false; v2Hold_ = 0; bpF_ = brF_ = gsInt_ = flInt_ = 0; locOk_ = gsOk_ = navOk_ = false; hold_ = HoldPath{}; conSpd_ = 0; holdSlow_ = false; for (auto n : {"nav/hold/state", "nav/hold/exit", "nav/hold/idx", "nav/hold/laps", "nav/hold/time-s", "ap/speed-limit-kt"}) b.set(n, 0);
     for (auto n : {"ap1", "ap2", "fd", "athr", "loc", "appr", "exped", "spd-push", "spd-pull", "hdg-push", "hdg-pull", "alt-push", "alt-pull", "vs-push", "vs-pull", "disconnect", "athr-disconnect", "toga"}) b.set(std::string("ap/cmd/") + n, 0); b.set("ap/cmd/ap-lost", 0); b.set("ap/off-ack", 0); b.set("ap/off-warn", 0); b.set("ap/athr-off-warn", 0); offW_ = atW_ = 0; upT_ = 0; athrP_ = bank45_ = false; b.set("ap/athr-inhibit", 0); discT_ = 0; spdPre_ = hdgPre_ = vsPre_ = 0; spdSeen_ = hdgSeen_ = -1; vsSeen_ = fpaSeen_ = -1e9;
@@ -164,20 +125,20 @@ void AirbusAutoflight::vertical(double dt, const AfIn& i, PropertyBus& b, Guidan
     const State& s = i.s; const double Vt = std::max(s.tas, 60.0), alt = i.altIndFt, tgtAlt = b.get("ap/target-alt-ft"), dh = (tgtAlt - alt) * kFt, fieldFt = (s.alt - field_) / kFt; modeT_ += dt; nzF_ = lag(nzF_, s.nzS, 0.15, dt); if (s.ra < 15 && s.ra > 0.5 && !s.wow) slopeF_ = lag(slopeF_, clamp((s.ra - raP_) / dt - s.vs, -0.6, 0.6), 1.0, dt); else if (s.ra > 15) slopeF_ = 0; raP_ = s.ra; bool eo = i.eo();
     auto set = [&](V m) { if (v_ != m) { v_ = m; modeT_ = 0; } };
     // transitions
-    if ((v_ == SRS || v_ == GA) && !s.wow && fieldFt > typed(b, eo ? "fms/eo-acc-ft" : "fms/acc-ft", accAlt_) && s.airTime > 5 && !(eo && s.vs < 1.0)) { altMan_ = l_ == NAV; set(altMan_ ? CLB : OPCLB); app_ = false; if (v_ == CLB && l_ == GATRK) l_ = HDG; }
+    const bool there0 = (v_ == SRS || v_ == GA) && !s.wow && s.airTime > 3; bool there = false; if (there0 && fieldFt > typed(b, eo ? "fms/eo-acc-ft" : "fms/acc-ft", accAlt_) && s.airTime > 5 && !(eo && s.vs < 1.0)) there = true; if (there0 && accelerate(there)) { altMan_ = l_ == NAV; set(altMan_ ? CLB : OPCLB); app_ = false; if (v_ == CLB && l_ == GATRK) l_ = HDG; }
     if ((v_ == CLB || v_ == OPCLB) && dh < -60) set(altMan_ ? DES : OPDES); if ((v_ == DES || v_ == OPDES) && dh > 60) set(altMan_ ? CLB : OPCLB);
     double capT = tgtAlt; if (v_ == CLB && conAlt_ > 0 && conAlt_ > alt - 100 && conAlt_ < tgtAlt) capT = conAlt_; double dc = (capT - alt) * kFt;
     bool vert = v_ == CLB || v_ == OPCLB || v_ == DES || v_ == OPDES || v_ == VS || v_ == SRS || v_ == GA; bool towards = s.vs * dc > 0 || std::fabs(dc) < 8;
     if (vert && armAlt_ && !s.wow && s.airTime > 5 && towards && std::fabs(s.vs) >= std::fabs(altProfile(dc)) - 0.05 && std::fabs(dc) < 1200) { altRef_ = capT; set(ALTs); }
     if (v_ == ALTs) { if (std::fabs(altRef_ - tgtAlt) > 1 && altRef_ != conAlt_) { set(VS); { b.set("ap/target-vs-fpm", std::round(s.vs / kFt * 60 / 100) * 100); b.set("ap/target-fpa-deg", std::round(s.gamma * kDeg * 10) / 10); } } else if (std::fabs((altRef_ - alt) * kFt) < 8 && std::fabs(s.vs) < 1.2 && modeT_ > 1) set(ALT); }
-    if (v_ == ALT && altMan_ && std::fabs(altRef_ - tgtAlt) > 50 && conAlt_ != altRef_) set(tgtAlt > alt ? CLB : DES);
+    if (v_ == ALT && altMan_ && std::fabs(altRef_ - tgtAlt) > 50 && conAlt_ != altRef_ && leaveAlt(alt, tgtAlt, b)) set(tgtAlt > alt ? CLB : DES);
     if (armGs_ && gsOk_ && (l_ == LOC || l_ == LOCs)) {                                                          // closing on the beam from either side: capture with lead; on or drifting off it: at once within a quarter scale
         const double dev = std::fabs(b.get("nav/ils/gs-dev")), err = std::fabs(he_); const bool closing = he_ * vhe_ < 0;
         if (closing ? dev < 0.9 && err < std::max(4.05 * std::fabs(vhe_), 6.0) : dev < 0.25 || err < 8) { armGs_ = false; set(GSs); app_ = true; gsInt_ = 0; }
     }
     if (v_ == GSs && modeT_ > 6 && std::fabs(b.get("nav/ils/gs-dev")) < 0.08 && std::fabs(vhe_) < 0.8) set(GS);
-    const bool rnv = b.get("nav/ils/rnav") > 0.5, steep = rnv || b.get("nav/ils/gs-angle-deg") > maxLandGs_;                                                // no autoland on a steep slope: G/S to 100 ft, then the pilot
-    if (steep && (v_ == GS || v_ == GSs) && s.ra < (rnv ? 160 : 100) * kFt && !s.wow && (ap_[0] || ap_[1])) disconnect(b, true);
+    const bool rnv = b.get("nav/ils/rnav") > 0.5, steep = rnv || b.get("nav/ils/gs-angle-deg") > maxLandGs_ || !canLand();                                                // no autoland on a steep slope: G/S to 100 ft, then the pilot
+    if (steep && (v_ == GS || v_ == GSs) && s.ra < (rnv ? 160 : minUse()) * kFt && !s.wow && (ap_[0] || ap_[1])) disconnect(b, true);
     if (!steep && (v_ == GS || v_ == GSs) && l_ == LOC && s.ra < 400 * kFt && s.ra > 5) set(LAND); if ((v_ == GS || v_ == GSs) && !gsOk_ && s.ra > 60) { set(VS); { b.set("ap/target-vs-fpm", std::round(s.vs / kFt * 6) * 10); b.set("ap/target-fpa-deg", std::round(s.gamma * kDeg * 10) / 10); } }
     double hf = std::max(flareH_, flareH_ + (-s.vs - 3.7) * 3.0); if (v_ == LAND && s.ra < hf && s.airTime > 5) { set(FLARE); flInt_ = 0; }
     if ((v_ == FLARE || v_ == LAND) && (s.wowL || s.wowR)) set(ROLL); if (v_ == ROLL && !s.wow && s.airTime > 0.35 && s.ra > 0.4) { set(FLARE); flInt_ = -0.02 * kG; } if (v_ == ROLL && s.gs < 1 && modeT_ > 5) { set(VNone); l_ = LNone; disconnect(b, true); app_ = false; }
@@ -191,7 +152,7 @@ void AirbusAutoflight::vertical(double dt, const AfIn& i, PropertyBus& b, Guidan
         case GA: gm = clamp(speedOnPitch(1.4), 0.008, 0.22); lim = 0.30; kg = 0.7; break;
         case CLB: case OPCLB: { double e = s.energyRate; gm = clamp(speedOnPitch(0.5), std::min(0.35 * std::max(e, 0.0), 0.02), 0.25); if (s.cas < i.spd.vls - 2) gm = std::min(gm, e); if (casLp_ > i.spd.vmax - 10 * kKt) lim = 0.2; break; }
         case OPDES: gm = clamp(speedOnPitch(casLp_ > i.spd.vmax - 4 * kKt ? 0.9 : 0.45), -0.150, -0.0015); if (casLp_ > i.spd.vmax - 10 * kKt) lim = 0.2; break;
-        case DES: { gm = clamp(speedOnPitch(0.45), -0.105, -0.005); if (hold_.ph != HoldPath::Off && !hold_.exit) { gm = conAlt_ > tgtAlt + 50 && alt < conAlt_ + 150 ? clamp((conAlt_ - alt) * kFt / 900, -0.012, 0.012) : std::asin(-1000 * kFt / 60 / Vt); }   /* in a hold: 1000 ft/min down */ else if (conAlt_ > 0 && conAlt_ < alt - 50 && conAlt_ >= tgtAlt - 50) { double pth = std::atan2((alt - conAlt_) * kFt, std::max(conDist_, 500.0)); gm = pth > 0.036 ? -clamp(pth, 0.0, 0.085) : std::max(-std::max(pth, 0.008), gm); decel_ = spdMan_ && s.cas > tgt_ + (decel_ ? 2 : 10) * kKt; if (decel_ && pth < 0.073 && b.get("controls/speedbrake") < 0.3) gm = std::max(gm, -0.013);   /* deceleration segment: a clean airliner does not slow down on 3 degrees */ } else if (conAlt_ > tgtAlt + 50 && alt <= conAlt_ + 50 && alt > conAlt_ - 400) gm = clamp((conAlt_ - alt) * kFt / 900, -0.012, 0.012);   /* reached the constraint early: level until the point is passed */
+        case DES: { gm = clamp(speedOnPitch(0.45), -0.105, -0.005); if (hold_.ph != HoldPath::Off && !hold_.exit) { gm = conAlt_ > tgtAlt + 50 && alt < conAlt_ + 150 ? clamp((conAlt_ - alt) * kFt / 900, -0.012, 0.012) : std::asin(-1000 * kFt / 60 / Vt); }   /* in a hold: 1000 ft/min down */ else if (conAlt_ > 0 && conAlt_ < alt - 50 && conAlt_ >= tgtAlt - 50) { double pth = std::atan2((alt - conAlt_) * kFt, std::max(conDist_, 500.0)); gm = pth > 0.036 ? -clamp(pth, 0.0, 0.085) : std::max(-std::max(pth, early(Vt)), earlyRate() ? -1.0 : gm); decel_ = spdMan_ && s.cas > tgt_ + (decel_ ? 2 : 10) * kKt; if (decel_ && pth < 0.073 && b.get("controls/speedbrake") < 0.3) gm = std::max(gm, -0.013);   /* deceleration segment: a clean airliner does not slow down on 3 degrees */ } else if (conAlt_ > tgtAlt + 50 && alt <= conAlt_ + 50 && alt > conAlt_ - 400) gm = clamp((conAlt_ - alt) * kFt / 900, -0.012, 0.012);   /* reached the constraint early: level until the point is passed */
             { const double top = std::min(tgt_ + 20 * kKt, i.spd.vmax - 8 * kKt), vd = clamp(k * (top - casLp_) * (s.tas / std::max(s.cas, 40.0)), -0.5, 0.5); if (casLp_ > top - 5 * kKt) gm = std::max(gm, std::min(s.energyRate - vd / kG, 0.0)); }   /* too fast for the path: speed has priority */ break; }
         case VS: { double vs = clamp(b.get("ap/target-vs-fpm"), -6000, 6000); vsSel_ = vs; gm = trk_ ? std::asin(clamp(s.gs * std::tan(clamp(b.get("ap/target-fpa-deg"), -9.9, 9.9) * kRad) / Vt, -0.3, 0.3)) /* the angle selected is the one over the ground */ : std::asin(clamp(vs * kFt / 60 / Vt, -0.3, 0.3)); break; }
         case ALTs: case ALT: { double e = (altRef_ - alt) * kFt; gm = clamp(altProfile(e), -25.0, 25.0) / Vt; kg = v_ == ALT ? 0.5 : 0.55; if (v_ == ALTs) lim = 0.15; break; }
@@ -226,7 +187,7 @@ void AirbusAutoflight::lateral(double dt, const AfIn& i, PropertyBus& b, Guidanc
     if (s.wow) trkHold_ = s.track;
     g.align = false; g.betaCmd = 0; g.rollout = false; g.rudderCmd = 0;
     switch (l_) {
-        case HDG: { double e = wrap180(b.get("ap/target-hdg-deg") - wrap360((trk_ && s.gs > 20 ? s.track : s.psi) * kDeg - s.magvar)); if (std::fabs(e) > 172 && std::fabs(phiCmd_) > 5 * kRad) e = sgn(phiCmd_) * std::fabs(e); ph = std::atan(0.115 * e * kRad * std::max(s.tas, 60.0) / kG); break; }
+        case HDG: { if (hdgLim_ > 0) lim = std::min(lim, hdgLim_); double e = wrap180(hdgRef(b) - wrap360((trk_ && s.gs > 20 ? s.track : s.psi) * kDeg - s.magvar)); if (std::fabs(e) > 172 && std::fabs(phiCmd_) > 5 * kRad) e = sgn(phiCmd_) * std::fabs(e); ph = std::atan(0.115 * e * kRad * std::max(s.tas, 60.0) / kG); break; }
         case NAV: ph = hold_.ph != HoldPath::Off && hold_.turn ? hold_.turn * bank_ : toTrack(legCrs_, xtk_, 0, 0.045, 0.30, Vg * 0.6) + (hold_.ph != HoldPath::Off ? hold_.ff : 0); break;
         case LOCs: ph = toTrack(crs_, y_, yb_, 0.075, 0.42, Vg * 0.65); lim = 28 * kRad; break;
         case LOC: ph = toTrack(crs_, y_, yb_, s.ra < 200 ? 0.13 : 0.10, s.ra < 200 ? 0.52 : 0.45, Vg * 0.3); lim = s.ra < 60 ? 8 * kRad : 25 * kRad; break;
@@ -285,7 +246,7 @@ void AirbusAutoflight::fma(const AfIn& i, PropertyBus& b) {
 void AirbusAutoflight::step(double dt, const AfIn& i, PropertyBus& b, Guidance& g, AfOut& o) {
     const State& s = i.s; clkT_ += dt; if (s.wow && s.wowTime > 2) { field_ = s.groundElev; eoLatched_ = false; } if (!s.wow && app_) field_ = lerp(field_, s.groundElev, clamp(dt * 0.5, 0, 1)); spdPre_ = std::max(0.0, spdPre_ - dt); hdgPre_ = std::max(0.0, hdgPre_ - dt); vsPre_ = std::max(0.0, vsPre_ - dt); buttons(i, b); { const double o = vpT_; vpOff_ = vProt_ ? 0 : vpOff_ + dt; vpT_ = vProt_ || (vpT_ > 1 && vpOff_ < 3 && v_ == VS) ? vpT_ + dt : 0; if (o <= 1 && vpT_ > 1) b.set("ap/triple-click-seq", b.get("ap/triple-click-seq") + 1); } msg_.clear(); ils(dt, i, b); navLeg(i, b); speeds(dt, i, b, o); vertical(dt, i, b, g); lateral(dt, i, b, g); thrust(dt, i, b, o);
     bank45_ = !s.wow && std::fabs(s.phi) > (bank45_ ? 40 : 45) * kRad; b.set("ap/bank-45", bank45_);      // beyond 45 degrees of bank: autopilot off, flight director bars gone until 40
-    bool on = ap_[0] || ap_[1]; if (on && !s.wow && (std::fabs(i.in.pitch) > 0.45 || std::fabs(i.in.roll) > 0.45 || i.law.alphaProt || i.law.law == "DIRECT" || i.law.highSpeedProt || bank45_)) { disconnect(b, false); on = false; } if (on && s.wow && v_ != ROLL && !land()) { disconnect(b, false); on = false; } if (on && v_ == ROLL && (std::fabs(i.in.pitch) > 0.45 || std::fabs(i.in.yaw) > 0.6)) { disconnect(b, false); on = false; }
+    bool on = ap_[0] || ap_[1]; if (on && !s.wow && (forced(i) || i.law.alphaProt || i.law.law == "DIRECT" || i.law.highSpeedProt || bank45_)) { disconnect(b, false); on = false; } if (on && s.wow && v_ != ROLL && !land()) { disconnect(b, false); on = false; } if (on && v_ == ROLL && (std::fabs(i.in.pitch) > 0.45 || std::fabs(i.in.yaw) > 0.6)) { disconnect(b, false); on = false; }
     if (ap_[0] && ap_[1] && !(armGs_ || glide())) ap_[1] = false; offWarnings(dt, i, b, on); g.ap = on; if (!on) { g.rollout = g.flare = g.align = false; }
     g.fdPitch = g.fdRoll = fd_; b.set("ap/ap1", ap_[0]); b.set("ap/ap2", ap_[1]); b.set("ap/fd", fd_); b.set("ap/fd1", fd_); b.set("ap/fd2", fd_); b.set("ap/athr", athr_); b.set("ap/athr-active", athr_ && t_ != TMan && t_ != TOff); b.set("ap/spd-managed", spdMan_); b.set("ap/fma/nav", l_ == NAV); b.set("ap/hdg-managed", l_ == NAV || l_ == LOC || l_ == LOCs || armNav_); b.set("ap/alt-managed", altMan_ && (v_ == CLB || v_ == DES || v_ == ALT || v_ == ALTs)); bool bars = fd_ && v_ != VNone; b.set("ap/fd-pitch-deg", bars ? bpF_ : 0); b.set("ap/fd-roll-deg", bars ? brF_ : 0); b.set("ap/fd-valid", bars);
     b.set("ap/loc-armed", armLoc_); b.set("ap/appr-armed", armGs_ || glide()); b.set("ap/loc-mode", l_ == LOC || l_ == LOCs || armLoc_); if (v_ != VS) b.set("ap/target-vs-shown", 0); else b.set("ap/target-vs-shown", 1); fma(i, b);
