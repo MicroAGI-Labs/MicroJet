@@ -29,8 +29,9 @@ void attitude(Frame& f, int side) {
     v.pop(); v.line(-R, -BAND, R, -BAND, kWhite, 2.2); if (const double yl = std::min(BAND, hy + std::max(0.0, ra)); yl > hy + 1.5) v.line(-R, yl, R, yl, kWhite, 2.2); v.pop();
     // roll index with the sideslip (beta target with an engine out) under it
     v.push(); v.move(CX, CY); v.rot(-roll); v.poly({{0, -R + 3}, {-13, -R + 21}, {13, -R + 21}}, kYellow, 2.6, true);
-    double slip = clampd(p.g("acc/ny") * 90, -30, 30); if (!gnd && std::fabs(p.g("acc/ny")) < 1e-9) slip = clampd(-p.g("air/beta-deg") * 3, -30, 30); double tl = 0; for (int e = 1; e <= nEng(p); e++) tl = std::max(tl, tla(p, e));
-    v.poly({{-15 + slip, -R + 25}, {15 + slip, -R + 25}, {20 + slip, -R + 34}, {-20 + slip, -R + 34}}, engOut(p) && !gnd && tl > .78 && p.g("controls/flaps") > 0 ? kBlue : kYellow, 2.6, true); v.pop();
+    double tl = 0; for (int e = 1; e <= nEng(p); e++) tl = std::max(tl, tla(p, e)); const bool target = engOut(p) && !gnd && tl > .78 && p.g("controls/flaps") > 0;
+    const double slip = clampd(target || (!gnd && std::fabs(p.g("acc/ny")) < 1e-9) ? p.g("air/beta-deg") * 3 : -p.g("acc/ny") * 90, -30, 30);      // it moves like a ball: to the side of the pedal that brings it back; as beta target it shows the sideslip itself
+    v.poly({{-15 + slip, -R + 25}, {15 + slip, -R + 25}, {20 + slip, -R + 34}, {-20 + slip, -R + 34}}, target ? kBlue : kYellow, 2.6, true); v.pop();
     for (int s : {-1, 1}) for (int d : {10, 20, 30, 45}) { v.push(); v.move(CX, CY); v.rot(s * d); if (d == 45) v.line(0, -R - 1, 0, -R - 15, kWhite, 2.2); else { const double h = d == 30 ? 15 : 11, w = d == 30 ? 10 : 9; v.rect(-w / 2, -R - 1.5 - h, w, h, kWhite, 2.2); } v.pop(); }
     v.poly({{CX, CY - R - 1}, {CX - 11, CY - R - 16}, {CX + 11, CY - R - 16}}, kYellow, 2.6, true);
     if (!direct) for (int s : {-1, 1}) { v.push(); v.move(CX, CY); v.rot(s * 67); if (normal) { v.line(-4, -R - 2, -4, -R - 13, kGreen, 2.8); v.line(3, -R - 2, 3, -R - 13, kGreen, 2.8); } else { v.line(-5, -R - 2, 5, -R - 12, kAmber, 2.8); v.line(5, -R - 2, -5, -R - 12, kAmber, 2.8); } v.pop(); }

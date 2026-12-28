@@ -12,32 +12,32 @@ Pt nm(const Geo& g, double lat, double lon) {
 Pt scr(const Geo& g, double lat, double lon) { Pt q = nm(g, lat, lon); return {g.o.x + q.x * g.k, g.o.y + q.y * g.k}; }
 
 // Airbus TERR density picture, recomputed at ~2 Hz into a small image.
-void terrain(Frame& f, const Geo& g, double rNm, Pt c, double R) {
-    Persist& st = f.st; if (!st.terrain || !f.p.on("controls/efis-terr", 1) || f.p.on("controls/surv-terr-off") || f.p.on("controls/ovhd/terr-off")) return; std::string key = "nd"; const int N = 220;
-    if (f.t - st.terrT > 0.6 || !st.terrImg[key] || std::fabs(st.terrHalf - rNm) > .01) {
-        st.terrT = f.t; st.terrHalf = rNm; std::vector<uint8_t> px((size_t)N * N * 4, 0); double alt = f.p.g("pos/alt-msl-ft"), a = g.up * kD2R, lo = 1e9, hi = -1e9; bool gd = f.p.g("gear/left/pos") > .9; double cl = std::cos(g.lat * kD2R), cut = -1e9; if (f.p.g("nav/ils/dist-nm", 99) < 15 && f.p.on("nav/ils/tuned")) cut = f.st.terrain(f.p.g("nav/ils/lat"), f.p.g("nav/ils/lon")) * 3.28084 + 400; if (gd && f.p.on("gear/left/wow")) cut = alt + 400; if (std::isnan(cut)) cut = -1e9;
+void terrain(Frame& f, const Geo& g, double rNm, Pt c, double R, int side) {
+    Persist& st = f.st; if (!st.terrain || !f.p.on("controls/efis-terr", 1) || f.p.on("controls/surv-terr-off") || f.p.on("controls/ovhd/terr-off")) return; const int N = 220; Canvas::Big& K = st.terrPic[side != 0]; const long key = std::lround(rNm * 10) * 1000 + std::lround(R); st.terrLat = K.hi; st.terrLon = K.lo; if (CGRectIsEmpty(CGContextGetClipBoundingBox(f.v.c))) return;      // the A380 draws its display in two parts, the lower one has no map
+    if (std::fabs(f.t - K.t) > 0.6 || !f.v.fits(K, key)) {
+        K.t = f.t; std::vector<uint8_t> px((size_t)N * N * 4, 0); double alt = f.p.g("pos/alt-msl-ft"), a = g.up * kD2R, lo = 1e9, hi = -1e9; bool gd = f.p.g("gear/left/pos") > .9; double cl = std::cos(g.lat * kD2R), cut = -1e9; if (f.p.g("nav/ils/dist-nm", 99) < 15 && f.p.on("nav/ils/tuned")) cut = f.st.terrain(f.p.g("nav/ils/lat"), f.p.g("nav/ils/lon")) * 3.28084 + 400; if (gd && f.p.on("gear/left/wow")) cut = alt + 400; if (std::isnan(cut)) cut = -1e9;
         for (int j = 0; j < N; j++) for (int i = 0; i < N; i++) { double sx = (i - N / 2 + .5) / (N / 2) * rNm, sy = -(j - N / 2 + .5) / (N / 2) * rNm; if (sx * sx + sy * sy > rNm * rNm) continue;
             double e = sx * std::cos(a) + sy * std::sin(a), n = -sx * std::sin(a) + sy * std::cos(a); double z = st.terrain(g.lat + n / 60, g.lon + e / 60 / cl) * 3.28084; uint8_t* q = &px[(size_t)(j * N + i) * 4];
             if (std::isnan(z)) { if ((i + j) % 2 == 0) { q[2] = 0xB0; q[1] = 0x38; q[0] = 0xC8; q[3] = 255; } continue; } lo = std::min(lo, z); hi = std::max(hi, z); double d = z - alt; int den = 0; if (z < cut) continue; Col k = kGreen;
             if (d > 2000) { k = kRed; den = 2; } else if (d > 1000) { k = rgb(0xF5E13A); den = 2; } else if (d > (gd ? -250 : -500)) { k = rgb(0xF5E13A); den = 1; } else if (d > -1000) { k = rgb(0x20C030); den = 2; } else if (d > -2000) { k = rgb(0x20C030); den = 1; } else if (z < 6 && z > -20) { k = rgb(0x2FD6E6); den = 1; }
             bool on = den == 2 ? ((i % 3) != 2 || (j % 3) != 2) : den == 1 ? ((i % 3 == 0 && j % 3 == 0) || (i % 3 == 1 && j % 3 == 1)) : false; if (on) { q[2] = (uint8_t)(k.r * 230); q[1] = (uint8_t)(k.g * 230); q[0] = (uint8_t)(k.b * 230); q[3] = 255; } }
         CGColorSpaceRef cs = CGColorSpaceCreateWithName(kCGColorSpaceSRGB); CGContextRef b = CGBitmapContextCreate(px.data(), N, N, 8, N * 4, cs, kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little);
-        if (st.terrImg[key]) CGImageRelease(st.terrImg[key]); st.terrImg[key] = CGBitmapContextCreateImage(b); CGContextRelease(b); CGColorSpaceRelease(cs); st.terrLat = hi; st.terrLon = lo;
+        CGImageRef im = CGBitmapContextCreateImage(b); f.v.enlarge(im, CGRectMake(c.x - R, c.y - R, 2 * R, 2 * R), K, key); CGImageRelease(im); CGContextRelease(b); CGColorSpaceRelease(cs); K.hi = hi; K.lo = lo;
     }
-    f.v.push(); f.v.move(c.x, c.y); f.v.scale(1, -1); CGContextDrawImage(f.v.c, CGRectMake(-R, -R, 2 * R, 2 * R), st.terrImg[key]); f.v.pop();
+    st.terrLat = K.hi; st.terrLon = K.lo; f.v.put(K);
 }
 
 // weather radar: echoes from green (light rain) over amber to red (heavy rain, hail), turbulence magenta; only ahead of the wings
-void weather(Frame& f, const Geo& g, double rNm, Pt c, double R) {
-    Persist& st = f.st; const int N = 200;
-    if (f.t - st.wxT > 1.5 || !st.wxImg || std::fabs(st.wxR - rNm) > .01) {
-        st.wxT = f.t; st.wxR = rNm; std::vector<uint8_t> px((size_t)N * N * 4, 0); const double a = g.up * kD2R, cl = std::cos(g.lat * kD2R), h = f.p.g("att/hdg-true-deg"), tilt = f.p.g("controls/wxr-tilt") * 15, gain = f.p.g("controls/wxr-gain") * 16, altM = f.p.g("pos/alt-msl-ft") * .3048, topM = f.p.g("wx/storm-top-m", 11000), grM = f.p.g("pos/ground-elev-m"); const bool autoTilt = !f.p.on("controls/surv-wxr-auto");
+void weather(Frame& f, const Geo& g, double rNm, Pt c, double R, int side) {
+    Persist& st = f.st; const int N = 200; Canvas::Big& K = st.wxPic[side != 0]; const long key = std::lround(rNm * 10) * 1000 + std::lround(R); if (CGRectIsEmpty(CGContextGetClipBoundingBox(f.v.c))) return;
+    if (std::fabs(f.t - K.t) > 1.5 || !f.v.fits(K, key)) {
+        K.t = f.t; std::vector<uint8_t> px((size_t)N * N * 4, 0); const double a = g.up * kD2R, cl = std::cos(g.lat * kD2R), h = f.p.g("att/hdg-true-deg"), tilt = f.p.g("controls/wxr-tilt") * 15, gain = f.p.g("controls/wxr-gain") * 16, altM = f.p.g("pos/alt-msl-ft") * .3048, topM = f.p.g("wx/storm-top-m", 11000), grM = f.p.g("pos/ground-elev-m"); const bool autoTilt = !f.p.on("controls/surv-wxr-auto");
         for (int j = 0; j < N; j++) for (int i = 0; i < N; i++) { const double sx = (i - N / 2 + .5) / (N / 2) * rNm, sy = -(j - N / 2 + .5) / (N / 2) * rNm, r = std::hypot(sx, sy); if (r > rNm || r < .3) continue; const double e = sx * std::cos(a) + sy * std::sin(a), n = -sx * std::sin(a) + sy * std::cos(a), b = std::remainder(std::atan2(e, n) / kD2R - h, 360); if (std::fabs(b) > 90) continue;
             double z = st.radar(g.lat + n / 60, g.lon + e / 60 / cl); if (z < 20) continue;
             if (!autoTilt) { const double hb = altM + r * 1852 * (std::tan((tilt - .5) * kD2R)), hw = r * 1852 * std::tan(1.7 * kD2R); z -= hb - hw > topM ? 60 : hb + hw > topM ? 60 * (hb + hw - topM) / (2 * hw) * .4 : 0; if (hb - hw < grM && z < 34) z = std::max(z, 30 - std::fabs(hb - grM) / 200); } z += gain; if (z < 20) continue; const Col k = z > 48 && r < 40 ? rgb(0xE040E0) : z > 40 ? kRed : z > 30 ? rgb(0xF5D020) : rgb(0x18B428); uint8_t* q = &px[(size_t)(j * N + i) * 4]; q[2] = (uint8_t)(k.r * 225); q[1] = (uint8_t)(k.g * 225); q[0] = (uint8_t)(k.b * 225); q[3] = 255; }
-        CGColorSpaceRef cs = CGColorSpaceCreateWithName(kCGColorSpaceSRGB); CGContextRef b = CGBitmapContextCreate(px.data(), N, N, 8, N * 4, cs, kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little); if (st.wxImg) CGImageRelease(st.wxImg); st.wxImg = CGBitmapContextCreateImage(b); CGContextRelease(b); CGColorSpaceRelease(cs);
+        CGColorSpaceRef cs = CGColorSpaceCreateWithName(kCGColorSpaceSRGB); CGContextRef b = CGBitmapContextCreate(px.data(), N, N, 8, N * 4, cs, kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little); CGImageRef im = CGBitmapContextCreateImage(b); f.v.enlarge(im, CGRectMake(c.x - R, c.y - R, 2 * R, 2 * R), K, key); CGImageRelease(im); CGContextRelease(b); CGColorSpaceRelease(cs);
     }
-    f.v.push(); f.v.move(c.x, c.y); f.v.scale(1, -1); CGContextDrawImage(f.v.c, CGRectMake(-R, -R, 2 * R, 2 * R), st.wxImg); f.v.pop();
+    f.v.put(K);
 }
 // windshear ahead: red and black arcs across the flight path with yellow lines to the edge of the display; shown by itself, also with the weather picture off
 void shear(Frame& f, const Geo& g, double rNm, Pt c, double R) {
@@ -153,7 +153,7 @@ void nd(Frame& f, int side) {
     if (!p.on("sys/adirs-nav", 1) || !fmsOk(p, side)) { compass(f, o, R, hm, arc); v.line(o.x, o.y - R - 14, o.x, o.y - R + 18, kYellow, 5.5); v.text(o.x, 300, "MAP NOT AVAIL", 18, kRed, C); const double al = std::max({p.g("sys/ir-1-align-s"), p.g("sys/ir-2-align-s"), p.g("sys/ir-3-align-s")}); if (!fmsOk(p, side)) v.text(o.x, 332, fmsOf(p, side) == 2 ? "FMS 2 FAIL" : "FMS 1 FAIL", 15, kAmber, C); else if (al > 0) v.text(o.x, 332, fmt("IR ALIGNING, %.0f MIN", std::ceil(al / 60)), 15, kWhite, C); aircraft(v, o.x, o.y); return; }
     std::vector<Wpt> w = route(f, g); v.push(); v.clip(4, 0, 634, vd ? 582 : 796);
     const bool wxOn = !p.on("controls/surv-wxr-off") && p.g("dmg/radar", 1) > .5, wx = vd && f.st.radar && wxOn && p.on(side ? "controls/efis-r-wx" : "controls/efis-l-wx");
-    if (vd) { v.push(); if (arc) { std::vector<Pt> c; for (double a = -54; a <= 54.1; a += 3) c.push_back(polar(o.x, o.y, R, a)); c.push_back({634, 560}); c.push_back({8, 560}); v.clipPoly(c); } if (wx) weather(f, g, range, o, R); else terrain(f, g, range, o, R); if (m != PLAN) shear(f, g, range, o, R); v.pop(); }
+    if (vd) { v.push(); if (arc) { std::vector<Pt> c; for (double a = -54; a <= 54.1; a += 3) c.push_back(polar(o.x, o.y, R, a)); c.push_back({634, 560}); c.push_back({8, 560}); v.clipPoly(c); } if (wx) weather(f, g, range, o, R, side); else terrain(f, g, range, o, R, side); if (m != PLAN) shear(f, g, range, o, R); v.pop(); }
     if (arc) { for (int i = 1; i < 4; i++) { double r = R * i / 4; v.arcDash(o.x, o.y, r, -78, 78, kWhite, 2.2, i == 1 ? 9 : 8, i == 1 ? 8 : 7); if (i > 1) for (int s : {-1, 1}) { Pt q = polar(o.x, o.y, r - 24, s * 72); std::string l = std::fmod(range * i / 4, 1) ? fmt("%.1f", range * i / 4) : fmt("%.0f", range * i / 4); v.textHalo(q.x, q.y, l, 14, kCyan, C); } } }
     else if (m != PLAN) { if (m == NAV) { v.arcDash(o.x, o.y, R / 2, 0, 359.9, kWhite, 2.2, 8, 7); for (int k : {0, 1}) { Pt q = polar(o.x, o.y, k ? R - 20 : R / 2 - 18, 225); double r = k ? range : range / 2; v.textHalo(q.x, q.y, std::fmod(r, 1) ? fmt("%.1f", r) : fmt("%.0f", r), 14, kCyan, C); } } }
     else { v.circle(o.x, o.y, R, kWhite, 2.6); v.arcDash(o.x, o.y, R / 2, 0, 359.9, kWhite, 2.2, 8, 7); const char* n[4] = {"N", "E", "S", "W"}; for (int i = 0; i < 4; i++) { Pt q = polar(o.x, o.y, R - 20, i * 90); v.text(q.x, q.y, n[i], 18, kWhite, C); } }

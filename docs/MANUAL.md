@@ -16,10 +16,11 @@ Double-click `MicroJet.app`. It reads `data/`, `aircraft/` and `src/render/shade
 * **Change where you are going:** **'** (on the iPad *FLY TO*, also in the pause menu) lists all airports the aircraft can land at, nearest first. One click plans the new route from where you are. Below the list you choose who flies there: you, the autopilot, or the co-pilot with the landing. *Esc → Skip to the landing* puts you ten miles before its runway. Or do it as the crew does: **-** brings the flight-plan screen closer (MFD on the A350 and A380, MCDU on the A330 and A340), **=** the tablet, whose *FLT OPS* page has a map and a search. Click any screen to come closer, click its buttons, type into its fields; **Esc** or a right click goes back.
 * **Ground warnings on the approach** ("too low, terrain", "too low, gear", "too low, flaps") come as in the real aircraft when gear or flaps are missing, or when you are too near the ground for the distance to the runway. A line on the screen says which of them it is.
 * **Too slow?** With autothrust available the aircraft gives full thrust by itself, whatever the levers say, as the real one does (A.FLOOR, then TOGA LK). Levers to idle (**S**) or autothrust off (**N**) end it, and the thrust follows the levers again.
-* **.** and **,** run time up to 8 times faster and slower again; it returns to normal by itself for the landing.
+* **Fast forward:** with the autopilot or the co-pilot flying, choose **2×**, **10×** or **100×** at the top left (move the mouse and the buttons appear), or press **.** for faster and **,** for slower. It is the same flight with the same physics, only sooner. Time goes back to normal by itself, with a falling two-tone sound and the reason in words, as soon as you are needed: stall or overspeed, an engine failure or any other damage, a warning, the autopilot letting go, the time to descend, the approach, the landing. By hand 2× is possible.
 * **Cold and dark:** at a stand, *Cold and dark* leaves the aircraft without power. Start batteries, APU, fuel pumps and engines from the overhead panel (key **4**), or let **Shift \\** do it.
 * **Take-off data:** flaps, thrust (FLEX or TOGA) and speeds fit the runway, weight, wind and temperature. The T.O page of the centre display shows the length needed and the heaviest weight allowed, and the game says so when the runway is too short.
 * **Go back and try again:** **Backspace** goes back 20 seconds, at any time and after a crash. The pause menu and the crash report offer 10 seconds to 5 minutes. After damage the time counts from the first thing that broke. Everything returns as it was (speed, fuel, systems, broken parts), and 3, 2, 1 gives you time to take the controls.
+* **Clips and replay:** the last five minutes of every flight are always recorded. **/** (on the iPad and iPhone *CLIP*) keeps the last 30 seconds as a clip; **Shift /** (hold *CLIP*, or the pause menu) opens the page with all clips. There, or from the landing card and the crash report, watch them in 3D: drag to go round the aircraft, choose cabin, tower or fly-by, jump along the time line, ¼ to 2 times the speed. The time line is red from where something broke. *Video* makes a film of it with sound: on the Mac in *Movies/MicroJet*, on the iPad and iPhone to share. A clip takes about 1 MB a minute and can be watched with any later version. Clips lie in *Library/Application Support/MicroJet/Clips*, on the iPad in *Files → MicroJet → Clips*; put one from a friend there and it appears in the list. Smoke and wreckage are drawn anew from the recorded forces, so single puffs look a little different each time.
 * **Views:** **C** (on the iPad *VIEW*) goes from the cabin to straight ahead, the head-up display without the cockpit, outside, the wing, and back to the cabin; a row of buttons shows them for a few seconds. **Shift C**, or holding *VIEW*, returns to the cabin at once. **E** steps through all outside cameras.
 * **How was the landing?** After every landing you get points out of 100 for sink rate, centre line, touchdown point, speed and bounces, and *Land again* goes back to one minute before the touchdown. The best landing by hand is kept.
 * Hands-off landing: quick flight on final → **J** (approach mode), **Z** (autopilot). At "Retard" bring the levers back with **S**.
@@ -32,7 +33,7 @@ Double-click `MicroJet.app`. It reads `data/`, `aircraft/` and `src/render/shade
 * Every switch in the cockpit can be clicked or turned with the mouse wheel, and does what it does on the real aircraft as far as public descriptions tell: radios with real frequencies and spoken replies, datalink clearances, electronic checklists, 36 computer reset buttons, oxygen, fire handles, taxi cameras and the rest. **H** shows all keys. **Esc** pauses.
 * Joysticks and game controllers are picked up automatically.
 
-The game needs about 14 GB on disk with the starter scenery (Zurich and Geneva) and about 35 GB with the whole one. What was tested used up to 15 GB of memory on a Mac with plenty of it.
+The game needs about 5.5 GB on disk, 2.3 GB in the small version and about 31 GB with the whole scenery. What was tested used up to 15 GB of memory on a Mac with plenty of it.
 
 **Computer getting hot, loud or slow?** *Settings → Graphics*:
 * **Cool**: 40 pictures a second, trees and houses reach 60 % as far, simpler clouds, a little less sharp. The aircraft and the runways keep every detail.
@@ -63,11 +64,12 @@ Press **Fly now**. The two rows below it change the airport and the weather (win
 | **W / S** | thrust up / down |
 | **F / V** | flaps out / in |
 | **G** | landing gear |
-| **A / D** | rudder, steering on the ground |
+| **A / D** | rudder, steering on the ground; in the air about 60 % of the pedal, with **Shift** all of it |
 | **Space**, **R** | wheel brakes, reverse thrust after landing |
 | **C**, **1–9**, mouse | views |
 | **'** | fly to another airport |
 | **Backspace** | 20 seconds back and try again |
+| **/** | keep the last seconds as a clip |
 | **Enter** | the co-pilot flies; again: you fly |
 
 * A line at the top tells the next step and its key: hold **W**, lift the nose at the right speed, gear up, flaps up, and later slow down, flaps, gear, flare. The strip below shows thrust, flaps, gear and the nearest runway.
@@ -81,12 +83,13 @@ Press **Fly now**. The two rows below it change the airport and the weather (win
 * **Attitude.** In flight a released stick keeps the path. Close to the ground (below 50 ft on the A350, 100 ft on the A330, A340 and A380) it moves the nose directly, as on any other aircraft. At about 30 to 40 ft pull gently, a third of the way on the A350, a little less than half on the others, and hold it there; do not push. Without a pull it touches down hard.
 * **After the touchdown** keep the stick a little back and let the nose come down slowly, then reverse thrust.
 * **On the iPad** a small sign above the thrust lever tells what the thrust does ("AUTOTHRUST ON, holds 138 kt", "LEVER TO IDLE NOW"), one above the stick who moves the nose ("BY HAND", "FLARE", "TOO SLOW"). Amber means that the aircraft interferes or wants something from you.
+* **An engine fails on an A330 or A340.** Flown by hand, the aircraft leans about 5 degrees to the dead engine, slips and turns slowly to that side; nothing worse happens. Press the pedal (**A** or **D**) on the side to which the blue mark under the bank pointer has moved until the mark is back in the middle, then turn the rudder trim on the pedestal, or switch the autopilot on: it holds the rudder and trims it. In *Easy* flying the other pilot does it. The A350 and A380 hold the rudder by themselves.
 
 ## Flying a Boeing
 727-200, 737-800, 747-400, 757-200, 767-300ER, 777-300ER and 787-9 are flown differently from the Airbuses, as in reality:
 
 * **The yoke is in the way?** *Settings → Control columns* (on the iPad *Yokes*) or **Shift + Y** hides both columns, so that the screens behind them are free. The controls work as before.
-* **The yoke moves the elevator, no computer holds the attitude.** Every change of speed, flaps or thrust wants a new trim: **Page up / Page down** (on a MacBook **fn ↑ / fn ↓**) trim the nose up and down, *TRIM ▲ ▼* on the iPad. In *Easy* flying, and with the co-pilot, the other pilot trims for you; *Settings → Trim* changes that. The 777 and 787 hold their path by themselves and ask for trim only when the speed changes.
+* **The yoke moves the elevator, no computer holds the attitude.** Every change of speed, flaps or thrust wants a new trim: **Page up / Page down** (on a MacBook **fn ↑ / fn ↓**) trim the nose up and down, *TRIM ▲ ▼* on the iPad. In *Easy* flying, and with the co-pilot, the other pilot trims for you; in *Realistic* you do. *Settings → Trim* changes that. It is the same on Mac, iPad and iPhone. The 777 and 787 hold their path by themselves and ask for trim only when the speed changes.
 * **They stall.** Before that the stick shaker rattles. Lower the nose (**↑**), then add thrust. Nothing prevents a pull that is too hard either.
 * **The thrust levers move** when the autothrottle works. Putting a hand on them (**W**, **S**) takes over. The 727 has no autothrottle: on it you, or the co-pilot, set the thrust.
 * **Flaps have the numbers of the real lever**, for example 1, 5, 15, 30, and each has a speed at which the next one is due; the hints at the top name it.

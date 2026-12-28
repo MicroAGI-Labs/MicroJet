@@ -53,7 +53,8 @@ H330 = dict(of="a330-300", b=19.42, le=[(1.52, 56.23), (8.55, 60.87)], te=[(.77,
 H346 = dict(of="a340-600", b=22.59, le=None, te=None, elev=None, z=[(2.2, 1.44), (11.2, 2.36)], root=1.2, tc=.10)
 H380 = dict(of="a380-800", b=30.37, le=[(3.26, 59.94), (13.87, 68.05)], te=[(1.03, 67.64), (15.23, 72.78)], tip=[(13.87, 68.05), (14.33, 68.75), (14.63, 69.73), (15.23, 72.78)], elev=None, z=[(3.3, 1.15), (15.0, 2.45)], root=1.6, tc=.10)
 V330 = dict(of="a330-300", le=[(2.90, 52.42), (11.14, 60.44)], te=[(2.72, 60.06), (11.28, 63.49)], hinge=[(2.80, 57.70), (11.28, 62.49)], fillet=[(2.79, 50.69), (3.22, 51.82), (3.73, 52.87), (4.62, 54.15)], top=11.28, tc=.11)
-V332 = dict(of="a330-200", le=[(2.90, 47.09), (12.05, 55.85)], te=[(2.72, 55.41), (12.14, 58.82)], hinge=None, fillet=None, top=12.14, tc=.11)                       # the short A330-200 has a fin 0.9 m taller
+V332 = dict(of="a330-200", le=[(2.90, 47.09), (12.05, 55.85)], te=[(2.72, 54.73), (12.14, 58.50)], hinge=None, fillet=None, top=12.14, tc=.11)                       # the short A330-200 has a fin 0.9 m taller: the trailing edge of the A330-300 carried on upwards = 47.5 m2 (published 47.65; the drawing has a deeper root, 52 m2, DATA.md "Fins")
+V346 = dict(of="a330-300", le=[(2.90, 52.42), (12.05, 61.18)], te=[(2.72, 60.06), (12.14, 63.83)], hinge=None, fillet=V330["fillet"], top=11.65, tc=.11)            # A340-500/600: the fin of the A330-200 cut by 0.5 m and 1.5 m2 = 46.1 m2 (Flight International, 12 June 2001)
 V380 = dict(of="a380-800", le=[(2.95, 53.93), (17.06, 67.57)], te=[(2.95, 65.99), (17.56, 72.73)], hinge=[(3.42, 62.55), (17.56, 71.43)], fillet=[(4.20, 53.18), (4.41, 54.42), (4.74, 55.56), (5.04, 55.94)], top=17.56, tc=.11)
 
 # ------------------------------------------------------------------------------------------------ fuselages: x, crown z, keel z, half breadth; the A330/A340 nose and tail are common, the middle is cut or lengthened
@@ -80,8 +81,8 @@ TYPES = {
  "a330-800": dict(wing=W330N, wx=-3.20, h=H330, v=V332, tx=-5.33, pod="trent7000", gear=dict(nose=6.67, main=28.85)),
  "a340-300": dict(wing=W340, wx=0.0, h=H330, v=V330, tx=0.0, pod="cfm56", gear=dict(nose=6.67, main=32.05, centre=33.04)),
  "a340-200": dict(wing=W340, wx=-2.14, h=H330, v=V330, tx=-4.27, pod="cfm56", gear=dict(nose=6.67, main=29.91, centre=30.91)),
- "a340-600": dict(wing=W346, wx=0.0, h=H346, v=V330, tx=10.62, pod="trent500", gear=dict(nose=6.58, main=39.46, centre=40.21)),
- "a340-500": dict(wing=W346, wx=-5.30, h=H346, v=V330, tx=3.18, pod="trent500", gear=dict(nose=6.58, main=34.16, centre=34.91)),
+ "a340-600": dict(wing=W346, wx=0.0, h=H346, v=V346, tx=10.62, pod="trent500", gear=dict(nose=6.58, main=39.46, centre=40.21)),
+ "a340-500": dict(wing=W346, wx=-5.30, h=H346, v=V346, tx=3.18, pod="trent500", gear=dict(nose=6.58, main=34.16, centre=34.91)),
  "a380-800": dict(wing=W380, wx=0.0, h=H380, v=V380, tx=0.0, pod="trent900", gear=dict(nose=4.97, main=33.58, body=36.85))}
 
 class Shape:

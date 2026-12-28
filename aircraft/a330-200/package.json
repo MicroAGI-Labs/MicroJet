@@ -44,15 +44,15 @@
  "mirror": {},
  "poses": {
   "parked": {
-   "height_m": 4.713,
-   "pitch_deg": -0.992,
+   "height_m": 4.71,
+   "pitch_deg": -0.997,
    "props": {
     "gear/left/pos": 1,
     "gear/nose/pos": 1,
     "gear/right/pos": 1,
-    "gear/left/compression-m": 0.396,
-    "gear/nose/compression-m": 0.523,
-    "gear/right/compression-m": 0.396,
+    "gear/left/compression-m": 0.596,
+    "gear/nose/compression-m": 0.525,
+    "gear/right/compression-m": 0.596,
     "surf/stab": 2.3,
     "surf/wing-flex-l": -0.289,
     "surf/wing-flex-r": -0.289

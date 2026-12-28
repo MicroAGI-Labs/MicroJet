@@ -1,0 +1,9 @@
+size 1400 800
+start runway LSZH 14
+utc 11
+wx fair
+3 orbit 270 2 34 30
+9 shot shots/legs_g1.png
+10 orbit 225 3 30 30
+11 shot shots/legs_g2.png
+11.5 quit

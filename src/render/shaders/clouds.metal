@@ -17,8 +17,9 @@ kernel void cs_noise_weather(texture2d<float,access::write> o[[texture(0)]],uint
 kernel void cs_weather(texture2d<float,access::write> o[[texture(0)]],texture2d<float> W[[texture(1)]],constant Frame&f[[buffer(0)]],uint2 id[[thread_position_in_grid]]){float2 u=(float2(id)+.5)/float(o.get_width());float4 w=W.sample(sRep,u,level(0)),q=W.sample(sRep,u*5+.31,level(0));float br=cellK(f.cloudCover);o.write(float4(w.r+(q.r-.5)*.70*br,mix(w.g,q.g,.5*br),0,1),id);}
 #include "skyfn.h"
 #include "stormfn.h"
-kernel void cs_cloudshadow(texture2d<float,access::write> o[[texture(0)]],texture3d<float> B[[texture(1)]],texture3d<float> D[[texture(2)]],texture2d<float> W[[texture(3)]],texture2d<float> RL[[texture(4)]],texture2d<float> WC[[texture(5)]],constant Frame&f[[buffer(0)]],uint2 id[[thread_position_in_grid]]){
-  CT t{B,D,WC,RL};float2 u=(float2(id)+.5)/float2(o.get_width());float2 q=f.cloudShadowOrg+float2(u.x,1-u.y)*f.cloudShadowSize;float3 s=f.sunDir.xyz;float sz=max(s.z,.06);float3 d=normalize(float3(s.xy,sz));
+struct CshP{uint y0,pad;float2 org;};/*the map is made in strips: first row, corner of the map*/
+kernel void cs_cloudshadow(texture2d<float,access::write> o[[texture(0)]],texture3d<float> B[[texture(1)]],texture3d<float> D[[texture(2)]],texture2d<float> W[[texture(3)]],texture2d<float> RL[[texture(4)]],texture2d<float> WC[[texture(5)]],constant Frame&f[[buffer(0)]],constant CshP&job[[buffer(1)]],uint2 id0[[thread_position_in_grid]]){const uint2 id=uint2(id0.x,id0.y+job.y0);
+  CT t{B,D,WC,RL};float2 u=(float2(id)+.5)/float2(o.get_width());float2 q=job.org+float2(u.x,1-u.y)*f.cloudShadowSize;float3 s=f.sunDir.xyz;float sz=max(s.z,.06);float3 d=normalize(float3(s.xy,sz));
   float th=f.cloudTop+f.cloudLiftMax-f.cloudBase+100,x0=0;int N=f.cloudLiftMax>600?44:28;
   if(f.cloudLiftMax>300&&sz>.3){/*high sun: only the part of the path inside the local cloud layer*/float2 g=s.xy/sz;float lf=liftAt(f,t,q);lf=liftAt(f,t,q+g*(lf+.5*(f.cloudTop-f.cloudBase)));float sl=120+.12*(f.cloudTop-f.cloudBase)/sz;float lo=max(lf-sl,0.0),hi=min(lf+f.cloudTop-f.cloudBase+100+sl,th);x0=lo/d.z;th=hi-lo;N=28;}
   float len=min(th/d.z,20000.0);float dt=len/N,od=0,first=-1,wsum=0;for(int i=N-1;i>=0;i--){float x=x0+(i+.5)*dt;float z=f.cloudBase-60+x*d.z;float3 P=float3(q+d.xy*x,z-f.camAbs.z-curv(q));float k=cloudDens(f,t,P,z,true,1.5)*SIG*dt;if(k>.002&&first<0)first=z;od+=k;wsum+=k>.002?dt:0;}
@@ -49,6 +50,8 @@ kernel void cs_clouds(texture2d<float,access::write> oC[[texture(0)]],texture2d<
   CT t{B,DT,WC,RL};const float ctop=f.cloudTop+f.cloudLiftMax;float2 sz=float2(oC.get_width(),oC.get_height()),uv=(float2(id)+.5)/sz;float3 r=viewRay(f,uv);float rl=length(r);float3 d=r/rl;
   // farthest scene depth in the 2x2 footprint
   float dz=farDepth(f,dep,uv);float tmax=dz>0?f.fwd.w/dz*rl:1e9;
+  if(f.interior>.5&&tmax<4){/*flight deck: cs_light shows no cloud in front of it*/oC.write(float4(0,0,0,1),id);oD.write(float4(1e6,tmax,0,0),id);if(half1){const uint2 o=uint2(id.x^1u,id.y);if(o.x<oC.get_width()){const float2 u2=(float2(o)+.5)/sz;const float z2=farDepth(f,dep,u2);oD.write(float4(1e6,z2>0?min(f.fwd.w/z2*length(viewRay(f,u2)),1e6):1e6,0,0),o);}}return;}
+  
   float cz=f.camAbs.z;float3 L=0;float T=1,ds=0,dw=0;float3 s=f.sunDir.xyz;bool day=s.z>-.12;float3 ld=day?s:f.moonDir.xyz;float3 E=day?f.sunE.rgb:f.moonE.rgb;float cs=dot(d,ld);float jit=ign(float2(id),f.frameIndex);
   float2 a=shell(cz,d.z,f.cloudBase-80),b=shell(cz,d.z,ctop);float t0,t1;
   if(cz<f.cloudBase-80){t0=a.y>0?(a.x>0?a.x:a.y):-1;t1=b.y>0?(b.x>0?b.x:b.y):0;if(d.z<0&&a.y<0)t0=-1;}
@@ -58,7 +61,7 @@ kernel void cs_clouds(texture2d<float,access::write> oC[[texture(0)]],texture2d<
   if(f.cloudCover>.01&&t0>=0&&t1>t0){
     float x=t0;float3 sunT=0;float ph0=mix(phHG(cs,.8),phHG(cs,-.2),.3),ph1=mix(phHG(cs,.45),phHG(cs,-.12),.4),ph2=phHG(cs,.15);
     float gz=grazing(f);float3 up=skyAbove(f,shSky(f,float3(0,0,1))),dn=shSky(f,float3(0,0,-1));int empty=0;float st=0;bool fst=true;
-    for(int i=0;i<150&&x<t1&&T>.015;i++){
+    for(int i=0;i<150&&x<t1&&T>.03;i++){
       float fine=max(30.0,x*.0090)*cs_;float coarse=fine*(empty>14?4.6:3.2);st=empty>4?coarse:fine;if(fst){x+=st*jit;fst=false;}
       float3 P=d*x;float z=zAt(f,P);float lod=clamp(log2(max(x,1.0)/9000.0),0.0,3.5);
       if(empty>4&&f.cloudLiftMax>1){/*outside the local cloud layer: jump towards it*/float lf=liftAt(f,t,P.xy);float g=max(z-f.cloudTop-lf,f.cloudBase-80+lf-z);if(g>0){x+=max(coarse,g/(abs(d.z)+.12)*.8);continue;}}
@@ -76,7 +79,7 @@ kernel void cs_clouds(texture2d<float,access::write> oC[[texture(0)]],texture2d<
       float3 S=(sun+A);float w=T*(1-tr);L+=S*w;ds+=x*w;dw+=w;T*=tr;x+=st;}
     // an overcast deck goes on beyond the marched distance: close the gap above the horizon with its mean colour
     {float dn2=smoothstep(.86,.97,f.cloudCover);/*seen at a flat angle the gaps of a closed deck overlap*/float far=smoothstep(mix(110000.0,11000.0,dn2),mix(140000.0,32000.0,dn2),t1)*smoothstep(.55,.92,f.cloudCover)*step(cz,f.cloudTop);if(far>0){float3 A=(up*.42+dn*.68)*.62/PI*.55+E*sunTr(TR,f.cloudBase*.001,ld.z)*.21*gz/(1+.13*f.cloudDensity*(f.cloudTop-f.cloudBase)*SIG*.55)*.8;/*same light as the underside of the marched deck*/float w=T*far;L+=A*w;ds+=mix(9e4,min(9e4,t0+.12*(t1-t0)),dn2)*w;dw+=w;T*=1-far;}}
-    T=T<.03?0:T*1.0309-.0309;
+    if(T<.03)L/=1-T;T=T<.03?0:T*1.0309-.0309;
     if(dw>0){float m=ds/dw;float3 q=float3(uv,pow(clamp(m*.001/320,0.0,1.0),.4));L=L*f.preExposure*aT.sample(sLin,q).rgb+aS.sample(sLin,q).rgb*(1-T);ds=m;}}
   {/*thunderstorm towers: a layer of their own, in front of or behind the other clouds*/StormOut q=storms(f,t,TR,SH,aS,aT,d,tmax,uv,jit,E,ld,cs,day);if(q.dw>0){if(dw<=0){L=q.L;T=q.T;ds=q.ds;dw=1;}else{float a=1-T,b=(1-q.T),fr=smoothstep(-.30,.30,(ds-q.ds)/min(ds,q.ds));/*which is in front: both reach through a range of distances, so the change is gradual*/L=mix(L+q.L*T,q.L+L*q.T,fr);ds=mix(mix(q.ds,ds,a/max(a+b*T,1e-3)),mix(ds,q.ds,b/max(b+a*q.T,1e-3)),fr);T*=q.T;}}}
   // high cirrus sheet
@@ -85,6 +88,6 @@ kernel void cs_clouds(texture2d<float,access::write> oC[[texture(0)]],texture2d<
   oC.write(float4(L,T),id);oD.write(float4(dw>0?ds:1e6,min(tmax,1e6),0,0),id);
   if(half_){const uint2 o=uint2(id.x^1u,id.y);if(o.x<oC.get_width()){const float2 u2=(float2(o)+.5)/sz;const float z2=farDepth(f,dep,u2);oD.write(float4(dw>0?ds:1e6,z2>0?min(f.fwd.w/z2*length(viewRay(f,u2)),1e6):1e6,0,0),o);}}}
 kernel void cs_cloudtemporal(texture2d<float,access::write> oC[[texture(0)]],texture2d<float> c[[texture(1)]],texture2d<float> cd[[texture(2)]],texture2d<float> h[[texture(3)]],constant Frame&f[[buffer(0)]],constant uint&half_[[buffer(1)]],uint2 id[[thread_position_in_grid]]){
-  const uint pr=(id.x+id.y+f.frameIndex)&1u;const bool gap=half_&&pr;float2 sz=float2(oC.get_width(),oC.get_height()),uv=(float2(id)+.5)/sz;float4 x=c.read(id);float t=1e9,nn=0,z0=cd.read(id).g;float4 m1=0,m2=0,near4=0;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){if(half_&&((pr+uint(i+j+2))&1u))continue;/*not worked out in this picture*/uint2 q=uint2(clamp(int2(id)+int2(i,j),int2(0),int2(sz)-1));float2 z=cd.read(q).rg;if(gap)near4+=c.read(q)*.25;if(abs(1/z.y-1/z0)>.2/z0+2e-6)continue;/*another surface: the aircraft in front of the cloud must not leave a ghost*/float4 v=c.read(q);m1+=v;m2+=v*v;nn+=1;t=min(t,z.r);}
+  const uint pr=(id.x+id.y+f.frameIndex)&1u;const bool gap=half_&&pr;float2 sz=float2(oC.get_width(),oC.get_height()),uv=(float2(id)+.5)/sz;float4 x=c.read(id);float t=1e9,nn=0,z0=cd.read(id).g;if(f.interior>.5&&z0<4){oC.write(float4(0,0,0,1),id);return;}float4 m1=0,m2=0,near4=0;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){if(half_&&((pr+uint(i+j+2))&1u))continue;/*not worked out in this picture*/uint2 q=uint2(clamp(int2(id)+int2(i,j),int2(0),int2(sz)-1));float2 z=cd.read(q).rg;if(gap)near4+=c.read(q)*.25;if(abs(1/z.y-1/z0)>.2/z0+2e-6)continue;/*another surface: the aircraft in front of the cloud must not leave a ghost*/float4 v=c.read(q);m1+=v;m2+=v*v;nn+=1;t=min(t,z.r);}
   if(nn<1){m1=gap?near4:x;m2=0;nn=1;t=min(t,1e6);}else{m1/=nn;m2=sqrt(max(m2/nn-m1*m1,0.0));}if(gap)x=m1;float3 P=normalize(viewRay(f,uv))*clamp(t,2500.0,300000.0)/*inside a cloud nothing has a shape that could be followed*/+f.camDelta.xyz;float4 pc=f.prevViewProj*float4(P,1);float2 pu=projUV(pc);float a=.06;if(any(pu<0)||any(pu>1)||pc.w<=0||f.frameIndex<2)a=1;float4 hv=h.sample(sLin,pu);hv=clamp(hv,m1-m2*2.2-.002,m1+m2*2.2+.002);
   float mv=length((pu-uv)*sz);a=max(a,saturate(mv*.004));oC.write(mix(hv,x,a),id);}

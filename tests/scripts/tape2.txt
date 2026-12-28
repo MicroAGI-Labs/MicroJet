@@ -1,0 +1,28 @@
+# The recorder with a crash and with going back in time: tools/norun.sh tests/scripts/tape2.txt 120
+norender
+fps 60
+start air 46.9 7.9 3500 40 250
+utc 10
+0.1 tape on
+3 tape snap
+5 set controls/pitch -.6
+6 tape snap
+8 tape snap
+10 tape snap
+12 tape snap
+14 tape snap
+18 tape snap
+22 tape snap
+30 tape check
+30.1 tape save 60
+30.2 tape check file
+30.3 log sim/crash dmg/any
+30.4 tape back 20
+31 set controls/pitch 0
+34 tape snap
+38 tape snap
+40 log sim/crash dmg/any pos/ra-ft
+41 tape check
+41.1 tape save 60
+41.2 tape check file
+42 end

@@ -15,7 +15,8 @@
 41.5 shot shots/bo/pad/pause.png
 42 button Settings
 43 shot shots/bo/pad/set.png
-44 button Trim: done for you
+44 button Trim: done in Easy
+44.5 button Trim: done for you
 45 shot shots/bo/pad/set2.png
 46 button Flying: easy
 47 shot shots/bo/pad/set3.png

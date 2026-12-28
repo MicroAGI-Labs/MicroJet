@@ -8,6 +8,7 @@ class Effects;
 class Wreck{ public:
     void load(const json&cfg,const AircraftModel&);void clear(AircraftModel&);
     void step(PropertyBus&,AircraftModel&,Effects&,HeightQuery&,double3 P,const simd_double3x3&R,double3 wind,double snowLine,double dt);   // after the flight model, before AircraftModel::animate
+    void settle(PropertyBus&b,AircraftModel&ac,Effects&fx,HeightQuery&hq,double3 P,const simd_double3x3&R,double3 wind,double snowLine){/*replay that begins with a broken aircraft: what is gone is gone, without pieces in the air*/clear(ac);evSeq=(int)std::max(0.,std::min(1e9,b.get("dmg/ev-seq")));for(int k=0;k<4;k++)bang[k]=1e9;step(b,ac,fx,hq,P,R,wind,snowLine,0);pieces.clear();dots.clear();}
     void build(SceneIn&,const PropertyBus&);                                    // pieces, scars, sparks, light of the flames
     size_t count()const{return pieces.size();}double3 follow()const{return pieces.empty()?d3(0,0,0):pieces.back().pos;}
 private:

@@ -1,0 +1,21 @@
+# Rudder and stick through the real input code (keys D and arrows, finger on the slider): the same flight at 30 and 120 pictures a second, on tablet and phone. MICROJET_TABLET=1 [MICROJET_PHONE=1] AC=<type> tools/norun.sh tests/scripts/same_input.txt 90
+norender
+fps 40
+start air 47.2 8.3 9000 60 230
+wx Clear
+utc 10
+fuel 20000
+payload 20000
+2 key 2 down
+3 key 2 up
+9 key 124 down
+10 key 124 up
+14 key 123 down
+15 key 123 up
+20 thumb 0 0 .4
+23 thumb 0 0 0
+29 thumb .3 .2 -.7
+31 thumb 0 0 0
+33 thumb off
+40 log pos/lat-deg pos/lon-deg pos/alt-ind-ft vel/ias-kt att/hdg-true-deg att/roll-deg att/pitch-deg
+41 end

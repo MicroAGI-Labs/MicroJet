@@ -29,7 +29,7 @@ struct Handling{
 struct YokeHand{
   double pit=0,bI=0,rI=0,age=9;bool on=false;
   void release(){on=false;}
-  void hold(PropertyBus&b,double th,double ph,double dt,double up=3,double down=-2.5,double gain=.8){auto cl=[](double v,double a,double z){return std::max(a,std::min(z,v));};if(!on){on=true;pit=b.get("controls/pitch");bI=pit;rI=b.get("controls/roll");}
+  /*firm: landing, the bank follows at once; cross: wheel against the pedals while they line the nose up*/void hold(PropertyBus&b,double th,double ph,double dt,double up=3,double down=-2.5,double gain=.8,bool firm=false,double cross=0){auto cl=[](double v,double a,double z){return std::max(a,std::min(z,v));};if(!on){on=true;pit=b.get("controls/pitch");bI=pit;rI=b.get("controls/roll");}
     const double q=b.get("att/q-dps"),qc=cl(gain*(th-b.get("att/pitch-deg")),down,up);bI=cl(bI+.16*(qc-q)*dt,-.6,.8);pit+=cl(cl(bI+.13*(qc-q),-.8,1)-pit,-2.2*dt,2.2*dt);b.set("controls/pitch",pit);
-    const double e=ph-b.get("att/roll-deg");rI=cl(rI+.035*e*dt,-.6,.6);b.set("controls/roll",cl(rI+.06*e-.03*b.get("att/p-dps"),-.9,.9));}
+    const double e=ph-b.get("att/roll-deg");rI=cl(rI+(firm?.02:.035)*e*dt,-.6,.6);b.set("controls/roll",cl(rI+(firm?.10:.06)*e-(firm?.05:.03)*b.get("att/p-dps")+cross,-.9,.9));}
 };

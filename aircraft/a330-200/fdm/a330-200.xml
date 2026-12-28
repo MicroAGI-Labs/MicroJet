@@ -4,7 +4,7 @@
   <fileheader><author>MicroJet</author><description>A330-200 / Trent 772B-60 (MTOW 242 t). Gear, engines, actuators and systems are co-simulated by src/fdm and enter through external_reactions and the sky/* properties.</description></fileheader>
   <metrics>
     <wingarea unit="M2">361.6</wingarea><wingspan unit="M">60.3</wingspan><chord unit="M">7.27</chord>
-    <htailarea unit="M2">70.3</htailarea><htailarm unit="M">27.6</htailarm><vtailarea unit="M2">52.1</vtailarea><vtailarm unit="M">26.2</vtailarm>
+    <htailarea unit="M2">70.3</htailarea><htailarm unit="M">27.6</htailarm><vtailarea unit="M2">47.5</vtailarea><vtailarm unit="M">26.1</vtailarm>
     <location name="AERORP" unit="M"><x>26.7375</x><y>0.0000</y><z>-0.6000</z></location>
     <location name="EYEPOINT" unit="M"><x>2.9000</x><y>-0.5300</y><z>0.9500</z></location>
     <location name="VRP" unit="M"><x>0.0000</x><y>0.0000</y><z>0.0000</z></location>
@@ -488,11 +488,11 @@
         <sum>
           <table><independentVar lookup="row">sky/conf</independentVar><tableData>
             0 0.0142
-            1 0.02123
-            2 0.02509
-            3 0.03252
-            4 0.04547
-            5 0.06387
+            1 0.02124
+            2 0.0251
+            3 0.03253
+            4 0.04548
+            5 0.06389
           </tableData></table>
           <product>
           <property>sky/gear-drag</property>
@@ -563,13 +563,13 @@
           <property>aero/beta-rad</property>
           <table><independentVar lookup="row">aero/beta-deg</independentVar><tableData>
             -90 0
-            -60 -0.4467
-            -45 -0.6979
-            -25 -1.0329
-            0 -1.1167
-            25 -1.0329
-            45 -0.6979
-            60 -0.4467
+            -60 -0.4291
+            -45 -0.6705
+            -25 -0.9923
+            0 -1.0728
+            25 -0.9923
+            45 -0.6705
+            60 -0.4291
             90 0
           </tableData></table>
           <table><independentVar lookup="row">sky/conf</independentVar><tableData>
@@ -583,7 +583,7 @@
           </product>
           <product>
           <property>aero/sky/r-hat</property>
-          <value>0.6729</value>
+          <value>0.6161</value>
           </product>
           <product>
           <property>aero/sky/p-hat</property>
@@ -591,7 +591,7 @@
           </product>
           <product>
           <property>sky/rud-eff-deg</property>
-          <value>-0.00492706</value>
+          <value>-0.00521504</value>
           <property>aero/sky/flex-tail</property>
           </product>
           </sum>
@@ -607,13 +607,13 @@
           <table><independentVar lookup="row">aero/alpha-deg</independentVar><independentVar lookup="column">sky/conf</independentVar><tableData>
                           0         1         2         3         4         5
                -30 -0.08000  -0.08000  -0.08000  -0.08000  -0.08000  -0.08000
-               -10 -0.13825  -0.13825  -0.11365  -0.11365  -0.12465  -0.13175
-                -5 -0.13936  -0.13887  -0.13940  -0.15024  -0.16155  -0.16871
-                 0 -0.17688  -0.17646  -0.17728  -0.18821  -0.19958  -0.20682
-                 5 -0.21441  -0.21404  -0.21516  -0.22617  -0.23762  -0.24493
-                10 -0.25193  -0.25162  -0.25303  -0.26413  -0.27565  -0.28303
-                15 -0.27600  -0.28909  -0.29076  -0.30200  -0.30740  -0.30740
-                20 -0.25856  -0.30376  -0.30498  -0.30740  -0.30740  -0.30740
+               -10 -0.13757  -0.13757  -0.11297  -0.11297  -0.12392  -0.13097
+                -5 -0.13868  -0.13819  -0.13859  -0.14937  -0.16062  -0.16775
+                 0 -0.17600  -0.17558  -0.17627  -0.18714  -0.19846  -0.20566
+                 5 -0.21333  -0.21297  -0.21395  -0.22491  -0.23630  -0.24357
+                10 -0.25066  -0.25036  -0.25163  -0.26268  -0.27413  -0.28148
+                15 -0.27461  -0.28763  -0.28917  -0.30035  -0.30572  -0.30572
+                20 -0.25726  -0.30223  -0.30331  -0.30572  -0.30572  -0.30572
                 30 -0.08000  -0.08000  -0.08000  -0.08000  -0.08000  -0.08000
           </tableData></table>
         </product>
@@ -654,14 +654,14 @@
           <property>aero/sky/r-hat</property>
           <table><independentVar lookup="row">aero/alpha-deg</independentVar><independentVar lookup="column">sky/conf</independentVar><tableData>
                           0         1         2         3         4         5
-               -30  0.03980   0.05000   0.05000   0.05000   0.05000   0.05000
-               -10  0.03980   0.05000   0.05000   0.05000   0.05000   0.05000
-                 0  0.07337   0.05000   0.05000   0.05000   0.05963   0.07373
-                 5  0.15524   0.05000   0.08997   0.11143   0.13373   0.14798
-                10  0.23711   0.11310   0.16377   0.18540   0.20784   0.22223
-                15  0.28964   0.18610   0.23728   0.25918   0.26970   0.26970
-                25  0.23415   0.16602   0.20722   0.22721   0.24193   0.24764
-                40  0.21531   0.09631   0.09791   0.09871   0.09922   0.09933
+               -30  0.03940   0.05000   0.05000   0.05000   0.05000   0.05000
+               -10  0.03940   0.05000   0.05000   0.05000   0.05000   0.05000
+                 0  0.07263   0.05000   0.05000   0.05000   0.05916   0.07315
+                 5  0.15368   0.05000   0.08926   0.11055   0.13267   0.14681
+                10  0.23473   0.11220   0.16248   0.18393   0.20619   0.22046
+                15  0.28672   0.18462   0.23540   0.25713   0.26756   0.26756
+                25  0.23180   0.16470   0.20558   0.22540   0.24001   0.24568
+                40  0.21315   0.09555   0.09714   0.09793   0.09844   0.09854
           </tableData></table>
         </product>
       </function>
@@ -687,7 +687,7 @@
           <property>aero/qbar-area</property>
           <property>metrics/bw-ft</property>
           <property>sky/ail-out-deg</property>
-          <value>0.001141</value>
+          <value>0.001142</value>
           <table><independentVar lookup="row">aero/qbar-psf</independentVar><tableData>
             0 1
             60 0.94
@@ -719,7 +719,7 @@
           <property>aero/qbar-area</property>
           <property>metrics/bw-ft</property>
           <property>sky/rud-eff-deg</property>
-          <value>0.00053058</value>
+          <value>-0.000595157</value>
           <property>aero/sky/flex-tail</property>
         </product>
       </function>
@@ -917,13 +917,13 @@
           <property>metrics/bw-ft</property>
           <property>aero/beta-rad</property>
           <table><independentVar lookup="row">aero/beta-deg</independentVar><tableData>
-            -60 0.0859
-            -30 0.17181
-            -20 0.18555
-            0 0.1804
-            20 0.18555
-            30 0.17181
-            60 0.0859
+            -60 0.08048
+            -30 0.16095
+            -20 0.17383
+            0 0.169
+            20 0.17383
+            30 0.16095
+            60 0.08048
           </tableData></table>
           <table><independentVar lookup="row">velocities/mach</independentVar><tableData>
             0 1
@@ -948,7 +948,7 @@
           <property>aero/qbar-area</property>
           <property>metrics/bw-ft</property>
           <property>aero/sky/r-hat</property>
-          <value>-0.2615</value>
+          <value>-0.2447</value>
           <table><independentVar lookup="row">sky/conf</independentVar><tableData>
             0 1
             1 1.02
@@ -966,12 +966,12 @@
           <property>aero/sky/p-hat</property>
           <table><independentVar lookup="row">aero/alpha-deg</independentVar><independentVar lookup="column">sky/conf</independentVar><tableData>
                           0         1         2         3         4         5
-               -10  0.00020  -0.01500  -0.01500  -0.01500  -0.01500  -0.01500
-                 0 -0.01370  -0.01500  -0.01500  -0.02781  -0.05056  -0.06504
-                 5 -0.04759  -0.03028  -0.08171  -0.10374  -0.12663  -0.14125
-                10 -0.08148  -0.10545  -0.15747  -0.17966  -0.20270  -0.21747
-                15 -0.10322  -0.18038  -0.23292  -0.23520  -0.23520  -0.23520
-                25 -0.08025  -0.15977  -0.20207  -0.22258  -0.23520  -0.23520
+               -10  0.00100  -0.01500  -0.01500  -0.01500  -0.01500  -0.01500
+                 0 -0.01290  -0.01500  -0.01500  -0.02751  -0.05026  -0.06474
+                 5 -0.04679  -0.02998  -0.08141  -0.10344  -0.12633  -0.14095
+                10 -0.08068  -0.10515  -0.15717  -0.17936  -0.20240  -0.21717
+                15 -0.10242  -0.18008  -0.23262  -0.23490  -0.23490  -0.23490
+                25 -0.07945  -0.15947  -0.20177  -0.22228  -0.23490  -0.23490
           </tableData></table>
         </product>
       </function>
@@ -980,7 +980,7 @@
           <property>aero/qbar-area</property>
           <property>metrics/bw-ft</property>
           <property>sky/rud-eff-deg</property>
-          <value>0.00223926</value>
+          <value>0.00234572</value>
           <property>aero/sky/flex-tail</property>
         </product>
       </function>

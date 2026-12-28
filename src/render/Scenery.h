@@ -7,7 +7,7 @@ class Scenery{ public: Scenery(Ctx&,Terrain&,const std::string&world); ~Scenery(
     void update(id<MTLCommandBuffer>,double3 cam,uint32_t frame,const float4 pl[5],float zoom);float treeFar=6800;float pxRad=900;/*pixels per radian of the picture*/
     void drawGBuffer(id<MTLRenderCommandEncoder>,id<MTLBuffer> fb,size_t off,double3 cam,const float4 pl[5],id<MTLTexture> dc,id<MTLTexture> dn);
     void drawGrass(id<MTLRenderCommandEncoder>,id<MTLBuffer> fb,size_t off,double3 cam,float agl,id<MTLTexture> clipH,id<MTLTexture> clipA,const float4 pl[5]);float grass=1; // near-field grass, 0 switches it off
-    void drawShadow(id<MTLRenderCommandEncoder>,id<MTLBuffer> fb,size_t off,double3 cam,uint32_t casc,double3 centre,float radius);
+    void drawShadow(id<MTLRenderCommandEncoder>,id<MTLBuffer> fb,size_t off,double3 cam,uint32_t casc,double3 centre,float radius,const float4x4&vp);
     void drawLights(id<MTLRenderCommandEncoder>,id<MTLBuffer> fb,size_t off,double3 cam,const float4 pl[5],id<MTLTexture> depth,id<MTLTexture> aT,float night,const std::vector<PointLight>&dyn);
     size_t treeTiles()const{return trees.size();}
 private: Ctx&c;Terrain&t;std::string dir;

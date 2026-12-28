@@ -1,0 +1,18 @@
+# Fast forward on the tablet: SKY_STAY=1 MICROJET_VIEW=1376x1032 tools/padtest.sh tests/scripts/fast_pad.txt 90
+1 air 47.6 9.6 20000 270 280
+14 button 100×
+14.5 log sim/time-scale sim/time-s
+14.8 shot shots/fp1.png
+15 set controls/tla-1 .7
+15 set controls/tla-2 .7
+15 set ap/target-alt-ft 20000
+15 set ap/target-spd-kt 280
+16 set ap/cmd/ap1 1
+18 button 100×
+20 log sim/time-scale sim/time-s vel/ias-kt
+24 log sim/time-scale sim/time-s vel/ias-kt
+24.2 shot shots/fp2.png
+25 set fail/engine-1 1
+25.5 log sim/time-scale sim/time-s vel/ias-kt
+25.8 shot shots/fp3.png
+27 quit

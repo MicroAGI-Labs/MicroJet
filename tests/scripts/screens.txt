@@ -1,0 +1,10 @@
+# How often each cockpit screen is drawn (times a second x ms): those outside the picture only a quarter as often (Sim::encodeDisplays). SKY_STAY=1 tools/padtest.sh tests/scripts/screens.txt 60 ; then the same from the first officer's seat
+1 approach LSZH 14 9 1
+10 screens
+20 screens
+20.2 fps
+20.5 view 1
+22 view 0
+24 screens
+30 screens
+31 quit

@@ -1,0 +1,28 @@
+# Shadows of the clouds on the land seen from above in 45 knots of wind: they must slide without a jump (tools/steps.py shots/cs/a 40), then a change of weather, then low sun over an airport (houses, terminals, aircraft throw their shadows) while climbing away
+size 1600 1000
+scale .67
+detail 3
+fps 60
+utc 10
+wx Scattered
+wind 270 45
+start air 47.45 8.75 3600 90 200
+2 cam external
+2 orbit 0 70 700
+3 seq shots/cs/a 40 60 60
+4 wx Overcast
+6 shot shots/cs/over.png
+7 wx Fair
+9 shot shots/cs/fair.png
+10 utc 5.2
+10 start runway LSZH 28
+10.5 cam external
+10.5 orbit 200 12 90
+11.5 shot shots/cs/low1.png
+11.6 orbit 200 40 500
+12.5 shot shots/cs/low2.png
+13 start air 47.455 8.56 2300 280 160
+13.2 cam external
+13.2 orbit 100 35 260
+14 seq shots/cs/b 40 60 60
+15 end

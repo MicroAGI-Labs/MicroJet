@@ -1,0 +1,27 @@
+# Hand landings of the co-pilot in 18 to 28 kt across the runway, both sides (types without automatic landing: 727; others with NOAUTO): touchdown at most 12 m off the centre line
+norender
+start runway LSZH 28
+1 wind 47 18 0
+1 flight LSZH final 14 5
+1 wind 47 20 0
+1 flight LSZH final 14 5
+1 wind 47 22 0
+1 flight LSZH final 14 5
+1 wind 47 24 0
+1 flight LSZH final 14 5
+1 wind 47 26 0
+1 flight LSZH final 14 5
+1 wind 47 28 0
+1 flight LSZH final 14 5
+1 wind 227 18 0
+1 flight LSZH final 14 5
+1 wind 227 20 0
+1 flight LSZH final 14 5
+1 wind 227 22 0
+1 flight LSZH final 14 5
+1 wind 227 24 0
+1 flight LSZH final 14 5
+1 wind 227 26 0
+1 flight LSZH final 14 5
+1 wind 227 28 0
+1 flight LSZH final 14 5

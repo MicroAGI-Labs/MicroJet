@@ -1,0 +1,24 @@
+# The same flight by hand on every device: tools/same.sh
+norender
+fps 40
+start air 47.2 8.3 9000 60 230
+wx Clear
+utc 10
+fuel 20000
+payload 20000
+1 set controls/roll .4
+4 set controls/roll 0
+6 set controls/pitch .3
+8 set controls/pitch -.2
+9.5 set controls/pitch 0
+12 set controls/tla-1 .6
+12 set controls/tla-2 .6
+12 set controls/tla-3 .6
+12 set controls/tla-4 .6
+15 set controls/yaw .4
+17 set controls/yaw 0
+20 set controls/speedbrake .6
+26 set controls/speedbrake 0
+30 log pos/alt-ind-ft vel/ias-kt vel/tas-kt att/pitch-deg att/roll-deg att/hdg-true-deg vel/vs-fpm acc/nz eng/1/n1 mass/gross-kg surf/stab
+60 log pos/alt-ind-ft vel/ias-kt vel/tas-kt att/pitch-deg att/roll-deg att/hdg-true-deg vel/vs-fpm acc/nz eng/1/n1 mass/gross-kg surf/stab
+60.1 end

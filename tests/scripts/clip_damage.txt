@@ -1,0 +1,13 @@
+# Clip files with random damage: refused or shown, never a crash, and the flight goes on unchanged. With the checked build: MICROJET_BIN=build/chk/microjet tools/norun.sh tests/scripts/clip_damage.txt 600
+norender
+fps 60
+start final LSZH 14 6
+utc 10
+0.1 tape on
+2 set controls/flaps 3
+4 set controls/roll .3
+6 set controls/roll 0
+12 tape save 10
+12.1 tape damage 400 1
+13 tape damage 400 2
+14 end

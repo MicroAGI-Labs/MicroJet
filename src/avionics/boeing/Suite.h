@@ -34,6 +34,6 @@ protected:
     // step() works on the simulation's own bus, p_ belongs to the display thread and its copy of it
     std::unique_ptr<Props> live_; Props& live(PropertyBus& b) { if (!live_ || &live_->bus != &b) live_ = std::make_unique<Props>(b); return *live_; }
     FmsUi ui_; Props p_; State st_; std::map<std::string, Layer> layers_; FmcLogic* fmc_; std::map<std::string, std::pair<double, double>> last_;
-    bool fresh_ = false; double flight_ = 0, squawk_ = -1; std::deque<std::function<void(PropertyBus&)>> seq_; double sby_[3][5] = {}, seen_[2][3] = {}, act_[5] = {0, 0, 0, 8891, 5598}; int wait_ = 0;
+    bool fresh_ = false; double flight_ = 0, tWas_ = -1, squawk_ = -1; std::deque<std::function<void(PropertyBus&)>> seq_; double sby_[3][5] = {}, seen_[2][3] = {}, act_[5] = {0, 0, 0, 8891, 5598}; int wait_ = 0;
 };
 } // namespace av::boeing

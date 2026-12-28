@@ -1,10 +1,10 @@
 # MicroJet on the iPad
-The same game as on the Mac: same physics, same aircraft files, same cockpit logic. Only the picture outside the aircraft is simplified: airports and runways keep every detail, the land gets coarser the further away the next airport is, small houses disappear 3 km from airports, and no cars drive on the roads. Tested on a 13-inch iPad Pro (M5) with iPadOS 27.2. Other iPads with an M-series chip and iPadOS 18 or newer should work, but nobody has tried them yet.
+The same game as on the Mac: same physics, same aircraft files, same cockpit logic. Only the picture outside the aircraft is simplified: airports and runways keep every detail, the land gets coarser the further away the next airport is, small houses disappear a few kilometres from airports, and no cars drive on the roads. Tested on a 13-inch iPad Pro (M5) with iPadOS 27.2. Other iPads with an M-series chip and iPadOS 18 or newer should work, but nobody has tried them yet.
 
 ## Put it on your iPad
-You need a Mac with Apple silicon, Xcode from the App Store in a version that knows your iPadOS, an Apple ID (a free one is enough), a USB cable, and about 50 GB free on the Mac and 17 to 25 GB on the iPad.
+You need a Mac with Apple silicon, Xcode from the App Store in a version that knows your iPadOS, an Apple ID (a free one is enough), a USB cable, about 20 GB free on the Mac besides Xcode, and 8 GB on the iPad (the game takes 5.5 GB there).
 
-1. Get the source and the scenery. Add `--alps` for the whole scenery:
+1. Get the source, the aircraft and the scenery:
    ```bash
    git clone https://github.com/MicroAGI-Labs/MicroJet.git && cd MicroJet && tools/setup.sh
    ```
@@ -22,9 +22,9 @@ You need a Mac with Apple silicon, Xcode from the App Store in a version that kn
 
 With a free Apple ID the app opens for seven days. `tools/install_pad.sh app` renews it in under a minute; scenery and aircraft stay. If copying the scenery fails, drag the folder `build/ship/MicroJet` onto the app in *Finder > iPad > Files*.
 
-To save space, cut the light scenery out of the whole one before step 5 (29 GB become 11.5 GB, in about three minutes); the app is then built with it:
+Everything is packed without loss: the aircraft are the same files as before, down to the last digit of the flight models, and the game unpacks them while it loads. With the whole scenery on the Mac (`--alps`, 31 GB) the size for the iPad is cut out of it before step 5:
    ```bash
-   tools/light_world.py data/world data/world_ipad
+   tools/phone_world.py -m data/world data/world_mid
    ```
 
 ## On an iPhone (experimental)
@@ -48,14 +48,14 @@ The signs above the lever and the stick say what the aircraft does by itself at 
 
 You always have the last word: a finger on the thrust lever or the stick, or the AUTO button, takes over from the co-pilot. If the aircraft gets too slow it gives full thrust by itself, as the real one does (A.FLOOR); one touch of the thrust lever, or pulling it to idle, ends that.
 
-*VIEW* goes round the views and back into the cabin, held down it returns there at once. *FLY TO* lists the airports. *MENU* goes back in time, changes between easy, realistic and co-pilot, and jumps to the landing.
+*1× 2× 10× 100×* at the top left let time run faster while the autopilot or the co-pilot flies; it returns to normal by itself, with a sound, when something happens or when you are needed. *CLIP* keeps the last seconds of the flight; held down it opens the clips, to watch them in 3D or to make a video, which can then be shared. *VIEW* goes round the views and back into the cabin, held down it returns there at once. *FLY TO* lists the airports. *MENU* goes back in time, changes between easy, realistic and co-pilot, and jumps to the landing.
 
 Elsewhere: tap = click, hold = press or turn, slide = look around, two fingers = zoom, two-finger tap = pull a knob. A tap on a display brings it closer, BACK returns.
 
 ## How it is built
 * `src/app/Game.h` is the whole game without its window. `src/app/main.mm` is the Mac window, `src/pad/main.mm` the iPad app (UIKit). Both include Game.h.
 * `src/app/TouchPad.*`: controls for the fingers.
-* `src/render/TexCache.*`: aircraft pictures packed as ASTC (`tools/bake_textures.sh`). `src/render/PackedWorld.*`: scenery in the small format (`tools/pack_world.sh`), made lighter for the iPad by `tools/light_world.py`, much lighter for the iPhone by `tools/phone_world.py`. `tools/squeeze.py` packs the aircraft for the iPhone without loss (`<file>.lz`, read by `mapFile` in `src/render/Common.mm`).
+* `src/render/TexCache.*`: aircraft pictures packed as ASTC (`tools/bake_textures.sh`). `src/render/PackedWorld.*`: scenery in the small format (`tools/pack_world.sh`), cut to size by `tools/phone_world.py` (`-m`: iPad and Mac, without it: iPhone). `tools/squeeze.py` packs the aircraft without loss (`<file>.lz`, read by `mapFile` in `src/render/Common.mm`).
 * Shaders lie in the app bundle; scenery and aircraft in the documents of the app (`tools/ship_pad.sh` collects them in `build/ship/MicroJet`, `tools/sync_pad.sh` copies only what changed).
 
 ## Working on it without an iPad

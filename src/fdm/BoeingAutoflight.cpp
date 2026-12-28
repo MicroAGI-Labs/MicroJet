@@ -44,7 +44,7 @@ private:
     bool forced(const AfIn& i) const override { return !cwsP_ && !cwsR_ && AirbusAutoflight::forced(i); }
     static bool descent(double alt, PropertyBus& b) { const double d = b.get("nav/dist-to-dest-nm"), e = b.get("fms/ldg-elev-ft"); return d > 0.5 && d < (alt - e) / 318 + 9; }                                                     // top of descent: 3 degrees and room to slow down
     bool vnav() const { return altMan_ && (v_ == CLB || v_ == DES || v_ == ALT || v_ == ALTs); }
-    Style style_; bool at_, vnavOk_, autoland_, roll_, wake_, cwsOk_, fresh_ = true, assist_ = false, vArm_ = false, hhold_ = false, cwsP_ = false, cwsR_ = false, ga2_ = false, idleDone_ = false, limTo_ = false, atDisc_ = false; double toAdd_, holdV_, engFt_, vnavFt_, retFt_, over_, vloFt_, raFt_ = 0, hh_ = 0, cwsG_ = 0, cwsPhi_ = 0, lev_[kEng] = {-9, -9, -9, -9}, tdT_ = 0, handT_ = 0, newT_[6] = {99, 99, 99, 99, 99, 99}; std::string seen_[6]; B tm_ = BOff; int vWas_ = VNone;                          // -1: none, the next look at the mode counts as a change
+    Style style_; bool at_, vnavOk_, autoland_, roll_, wake_, cwsOk_, fresh_ = true, assist_ = false, vArm_ = false, hhold_ = false, cwsP_ = false, cwsR_ = false, ga2_ = false, idleDone_ = false, limTo_ = false, atDisc_ = false, low_ = false /* since the take-off not yet above 400 ft */; double toAdd_, holdV_, engFt_, vnavFt_, retFt_, over_, vloFt_, raFt_ = 0, hh_ = 0, cwsG_ = 0, cwsPhi_ = 0, lev_[kEng] = {-9, -9, -9, -9}, tdT_ = 0, handT_ = 0, newT_[6] = {99, 99, 99, 99, 99, 99}; std::string seen_[6]; B tm_ = BOff; int vWas_ = VNone;                          // -1: none, the next look at the mode counts as a change
     int chan_ = 0, nDet_ = 9;
 };
 void BoeingAutoflight::buttons(const AfIn& i, PropertyBus& b) {
@@ -140,6 +140,7 @@ void BoeingAutoflight::thrust(double dt, const AfIn& i, PropertyBus& b, AfOut& o
     // which mode now
     if (tm_ == BTo && gnd && s.cas > holdV_) tm_ = BHold; if (gnd && (tm_ == BTo || tm_ == BHold) && v_ != SRS) { tm_ = BArm; athr_ = false; }
     if (tm_ == BHold && !gnd) { if (style_ == S737 && raFt_ > 800) { if (assist_ && !limTo_) tm_ = BRef; else if (v_ == SRS) tm_ = BArm; } else if (v_ == SRS && assist_ && !limTo_) tm_ = BRef; }
+    if (gnd) low_ = true; else if (raFt_ > 400) low_ = false;
     if (!gnd && arm) {
         const bool climbDes = v_ == OPCLB || v_ == OPDES || v_ == CLB || v_ == DES, change = v_ != vWas_ && (!atDisc_ || climbDes); if (style_ == S777 && tm_ == BOff && change && climbDes) tm_ = BArm;      // disconnected by the pilot: comes back with FLCH or VNAV, not when a height or the glide path is captured
         const bool live = tm_ != BOff && (tm_ != BArm || (change && v_ != VNone)) && !(tm_ == BHold && v_ == SRS) && tm_ != BGa; const bool holdable = tm_ == BIdle && idleDone_;
@@ -147,7 +148,7 @@ void BoeingAutoflight::thrust(double dt, const AfIn& i, PropertyBus& b, AfOut& o
             B w = tm_; switch (v_) {
                 case CLB: case OPCLB: w = BRef; break;
                 case OPDES: w = !wake_ && s.cas < i.spd.vls + 1 && s.vs > -3 ? BSpd : BIdle; break;
-                case DES: w = conAlt_ > 0 && conAlt_ < i.altIndFt - 50 && gamCmd_ > -0.04 ? BSpd : BIdle; if (w == BIdle && ((s.cas < tgt_ - 4 * kKt && gamCmd_ > -0.036) || s.cas < i.spd.vls - kKt || (tm_ == BSpd && s.cas < std::min(tgt_, i.spd.vls + 4 * kKt)))) w = BSpd; break;
+                case DES: w = conAlt_ > 0 && conAlt_ < i.altIndFt - 50 && gamCmd_ > -0.04 ? BSpd : BIdle; if (w == BIdle && (desSlow(s.cas, 15, style_ == S727 ? -2 : 1) || (s.cas < tgt_ - 4 * kKt && gamCmd_ > -0.036) || s.cas < i.spd.vls - kKt || (tm_ == BSpd && s.cas < std::min(tgt_, i.spd.vls + 4 * kKt)))) w = BSpd; break;
                 case SRS: w = tm_ == BRef ? BRef : BHold; break; case GA: w = tm_ == BRef && !limTo_ ? BRef : BGa; break; case ROLL: w = BIdle; break;
                 case VNone: w = tm_ == BRef || tm_ == BIdle ? tm_ : BSpd; break;
                 default: w = BSpd;
@@ -156,19 +157,19 @@ void BoeingAutoflight::thrust(double dt, const AfIn& i, PropertyBus& b, AfOut& o
         }
         if (tm_ == BGa && assist_ && !limTo_) tm_ = BRef;
         if (raFt_ < retFt_ && v_ != GA && v_ != SRS && s.vs < 0.5 && i.det > 2 && (tm_ == BSpd || tm_ == BRef)) { tm_ = BIdle; idleDone_ = false; }                                                     // retards for the landing, also when the pilot flies by hand
-        if (wake_ && (tm_ == BOff || tm_ == BArm || (tm_ == BIdle && idleDone_)) && raFt_ > 100 && s.cas < i.spd.vls - 8 * kKt && v_ != OPDES && v_ != OPCLB && v_ != SRS && v_ != GA) { tm_ = BSpd; idleDone_ = false; fLp_ = 0; }      // 777, 787: wakes up when the speed falls into the amber band, but not in FLCH or TO/GA
+        if (wake_ && (tm_ == BOff || tm_ == BArm || (tm_ == BIdle && idleDone_)) && raFt_ > 100 && !low_ && s.cas < i.spd.vls - 8 * kKt && v_ != OPDES && v_ != OPCLB && v_ != SRS && v_ != GA) { tm_ = BSpd; idleDone_ = false; fLp_ = 0; }      // 777, 787: wakes up when the speed falls into the amber band, but not in FLCH or TO/GA and not below 400 ft after take-off (else it takes the thrust away after an engine failure)
     }
     vWas_ = v_; if (gnd && s.airTime == 0 && tm_ == BIdle) { tdT_ += dt; if (tdT_ > 2) { tm_ = BOff; if (style_ == S737) b.set("controls/at-arm", 0); } } else tdT_ = 0; athr_ = tm_ != BOff && tm_ != BArm;
     t_ = tm_ == BOff || tm_ == BArm ? TOff : tm_ == BTo || tm_ == BHold || (tm_ == BIdle && idleDone_ && !assist_) ? TMan : tm_ == BSpd ? TSpeed : tm_ == BIdle ? TIdle : TClb; servo = tm_ == BTo || tm_ == BSpd || tm_ == BRef || tm_ == BGa || (tm_ == BIdle && !idleDone_);
     // thrust asked for
     double fNow = 0, maxF = i.deck.netThrust(clb, a); int n = 0; for (int k = 0; k < ne; k++) if (i.engOk[k]) { fNow += i.eng[k].thrust; n++; } fNow = n ? fNow / n : 0; if (fLp_ == 0) fLp_ = fNow; casLp_ = lag(casLp_, s.cas, 0.8, dt); fLp_ = lag(fLp_, fNow, 1.0, dt); double cmd = idle, up = 0.10, dn = 0.10;
     if (tm_ == BSpd && n) {
-        const double k = s.tas / std::max(s.cas, 40.0), err = (tgtF_ - casLp_) * k; double vd = clamp(0.085 * err, -0.7, 0.8); if (tgtF_ != tgt_) vd = clamp(vd + sgn(tgt_ - tgtF_) * 0.55, -0.7, 0.8); const double ga = ap_[0] || ap_[1] ? clamp(gamCmd_, -0.12, 0.2) : s.gamA; double lead = clamp((ga - s.gamA) * kG * 0.75, -0.8, 0.8); if (lead < 0) lead *= clamp(1 - (std::min(tgt_, tgtF_) - casLp_) / (5 * kKt), 0, 1);
+        const double k = s.tas / std::max(s.cas, 40.0), err = (tgtF_ - casLp_) * k; double vd = clamp(0.085 * err, -0.7, 0.8); if (tgtF_ != tgt_) vd = clamp(vd + sgn(tgt_ - tgtF_) * 0.55, -0.7, 0.8); if (v_ == DES && slow_ && gamCmd_ < -0.036) vd = std::min(vd, 0.2);      /* back to the target of an idle descent: gently, no climb thrust (judgement, 0.4 kt per second) */ const double ga = ap_[0] || ap_[1] ? clamp(gamCmd_, -0.12, 0.2) : s.gamA; double lead = clamp((ga - s.gamA) * kG * 0.75, -0.8, 0.8); lead *= clamp(1 - (lead < 0 ? std::min(tgt_, tgtF_) - casLp_ : casLp_ - std::max(tgt_, tgtF_)) / (5 * kKt), 0, 1);
         cmd = i.deck.n1cForThrust(clamp(fLp_ + s.mass * (vd - s.vdot + lead) / n, -30000, maxF), a);
     } else if (tm_ == BTo) { cmd = to; up = 0.22; } else if (tm_ == BRef) { cmd = limTo_ ? to : clb; up = s.cas > i.spd.vmax - 12 * kKt ? 0.02 : s.cas > tgt_ - 15 * kKt ? 0.05 : 0.09; }
     else if (tm_ == BGa) { up = 0.25; cmd = toga; if (!ga2_ && !eo && n) cmd = std::min(toga, i.deck.n1cForThrust(clamp(fLp_ + s.mass * (kG * (10.2 / std::max(s.tas, 60.0)) - s.energyRate * kG) / n, 0, i.deck.netThrust(toga, a)), a)); }                                              // first press: enough for about 2000 ft/min, second press: full thrust
     else if (tm_ == BIdle) dn = raFt_ < 60 ? 0.13 : 0.07;
-    const double want = lever(clamp(cmd, idle, toga)); for (int k = 0; k < ne; k++) {
+    satF_ = lag(satF_, tm_ == BSpd && n && cmd >= clb - 0.003 ? 1 : 0, 1.5, dt); const double want = lever(clamp(cmd, idle, toga)); for (int k = 0; k < ne; k++) {
         static const char* const tn[kEng] = {"controls/tla-1", "controls/tla-2", "controls/tla-3", "controls/tla-4"}; double x = i.in.tla[k]; if (servo && x >= -0.02) { x = clamp(clamp(want, x - dn * dt, x + up * dt), 0, 1); b.set(tn[k], x); lev_[k] = x; } else lev_[k] = -9; n1Cmd_[k] = leverThrustN1(x, i.deck, a, fi, ai, over_); static const char* const eec[4] = {"controls/ovhd/n1-mode-1", "controls/ovhd/n1-mode-2", "controls/ovhd/n1-mode-3", "controls/ovhd/n1-mode-4"}; o.n1c[k] = n1Cmd_[k] * (b.get(eec[k]) > 0.5 ? 1 + 0.02 * clamp(x, 0, 1) : 1);      // engine control in its alternate mode: a little more thrust for the same lever, the limit no longer guarded (E: 2 % N1)
        
     }

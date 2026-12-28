@@ -1,0 +1,4 @@
+norender
+start runway LSGG 22
+wx Fair
+1 flight LSGG 22 LIME verbose

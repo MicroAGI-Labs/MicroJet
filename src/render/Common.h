@@ -7,6 +7,7 @@
 #include <unordered_map>
 #include <functional>
 #include <memory>
+#include <future>
 #include <cmath>
 #include "ShaderTypes.h"
 #include "../../third_party/single/json.hpp"
@@ -31,7 +32,7 @@ struct Ctx {
     Budget budget;
     id<MTLDevice> dev; id<MTLCommandQueue> q; std::string root,shaderDir;/*empty: src/render/shaders below the root*/ id<MTLResidencySet> resid=nil;
     std::unordered_map<std::string,id<MTLComputePipelineState>> cps; std::unordered_map<std::string,id<MTLLibrary>> libs;
-    id<MTLLibrary> lib(const std::string& file); id<MTLComputePipelineState> cs(const std::string& file,const std::string& fn);
+    id<MTLLibrary> lib(const std::string& file); id<MTLLibrary> build(const std::string& file)const; std::unordered_map<std::string,std::shared_future<id<MTLLibrary>>> pre; void ahead();/*compile all files in the background while the aircraft loads*/ id<MTLComputePipelineState> cs(const std::string& file,const std::string& fn);
     id<MTLRenderPipelineState> rp(const std::string& file,const std::string& vs,const std::string& fs,std::vector<MTLPixelFormat> col,MTLPixelFormat depth,int blend=0,int samples=1); // blend 1 = premultiplied over, 2 = additive
     void memList();/*SKY_MEM=1: what the graphics memory is used for, printed with "bench"*/
     id<MTLTexture> tex2D(MTLPixelFormat f,int w,int h,int mips=1,MTLTextureUsage u=MTLTextureUsageShaderRead|MTLTextureUsageShaderWrite|MTLTextureUsageRenderTarget,int arr=0,MTLStorageMode sm=MTLStorageModePrivate,MTLTextureType force=(MTLTextureType)99);

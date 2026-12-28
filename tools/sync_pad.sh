@@ -7,7 +7,7 @@ tools/ship_pad.sh $S/new >/dev/null; rm -rf $S/push
 import filecmp,os,subprocess,sys
 S=sys.argv[1]; a,b,p=S+'/MicroJet',S+'/new',S+'/push'
 def tree(r): return {os.path.relpath(os.path.join(d,x),r):os.path.getsize(os.path.join(d,x)) for d,_,f in os.walk(r) for x in f}
-A,B=tree(a),tree(b); go=[k for k,s in B.items() if A.get(k)!=s or (not k.startswith('data/world/pak') and not filecmp.cmp(f'{a}/{k}',f'{b}/{k}',False))]; gone=[k for k in A if k not in B]
+A,B=tree(a),tree(b); go=[k for k,s in B.items() if A.get(k)!=s or not filecmp.cmp(f'{a}/{k}',f'{b}/{k}',False)]; gone=[k for k in A if k not in B]
 os.makedirs(p)
 for k in go: os.makedirs(os.path.dirname(f'{p}/{k}'),exist_ok=True); subprocess.check_call(['cp','-c',f'{b}/{k}',f'{p}/{k}'])
 if gone: open(p+'/obsolete.txt','w').write('\n'.join(gone)+'\n')

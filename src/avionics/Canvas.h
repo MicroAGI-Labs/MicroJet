@@ -64,6 +64,10 @@ public:
     void num(double x, double y, double v, int dec, double size, Col k, Align a = R);
     double textWidth(const std::string& s, double size, Font f = Font::Mono);
     static CGFontRef font(Font f);
+    // a small picture enlarged once to the pixels of the screen (only the part on it); copying that is far quicker than enlarging the small one for every drawing. fits: made for this key and this place on this screen
+    struct Big { CGImageRef im = nullptr; CGRect at{}; CGAffineTransform m{}; double t = -99, hi = 0, lo = 0; long key = 0; Big() = default; Big(const Big&) = delete; Big& operator=(const Big&) = delete; ~Big() { if (im) CGImageRelease(im); } };
+    bool fits(const Big& k, long key) const { return k.im && k.key == key && CGAffineTransformEqualToTransform(k.m, CGContextGetCTM(c)); }
+    void enlarge(CGImageRef small, CGRect r, Big& k, long key); void put(const Big& k);
 private:
     struct Run { std::vector<CGGlyph> g; std::vector<CGPoint> p; double w; };
     Run layout(const std::string& s, double size, Font f);

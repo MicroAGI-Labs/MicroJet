@@ -1,0 +1,33 @@
+# A wing breaks off, the wreck burns, then the replay of it, from the report and back to it: MICROJET_CLIPS=<folder> tools/uitest.sh tests/scripts/clip_crash.txt 150
+1 air 46.95 7.6 6500 60 300
+12 set fail/tail 1
+14 shot shots/cc_1.png
+40 state
+44 state
+45 shot shots/cc_2.png
+46 button Watch the replay
+50 state
+58 state
+59 shot shots/cc_4.png
+60 clip seek 12
+61 state
+62 shot shots/cc_5.png
+63 button Fly-by
+64 shot shots/cc_6.png
+66 clip seek 26
+67 button Outside
+68 shot shots/cc_7.png
+69 button Keep clip
+70 clip seek 2
+71 shot shots/cc_8.png
+72 button Done
+73 state
+75 shot shots/cc_9.png
+76 button Back to the wreck
+78 shot shots/cc_10.png
+79 state
+80 tap 51
+85 state
+86 shot shots/cc_11.png
+88 fps
+90 quit

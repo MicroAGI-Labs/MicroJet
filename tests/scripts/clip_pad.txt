@@ -1,0 +1,49 @@
+# Clips with fingers: MICROJET_CLIPS=<folder> SKY_STAY=1 MICROJET_VIEW=1376x1032 tools/padtest.sh tests/scripts/clip_pad.txt 150   (CLIP: tap keeps the last seconds, holding it opens the page)
+1 approach LSZH 14 4 1
+22 state
+23 shot shots/cq_1.png
+24 finger down 1 954 40
+24.1 finger up 1 954 40
+25 state
+25.5 shot shots/cq_2.png
+27 finger down 2 954 40
+28 finger up 2 954 40
+28.5 state
+29 shot shots/cq_3.png
+30 button 15 s
+31 button Watch in 3D
+34 state
+34.5 shot shots/cq_4.png
+36 finger down 3 400 500
+36.1 finger move 3 460 500
+36.2 finger move 3 540 520
+36.3 finger move 3 640 540
+36.4 finger up 3 640 540
+37 shot shots/cq_5.png
+38 finger down 4 260 936
+38.2 finger move 4 500 936
+38.4 finger move 4 700 936
+38.6 finger up 4 700 936
+39 state
+39.5 shot shots/cq_6.png
+40 button Cabin
+41 finger down 5 660 500
+41.1 finger up 5 660 500
+42 shot shots/cq_7.png
+43 button Done
+44 state
+45 shot shots/cq_8.png
+46 finger down 6 954 40
+47 finger up 6 954 40
+48 button Watch
+49 button Video
+98 clip made
+99.5 shot shots/cq_9.png
+100.5 button Done
+101.5 state
+102.5 button Back
+103.5 state
+107.5 state
+108.5 fps
+113.5 fps
+114.5 quit

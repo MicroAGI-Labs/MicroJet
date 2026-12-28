@@ -1,0 +1,25 @@
+# Fast forward (src/app/FastTime.mm): refused by hand, 100 times with the autopilot, back to normal by itself after an engine failure, a stick that is moved, overspeed. SKY_SOUNDLOG=1 [AC=<type>] tools/norun.sh tests/scripts/fast.txt 200 (must list "end of fast forward" each time)
+norender
+fps 60
+start air 47.6 9.6 20000 270 280
+1 time 10
+1.1 expect sim/time-scale 1 1
+2 set controls/tla-1 .7
+2 set controls/tla-2 .7
+2 set controls/tla-3 .7
+2 set controls/tla-4 .7
+2 set ap/target-alt-ft 20000
+2 set ap/target-spd-kt 280
+3 set ap/cmd/ap1 1
+4 log sim/time-s pos/alt-ind-ft vel/ias-kt ap/ap1 ap/athr-active sim/time-scale
+6 time 100
+7 log sim/time-s pos/alt-ind-ft vel/ias-kt ap/ap1 ap/athr-active sim/time-scale
+8 log sim/time-s pos/alt-ind-ft vel/ias-kt ap/ap1 ap/athr-active sim/time-scale
+8 expect pos/alt-ind-ft 19450 20200
+8 expect sim/time-scale 100 100
+8 expect sim/time-back-seq 0 0
+8.5 set fail/engine-1 1
+9 log sim/time-s pos/alt-ind-ft vel/ias-kt ap/ap1 ap/athr-active sim/time-scale
+9 expect sim/time-scale 1 1
+9 expect sim/time-back-seq 1 1
+10 end

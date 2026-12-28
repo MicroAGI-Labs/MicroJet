@@ -1,0 +1,25 @@
+# After fast forward: going back in time and the recorder still work (place and time fit), then fast again. tools/norun.sh tests/scripts/fast_back.txt 200
+norender
+fps 60
+0.1 tape on
+start air 47.6 9.6 20000 270 280
+2 set controls/tla-1 .7
+2 set controls/tla-2 .7
+2 set controls/tla-3 .7
+2 set controls/tla-4 .7
+2 set ap/target-alt-ft 20000
+2 set ap/target-spd-kt 280
+3 set ap/cmd/ap1 1
+5.5 tape snap
+6 time 100
+7 tape snap
+8 time 1
+9 log sim/time-s pos/alt-ind-ft vel/ias-kt pos/lon-deg
+10 tape back 60
+11 log sim/time-s pos/alt-ind-ft vel/ias-kt pos/lon-deg
+11 expect sim/time-s 140 160
+11 expect pos/alt-ind-ft 19450 20200
+12 time 100
+12.5 log sim/time-s pos/alt-ind-ft vel/ias-kt pos/lon-deg sim/time-scale
+12.5 expect sim/time-scale 100 100
+13 end

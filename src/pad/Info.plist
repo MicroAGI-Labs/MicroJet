@@ -18,6 +18,7 @@
 <key>UIRequiresFullScreen</key><true/>
 <key>UIStatusBarHidden</key><true/>
 <key>UIFileSharingEnabled</key><true/>
+<key>NSPhotoLibraryAddUsageDescription</key><string>To save the videos you make of your flights.</string>
 <key>LSSupportsOpeningDocumentsInPlace</key><true/>
 <key>CFBundleIcons~ipad</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon76x76</string><string>AppIcon83.5x83.5</string></array></dict></dict>
 <key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string></array></dict></dict>

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The very small scenery for a phone, cut out of data/world_pad (tools/pack_world.sh): runways, taxiways and stands stay sharp, everything else gets coarse quickly with the distance.
-usage: tools/phone_world.py [data/world_pad] [data/world_phone] [-n: only say how large it gets]"""
+With -m the medium one for iPad and Mac (data/world_mid): the same idea with everything kept much further out.
+usage: tools/phone_world.py [-m] [data/world_pad] [data/world_phone] [-n: only say how large it gets]"""
 import ctypes, json, os, shutil, struct, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
-a = [x for x in sys.argv[1:] if x != '-n']; DRY = '-n' in sys.argv; S = a[0] if a else 'data/world_pad'; D = a[1] if len(a) > 1 else 'data/world_phone'
+a = [x for x in sys.argv[1:] if x not in ('-n', '-m')]; DRY, MID = '-n' in sys.argv, '-m' in sys.argv; S = a[0] if a else 'data/world_pad'; D = a[1] if len(a) > 1 else 'data/world_mid' if MID else 'data/world_phone'
 if os.path.abspath(D) in map(os.path.abspath, (S, 'data/world', 'data/world_pad', 'data/world_ipad', 'data/world_start')): sys.exit('choose another target folder')
 ALL = 1e12
 # metres up to which a level is kept: from runways an airliner can use, from taxiways and stands, from the other (small) runways; then the quality of the photo.  A point is .1 m at level 0, twice that at each further one
@@ -12,6 +13,10 @@ PHOTO = {0: (45, 0, 0, .60), 1: (150, 60, 0, .50), 2: (500, 200, 60, .40), 3: (1
 FAR = .30                                                                # photos of level 8 and coarser: everywhere
 GROUND = {3: (90, 60, 0, 0, 0), 4: (500, 200, 100, .05, 8), 5: (1800, 0, 400, .1, 8), 6: (6000, 0, 1200, .4, 32), 7: (22000, 0, 3000, 1, 32)}   # the same for heights; then steps of height (m) and of tree height (1/4 m); 0: exact, wheels touch it
 GFAR = (1.5, 64); HOUSES = ((0, 16, 8), (500, 30, 12), (1500, 55, 22), (3000, 100, 40)); HOUSES_END = 7000    # beyond so many metres only buildings longer or higher than this; then none
+if MID:                                                                  # quality or step 0: the piece stays as it is
+    PHOTO = {0: (400, 200, 60, 0), 1: (900, 400, 150, 0), 2: (2000, 800, 400, .5), 3: (3500, 1500, 1000, .42), 4: (8000, 0, 2500, .38), 5: (18000, 0, 6000, .34), 6: (ALL, 0, 0, .3), 7: (ALL, 0, 0, .3)}; FAR = 0
+    GROUND = {3: (400, 200, 60, 0, 0), 4: (2000, 800, 400, .05, 8), 5: (6000, 0, 2000, .1, 8), 6: (20000, 0, 8000, .3, 16), 7: (ALL, 0, 0, .5, 32)}; GFAR = (0, 0)
+    HOUSES = ((0, 0, 0), (1500, 16, 8), (3500, 30, 12), (7000, 50, 24)); HOUSES_END = 14000
 b = open(S + '/index.bin', 'rb').read(); nf, nt = struct.unpack_from('<II', b); o = 8; names = []
 for _ in range(nf): l, = struct.unpack_from('<I', b, o); names.append(b[o + 4:o + 4 + l].decode()); o += 4 + l
 T = np.dtype([('t', 'u1'), ('L', 'u1'), ('f', '<u2'), ('x', '<u4'), ('y', '<u4'), ('s', '<u4'), ('o', '<u8')]); r = np.frombuffer(b, T, nt, o)
@@ -76,7 +81,10 @@ def piece(i):
     if k == 2: return large(p, *[w[1:] for w in HOUSES if dq[i] >= w[0]][-1])
     if k == 3: return p
     out = ctypes.create_string_buffer(1 << 20)
-    if k == 0: m = re.re_photo(p, len(p), PHOTO[lv][3] if lv in PHOTO else FAR, out, len(out))
+    if k == 0:
+        w = PHOTO[lv][3] if lv in PHOTO else FAR
+        if not w: return p
+        m = re.re_photo(p, len(p), w, out, len(out))
     else:
         st, cv = GROUND[lv][3:] if lv in GROUND else GFAR
         if not st: return p

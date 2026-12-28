@@ -1,5 +1,5 @@
 #!/bin/sh
-# Puts the game on a real iPad: builds it for the device, signs it, installs it, copies the scenery and aircraft (12 to 20 GB, iPhone 2.3 GB) and starts it.
+# Puts the game on a real iPad: builds it for the device, signs it, installs it, copies the scenery and aircraft (5.5 GB, iPhone 2.3 GB) and starts it.
 #   tools/install_pad.sh check      only looks what is there and what is missing, changes nothing
 #   tools/install_pad.sh            everything      (later, after a change of the program only:  tools/install_pad.sh app)
 # Needs Xcode (opened once, signed in with an Apple ID), the iPad on the cable, unlocked, "Trust" tapped, Developer Mode on.

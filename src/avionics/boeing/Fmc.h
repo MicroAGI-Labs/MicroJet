@@ -17,7 +17,7 @@ struct Page { std::string a[14], c[14]; Page() { for (auto& s : a) s.assign(W, '
 };
 struct Pred { double x = 0, leg = 0, trk = 0, t = 0, fob = 0, alt = 0, spd = 0, mach = 0; };      // of a waypoint: distance along the route from the aircraft NM, length and magnetic course of the leg, seconds, fuel kg, height ft, speed
 struct TypeData {      // numbers of the type out of its own data files
-    std::string model = "737-800", engine = "CFM56-7B26", thrust = "26K"; std::vector<Pt> toga, mct, clb, fan; bool epr = false, jt8d = false; double togaMach = 0, slope = .0045, flat = 15, n1 = 1, wing = 124.6, clbCas = 280, clbMach = .78, crzMach = .785, desCas = 280, desMach = .78, oew = 41412, mzfw = 62732, mtow = 79016, mlw = 66361, ceiling = 41000, ff = .037, trimLo = -1.6, trimHi = 2.2, stabGrad[2] = {0, 0};
+    std::string model = "737-800", engine = "CFM56-7B26", thrust = "26K"; std::vector<Pt> toga, mct, clb, fan; bool epr = false, jt8d = false; double togaMach = 0, slope = .0045, flat = 15, n1 = 1, n1Droop[6] = {0, 0, 1, 0, 0, 1} /* as EngineDeck::gauge */, wing = 124.6, clbCas = 280, clbMach = .78, crzMach = .785, desCas = 280, desMach = .78, oew = 41412, mzfw = 62732, mtow = 79016, mlw = 66361, ceiling = 41000, ff = .037, trimLo = -1.6, trimHi = 2.2, stabGrad[2] = {0, 0};
     std::vector<std::string> flap; std::vector<int> toDet, ldDet; std::vector<double> levConf, clmax; std::vector<Pt> trim;
     static TypeData load(const std::string& dir);
 };

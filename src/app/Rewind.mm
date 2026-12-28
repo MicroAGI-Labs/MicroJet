@@ -25,10 +25,10 @@ static double lossAt(double end,double bad){return bad>=0&&end-bad<150?bad:end;}
 double Sim::rewindable()const{return past.empty()?0:std::max(0.0,(lost()?lossAt(past.back()->simTime,badT):simTime)-past.front()->simTime);}
 // seconds counted from now, after a loss from the moment before it; goes to the oldest moment when there is not that much
 bool Sim::rewind(double sec){
-  if(past.empty()||!fdm)return false;const bool dead=lost();const double t=(dead?lossAt(past.back()->simTime,badT):simTime)-std::max(0.0,sec);size_t k=past.size();while(k>1&&past[k-1]->simTime>t+.01)k--;auto m=past[k-1];past.resize(k);
+  if(rp)replayEnd();  if(past.empty()||!fdm)return false;const bool dead=lost();const double t=(dead?lossAt(past.back()->simTime,badT):simTime)-std::max(0.0,sec);size_t k=past.size();while(k>1&&past[k-1]->simTime>t+.01)k--;auto m=past[k-1];past.resize(k);
   bus.rewind(m->b,{"ui/","cfg/","radio/","sim/paused"});if(!fdm->load(m->fdm))return false;simTime=m->simTime;utc=m->utc;day=m->day;gearLever=m->gearLever;
 #define X(q) q=m->q;
   {std::lock_guard<std::mutex> l(mapM);KEEP(X)}
 #undef X
   env.qnh_hPa=wx.qnh;env.isa_dev_C=wx.isa;fdm->setEnvironment(env);fx.clear();if(ac&&!noGpu)wreck.clear(*ac);headA=headV=d3(0,0,0);boltSeq=bus.get("dmg/lightning-seq");lastTd=bus.get("sim/touchdown-seq");flashT=0;timeScale=1;paused=false;focus.clear();
-  if(dead){/*back to the view the pilot had*/if(m->mode==CamMode::Ahead||m->mode==CamMode::HeadUp)cycle(m->mode);else{setView(m->mode==CamMode::Cockpit||m->mode==CamMode::External||m->mode==CamMode::Wing?m->view:0);if(m->mode==CamMode::Cockpit){yaw=m->yaw;pitch=m->pitch;fov=m->fov;}}}cut=true;havePrev=false;for(auto&q:scr)q.due=0;readyIn=3;readyT=0;updateSun();return true;}
+  if(dead){/*back to the view the pilot had*/if(m->mode==CamMode::Ahead||m->mode==CamMode::HeadUp)cycle(m->mode);else{setView(m->mode==CamMode::Cockpit||m->mode==CamMode::External||m->mode==CamMode::Wing?m->view:0);if(m->mode==CamMode::Cockpit){yaw=m->yaw;pitch=m->pitch;fov=m->fov;}}}cut=true;havePrev=false;tapeCut(false);for(auto&q:scr)q.due=0;readyIn=3;readyT=0;updateSun();return true;}

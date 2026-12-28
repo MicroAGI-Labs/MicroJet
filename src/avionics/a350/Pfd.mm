@@ -44,8 +44,7 @@ void attitude(Frame& f, int side) {
     // rolling index + sideslip
     v.push(); v.move(CX, CY); v.rot(-roll);
     v.poly({{0, -R + 3}, {-13, -R + 21}, {13, -R + 21}}, kYellow, 2.6, true);
-    double slip = clampd(p.g("acc/ny") * 90 , -30, 30); if (!gnd && std::fabs(p.g("acc/ny")) < 1e-9) slip = clampd(-p.g("air/beta-deg") * 3, -30, 30);
-    bool eo = engOut(p) && !gnd;
+    const bool eo = engOut(p) && !gnd; const double slip = clampd(eo || (!gnd && std::fabs(p.g("acc/ny")) < 1e-9) ? p.g("air/beta-deg") * 3 : -p.g("acc/ny") * 90, -30, 30);      // it moves like a ball: to the side of the pedal that brings it back; as beta target it shows the sideslip itself
     v.poly({{-15 + slip, -R + 25}, {15 + slip, -R + 25}, {20 + slip, -R + 34}, {-20 + slip, -R + 34}}, eo ? kBlue.dim(1.0) : kYellow, 2.6, true);
     v.pop();
     // fixed bank scale

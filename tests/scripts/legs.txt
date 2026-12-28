@@ -1,0 +1,12 @@
+# landing gear from below and from the side: hanging out in the air, then standing on the runway (legs_ground.txt); after every change of legs or bogies
+size 1400 800
+start final LSZH 14 9
+utc 11
+wx fair
+2 set controls/gear 1
+3 orbit 270 -4 34 30
+4 set controls/gear 1
+22 shot shots/legs_a1.png
+23 orbit 225 -14 30 30
+24 shot shots/legs_a2.png
+24.5 quit

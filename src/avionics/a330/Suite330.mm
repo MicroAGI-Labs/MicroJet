@@ -14,7 +14,7 @@ public:
         stepMcdu(mcdu_, bus, dt, app);
         // clock: the ET button runs, stops and clears the elapsed time, the other one shows the date in the UTC window. Standby instrument: RST takes 10 s
         auto hit = [&](const char* k, double& last) { const double c = bus.get(k); const bool h = last >= 0 && c > last + .5; last = c; return h; }; const double ft = bus.get("sim/flight-time-s"); if (ft < flight_ - 1) et_ = 0, etMode_ = 0, rst_ = 0; flight_ = ft;
-        if (hit("count/controls/clock-et", nEt_)) etMode_ = (etMode_ + 1) % 3; et_ = etMode_ == 0 ? et_ + dt : etMode_ == 1 ? et_ : 0; bus.set("clock/et-s", et_); if (hit("count/controls/clock-set", nDate_)) bus.set("clock/date", bus.get("clock/date") < .5);
+        if (hit("count/controls/clock-et", nEt_)) etMode_ = (etMode_ + 1) % 3; { const double t = bus.get("sim/time-s"); if (etMode_ == 0) et_ += tWas_ < 0 ? 0 : std::max(0.0, std::min(60.0, t - tWas_)); tWas_ = t; }   /* counts the time of the flight: also in fast forward, not in a pause */ et_ = etMode_ < 2 ? et_ : 0; bus.set("clock/et-s", et_); if (hit("count/controls/clock-set", nDate_)) bus.set("clock/date", bus.get("clock/date") < .5);
         rst_ = hit("count/controls/isis-rst", nRst_) ? 10 : std::max(0.0, rst_ - dt); bus.set("isis/att-reset-s", rst_);
     }
     void draw(const std::string& id, CGContextRef ctx, int w, int h, double t) override {
@@ -61,10 +61,10 @@ private:
         const int s = (int)std::lround(p_.g(g == 0 ? "controls/dmc-l" : g == 1 ? "controls/dmc-r" : "controls/dmc-ecam")), k = s >= 1 && s <= 3 ? s : g + 1; if (k != dmc_[g]) { if (dmc_[g]) dmcT_[g] = t; dmc_[g] = k; } if (t < dmcT_[g]) dmcT_[g] = -9;
         return t - dmcT_[g] < 1.2 || (k == 1 && p_.on("cds/reset-l")) || (k == 2 && p_.on("cds/reset-r"));
     }
-    int dmc_[3] = {0, 0, 0}, etMode_ = 0; double dmcT_[3] = {-9, -9, -9}, flight_ = 0, et_ = 0, nEt_ = -1, nDate_ = -1, nRst_ = -1, rst_ = 0;
+    int dmc_[3] = {0, 0, 0}, etMode_ = 0; double dmcT_[3] = {-9, -9, -9}, flight_ = 0, et_ = 0, nEt_ = -1, nDate_ = -1, nRst_ = -1, rst_ = 0, tWas_ = -1;
     // flight phase and elapsed time, as in the A350 suite (all thrust levers count)
     void phase(double t) {
-        if (t == st_.lastT) return; const double dt = st_.lastT < 0 ? 0 : clampd(t - st_.lastT, 0, 1); st_.lastT = t; const bool g = onGround(p_), e = anyEng(p_, "running"); const double ias = p_.g("vel/ias-kt"), ra = p_.g("pos/ra-ft"), vs = p_.g("vel/vs-fpm"); double tl = -1; for (int k = 1; k <= nEng(p_); k++) tl = std::max(tl, tla(p_, k)); int& ph = st_.phase;
+        if (t == st_.lastT) return; const double dt = st_.lastT < 0 ? 0 : clampd(t - st_.lastT, 0, 1); if (t < st_.lastT - .2) st_.phase = 0;/*back in time, or a replay*/ st_.lastT = t; const bool g = onGround(p_), e = anyEng(p_, "running"); const double ias = p_.g("vel/ias-kt"), ra = p_.g("pos/ra-ft"), vs = p_.g("vel/vs-fpm"); double tl = -1; for (int k = 1; k <= nEng(p_); k++) tl = std::max(tl, tla(p_, k)); int& ph = st_.phase;
         if (ph == 0) ph = !g ? (ra < 1500 && vs > 300 ? LIFTOFF : ra < 2000 ? FINAL : CLIMB_CRUISE) : e ? (tl > .8 ? TAKEOFF : ENG_START) : ELEC_PWR; if (!g) st_.elapsed += dt; if (p_.has("sim/flight-time-s")) st_.elapsed = p_.g("sim/flight-time-s");
         switch (ph) {
             case ELEC_PWR: if (e) ph = ENG_START; if (!g) ph = LIFTOFF; break;

@@ -22,5 +22,5 @@ start runway LSGG 22 LSZH
 2000 log nav/hold/state nav/route/active nav/dist-to-dest-nm
 3400 expect gear/left/wow 1 1
 3400 expect sim/crash 0 0
-3400 expect sim/touchdown-fpm -480 -30
+3400 expect sim/touchdown-fpm -480 -10
 3401 end

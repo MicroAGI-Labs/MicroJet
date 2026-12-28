@@ -1,0 +1,20 @@
+# The recorder at 100 times the speed: the replay must show the same places. tools/norun.sh tests/scripts/fast_tape.txt 200
+norender
+fps 60
+0.1 tape on
+start air 47.6 9.6 20000 270 280
+2 set controls/tla-1 .7
+2 set controls/tla-2 .7
+2 set controls/tla-3 .7
+2 set controls/tla-4 .7
+2 set ap/target-alt-ft 20000
+2 set ap/target-spd-kt 280
+3 set ap/cmd/ap1 1
+5.5 tape snap
+6 time 100
+7 tape snap
+8 time 1
+8.2 tape snap
+9 log sim/time-s pos/alt-ind-ft vel/ias-kt pos/lon-deg
+9.5 tape check
+10 end

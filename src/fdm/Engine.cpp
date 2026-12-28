@@ -4,7 +4,7 @@ EngineDeck::EngineDeck(const json& j)
     : eprT(j.contains("epr") ? j["epr"] : j["fan_pr"]), wc(j["fan_flow_kgps"]), fpr(j["fan_pr"]), ffPj(j["ff_vs_jet_power"]), n2c(j["n2c"]), n3c(j["n3c"]), egt(j["egt_ratio"]), toga(j["toga_n1c"]), mct(j["mct_n1c"]), clb(j["clb_n1c"]),
       idleFlt(j["idle_flight_n1c"]), idleApp(j["idle_approach_n1c"]), accel(j["accel"]), decel(j["decel"]) {
     n1Ref = j["n1_ref_rpm"]; ffMach = j["ff_mach"]; cdaWm = j["windmill_cda"]; revGross = j["reverse_gross"]; idleGnd = j["idle_ground_n1c"]; maxRevN1c = j.value("max_reverse_n1c", 0.72); flat = j["flat_rating_isa_dev"]; togaMach = j.value("toga_mach_n1c", 0.0); jetHeat = j.value("jet_heat", 1.0);      // jet_heat: temperature of the jet against that of air which was only compressed: 1 for high bypass ratios (nearly all of the jet is cold), 1.65 for the JT8D: such an engine keeps its thrust much better at speed and height
-    tempSlope = j["temp_slope"];
+    tempSlope = j["temp_slope"]; idleRam = j.value("idle_ram_loss", 0.0); if (j.contains("n1_droop")) n1Droop = j["n1_droop"].get<std::vector<double>>();
     revTime = j["reverser_time"]; cv = j["cv"]; etaFan = j["eta_fan"]; staticToga = j["static_toga_n"]; auto& s = j["start"]; n3Idle = s["n3_idle"]; n3Light = s["n3_light"]; n3Starter = s["n3_starter"];
     starterRate = s["starter_rate"]; lightRate = s["light_rate"]; n1Scale = j.value("n1_scale", 1.0); spools = j.value("spools", 3); param = j.value("thrust_parameter", std::string("thr")); limits = j.value("limits", json::object()); n1Red = limits.value("n1", 0.0);
 }
@@ -13,6 +13,7 @@ EngineDeck::Perf EngineDeck::perf(double n, const EngineAmb& a) const {
     double W = wc(n) * dl / th, fp = fpr(n), tau = 1 + (std::pow(fp, 0.2857) - 1) / etaFan, pr = std::max(1.0, pt * fp / a.p);
     double Vj = std::sqrt(2 * 1005 * Tt * tau * jetHeat * std::max(0.0, 1 - std::pow(pr, -0.2857))) * cv, c = dl * th;
     double Pj = std::max(0.0, 0.5 * W * (Vj * Vj - a.tas * a.tas)) / (c * 1e6);
+    if (idleRam > 0) Vj = std::max(0.0, Vj - idleRam * a.tas * std::max(0.0, 1 - n / 0.45));      // low bypass ratio: near idle the ram pressure is lost in the engine, the thrust fades quickly with speed (the fuel stays)
     return {W * (Vj - a.tas), W * Vj, W, Vj, c * ffPj(Pj) * (1 - ffMach * a.mach), c};
 }
 double EngineDeck::n1cForThrust(double F, const EngineAmb& a) const {
@@ -23,7 +24,7 @@ double EngineDeck::n1cForThrust(double F, const EngineAmb& a) const {
 double EngineDeck::rating(Rating r, const EngineAmb& a) const {
     double h = a.pAlt / kFt, n = r == TOGA ? toga(h) : r == MCT ? mct(h) : clb(h);
     if (r == TOGA) n += togaMach * clamp(a.mach, 0, 0.3);                                       // the take-off rating lets the fan run a little faster as speed builds up
-    n -= tempSlope * std::max(0.0, a.isaDev - flat) + a.antiIce; return n1Red > 0 ? std::min(n, (n1Red - 0.8) / (100 * n1Scale * std::sqrt(a.T * (1 + 0.2 * a.mach * a.mach) / 288.15))) : n;      // the engine computer keeps the fan just below its red line (hot days at height)
+    n -= tempSlope * std::max(0.0, a.isaDev - flat) + a.antiIce; return n1Red > 0 ? std::min(n, (n1Red - 0.8) / (100 * gauge(n, a.mach) * std::sqrt(a.T * (1 + 0.2 * a.mach * a.mach) / 288.15))) : n;      // the engine computer keeps the fan just below its red line (hot days at height)
 }
 double EngineDeck::idle(const EngineAmb& a, bool flight, bool approach) const {
     double h = a.pAlt / kFt; return !flight ? idleGnd : (approach ? std::max(idleApp(h), idleFlt(h)) : idleFlt(h)) + 3 * a.antiIce;
@@ -98,7 +99,7 @@ void Engine::step(double dt, const EngineCmd& c, const EngineAmb& a) {
     if (fault.seize) { n1_ = lag(n1_, 0, 0.7, dt); n2_ = lag(n2_, 0, 0.5, dt); n3_ = lag(n3_, 0, 0.4, dt); n1c_ = n1_ / 100 / th; }
     egt_ = lag(egt_, egtT, egtTau, dt);
     oilT_ = lag(oilT_, ph_ == Run ? 78 + 42 * x_ + 90 * (1 - smooth(oilQ, 2, 8)) : oat, ph_ == Run ? 140 : 900, dt);
-    out.n1 = std::max(0.0, n1_) * d_->n1Scale; out.n3 = std::max(0.0, n3_); out.n2 = d_->spools == 2 ? out.n3 : std::max(0.0, n2_);          /* two spools: n3 is the core for the systems, the gauge calls it N2 */ out.egt = egt_; out.ff = std::max(ff, 0.0); out.thrust = net;
+    out.n1 = std::max(0.0, n1_) * d_->gauge(n1_ / 100 / th, a.mach); out.n3 = std::max(0.0, n3_); out.n2 = d_->spools == 2 ? out.n3 : std::max(0.0, n2_);          /* two spools: n3 is the core for the systems, the gauge calls it N2 */ out.egt = egt_; out.ff = std::max(ff, 0.0); out.thrust = net;
     out.maxThrust = d_->netThrust(d_->rating(EngineDeck::TOGA, a), a); out.idleThrust = d_->netThrust(d_->idle(a, c.flightIdle, c.approachIdle), a);
     double ref = std::max(out.maxThrust, 1.0);
     out.thr = ph_ == Run ? clamp(100 * (pf.gross - pf.W * a.tas) / ref, 0, 110) : 0;

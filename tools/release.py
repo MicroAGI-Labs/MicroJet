@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Everything that is published.
   tools/release.py repo      copies the sources (and nothing private, licensed otherwise or large) to build/repo/MicroJet
-  tools/release.py assets    packs the download parts into build/release: core (aircraft, packed pictures), starter scenery, whole scenery, small (everything for a phone or a small Mac); writes parts.txt (name, size, sha256)
-  tools/release.py assets app    packs the app that tools/setup.sh built in build/repo/MicroJet, so from exactly the published sources, with its shaders and texts"""
+  tools/release.py assets [part ...]   packs the download parts into build/release and writes parts.txt (name, size, sha256). The parts:
+    planes  aircraft and packed pictures without loss (tools/squeeze.py)      land     the scenery most people get (tools/phone_world.py -m)
+    small   aircraft and scenery for a phone or a small disk, in one          alps     the whole scenery in full detail
+    core    models and pictures of the aircraft as they are, for changing them     starter  Zurich and Geneva in full detail
+    app     the app that tools/setup.sh built in build/repo/MicroJet, so from exactly the published sources, with its shaders and texts, and the flight models of all aircraft: a change of these needs only this small part"""
 import fnmatch, hashlib, os, shutil, subprocess, sys
 ROOT = os.path.abspath(os.path.dirname(__file__) + '/..'); os.chdir(ROOT)
 TEXT = ('.py', '.json', '.md', '.xml', '.csv', '.txt', '.sh', '.patch', '.cpp', '.c', '.mm', '.h', '.hpp', '.metal', '.swift', '.svg', '.plist', '.ttf', '.cmake', '.in', '.inc', '.lock', '')
@@ -59,10 +62,16 @@ def assets(which):
     if 'app' in which:
         os.chdir('build/repo/MicroJet'); os.makedirs('build', exist_ok=True); subprocess.check_call(['codesign', '--verify', '--strict', 'MicroJet.app'])
         l = [f for d in ('MicroJet.app', 'src/render/shaders', 'docs') for f in walk(d)] + ['src/render/ShaderTypes.h', 'LICENSE', 'NOTICE.md', 'README.md', 'assets/brand/microjet-logo-white.svg', 'assets/brand/microjet-logo-dark.svg']
+        l += [f for f in walk('aircraft') if f.endswith(('.xml', '.json', '.csv')) and os.path.exists(f'{ROOT}/build/ship/MicroJet/{f}')]
         parts(l, 'app', 1.9e9, True); os.chdir(ROOT)
     if 'core' in which:
-        shutil.rmtree(ship, ignore_errors=True); subprocess.check_call(['tools/ship_pad.sh', ship, 'data/world_start'], stdout=subprocess.DEVNULL); os.chdir(ship)
+        shutil.rmtree(ship, ignore_errors=True); subprocess.check_call(['tools/ship_pad.sh', ship, 'data/world_start'], env=dict(os.environ, RAW='1'), stdout=subprocess.DEVNULL); os.chdir(ship)
         core = [f for f in walk('aircraft')] + [f for f in walk('data/cache')]; parts(core, 'core', 3.2e9, True); os.chdir(ROOT); shutil.rmtree(ship)
+    if 'planes' in which or 'land' in which:
+        shutil.rmtree(ship, ignore_errors=True); subprocess.check_call(['tools/ship_pad.sh', ship], stdout=subprocess.DEVNULL); os.chdir(ship)
+        if 'planes' in which: parts(list(walk('aircraft')) + list(walk('data/cache')), 'planes', .8e9, False)
+        if 'land' in which: parts(list(walk('data/world')), 'land', 1.4e9, False)
+        os.chdir(ROOT); shutil.rmtree(ship)
     if 'small' in which:                                                    # what tools/ship_pad.sh makes for a phone
         shutil.rmtree(ship, ignore_errors=True); subprocess.check_call(['tools/ship_pad.sh', ship], env=dict(os.environ, KIND='iphone'), stdout=subprocess.DEVNULL); os.chdir(ship)
         parts(list(walk('aircraft')) + list(walk('data')), 'small', 1.2e9, False); os.chdir(ROOT); shutil.rmtree(ship)
@@ -78,4 +87,4 @@ def assets(which):
                 while b := g.read(1 << 24): h.update(b)
             lines.append(f'{f} {os.path.getsize("build/release/" + f)} {h.hexdigest()}')
     open('build/release/parts.txt', 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))
-if __name__ == '__main__': repo() if sys.argv[1] == 'repo' else assets(sys.argv[2:] or ['app', 'core', 'starter', 'alps', 'small'])
+if __name__ == '__main__': repo() if sys.argv[1] == 'repo' else assets(sys.argv[2:] or ['app', 'planes', 'land', 'small', 'core', 'starter', 'alps'])

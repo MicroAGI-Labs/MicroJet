@@ -1,6 +1,8 @@
 # Adding or changing an aircraft
 An aircraft is a folder `aircraft/<id>/` with an `aircraft.json`. The game lists every such folder on the *New flight* page. No code change is needed unless the type has a new kind of control law or new displays.
 
+A download brings the aircraft packed (`.lz`), which is enough to play and to build. To change models or pictures, or to make a variant, load them as they are with `./install.sh --dir "$PWD" --assets-only --raw`.
+
 ## A variant (other paint, weights, engines): one small file
 `aircraft/a350-900-shift/aircraft.json` is a complete, working example:
 ```json
@@ -23,7 +25,7 @@ Everything not given comes from the base. More things a variant can set:
    * A vehicle: `kind` (loader, dolly, cart, tractor, catering, fuel, belt, lavatory, van, stairs, gpu), `at` (its front bumper), `hdg`, `cars` (trailers), `back` (metres in reverse before turning, from the rear axle), `out` (way to its waiting place), `in` (way back, if not the same), `delay` in seconds, `only: "no-bridge"`, `fixed`.
    * Damage (all optional; without them the strengths are estimated from weights and span): `"damage"` in `fdm.json` (design dive speed, flutter speed, tail and fin limit loads, structure weights, fuselage stations) and `"damage_aero"` (air loads without the lost part), written by `aircraft/a350-900/fdm/tools/vlm_damage.py`. `damage.json` → `"wreck"` names the model nodes of each part that can break off, and the places of fires, leaks and sparks.
    * `surfaces.stab_ref`: tailplane angle without load in trimmed cruise. `surfaces.vortex_points`: where tailplane and fin feel the wake of another aircraft.
-   * Take-off and brakes in `fdm.json`: `v1_ratio` (V1 / VR), `antiskid_slip` (wheel slip the anti-skid holds), `toga_mach_n1c` (rise of the take-off rating with speed). `fdm/takeoff.json` is written by `tools/takeoff_table.sh aircraft/<id> "<masses in t>"`; run it again after any change of thrust, drag, lift, brakes or speeds. Without the file the game uses `defaults.takeoff_flaps` and full thrust.
+   * Take-off and brakes in `fdm.json`: `v1_ratio` (V1 / VR of the balanced field; Airbus types: `tools/v1_table.py <type> --write`), `antiskid_slip` (wheel slip the anti-skid holds), `toga_mach_n1c` (rise of the take-off rating with speed). `fdm/takeoff.json` is written by `tools/takeoff_table.sh aircraft/<id> "<masses in t>"`; run it again after any change of thrust, drag, lift, brakes or speeds. Without the file the game uses `defaults.takeoff_flaps` and full thrust.
    * `checklists.json`: normal and abnormal lists for the warning display.
 4. **Displays**: `"displays": {"suite": "a350"}` picks the drawing code in `src/avionics`. Another cockpit family needs a new suite.
 5. **Sounds**: `sounds/sounds.json` describes engines (blade counts, spool speeds, tones) and samples.

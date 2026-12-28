@@ -30,6 +30,8 @@ public:
     virtual bool renderOffline(const std::string& wavPath, double seconds, std::function<void(double t)> step) = 0;
     // Real-time safe pull of 48 kHz audio by an external host (tests, video capture) instead of the output device; use only with MICROJET_NO_AUDIO=1.
     virtual void pull(float* left, float* right, int frames) = 0;
+    // A video is being made: the output device stops and pull() may be used; false: sound comes from the device again.
+    virtual void film(bool) = 0;
     // Diagnostics
     struct Stats { double cpuLoad = 0; /* render time / audio time, average */ double cpuPeak = 0; double limiterDb = 0; int shots = 0; uint64_t underruns = 0; bool deviceRunning = false; int warnings = 0; /* mistakes found in sounds.json and missing files, all engines of this process */ };
     virtual Stats stats() const = 0;

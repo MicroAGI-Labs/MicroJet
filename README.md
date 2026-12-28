@@ -9,13 +9,13 @@ Made over the Christmas holidays by one person giving short directions and Claud
 <p align="center"><a href="#play-it-on-a-mac">Play it</a> · <a href="https://github.com/MicroAGI-Labs/MicroJet/releases/latest/download/making-of.mp4">Watch the making-of</a> · <a href="docs/MANUAL.md">Manual</a> · <a href="#on-the-ipad">iPad</a> · <a href="#how-it-was-made">How it was made</a></p>
 
 ## Play it on a Mac
-You need a Mac with Apple silicon (M1 or newer), macOS 15 or newer and about 23 GB of free space. Open *Terminal*, paste this line and press Return:
+You need a Mac with Apple silicon (M1 or newer), macOS 15 or newer and about 9 GB of free space. Open *Terminal*, paste this line and press Return:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/MicroAGI-Labs/MicroJet/main/install.sh | bash
 ```
 
-It downloads about 11 GB into the folder `MicroJet` in your home folder and starts the game. An interrupted download continues when you run the line again. To remove the game, delete the folder.
+It downloads 5.5 GB into the folder `MicroJet` in your home folder and starts the game. An interrupted download continues when you run the line again. To remove the game, delete the folder.
 
 **Short of space?** The small version loads 2.3 GB: all 18 aircraft in the same quality and sharp runways and taxiways at every airport, with simple land everywhere else:
 
@@ -23,7 +23,7 @@ It downloads about 11 GB into the folder `MicroJet` in your home folder and star
 curl -fsSL https://raw.githubusercontent.com/MicroAGI-Labs/MicroJet/main/install.sh | bash -s -- --small
 ```
 
-The normal version includes Zurich and Geneva in full detail, with the Alps between them as seen from high up. For full detail everywhere, 11 airports with their surroundings, Mont Blanc and the Matterhorn, take the whole scenery (32 GB to load, about 44 GB free space):
+In the normal version every aircraft is complete and runways, taxiways and stands are sharp at all 11 airports; the land gets simpler with the distance from them. For full detail everywhere, with Mont Blanc and the Matterhorn from close up, take the whole scenery (31 GB to load, about 36 GB of free space):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/MicroAGI-Labs/MicroJet/main/install.sh | bash -s -- --alps
@@ -45,6 +45,8 @@ Press **Fly now**. You stand on the runway with everything set. *Easy* (stick, t
 | **C**, **1–9**, mouse | views: cabin, straight ahead, head-up display, outside, and back |
 | **'** | fly to another airport: a list, nearest first |
 | **Backspace** | 20 seconds back and try again, also after a crash |
+| **.**, **,** | fast forward: 2, 10, 100 times, and back |
+| **/**, **Shift /** | keep the last 30 seconds as a clip, watch clips in 3D |
 
 A line at the top always tells the next step. Everything else is in the [manual](docs/MANUAL.md): flight plans, cold and dark starts, failures, weather, game controllers.
 
@@ -53,10 +55,12 @@ A line at the top always tells the next step. Everything else is in the [manual]
 
 * **Aircraft:** Airbus A350-900 and -1000, A330-200, -300, -800 and -900, A340-200, -300, -500 and -600, A380-800; Boeing 727-200, 737-800, 747-400, 757-200, 767-300ER, 777-300ER and 787-9. Each has its own numbers, cockpit and paint. The nineteenth is the Shift jet.
 * **Two ways of flying:** an Airbus has a sidestick and computers that keep it inside its limits. A Boeing has a yoke, moving thrust levers, trim and a stick shaker, and it stalls when you ask for it. The 727 has round dials and a third seat with the flight engineer's panel.
-* **Physics:** flight dynamics on top of [JSBSim](https://github.com/JSBSim-Team/jsbsim), with flight computers, engines, hydraulics, electrics, fuel, brakes, ice, ground effect and wake turbulence written for this project. 650 automatic checks; [how close it comes to published A350 figures](docs/PHYSICS.md).
+* **Physics:** flight dynamics on top of [JSBSim](https://github.com/JSBSim-Team/jsbsim), with flight computers, engines, hydraulics, electrics, fuel, brakes, ice, ground effect and wake turbulence written for this project. 811 automatic checks; [how close it comes to published A350 figures](docs/PHYSICS.md).
 * **Damage:** every main part has the strength that certification asks for. Overload it and that part bends or comes off, there, at that load, and the aircraft flies on without it, or does not.
 * **Cockpit:** displays, overhead, flight computer, checklists, radios, warnings and 71 failures. Buttons are clicked with the mouse or tapped with a finger.
 * **Another try:** after a crash, or at any time, go back 10 seconds to 5 minutes and fly it again. Every landing gets points. Three quick flights are challenges, the co-pilot can take over at any moment, and any airport within reach is one click away.
+* **Fast forward:** 2, 10 or 100 times faster through the quiet parts while the autopilot or the co-pilot flies, with the full physics. When something happens or you are needed, time returns to normal by itself with a sound and says why.
+* **Clips:** the last five minutes are always recorded. Watch them again in 3D from any side, in slow motion, keep the best seconds, and make a video of them. The same on Mac, iPad and iPhone.
 * **World:** Switzerland and its neighbours from open aerial photos and elevation data, with buildings, forests, airports, traffic, volumetric clouds, storms, snow and night. Live weather if you want it.
 * **Renderer:** its own, in Metal, with ray-traced reflections and shadows.
 

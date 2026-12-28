@@ -1,0 +1,18 @@
+# Rudder slider under a finger (view 1376x1032): 40 % of the way, then all of it, then let go; the nose moves gently first, and the aircraft stays right way up: MICROJET_VIEW=1376x1032 SKY_STAY=1 [MICROJET_AIRCRAFT=<type>] tools/padtest.sh tests/scripts/pad_rudder.txt 90
+1 air 46.95 7.6 6500 60 250
+12 log vel/ias-kt air/beta-deg att/roll-deg surf/rudder fbw/pedal-use
+12.5 finger down 1 1228 988
+12.7 finger move 1 1246 988
+12.9 finger move 1 1265 988
+14 log vel/ias-kt air/beta-deg att/roll-deg surf/rudder fbw/pedal-use
+16 log vel/ias-kt air/beta-deg att/roll-deg surf/rudder fbw/pedal-use
+16.5 shot shots/pad_rud1.png
+17 finger move 1 1290 988
+17.2 finger move 1 1322 988
+19 log vel/ias-kt air/beta-deg att/roll-deg surf/rudder fbw/pedal-use
+21 log vel/ias-kt air/beta-deg att/roll-deg surf/rudder fbw/pedal-use
+21.5 finger up 1 1322 988
+24 log vel/ias-kt air/beta-deg att/roll-deg surf/rudder fbw/pedal-use
+30 log vel/ias-kt air/beta-deg att/roll-deg surf/rudder fbw/pedal-use
+30 expect att/roll-deg -30 30
+31 quit

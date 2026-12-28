@@ -138,6 +138,15 @@ void Canvas::num(double x, double y, double v, int dec, double size, Col k, Alig
     double x0 = a == L ? x : a == C ? x - w / 2 : x - w; text(x0, y, A, size, k); text(x0 + wa, y + (size - sm) / 2, B, sm, k);
 }
 
+void Canvas::enlarge(CGImageRef im, CGRect r, Big& k, long key) {     // r: as for CGContextDrawImage, y up; to be called with the matrix that fits() was asked with
+    static CGColorSpaceRef cs = CGColorSpaceCreateWithName(kCGColorSpaceSRGB); const CGAffineTransform M = CGContextGetCTM(c), F = CGAffineTransformMake(1, 0, 0, -1, 0, 2 * r.origin.y + r.size.height), A = CGAffineTransformConcat(F, M);
+    const CGRect d = CGRectIntersection(CGRectIntegral(CGRectApplyAffineTransform(r, A)), CGRectMake(0, 0, CGBitmapContextGetWidth(c), CGBitmapContextGetHeight(c)));
+    if (k.im) CGImageRelease(k.im); k.im = nullptr; k.at = d; k.m = M; k.key = key; if (CGRectIsEmpty(d)) return;
+    CGContextRef b = CGBitmapContextCreate(nullptr, (size_t)d.size.width, (size_t)d.size.height, 8, 0, cs, (uint32_t)kCGImageAlphaPremultipliedFirst | (uint32_t)kCGBitmapByteOrder32Little); if (!b) return;
+    CGContextSetInterpolationQuality(b, kCGInterpolationNone); CGContextTranslateCTM(b, -d.origin.x, -d.origin.y); CGContextConcatCTM(b, A); CGContextDrawImage(b, r, im); k.im = CGBitmapContextCreateImage(b); CGContextRelease(b);
+}
+void Canvas::put(const Big& k) { if (!k.im) return; CGContextSaveGState(c); CGContextConcatCTM(c, CGAffineTransformInvert(CGContextGetCTM(c))); CGContextDrawImage(c, k.at, k.im); CGContextRestoreGState(c); }
+
 Layer::~Layer() { if (c_) CGContextRelease(c_); }
 void Layer::blit(CGContextRef ctx, int w, int h, uint64_t key, const std::function<void(CGContextRef)>& fn) {
     void* dst = CGBitmapContextGetData(ctx); size_t dbpr = dst ? CGBitmapContextGetBytesPerRow(ctx) : 0;

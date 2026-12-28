@@ -590,7 +590,7 @@
           </product>
           <product>
           <property>sky/rud-eff-deg</property>
-          <value>-0.00340339</value>
+          <value>-0.00408407</value>
           <property>aero/sky/flex-tail</property>
           </product>
           </sum>
@@ -718,7 +718,7 @@
           <property>aero/qbar-area</property>
           <property>metrics/bw-ft</property>
           <property>sky/rud-eff-deg</property>
-          <value>0.000366519</value>
+          <value>-0.000376991</value>
           <property>aero/sky/flex-tail</property>
         </product>
       </function>
@@ -979,7 +979,7 @@
           <property>aero/qbar-area</property>
           <property>metrics/bw-ft</property>
           <property>sky/rud-eff-deg</property>
-          <value>0.00161443</value>
+          <value>0.00193732</value>
           <property>aero/sky/flex-tail</property>
         </product>
       </function>

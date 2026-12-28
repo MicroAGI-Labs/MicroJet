@@ -1,0 +1,24 @@
+# engine failure in the climb with the co-pilot: the feet of the second pilot hold the rudder (fbw/trim-help); then by hand, hands and feet off: small bank, some sideslip, no roll-over:  AC=a330-300 tools/norun.sh tests/scripts/engineout.txt 200
+norender
+fps 30
+utc 11
+wx Fair
+calm
+start runway LSZH 16
+1 copilot 1
+60 log vel/ias-kt pos/ra-ft att/roll-deg ap/ap1 fbw/trim-help
+60 set fail/engine-1 1
+75 log att/roll-deg air/beta-deg surf/rudder ap/ap1 fbw/trim-help fbw/engine-out-feet
+90 expect att/roll-deg -30 30
+90 expect air/beta-deg -2.5 2.5
+90 log att/roll-deg air/beta-deg surf/rudder pos/ra-ft
+91 copilot 0
+91.5 set ap/cmd/disconnect 1
+92 log att/roll-deg air/beta-deg controls/rudder-trim-deg ap/ap1 fbw/trim-help
+120 log att/roll-deg air/beta-deg controls/rudder-trim-deg fbw/trim-help
+121 set controls/rudder-trim-deg 0
+150 log att/roll-deg air/beta-deg surf/rudder vel/ias-kt pos/ra-ft
+150 expect att/roll-deg -12 12
+150 expect air/beta-deg -10 10
+150 expect sim/crash 0 0
+151 end

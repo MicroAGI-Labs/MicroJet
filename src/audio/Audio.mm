@@ -53,6 +53,7 @@ public:
     void setPaused(bool p) override { paused_ = p; }
     bool renderOffline(const std::string&, double, std::function<void(double)>) override;
     void pull(float* L, float* R, int n) override { synth_->render(L, R, n); }
+    void film(bool on) override { if (on == filming_) return; filming_ = on; if (on) dispatch_sync(q_, ^{ this->stopDevice(); }); retry_ = 0; }
     Stats stats() const override { Stats s; s.warnings = g_warnings.load(); double a = audioT_.load(), r = renderT_.load(); s.cpuLoad = a > 0 ? r / a : 0; s.cpuPeak = peak_.load(); s.limiterDb = 20 * std::log10(std::max(1e-6f, synth_->meterLimiter.load())); s.shots = synth_->meterShots.load(); s.underruns = under_.load(); s.deviceRunning = running_.load(); return s; }
 
 private:
@@ -82,7 +83,7 @@ private:
     std::vector<std::string> dirs_; PropertyBus& bus_; PropertyBus aux_; std::unique_ptr<Synth> synth_; float shadow_[kMaxSlots] = {};
     std::vector<SlotNode> nodes_; std::vector<NoiseNorm> norms_; std::vector<SrcCfg> src_; std::vector<PanCfg> pans_; std::vector<EvCfg> evs_; std::map<std::string, int> smap_, chans_, shafts_; std::map<std::string, double> dedupe_;
     int nslot_ = 0, sInt_ = -1, sExt_ = -1, sWarn_ = -1, sDuck_ = -1; V ref_{0, 0, 0}; double warnExt_ = 0, masterGain_ = 1, extGain_ = 1;
-    double t_ = 0, volume_ = 1; int missing_ = 0; double simT_ = 0, resync_ = 0; bool muted_ = false, paused_ = false, offline_ = false, noDevice_ = false, firstUpdate_ = true; Rng rng_{99};
+    double t_ = 0, volume_ = 1; int missing_ = 0; double simT_ = 0, resync_ = 0; bool filming_ = false; bool muted_ = false, paused_ = false, offline_ = false, noDevice_ = false, firstUpdate_ = true; Rng rng_{99};
     static constexpr int kSoft = 1 << 24;   /* half volume: the first GLIDESLOPE call */ double voiceEnd_ = -1; std::vector<int> voiceQ_; int cautPrev_ = 0; bool cautInit_ = false; double altHold_ = 0, altPrevTgt_ = -1e9; bool altCap_ = false, altNear_ = false; std::vector<int> ecam_;
     AVAudioEngine* eng_ = nil; dispatch_queue_t q_; id obs_ = nil; std::atomic<bool> starting_{false}, running_{false}, restart_{false}; double retry_ = 0;
     std::atomic<double> audioT_{0}, renderT_{0}, peak_{0}; std::atomic<uint64_t> under_{0};
@@ -136,7 +137,8 @@ void Impl::build(const json& j) {
         synth_->layers.push_back(std::move(l));
     } catch (const std::exception& x) { warn("layer " + e.value("name", "?") + ": " + x.what()); }
     auto files = [&](const json& a) { std::vector<int> o; for (auto& f : a) { int s = sample(f, false); if (s >= 0) o.push_back(s); } return o; };
-    for (auto& e : expand(j.value("events", json::array()))) try {
+    json events = j.value("events", json::array()); events.push_back(json{{"name", "end of fast forward"}, {"on", {{"counter", "sim/time-back-seq"}}}, {"files", {"time_back.wav"}}, {"in", {{"db", -5}}}, {"warn", true}, {"pitch_rand", 0}, {"min_gap", 0.5}});   // in every aircraft
+    for (auto& e : expand(events)) try {
         EvCfg v; v.name = e.value("name", "?"); auto& on = e["on"];
         if (on.contains("counter")) { std::string n = on["counter"]; v.mode = 0; v.trig = Node(json(n), bus_, aux_); } else if (on.contains("change")) { v.mode = 3; v.trig = Node(on["change"], bus_, aux_); } else if (on.contains("rise")) { v.mode = 1; v.trig = Node(on["rise"], bus_, aux_); v.at = on.value("at", 0.5); } else if (on.contains("fall")) { v.mode = 2; v.trig = Node(on["fall"], bus_, aux_); v.at = on.value("at", 0.5); } else throw std::runtime_error("no trigger");
         if (e.contains("if")) { v.cond = Node(e["if"], bus_, aux_); v.hasCond = true; } v.files = files(e.value("files", json::array())); if (e.contains("select")) { v.sel = e["select"]; for (auto& [k, a] : e["by"].items()) v.by[k] = files(a); }
@@ -212,7 +214,7 @@ void Impl::voices(double dt) {
 void Impl::talk(double dt) {
     talkT_ += dt;                                                                    // own clock: stands still while the sound is paused
     const double seq = bus_.get(std::string("radio/speech-seq")); if (talkSeq_ < 0) talkSeq_ = seq;
-    if (seq > talkSeq_ && resync_ <= 0 && (!noDevice_ || offline_)) { const std::string t = bus_.str("radio/speech"); const int kind = std::clamp((int)prop("radio/speech-kind"), 0, 2); auto box = talk_; { std::lock_guard<std::mutex> k(box->m); box->waiting++; }
+    if (seq > talkSeq_ && resync_ <= 0 && prop("sim/time-scale") < 2.5 /* fast forward: the words would come minutes late */ && (!noDevice_ || offline_)) { const std::string t = bus_.str("radio/speech"); const int kind = std::clamp((int)prop("radio/speech-kind"), 0, 2); auto box = talk_; { std::lock_guard<std::mutex> k(box->m); box->waiting++; }
         speech::render(t, (speech::Kind)kind, [box, kind](std::vector<float> x) { std::lock_guard<std::mutex> k(box->m); box->waiting--; if (!x.empty()) box->q.push_back({std::move(x), kind}); }); }
     talkSeq_ = seq;
     if (offline_) for (int i = 0; i < 400; i++) { { std::lock_guard<std::mutex> k(talk_->m); if (!talk_->waiting) break; } [[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.02]]; }      // tests: do not depend on the speed of the synthesiser
@@ -223,9 +225,9 @@ void Impl::talk(double dt) {
 }
 // ---------------------------------------------------------------- frame
 void Impl::update(const AudioListener& l, double dt) {
-    dt = std::clamp(dt, 0.0, 0.25); t_ += dt; bool stop = paused_ || prop("sim/paused") > 0.5; Frame& f = synth_->back(); f.paused = stop; f.volume = (float)(muted_ ? 0 : masterGain_ * volume_ * volume_);
+    dt = std::clamp(dt, 0.0, 0.25); t_ += dt; bool stop = paused_ || prop("sim/paused") > 0.5; Frame& f = synth_->back(); f.paused = stop; f.volume = (float)(filming_ ? masterGain_ : muted_ ? 0 : masterGain_ * volume_ * volume_);/*a film is as loud as it should be, however quiet the game is*/
     if (!stop) {
-        { double st = prop("sim/time-s"); if (st < simT_ - 0.5) resync_ = 0.4; else resync_ = std::max(0.0, resync_ - dt); simT_ = st; }   // flight restarted: follow the jumps of the bus without playing them as events
+        { double st = prop("sim/time-s"); if (st < simT_ - 0.5 || st > simT_ + 1.5 * std::max(1.0, prop("sim/time-scale"))) resync_ = 0.4; else resync_ = std::max(0.0, resync_ - dt); simT_ = st; }   // flight restarted: follow the jumps of the bus without playing them as events
         derive(l, dt); Ctx c{bus_, aux_, dt}; for (auto& n : nodes_) { double v = n.n.eval(c); if ((n.gate == 1 && !l.interior) || (n.gate == 2 && l.interior)) v = 0; f.slot[n.slot] = (float)v; }
         for (auto& p : pans_) { V w = p.pos - vec(l.camPos); f.slot[p.slot] = (float)(0.7 * dot(w, vec(l.camRight)) / std::max(0.5, len(w))); }
         for (auto& n : norms_) {                                                       // noise layers: keep the rms equal to the requested gain whatever the filters do
@@ -237,7 +239,7 @@ void Impl::update(const AudioListener& l, double dt) {
         f.slot[sInt_] = l.interior ? 1 : 0; f.slot[sExt_] = l.interior ? 0 : 1; f.slot[sWarn_] = l.interior ? 1 : (float)warnExt_; f.slot[sDuck_] = shadow_[sDuck_];
         geometry(l, f, dt); events(l, dt); voices(dt); talk(dt); firstUpdate_ = false;
     }
-    synth_->publish(); if (!offline_ && !noDevice_) startDevice();
+    synth_->publish(); if (!offline_ && !noDevice_ && !filming_) startDevice();
 }
 // ---------------------------------------------------------------- output device
 AVAudioSourceNode* Impl::makeNode(AVAudioFormat* fmt) {

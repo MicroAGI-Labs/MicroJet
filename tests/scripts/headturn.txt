@@ -1,0 +1,15 @@
+# Screens outside the picture are drawn only a quarter as often: after a quick turn of the head they must be up to date at once (shots .05, .1 and .5 s after it)
+size 1400 1000
+fps 60
+utc 11
+wx Fair
+start final LSZH 14 8
+6 shot shots/ht0.png
+6.1 look 48 -14 60
+6.15 shot shots/ht1.png
+6.2 shot shots/ht2.png
+6.6 shot shots/ht3.png
+7 look -40 -20 60
+7.05 shot shots/ht4.png
+7.5 shot shots/ht5.png
+7.9 end

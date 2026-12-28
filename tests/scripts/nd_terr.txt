@@ -1,0 +1,18 @@
+# Terrain and weather radar on the navigation displays (pictures drawn once and enlarged since 28 December): near and turning, both sides (radar picture: wx Thunderstorm and controls/efis-l-wx 1)
+size 1500 1000
+fps 60
+utc 11
+wx Fair
+start air 46.95 8.35 7000 150 250
+2 set controls/efis-terr 1
+2 set controls/efis-l-wx 0
+2.1 look 12 -26 34
+9 shot shots/ndt1.png
+9.2 set controls/efis-r-wx 0
+9.5 look 52 -20 34
+10 shot shots/ndt2.png
+10.5 set controls/efis-terr 1
+10.5 set controls/efis-l-wx 0
+10.6 look 12 -26 34
+14 shot shots/ndt3.png
+14.4 end

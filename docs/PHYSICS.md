@@ -1,6 +1,6 @@
 # Flight model against published A350-900 figures
 
-Written by `tools/physics_report.py` from the physics tests (650 of 650 pass).
+Written by `tools/physics_report.py` from the physics tests (811 of 811 pass).
 
 * **check**: nothing in the model was adjusted to this figure. Those at high airports come from the same Airbus charts as the tuned sea-level ones, so they test the effect of altitude only.
 * **tuned**: an uncertain parameter (drag, the slip the anti-skid holds, thrust gain with speed) was chosen so that this group of figures fits.
@@ -10,38 +10,38 @@ Written by `tools/physics_report.py` from the physics tests (650 of 650 pass).
 |---|---|---|---|---|---|
 | Take-off thrust per engine, sea level | 374.5 kN | 374.7 kN | +0.0 % | input | EASA TCDS E.111 |
 | Fuel flow per engine, take-off | 2.819 kg/s | 2.889 kg/s | +2.5 % | check | ICAO databank 18RR079 |
-| Fuel flow per engine, 85 % thrust | 2.306 kg/s | 2.383 kg/s | +3.3 % | check | ICAO databank 18RR079 |
-| Fuel flow per engine, 30 % thrust | 0.801 kg/s | 0.826 kg/s | +3.1 % | check | ICAO databank 18RR079 |
+| Fuel flow per engine, 85 % thrust | 2.306 kg/s | 2.384 kg/s | +3.4 % | check | ICAO databank 18RR079 |
+| Fuel flow per engine, 30 % thrust | 0.801 kg/s | 0.827 kg/s | +3.2 % | check | ICAO databank 18RR079 |
 | Final approach speed at 207 t | 140.0 kt | 140.0 kt | -0.0 % | input | Airbus Airport Planning 1-1 |
-| Take-off field length, 170 t, ISA+15 | 1671 m | 1708 m | +2.2 % | tuned | Airbus Airport Planning 3-3-0 |
-| Take-off field length, 220 t | 1824 m | 1875 m | +2.8 % | tuned | Airbus Airport Planning 3-3-0 |
-| Take-off field length, 240 t | 1988 m | 2047 m | +3.0 % | tuned | Airbus Airport Planning 3-3-0 |
-| Take-off field length, 260 t | 2353 m | 2357 m | +0.2 % | tuned | Airbus Airport Planning 3-3-0 |
-| Take-off field length, 280 t | 2836 m | 2838 m | +0.1 % | tuned | Airbus Airport Planning 3-3-0 |
-| Take-off field length, 250 t, ISA+15 | 2267 m | 2302 m | +1.6 % | tuned | Airbus Airport Planning 3-3-0 |
-| Take-off field length, 220 t, 4000 ft | 1996 m | 2098 m | +5.1 % | check | Airbus Airport Planning 3-3-0 |
-| Take-off field length, 245 t, 4000 ft | 2501 m | 2536 m | +1.4 % | check | Airbus Airport Planning 3-3-0 |
-| Take-off field length, 190 t, 6000 ft | 1831 m | 1928 m | +5.3 % | check | Airbus Airport Planning 3-3-0 |
-| Take-off field length, 230 t, 6000 ft | 2459 m | 2492 m | +1.3 % | check | Airbus Airport Planning 3-3-0 |
-| Take-off field length, 215 t, 8000 ft | 2427 m | 2446 m | +0.8 % | check | Airbus Airport Planning 3-3-0 |
+| Take-off field length, 170 t, ISA+15 | 1671 m | 1710 m | +2.3 % | tuned | Airbus Airport Planning 3-3-0 |
+| Take-off field length, 220 t | 1824 m | 1889 m | +3.6 % | tuned | Airbus Airport Planning 3-3-0 |
+| Take-off field length, 240 t | 1988 m | 2069 m | +4.1 % | tuned | Airbus Airport Planning 3-3-0 |
+| Take-off field length, 260 t | 2353 m | 2384 m | +1.3 % | tuned | Airbus Airport Planning 3-3-0 |
+| Take-off field length, 280 t | 2836 m | 2865 m | +1.0 % | tuned | Airbus Airport Planning 3-3-0 |
+| Take-off field length, 250 t, ISA+15 | 2267 m | 2325 m | +2.6 % | tuned | Airbus Airport Planning 3-3-0 |
+| Take-off field length, 220 t, 4000 ft | 1996 m | 2116 m | +6.0 % | check | Airbus Airport Planning 3-3-0 |
+| Take-off field length, 245 t, 4000 ft | 2501 m | 2563 m | +2.5 % | check | Airbus Airport Planning 3-3-0 |
+| Take-off field length, 190 t, 6000 ft | 1831 m | 1939 m | +5.9 % | check | Airbus Airport Planning 3-3-0 |
+| Take-off field length, 230 t, 6000 ft | 2459 m | 2517 m | +2.3 % | check | Airbus Airport Planning 3-3-0 |
+| Take-off field length, 215 t, 8000 ft | 2427 m | 2468 m | +1.7 % | check | Airbus Airport Planning 3-3-0 |
 | Range, 53.7 t payload | 5800 nm | 5758 nm | -0.7 % | tuned | Airbus Airport Planning 3-2-1 |
-| Range, 325 passengers | 8000 nm | 7949 nm | -0.6 % | tuned | Airbus Airport Planning 3-2-1 |
+| Range, 325 passengers | 8000 nm | 7950 nm | -0.6 % | tuned | Airbus Airport Planning 3-2-1 |
 | Range, 25 t payload | 8550 nm | 8253 nm | -3.5 % | tuned | Airbus Airport Planning 3-2-1 |
-| Fuel per km, mean of three weights | 6.486 kg/km | 6.337 kg/km | -2.3 % | tuned | EASA CO2 database, 1.650 at 283 t, floor area 300 m2 (E) |
-| Landing field length, 157.5 t | 1615 m | 1605 m | -0.6 % | tuned | Airbus Airport Planning 3-4 |
-| Landing field length, 185.7 t | 1825 m | 1819 m | -0.3 % | tuned | Airbus Airport Planning 3-4 |
-| Landing field length, 205 t | 1974 m | 1961 m | -0.7 % | tuned | Airbus Airport Planning 3-4 |
-| Landing field length, 205 t, 2000 ft | 2076 m | 2038 m | -1.8 % | check | Airbus Airport Planning 3-4 |
+| Fuel per km, mean of three weights | 6.486 kg/km | 6.336 kg/km | -2.3 % | tuned | EASA CO2 database, 1.650 at 283 t, floor area 300 m2 (E) |
+| Landing field length, 157.5 t | 1615 m | 1607 m | -0.5 % | tuned | Airbus Airport Planning 3-4 |
+| Landing field length, 185.7 t | 1825 m | 1822 m | -0.2 % | tuned | Airbus Airport Planning 3-4 |
+| Landing field length, 205 t | 1974 m | 1964 m | -0.5 % | tuned | Airbus Airport Planning 3-4 |
+| Landing field length, 205 t, 2000 ft | 2076 m | 2040 m | -1.8 % | check | Airbus Airport Planning 3-4 |
 | Nose gear turn radius, 20° steering | 86.0 m | 84.9 m | -1.3 % | input | Airbus Airport Planning 4-2 |
-| Nose gear turn radius, 72° steering | 31.6 m | 32.0 m | +1.1 % | input | Airbus Airport Planning 4-2 |
-| Wing tip radius, full steering | 47.0 m | 47.0 m | +0.0 % | input | Airbus Airport Planning 4-2 |
+| Nose gear turn radius, 72° steering | 31.6 m | 32.0 m | +1.3 % | input | Airbus Airport Planning 4-2 |
+| Wing tip radius, full steering | 47.0 m | 47.1 m | +0.3 % | input | Airbus Airport Planning 4-2 |
 | Load on the main gear, 283 t, CG 29.5 % | 92.5 % | 92.5 % | -0.1 % | input | Airbus Airport Planning 7-2 |
-| Roll rate, full sidestick | 15.0 °/s | 14.9 °/s | -1.0 % | input | Airbus normal law |
+| Roll rate, full sidestick | 15.0 °/s | 14.8 °/s | -1.2 % | input | Airbus normal law |
 
-The 9 checks differ by 2.7 % on average, 5.3 % at most.
+The 9 checks differ by 3.3 % on average, 6.0 % at most.
 
 ## The other aircraft
-Difference from the charts of the Airbus airport manuals, mean / largest (number of figures). Four uncertain numbers of each type (drag clean and with flaps, tyre slip under the anti-skid, thrust loss with speed) were chosen so that take-off, landing and range fit; approach speed and turn radii follow from figures that went into the model. So this shows how well one set of numbers fits all weights, heights and temperatures; it is not an independent proof. A340-200 and -300: the take-off chart was raised by 7 %, because it is that much shorter than the flight-manual distances in the BEA report on F-GLZU; the simulator flies that case with +0.1 % (lift-off) and +0.7 % (35 ft), and is longer than the raised chart at heavy weights.
+Difference from the charts of the Airbus airport manuals, mean / largest (number of figures). Four uncertain numbers of each type (drag clean and with flaps, tyre slip under the anti-skid, thrust loss with speed) were chosen so that take-off, landing and range fit; approach speed and turn radii follow from figures that went into the model. So this shows how well one set of numbers fits all weights, heights and temperatures; it is not an independent proof. A340-200 and -300: the take-off chart was raised by 7 %, because it is that much shorter than the flight-manual distances in the BEA report on F-GLZU; the simulator flies that case with -0.4 % (lift-off) and -0.6 % (35 ft), and is longer than the raised chart at heavy weights.
 
 | aircraft | take-off length | landing length | range | approach speed | turn radii | certified fuel per km | all tests passed |
 |---|---|---|---|---|---|---|---|

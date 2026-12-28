@@ -21,8 +21,8 @@ struct Persist {
     bool changed(const std::string& key, const std::string& v, double t, double hold = 10);   // true while the change is < hold s old
     std::map<std::string, bool> ticked; double tickSeq = -1, moveSeq = 0; int cursor = 0;     // lines of a procedure ticked by the crew
     double flightStart = -1, elapsed = 0, lastT = -1, engStart = -1, liftoff = -1; int phase = 0; double phaseT = 0; bool airborne = false;
-    std::function<std::shared_ptr<const GroundChart>(const std::string&)> chart; std::function<std::vector<CGPoint>()> taxiRoute; TerrainFn terrain, radar; std::function<bool(CGContextRef, CGRect, int)> camera; CGImageRef wxImg = nullptr; double wxT = -10, wxR = 0; std::vector<float> terr; double terrT = -10, terrLat = 0, terrLon = 0, terrHalf = 0; int terrN = 0;
-    std::map<std::string, CGImageRef> terrImg;
+    std::function<std::shared_ptr<const GroundChart>(const std::string&)> chart; std::function<std::vector<CGPoint>()> taxiRoute; TerrainFn terrain, radar; std::function<bool(CGContextRef, CGRect, int)> camera; double terrLat = 0, terrLon = 0;/*highest and lowest ground in the terrain picture, ft*/
+    Canvas::Big terrPic[2], wxPic[2], chartPic[2];      // one per side: two pilots with different ranges must not throw away each other's
 };
 struct Frame { Canvas& v; Props& p; Persist& st; double t; std::vector<Spot>* spots = nullptr; double pw = 1, ph = 1; bool flash() const { return std::fmod(t, 1.0) < 0.62; }
     void tap(double x, double y, double w, double h, const std::string& act) const {      // this part of the picture does something when it is clicked

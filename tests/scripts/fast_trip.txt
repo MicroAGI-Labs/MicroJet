@@ -1,0 +1,8 @@
+# A whole flight by the co-pilot in fast forward: normal time by itself for the landing; the second one at normal speed for comparison: fuel, time and place must nearly agree
+norender
+fps 60
+start runway LSZH 28 LSGG
+1 copilot 1
+20 time 100
+75 log sim/time-s pos/lat-deg pos/lon-deg pos/alt-ind-ft mass/gross-kg sim/time-scale
+76 end

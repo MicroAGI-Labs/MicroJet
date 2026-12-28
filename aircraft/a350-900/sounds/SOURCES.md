@@ -32,3 +32,5 @@ The FlightGear A350 package under `refs/fg-a350` (GPL) and warning tones of Flig
 Until 25 December 2026 the voices were made with macOS system voices; those files are not part of the published game.
 
 Rebuild (nothing is played): `build/tts/v/bin/python tools/audio/build_voices.py aircraft/a350-900/sounds/voice` (and `--voice am_michael … voice_male`; the head of the script says how to get the model), then `.venv/bin/python tools/audio/build_sounds.py .`
+
+The tone at the end of fast forward (`aircraft/common/sounds/time_back.wav`) is our own (`tools/audio/time_back.py`): two alternating notes that slow down and fall. No aircraft has it; it is only related in character to a disconnect tone.

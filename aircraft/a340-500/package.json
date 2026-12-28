@@ -1,7 +1,7 @@
 {
  "id": "a340-500",
  "name": "Airbus A340-500",
- "engines": "4 x Rolls-Royce Trent 556A2-61",
+ "engines": "4 x Rolls-Royce Trent 553-61",
  "manufacturer": "Airbus",
  "models": [
   {
@@ -52,9 +52,9 @@
     "gear/nose/pos": 1,
     "gear/right/pos": 1,
     "gear/centre/compression-m": 0.435,
-    "gear/left/compression-m": 0.435,
+    "gear/left/compression-m": 0.635,
     "gear/nose/compression-m": 0.565,
-    "gear/right/compression-m": 0.435,
+    "gear/right/compression-m": 0.635,
     "surf/stab": 2.3,
     "surf/wing-flex-l": -0.304,
     "surf/wing-flex-r": -0.304

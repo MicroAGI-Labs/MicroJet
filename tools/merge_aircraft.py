@@ -19,5 +19,16 @@ if a.get('service'):
     if os.path.exists(os.path.join(d,C+'crew.json')): a['service']['crew']=L(C+'crew.json'); a['models']=a['models']+[{'file':C+'crew.glb','where':'exterior'}]
 a.update(L('effects.json'))   # wipers (area cleared on the glass)
 a.update(L('damage.json'))   # what the damage model takes off the visible aircraft (nodes, cut planes, fires, scrapes)
+for g,legs in(('nose',('nose',)),('main',('left','right')),('body',('body-left','body-right')),('centre',('centre',))):   # the legs of the flight model reach further down than the drawn ones (gen_fdm.py, leg_travel): the drawn ones follow, below their lowest place the torque links by a straight line
+    m,q=((x.get('gear') or {}).get(g) for x in(e,f))
+    if not m or not q: continue
+    D=round(m['axle_extended'][2]-q['axle_extended'][2]+(e['gear'].get('travel_offset') or {}).get(g,0),4)
+    if abs(D)<.02: continue
+    P={f'gear/{l}/compression-m' for l in legs}
+    for x in list(a['animations']):
+        if str(x.get('prop')) not in P: continue
+        if 'table' in x: T=x['table']; k=(T[1][1]-T[0][1])/(T[1][0]-T[0][0]); x['table']=[[0.,round(T[0][1]-k*(T[0][0]+D),4)]]*(D>0)+[[round(u+D,4),v] for u,v in T]
+        else: x['offset']=round(x.get('offset',0)-D*x.get('factor',1),4)
+        if x['type']=='translate': a['animations'].insert(a['animations'].index(x)+1,dict(node=x['node'],type='translate',axis=x['axis'],prop=x['prop'].replace('compression-m','pos'),table=[[0,D],[1,0]]))   # in the bay as drawn
 out=os.path.join(d,'aircraft.json'); f=open(out+'.new','w'); json.dump(a,f,separators=(',',':')); f.close(); os.replace(out+'.new',out);      # in one step: a program that starts meanwhile never reads half a file
 print(d,{k:(len(v) if hasattr(v,'__len__') else v) for k,v in a.items()})

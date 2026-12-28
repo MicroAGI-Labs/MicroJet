@@ -28,13 +28,13 @@ class Terrain{ public:
     std::vector<TerrainInst> vis,clipNodes; TileStore store; HeightQuery hq; id<MTLTexture> img=nil,geoH=nil,geoA=nil; int pending=0; 
     struct Ready{int L;uint32_t x,y;}; 
   static constexpr float kGeoFull=256.f/(259*8);/*geoUV.z of a tile that has its own height map (they lie 8 x 8 in one sheet); half of it: from the level above, and so on*/
-    bool geoSlot(int L,uint32_t x,uint32_t y,TerrainInst&t);   // fills geo+img fields for a node from best available ancestors
+    bool geoSlot(int L,uint32_t x,uint32_t y,TerrainInst&t,int ph=0/*coarsest photo level that will do*/);   // fills geo+img fields for a node from best available ancestors
     std::vector<float> rel;id<MTLTexture> relT=nil;void buildRelief();double reliefAt(double e,double n)const;/*terrain height averaged over about 15 km, for the weather*/double cloudLift(double e,double n,double base,double cover)const{double x=reliefAt(e,n)+1000-base,k=1-.55*std::min(1.0,std::max(0.0,(cover-.75)/.2));return k*(x>400?x:x<-400?0:(x+400)*(x+400)/1600);}
     double reliefMax(double3 cam,double r,double base)const;/*largest cloud lift within r*/
-    float distToBox(double3 cam,double ox,double oy,double s,float lo,float hi)const; size_t instCount=0; id<MTLBuffer> instB[3]; int ib=0;
+    float distToBox(double3 cam,double ox,double oy,double s,float lo,float hi)const; size_t instCount=0,nFine=0;/*the first nFine nodes need every grid point*/float nearest=0;/*distance to the nearest land*/ id<MTLBuffer> instB[3]; int ib=0;
 private:
     Ctx&c;void rec(int L,uint32_t x,uint32_t y,double3 cam,const float4 pl[5],bool inside,float detail,bool drawOnly);TileSlot*find(int typ,int L,uint32_t x,uint32_t y);void request(int typ,int L,uint32_t x,uint32_t y,float prio);void worker();int alloc(int typ);
     std::unordered_map<uint64_t,TileSlot> slots[2];std::vector<uint64_t> owner[2];std::vector<int> freeS[2];uint32_t fr=0;
     struct Job{float prio;uint64_t key;int typ,L;uint32_t x,y;int slot;bool operator<(const Job&o)const{return prio<o.prio;}};struct Done{uint64_t key;int typ;float hdr[4];bool ok;};
-    std::vector<Job> want;std::priority_queue<Job> jobs;std::vector<Done> done;std::mutex mx;std::condition_variable cv;std::vector<std::thread> th;std::atomic<bool> quit{false};id<MTLBuffer> grid,gidx;uint32_t nIdx=0;id<MTLRenderPipelineState> ps;id<MTLDepthStencilState> ds;
+    std::vector<Job> want;std::priority_queue<Job> jobs;std::vector<Done> done;std::mutex mx;std::condition_variable cv;std::vector<std::thread> th;std::atomic<bool> quit{false};id<MTLBuffer> grid,gidx,gidx2;uint32_t nIdx=0,nIdx2=0;id<MTLRenderPipelineState> ps;id<MTLDepthStencilState> ds;
 };

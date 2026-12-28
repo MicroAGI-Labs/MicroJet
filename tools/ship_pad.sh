@@ -1,8 +1,10 @@
 #!/bin/sh
 # Collects everything the iPad app reads into one folder (default build/ship/MicroJet): scenery for the iPad, aircraft without their workshop files, packed pictures.
-# KIND=iphone: the small package for a phone: scenery of tools/phone_world.py, everything packed without loss (tools/squeeze.py). PLANES="a350-900 b737-800": only these types (and what they are built on).
+# Everything is packed without loss (tools/squeeze.py); the scenery is the one of tools/phone_world.py -m (runways, airports and aircraft as on the Mac, the rest coarser). KIND=iphone: the scenery for a phone, smaller still.
+# PLANES="a350-900 b737-800": only these types (and what they are built on). RAW=1: nothing packed, the large scenery (22 GB, as before 28 December).
 # The files are clones (APFS), so the folder takes hardly any space on this Mac. On the iPad it goes into the documents of the app (Finder > iPad > Files > MicroJet).
-set -e; cd "$(dirname "$0")/.."; O=${1:-build/ship/MicroJet}; W=data/world_ipad; [ "$KIND" = iphone ] && [ -f data/world_phone/index.bin ] && W=data/world_phone; W=${2:-$W}
+set -e; cd "$(dirname "$0")/.."; O=${1:-build/ship/MicroJet}; W=data/world_mid; [ "$KIND" = iphone ] && [ -f data/world_phone/index.bin ] && W=data/world_phone; [ -n "$RAW" ] && W=data/world_ipad; W=${2:-$W}
+[ -f $W/index.bin ] || W=data/world_ipad
 [ -f $W/index.bin ] || W=data/world_pad
 [ -f $W/index.bin ] || W=data/world   # downloaded scenery is in the small format already
 [ -f $W/index.bin ] || { echo "$W is not ready (tools/pack_world.sh)"; exit 1; }
@@ -22,5 +24,5 @@ for d,ds,fs in os.walk('aircraft'):
     q=[os.path.join(d,f) for f in fs if not f.endswith(('.py','.npz','.pyc','.md','.log')) and not f.startswith('.')]
     if q: os.makedirs(o+'/'+d,exist_ok=True); subprocess.check_call(['cp','-c']+q+[o+'/'+d])
 P
-[ "$KIND" = iphone ] && [ -z "$PACKED" -o -n "$PLANES" ] && .venv/bin/python tools/squeeze.py "$O.new"
+[ -z "$RAW" ] && [ -z "$PACKED" -o -n "$PLANES" ] && .venv/bin/python tools/squeeze.py "$O.new"
 rm -rf "$O.old"; [ -d "$O" ] && mv "$O" "$O.old"; mv "$O.new" "$O"; rm -rf "$O.old"; du -sh "$O" "$O"/data/world "$O"/data/cache "$O"/aircraft

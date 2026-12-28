@@ -1,0 +1,9 @@
+# Keeping clips must not make the picture stutter: SKY_HITCH=36 SKY_STAY=1 tools/padtest.sh tests/scripts/clip_hitch.txt 90 (no HITCH line after 50 s)
+1 approach LSZH 14 6 1
+20 fps
+50 fps
+50.2 clip keep 300
+53 fps
+55 clip keep 30
+58 fps
+60 quit

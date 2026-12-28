@@ -1,0 +1,7 @@
+# The very first start, when no shader is compiled yet: copy the program under a new name (the system keeps compiled shaders by program), see tools/first.sh
+0.1 fps
+1 runway LSZH 28
+2 state
+12 fps
+14 shot shots/first.png
+15 quit

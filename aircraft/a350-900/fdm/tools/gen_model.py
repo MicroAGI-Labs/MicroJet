@@ -58,6 +58,9 @@ def cl_conf(a, c): return cl_clean(a, 0.2) if c == 0 else cl_curve(a, CL0[c], SL
 CD0    = [0.01380, 0.0190, 0.0226, 0.0330, 0.0485, 0.0605]
 KIND   = [0.0440, 0.0380, 0.0368, 0.0368, 0.0372, 0.0380]  # 1/(pi AR e); clean e = .76 (fitted with CD0 and the drag rise to the payload-range chart and to the fuel economy certified for the CO2 standard; OpenAP estimates .78), flaps .87-.91
 CD_GEAR = 0.0185
+CD_RUD = 0.0000075                                          # drag of the turned rudder per square degree
+RE_SLOPE, RE_REF = 0.0, 18.5e6                              # skin friction falls with the Reynolds number: clean CD0 as (Re / RE_REF)^-RE_SLOPE, CD0 being fitted at RE_REF; slope 0: the same at all heights
+def cd_re(Re): return (min(max(Re, 5e6), 45e6) / RE_REF) ** -RE_SLOPE             # above 45 million the roughness of the skin sets the friction
 DM = [0.0, 0.70, 0.76, 0.80, 0.82, 0.84, 0.85, 0.86, 0.87, 0.88, 0.89, 0.90, 0.92, 0.95, 1.0]
 CDW5 = [0, 0, 0.0001, 0.0002, 0.00035, 0.0007, 0.0010, 0.0016, 0.0026, 0.0040, 0.0060, 0.0088, 0.0165, 0.0300, 0.055]     # at CL = 0.5
 WCL = [0.0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0]
@@ -84,11 +87,12 @@ DXNP  = [0, 0, 0.005, 0.010, 0.015, 0.025]                            # and furt
 # wing with its centre of pressure moving from 25 % to about 45 % of the chord, nose and nacelles ahead of the centre of gravity
 CM_POST = ([30, 40, 50, 60, 75, 90, 120, 150, 180], [-0.33, -0.53, -0.68, -0.80, -0.93, -1.00, -0.85, -0.45, 0.0])
 CM_NEG  = ([25, 40, 60, 90, 120, 150, 180], [0.33, 0.55, 0.80, 1.00, 0.85, 0.45, 0.0])
+CM_BREAK = (0.0, 8, 32, 48)                                 # nose-down break right after the stall: size (one, or one for each configuration), degrees from alpha(CLmax) to its full size, and between which angles it fades into CM_POST (Boeings: common/boeing/specs.py)
 def cm_sep(a, c):
     cl0, sl, cm, rn = (clean_params(0.2) if c == 0 else (CL0[c], SLOPE[c], CLMAX[c], ROUND[c]))
     v, ak, am = cl_curve(a, cl0, sl, cm, rn); lin = CM0[c] + cl_conf(a, c) * (0.25 - XNP[0] - DXNP[c])
     if a > ak:
-        d = -0.0042 * (min(a, am + 15) - ak); w = smooth(a, am + 4, 42); return d * (1 - w) + (float(np.interp(a, *CM_POST)) - lin) * w
+        d = -0.0042 * (min(a, am + 15) - ak); w = smooth(a, am + 4, 42); return d * (1 - w) + (float(np.interp(a, *CM_POST)) - lin) * w - (CM_BREAK[0][c] if isinstance(CM_BREAK[0], (list, tuple)) else CM_BREAK[0]) * smooth(a, am, am + CM_BREAK[1]) * (1 - smooth(a, *CM_BREAK[2:]))
     if a < -12:
         w = smooth(-a, 12, 34); return (float(np.interp(-a, *CM_NEG)) - lin) * w
     return 0.0
@@ -99,6 +103,7 @@ AREAS = (82.0, 31.5, 51.0, 30.0)                            # tailplane area and
 EYE = (2.9, -0.53, 0.95)
 ENGINES = [(25.6, -10.5, -2.80), (25.6, 10.5, -2.80)]       # where the thrust acts; 1.5 deg toe-in, 2 deg nose-up inclination of the pylon-mounted engine
 GROUND = os.path.join(HERE, "ground.json")
+GE_CONF = [1] * 6                                                           # share of the lattice's gain in lift near the ground, by configuration (common/boeing/specs.py: published lift-off attitudes)
 GE_747, GE_LAT747 = False, -0.0973                                      # True for the Boeing types (gen_fdm.py there)
 def ge_moment(g):
     """Nose-down moment near the ground per unit of lift, measured by Boeing on the 747 (D6-30643, pages 19.0-3 and 19.0-9 in NASA CR-114494): -0.061 per CL with the wheels on the ground, within 10 % the same at all angles of
@@ -117,9 +122,12 @@ CL_B = (0.155, 0.130, 0.0748)                               # dihedral effect: c
 CL_P = (0.39, 0.10)                                         # roll damping, and its rise to Mach .85
 CL_R = (0.04, 0.17, -0.06, 0.145)                           # clean: a + b CL; flaps: c + d CL
 CN_P = (-0.018, -0.070, 0.051, -0.155)
-CL_AIL_IN, CL_AIL_OUT, CL_RUD = 0.00098, 0.00098, 0.021     # ailerons per degree
+CL_AIL_IN, CL_AIL_OUT, CL_RUD = 0.00098, 0.00098, -0.018    # ailerons per degree; rudder: with the trailing edge to the right the fin is pulled to the left above the centre of gravity, so it rolls the aircraft to the left (lattice, body axes: -.0176 clean, -.0182 CONF 2, -.0190 CONF FULL); until 28 December the sign was wrong
 AIL_Q, AIL_IN_EFF, AIL_OUT_EFF = [0, 60, 230, 390, 470], [1, 0.97, 0.80, 0.62, 0.52], [1, 0.94, 0.50, 0.12, -0.08]
 CN_B, CN_R, CN_RUD, CN_SP = 0.105, -0.195, 0.0925, 0.0085
+RUD = 1.20                                                  # rudder power of the A350s: fitted to the minimum control speed on the ground, 124 kt (-900) and 126 kt (-1000), which the light end of the take-off charts asks for (SOURCES.md); 1.17 until the roll due to rudder had its right sign, with which the aircraft leans into the swing and goes .8 m further aside; the other types start from RUD0 and have a factor of their own (gen_fdm.py)
+RUD0 = CY_RUD, CN_RUD, CL_RUD
+CY_RUD, CN_RUD, CL_RUD = (round(a * RUD, 4) for a in (CY_RUD, CN_RUD, CL_RUD))
 SP_YAW_AIL = -0.00006
 
 # ---------------------------------------------------------------- XML helpers
@@ -143,8 +151,13 @@ CL_SP = [-0.32, -0.40, -0.55, -0.66, -0.78, -0.90]
 # the lift lost to raised panels shrinks as the wing nears its stall, because the flow over the rear of the wing is already slow there: fitted so that the speed at the angle-of-attack
 # protection rises by 13 % with full speedbrakes, as VLS does in the flight recorder of F-HREV (BEA2020-0065); includes the general loss of attached flow of "att"
 SP_AL = [[-40, 0.1], [-25, 0.35], [-14, 1], [4, 1], [10, 0.81], [14, 0.68], [22, 0.4], [35, 0.15], [60, 0.03]]
+# near the speed of sound it shrinks much earlier (747, NASA CR-114494 page 2.0-23, over its value at a small angle; wing design plane = body + 2 deg; 8 deg on is judgement). SP_HM: None = not used, else how far the cruise Mach number lies above the 747's
+SP_HM = None
+SP_HMA, SP_HMM = [2, 4, 6, 8, 12], [.78, .80, .83, .85, .88, .90, .92, .95]
+SP_HMK = [[1, 1, 1, 1, 1, .97, .65, .38], [1, 1, 1, 1, .82, .53, .38, .22], [1, 1, .95, .56, .32, .18, .07, .10], [.95, .85, .50, .30, .15, .08, .05, .05], [.80, .65, .35, .20, .10, .05, .05, .05]]
 SP_Y = [7.07, 9.33, 11.69, 13.54, 15.45, 17.32, 19.15]; SP_W = [1.2, 1.2, 1, 1, 0.95, 0.9, 0.75]
 SP_ARM = sum(a * b for a, b in zip(SP_Y, SP_W)) / sum(SP_W); CL_ROLL_SP = [round(-c / 2 * SP_ARM / B * 0.92, 4) for c in CL_SP]
+GE_GAIN = 1.0                                               # share of the lift the lattice gains near the ground that the aircraft really gains
 qS, qSb, qSc = P("aero/qbar-area"), P("aero/qbar-area") + P("metrics/bw-ft"), P("aero/qbar-area") + P("metrics/cbarw-ft")
 AL, MA, CF = "aero/alpha-deg", "velocities/mach", "sky/conf"
 
@@ -168,11 +181,14 @@ def aerodynamics():
     x += func("aero/sky/CL-clean", t2(AL, MA, ALPHAS, MACHS, cl_clean) + P("aero/sky/flex"))
     x += func("aero/sky/CL-hl", t2(AL, CF, ALPHAS, CONF, lambda a, c: cl_conf(a, c) - cl_conf(a, 0)), "product")
     x += func("aero/sky/CL-free", P("aero/sky/CL-clean") + P("aero/sky/CL-hl"), "sum", "wing and body lift coefficient away from the ground")
-    x += func("aero/sky/ge-lift", t2("aero/h_b-mac-ft", "aero/sky/CL-free", hb, GE["cl"], lambda h, c: GE["lift"][hb.index(h)][GE["cl"].index(c)]), "product", "ground effect on lift: less at high lift, where the image vortices slow the air over the wing")
+    ge = t2("aero/h_b-mac-ft", "aero/sky/CL-free", hb, GE["cl"], lambda h, c: 1 + GE_GAIN * (GE["lift"][hb.index(h)][GE["cl"].index(c)] - 1)); own = any(k != 1 for k in GE_CONF)
+    if own: ge = V(1.0) + "          <product>\n            <difference>\n" + ge + V(1.0) + "            </difference>\n" + t1(CF, CONF, GE_CONF) + "          </product>\n"
+    x += func("aero/sky/ge-lift", ge, "sum" if own else "product", "ground effect on lift: less at high lift, where the image vortices slow the air over the wing")
     x += func("aero/sky/ge-ind", t1("aero/h_b-mac-ft", hb, GE["ind"]), "product", "ground effect on induced drag per lift squared")
     x += func("aero/sky/CL-wb", P("aero/sky/CL-free") + P("aero/sky/ge-lift") + P("aero/sky/att-b"))
     x += func("aero/sky/att", t1(AL, [-40, -25, -14, 14, 22, 35, 60], [0.1, 0.35, 1, 1, 0.55, 0.25, 0.05]), "product", "attached-flow fraction for wing controls")
-    x += func("aero/sky/CL-sp", P("sky/sp-lift") + t1(CF, CONF, CL_SP) + t1(AL, [a for a, _ in SP_AL], [k for _, k in SP_AL]))
+    x += func("aero/sky/CL-sp", P("sky/sp-lift") + t1(CF, CONF, CL_SP) + t1(AL, [a for a, _ in SP_AL], [k for _, k in SP_AL])
+              + (t2(AL, MA, SP_HMA, [round(x + SP_HM, 3) for x in SP_HMM], lambda a, M: SP_HMK[SP_HMA.index(a)][[round(x + SP_HM, 3) for x in SP_HMM].index(M)]) if SP_HM is not None else ""))
     x += func("aero/sky/CL-ail", P("sky/ail-sym-deg") + V(0.0085) + P("aero/sky/flex") + P("aero/sky/att"), desc="symmetric aileron (load alleviation), relative to the scheduled droop")
     x += func("aero/sky/CL-tail", "          <sum>\n            <product>\n" + P("sky/stab-deg") + V(-CL_STAB * D2R) + "            </product>\n            <product>\n" + P("sky/elev-deg") + V(CL_ELEV * D2R) + "            </product>\n          </sum>\n" + P("aero/sky/flex-tail") + P("aero/sky/att-tail"))
     x += func("aero/sky/CL-dyn", "            <product>\n" + P("aero/sky/q-hat") + V(CL_Q) + "            </product>\n            <product>\n" + P("aero/sky/ad-hat") + V(CL_AD) + "            </product>\n", "sum")
@@ -183,9 +199,10 @@ def aerodynamics():
     x += func("aero/sky/CD-par", t1(CF, CONF, CD0) + "          <product>\n" + P("sky/gear-drag") + V(CD_GEAR) + "          </product>\n"
               + "          <product>\n" + P("sky/sp-drag") + t1(CF, CONF, CD_SP) + "          </product>\n"
               + "          <product>\n" + P("aero/beta-rad") + P("aero/beta-rad") + V(0.55) + "          </product>\n"
-              + "          <product>\n" + P("sky/rud-deg") + P("sky/rud-deg") + V(0.0000075) + "          </product>\n"
+              + "          <product>\n" + P("sky/rud-deg") + P("sky/rud-deg") + V(CD_RUD) + "          </product>\n"
               + "          <product>\n" + P("sky/ail-diff-abs") + V(0.00010) + "          </product>\n"
-              + "          <product>\n" + P("sky/stab-elev") + P("sky/stab-elev") + V(0.0000105) + "          </product>\n", "sum")
+              + "          <product>\n" + P("sky/stab-elev") + P("sky/stab-elev") + V(0.0000105) + "          </product>\n"
+              + ("          <product>\n" + V(CD0[0]) + t1("aero/Re", [x * 1e6 for x in (5, 8, 12, 16, 20, 25, 31, 38, 45)], [cd_re(x * 1e6) - 1 for x in (5, 8, 12, 16, 20, 25, 31, 38, 45)]) + "          </product>\n" if RE_SLOPE else ""), "sum")
     x += func("aero/sky/CD-tot", P("aero/sky/CD-par") + P("aero/sky/CD-ind") + P("aero/sky/CD-wave") + P("aero/sky/CD-sep"), "sum")
     ax = lambda n, b: f'    <axis name="{n}">\n{b}    </axis>\n'
     x += ax("LIFT", func("aero/force/lift", qS + P("aero/sky/CL-tot")))

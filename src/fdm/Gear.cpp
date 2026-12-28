@@ -80,6 +80,7 @@ void Gear::step(double dt, State& s, const GearIn& in, const GroundPlane* g, V3&
     if (autobrakeActive && (in.autobrake == 0 || !mainWow || !in.gndSpoilers || std::max(in.brakeL, in.brakeR) > 0.35 || v < 0.3)) autobrakeActive = 0;
     if (autobrakeActive) {
         abT_ += dt; double tgt = in.abDecel >= 0 ? in.abDecel : abDecel_[std::min(autobrakeActive, 3)], dec = -s.vdot; const bool wait = in.abDecel < 0 && abT_ < (autobrakeActive == 1 ? 4 : 2);                    // LO starts to brake 4 s, MED 2 s after the ground spoilers are out
+        if (in.abRamp) tgt = std::min(tgt, 1.27 * std::max(0.0, abT_ - 1.6));                      // Boeing: from the landing distances of the 737 handbook for 1, 2, 3 and MAX
         if (autobrakeActive == 3 || in.abFull) abPress_ = seek(abPress_, 1, 2.0, dt); else if (wait || in.abDecel == 0) abPress_ = seek(abPress_, 0, 1.0, dt);
         else abPress_ = clamp(abPress_ + (tgt - dec) * 0.28 * dt * (v > 8 ? 1.0 : 0.4), 0, 1);
     } else abPress_ = seek(abPress_, 0, 1.5, dt);
@@ -146,7 +147,7 @@ void Gear::step(double dt, State& s, const GearIn& in, const GroundPlane* g, V3&
                     w.slip = clamp(vsx / std::max(std::fabs(vx), 2.0), -1, 1);
                 } else { w.ux = w.uy = 0; w.slip = 0; }
                 // wheel spin: tyre torque, rolling resistance, brake with anti-skid
-                double crr = (typeGrass > 0 ? 0.065 : 0.0135) * (1 + 0.004 * spd) + 0.05 * w.flat, Troll = crr * Fn * re + (Fn > 1 ? 0 : 12.0);
+                double crr = (typeGrass > 0 ? 0.065 * (1 + 0.004 * spd) : 0.0100 * (1 + 0.016 * spd)) /* on a paved surface 1 % at walking pace, so that idle thrust keeps an airliner rolling, and as before at take-off speed */ + 0.05 * w.flat, Troll = crr * Fn * re + (Fn > 1 ? 0 : 12.0);
                 double cmd = w.braked && brakesOk ? (i == 3 && n == 4 ? 0.5 * (pedL_ + pedR_) : pedR ? pedR_ : pedL_) : 0;
                 if (w.braked) {
                     if (!antiskid) w.lim = 1; else if (cmd > 0.01 && vx > 4) { double es = asSlip_ - w.slip; w.lim = clamp(w.lim + clamp(es * 70, -14.0, 2.5) * h, 0.04, 1.0); if (Fn < 2e4) w.lim = 0.04; }

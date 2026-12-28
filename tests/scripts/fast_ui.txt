@@ -1,0 +1,25 @@
+# Fast forward with its buttons: refused by hand, then with autopilot 2x, 10x, 100x, an engine stops: normal time by itself. tools/uitest.sh tests/scripts/fast_ui.txt 90, tablet: SKY_STAY=1 MICROJET_VIEW=1376x1032 tools/padtest.sh tests/scripts/fast_ui.txt 90
+1 air 47.6 9.6 20000 270 280
+14 move 300 300
+14.5 move 320 300
+15 button 100×
+15.5 log sim/time-scale sim/time-s
+15.7 shot shots/ff1.png
+16 set controls/tla-1 .7
+16 set controls/tla-2 .7
+16 set ap/target-alt-ft 20000
+16 set ap/target-spd-kt 280
+17 set ap/cmd/ap1 1
+19 move 300 320
+19.5 button 10×
+21 log sim/time-scale sim/time-s vel/ias-kt
+21.5 shot shots/ff2.png
+22 button 100×
+24 log sim/time-scale sim/time-s vel/ias-kt
+26 log sim/time-scale sim/time-s vel/ias-kt
+26.2 shot shots/ff3.png
+27 set fail/engine-1 1
+27.5 log sim/time-scale sim/time-s vel/ias-kt
+28 shot shots/ff4.png
+30 log sim/time-scale sim/time-s vel/ias-kt
+31 quit

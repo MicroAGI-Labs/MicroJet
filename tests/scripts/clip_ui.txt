@@ -1,0 +1,43 @@
+# Clips and replay with the real menus: tools/uitest.sh tests/scripts/clip_ui.txt 150 (with MICROJET_CLIPS=<folder>)
+1 approach LSZH 14 3 1
+9 state
+22 clip keep 15
+24 state
+25 tap 53
+26 state
+26.5 button Clips and replay
+28 shot shots/cl_1.png
+28.5 button Watch in 3D
+31 state
+31.5 shot shots/cl_2.png
+32 button ½×
+33 button Outside
+35 shot shots/cl_3.png
+35.5 button Cabin
+37 shot shots/cl_4.png
+37.5 button Tower
+39 shot shots/cl_5.png
+39.2 button 1×
+40 drag 700 936 400 936
+41 state
+42 shot shots/cl_6.png
+43 button Done
+44 state
+45 shot shots/cl_7.png
+46 button Watch
+50 state
+50.5 button Video
+53 shot shots/cl_8.png
+56 state
+90 state
+90.5 clip made
+91 shot shots/cl_9.png
+92 tap 53
+93 state
+93.5 button Back
+94.5 button Resume
+95 state
+100 state
+101 fps
+106 fps
+107 quit

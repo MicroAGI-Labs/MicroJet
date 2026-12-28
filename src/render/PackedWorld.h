@@ -10,7 +10,7 @@
 namespace pw {
 typedef std::vector<uint8_t> Bytes;
 bool isPhoto(const Bytes& b);
-bool photo(const Bytes& heic, Bytes& astc);                                                          // 4 sizes of 528 px, as in a tile of the large scenery
+bool photo(const Bytes& heic, Bytes& astc, bool far = false);                                                          // 4 sizes of 528 px, as in a tile of the large scenery
 Bytes packPhoto(const uint8_t* rgba528, double quality);
 bool isGround(const Bytes& b);
 bool ground(const Bytes& b, float hdr[4], std::vector<uint16_t>& h, std::vector<uint8_t>& at, bool wantAttr);
