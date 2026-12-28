@@ -26,6 +26,18 @@ echo "$ID" > $W/id; echo "Apple account: found"
 # Xcode makes certificate and permission only for one of its own projects: a tiny app with the same id; its signature is then used for the game
 sign(){ rm -rf $W/stub $W/dd; .venv/bin/python tools/ipad_sign.py project $W/stub "$ID" "$TEAM" $1
   xcodebuild -project $W/stub/Stub.xcodeproj -scheme Stub -configuration Debug -destination "id=$UDID" -derivedDataPath $W/dd -allowProvisioningUpdates -allowProvisioningDeviceRegistration build > $W/xcodebuild.log 2>&1; }
+# Xcode goes on using a permission it has until that runs out, so a new install would not open any longer than the old one: one older than a day is set aside first, then Xcode fetches a new one (7 days with a free Apple ID)
+PROF="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; OLD=$W/oldprofiles; rm -rf $OLD
+aside(){ .venv/bin/python - "$PROF" "$OLD" "$ID" <<'P'
+import datetime,glob,os,plistlib,shutil,subprocess,sys
+d,o,i=sys.argv[1:4]
+for f in glob.glob(glob.escape(d)+'/*.mobileprovision'):
+    q=plistlib.loads(subprocess.run(['security','cms','-D','-i',f],capture_output=True).stdout); a=str(q.get('Entitlements',{}).get('application-identifier',''))
+    if a.split('.',1)[-1]==i and datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)-q['CreationDate']>datetime.timedelta(days=1): os.makedirs(o,exist_ok=True); shutil.move(f,o)
+P
+}
+back(){ [ ! -d $OLD ] || { mkdir -p "$PROF"; mv $OLD/*.mobileprovision "$PROF"/; rmdir $OLD; echo "no new permission from Apple (no internet?): going on with the old one"; }; }
+aside; if [ -d $OLD ]; then sign memory || sign plain || back; fi
 if sign memory; then echo "signature: with the larger memory limit"
 elif sign plain; then echo "signature: WITHOUT the larger memory limit (this Apple ID may not use it); the iPad may close the game when memory runs out"
 else grep -E "error:" $W/xcodebuild.log | sort -u | head -5; stop "Xcode could not sign (whole text: $W/xcodebuild.log)"; fi
@@ -34,6 +46,7 @@ XCODE=1 J=${J:-4} tools/make_pad.sh; A=build/ipad/MicroJet.app
 .venv/bin/python tools/ipad_sign.py plist "$S/Info.plist" $A/Info.plist "$ID"; cp "$S/embedded.mobileprovision" $A/
 codesign -d --entitlements "$W/ent.plist" --xml "$S" 2>/dev/null; (cd $W && rm -f cert[0-9] && codesign -d --extract-certificates=cert "dd/Build/Products/Debug-iphoneos/Stub.app" 2>/dev/null)
 H=$(shasum -a 1 $W/cert0 | cut -c1-40); rm -rf $A/_CodeSignature; codesign --force --sign "$H" --entitlements $W/ent.plist --generate-entitlement-der $A; codesign --verify --strict $A || stop "the signature is not valid"
+.venv/bin/python -c "import plistlib,subprocess;print('opens until',plistlib.loads(subprocess.run(['security','cms','-D','-i','$A/embedded.mobileprovision'],capture_output=True).stdout)['ExpirationDate'],'UTC')"
 xcrun devicectl device install app --device "$UDID" $A > $W/install.log 2>&1 || { tail -5 $W/install.log; stop "installing failed"; }; echo "installed"
 if [ "$MODE" != app ]; then echo "copying $(du -sh $SHIP/MicroJet | cut -f1), this takes a while; keep the iPad on the cable and unlocked"
   xcrun devicectl device copy to --device "$UDID" --domain-type appDataContainer --domain-identifier "$ID" --source $SHIP/MicroJet --destination Documents/MicroJet > $W/copy.log 2>&1 || { tail -5 $W/copy.log; stop "copying failed (instead: Finder > iPad > Files, drag $SHIP/MicroJet onto MicroJet)"; }; echo "copied"; fi
